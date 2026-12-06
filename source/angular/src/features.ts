@@ -1,3 +1,5 @@
+import embeddedLabels from './embedded-i18n.json';
+import {StripeEmbedded} from './stripe-embedded';
 import {downloadPaymentDocument} from './payment-documents';
 import {Component,Input,Output,EventEmitter,OnInit,OnDestroy,signal} from '@angular/core';
 import {FormsModule} from '@angular/forms';
@@ -6,8 +8,14 @@ import {swissToday,addDays,monday,periodRows,earnedTotal,weekDays} from './earni
 import {preparePhoto} from './image-upload';
 import labels from './features-i18n.json';
 import base from './translations.json';
-@Component({selector:'fg-features',imports:[FormsModule],templateUrl:'./features.html',styleUrl:'./features.css'})
+@Component({selector:'fg-features',imports:[FormsModule,StripeEmbedded],templateUrl:'./features.html',styleUrl:'./features.css'})
 export class Features implements OnInit,OnDestroy {
+ embeddedPayment=signal<any>(null);
+ fetchFeatureCheckout=async()=>this.embeddedPayment();
+ async paymentUpdated(){await this.load();this.updated.emit();}
+ bankMode=signal<'onboarding'|'management'|null>(null);
+ fetchBankSession=()=>this.request({op:'connectSession'});
+ async bankUpdated(){try{await this.request({op:'connectRefresh'});await this.load();this.updated.emit();}catch(e:any){this.error.set(e.message||'serverError');}}
  deleteOpen=false;deleteAccepted=false;deletePassword='';
  cancelDelete(){this.deleteOpen=false;this.deleteAccepted=false;this.deletePassword='';}
  securityMessage='';currentPassword='';newPassword='';confirmPassword='';
@@ -87,11 +95,11 @@ export class Features implements OnInit,OnDestroy {
  data=signal<any>({});busy=signal(false);error=signal('');success=signal(false);phone='';code='';sent=false;phoneOK=false;email='';password='';confirmation='';token='';purpose='';roleId='';role='support';edit:any=null;langs=['de','en','fr','it','es'];amount=0;reason='';reader='';requestKey=crypto.randomUUID();
  ngOnInit(){this.accountTab=this.initialTab;const p=new URLSearchParams(location.hash.split('?')[1]||'');this.token=p.get('token')||'';this.purpose=p.get('purpose')||'';if(this.mode==='account'&&this.accountView==='settings'&&(p.get('refresh')==='1'||p.get('return')==='1')){location.hash='earnings?'+p.toString();return;}if(this.mode==='account'||this.mode==='admin')this.load();if(this.mode==='account'&&p.get('refresh')==='1')this.error.set('connectRefreshLink');}
  identityKey(status:string){return 'identityStatus_'+(['requires_input','processing','verified','canceled'].includes(status)?status:'none');}
- t(k:string):string{return (labels as any)[this.lang]?.[k]||(base as any)[this.lang]?.[k]||(labels as any).en[k]||k;}
+ t(k:string):string{if((embeddedLabels as any)[this.lang]?.[k])return (embeddedLabels as any)[this.lang][k];return (labels as any)[this.lang]?.[k]||(base as any)[this.lang]?.[k]||(labels as any).en[k]||k;}
  money(v:any){return new Intl.NumberFormat(this.lang+'-CH',{style:'currency',currency:'CHF'}).format((Number(v)||0)/100);}
  async request(body?:any,section='account'){const r=await fetch('/api/features'+(body?'':'?section='+section),body?{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':this.csrf},body:JSON.stringify(body)}:{});const d=await r.json();if(!r.ok)throw Error(d.error||'serverError');return d;}
  async load(){this.busy.set(true);try{this.data.set(await this.request(undefined,this.mode==='admin'?this.section:'account'));}catch(e:any){this.error.set(e.message);}finally{this.busy.set(false);}}
- async act(op:string,extra:any={}){if(this.busy())return;this.busy.set(true);this.error.set('');this.success.set(false);this.securityMessage='';try{const d=await this.request({op,...extra});if(d.url){const u=new URL(d.url);if(u.protocol!=='https:'||!(u.hostname==='stripe.com'||u.hostname.endsWith('.stripe.com')))throw Error('paymentUnavailable');location.assign(u.href);return d;}this.success.set(true);this.securityMessage=({emailSend:'verificationQueued',resetRequest:'resetQueued',resetConfirm:'passwordResetDone',verifyEmail:'emailVerifiedDone'} as Record<string,string>)[op]||'';if(op==='identityStart'||op==='identityRefresh')this.securityMessage=this.identityKey(d.identity);this.updated.emit();if(this.mode==='account'||this.mode==='admin')await this.load();return d;}catch(e:any){this.error.set(e.message||'serverError');return null;}finally{this.busy.set(false);}}
+ async act(op:string,extra:any={}){if(this.busy())return;this.busy.set(true);this.error.set('');this.success.set(false);this.securityMessage='';try{const d=await this.request({op,...extra});if(d.clientSecret||d.pending){this.embeddedPayment.set(d);return d;}if(d.url){const u=new URL(d.url);if(u.protocol!=='https:'||!(u.hostname==='stripe.com'||u.hostname.endsWith('.stripe.com')))throw Error('paymentUnavailable');location.assign(u.href);return d;}this.success.set(true);this.securityMessage=({emailSend:'verificationQueued',resetRequest:'resetQueued',resetConfirm:'passwordResetDone',verifyEmail:'emailVerifiedDone'} as Record<string,string>)[op]||'';if(op==='identityStart'||op==='identityRefresh')this.securityMessage=this.identityKey(d.identity);this.updated.emit();if(this.mode==='account'||this.mode==='admin')await this.load();return d;}catch(e:any){this.error.set(e.message||'serverError');return null;}finally{this.busy.set(false);}}
  async sendPhone(){if(this.cooldown()>0||this.busy())return;this.phone=this.phone.replace(/[\s().-]/g,'').replace(/^00/,'+');if(await this.act('phoneSend',{phone:this.phone})){this.sent=true;this.phoneOK=false;this.code='';this.verified.emit('');this.cooldown.set(60);clearInterval(this.cooldownTimer);this.cooldownTimer=setInterval(()=>{this.cooldown.update(v=>Math.max(0,v-1));if(!this.cooldown())clearInterval(this.cooldownTimer);},1000);}}
  async checkPhone(){if(!/^\d{4,10}$/.test(this.code.trim())){this.error.set('codeInvalid');return;}this.code=this.code.trim();if(await this.act('phoneCheck',{phone:this.phone,code:this.code})){this.phoneOK=true;this.verified.emit(this.phone);}}
  newService(){this.serviceLang=this.lang;this.error.set('');this.success.set(false);this.edit={id:'',version:-1,active:true,details:{rate:null,names:{},descriptions:{},tax_code:''}};}
