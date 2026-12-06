@@ -2,7 +2,7 @@
  <header class="admin-heading"><div><p class="eyebrow">FAVORAGO / {{t('controlCenter')}}</p><h1>{{t(tab)}}</h1><p>{{t('adminSubtitle')}}</p></div><button class="button outline" [disabled]="busy()" (click)="load()">{{t('refresh')}}</button></header>
  <nav class="admin-nav" [attr.aria-label]="t('administration')">@for(v of tabs;track v){<button [class.current]="tab===v" [attr.aria-current]="tab===v?'page':null" [disabled]="busy()" (click)="select(v)">{{t(v)}}</button>}</nav>
  @if(error()){<p class="alert error" role="alert">{{t(error())}}</p>}
- @if(success()){<p class="alert success" role="status">{{t('saved')}}</p>}
+ @if(success()){<p class="alert success" role="status">{{t(successMessage||'noticeDone')}}</p>}
  @if(busy()){<p class="loading" role="status">{{t('loading')}}</p>}
  @if(['services','roles','finance','packages'].includes(tab)){@for(v of [tab];track v){<fg-features mode="admin" [section]="v" [lang]="lang" [csrf]="csrf"/>}}
  @if(tab==='overview'&&result().counts;as c){

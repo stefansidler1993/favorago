@@ -1,5 +1,5 @@
 <section class="feature-shell" [class.admin-feature-shell]="mode==='admin'" [class.booking-payment-content]="mode==='booking'">
-@if(error()){<p class="alert error" role="alert">{{t(error())}}</p>}@if(success()){<p class="alert success" role="status">{{t(securityMessage||'saved')}}</p>}@if(busy()){<p role="status">{{t('loading')}}</p>}
+@if(error()){<p class="alert error" role="alert">{{t(error())}}</p>}@if(success()){<p class="alert success" role="status">{{t(securityMessage||'noticeDone')}}</p>}@if(busy()){<p role="status">{{t('loading')}}</p>}
 @if(embeddedPayment()){<fg-stripe-embedded mode="checkout" [lang]="lang" [fetchSession]="fetchFeatureCheckout" (updated)="paymentUpdated()" (closed)="embeddedPayment.set(null);paymentUpdated()"/>}
 @if(mode==='phone'){
  <div class="verify-box">

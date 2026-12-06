@@ -1,3 +1,5 @@
+import feedbackLabels from './feedback-i18n.json';
+import {actionFeedback} from './action-feedback';
 import {downloadPaymentDocument} from './payment-documents';
 import {Component,Input,Output,EventEmitter,OnInit,signal} from '@angular/core';
 import {bookingTimeLabel} from './booking-time';
@@ -8,6 +10,7 @@ import extraLabels from './features-i18n.json';
 import labels from './admin-i18n.json';
 @Component({selector:'fg-admin',imports:[FormsModule,Features],templateUrl:'./admin.html',styleUrl:'./admin.css'})
 export class AdminComponent implements OnInit {
+ successMessage='';
  documentBusy=signal('');documentSuccess=signal(false);
  async downloadDocument(kind:'receipt'|'invoice',booking='',cycle=''){
   if(this.documentBusy())return;this.documentBusy.set(kind);this.documentSuccess.set(false);this.error.set('');
@@ -21,19 +24,19 @@ export class AdminComponent implements OnInit {
  result=signal<any>({}); busy=signal(false); error=signal(''); success=signal(false);detail=signal<any>(null);page=1;q='';filter='';
  edit:any=null; reason='';reply='';provider='';amount:number|null=null;reference='';newDate='';action='';target:any=null;ticketStatus='open';setting:any={rates:{},disabled_services:[]};settingVersion=0;
  ngOnInit(){if(this.role!=='owner'){const access:any={support:['tickets'],operations:['overview','bookings','users','providers','services','packages'],finance:['overview','payments','finance']};this.tabs=access[this.role]||[];this.tab=this.tabs[0]||'tickets';}this.load();}
- t(k:string):string{return (extraLabels as any)[this.lang]?.[k]||(labels as any)[this.lang]?.[k]||(translations as any)[this.lang]?.[k]||(labels as any).en[k]||k;}
+ t(k:string):string{if((feedbackLabels as any)[this.lang]?.[k])return (feedbackLabels as any)[this.lang][k];return (extraLabels as any)[this.lang]?.[k]||(labels as any)[this.lang]?.[k]||(translations as any)[this.lang]?.[k]||(labels as any).en[k]||k;}
  money(v:any){return new Intl.NumberFormat(this.lang+'-CH',{style:'currency',currency:'CHF'}).format(Number(v)||0);}
  bookingTime(b:any){return bookingTimeLabel(b,this.lang,k=>this.t(k));}
  date(v:any){return new Intl.DateTimeFormat(this.lang+'-CH',{dateStyle:'medium',timeStyle:'short',timeZone:'Europe/Zurich'}).format(new Date(typeof v==='string'&&/^\d+$/.test(v)?Number(v):v));}
  async request(params:string,body?:any){const r=await fetch('/api/admin'+params,body?{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':this.csrf},body:JSON.stringify(body)}:{});const d=await r.json();if(!r.ok)throw Error(d.error||'serverError');return d;}
- async load(){if(['services','roles','finance','packages'].includes(this.tab))return;this.busy.set(true);this.error.set('');try{const d=await this.request('?'+new URLSearchParams({section:this.tab,page:String(this.page),q:this.q,filter:this.filter}));this.result.set(d);if(this.tab==='settings'){this.setting=structuredClone(d.data);this.settingVersion=d.version;}}catch(e:any){this.error.set(e.message||'serverError');}finally{this.busy.set(false);}}
+ async load(){if(['services','roles','finance','packages'].includes(this.tab))return;this.busy.set(true);this.error.set('');try{const d=await this.request('?'+new URLSearchParams({section:this.tab,page:String(this.page),q:this.q,filter:this.filter}));this.result.set(d);if(this.tab==='settings'){this.setting=structuredClone(d.data);this.settingVersion=d.version;}}catch(e:any){this.success.set(false);this.error.set(e.message||'serverError');}finally{this.busy.set(false);}}
  select(tab:string){this.refundOpen=false;this.refundSent=false;this.tab=tab;this.page=1;this.q='';this.filter='';this.detail.set(null);this.edit=null;this.success.set(false);this.load();}
  search(){this.page=1;this.load();}move(n:number){this.page+=n;this.load();}
  async openBooking(id:string){this.refundOpen=false;this.refundSent=false;this.busy.set(true);this.error.set('');this.edit=null;try{this.detail.set(await this.request('?section=booking&id='+encodeURIComponent(id)));this.focusPanel('.selection');}catch(e:any){this.error.set(e.message);}finally{this.busy.set(false);}}
  focusPanel(selector:string){setTimeout(()=>document.querySelector('fg-admin '+selector)?.scrollIntoView({behavior:'smooth',block:'start'}),0);}
  inspect(r:any){this.edit=r;this.action='';this.reason='';this.reply='';this.ticketStatus=r.details?.status||'open';this.focusPanel('.selection');}
  prepare(op:string,r:any){this.action=op;this.target=r;this.reason='';this.provider='';this.amount=null;this.reference='';this.newDate='';this.success.set(false);this.focusPanel('.confirmation');}
- async mutate(body:any){if(this.busy())return;this.busy.set(true);this.error.set('');this.success.set(false);try{await this.request('',body);this.action='';this.edit=null;this.success.set(true);const id=this.detail()?.booking?.id;await this.load();if(id)await this.openBooking(id);}catch(e:any){this.error.set(e.message||'serverError');}finally{this.busy.set(false);}}
+ async mutate(body:any){if(this.busy())return;this.busy.set(true);this.error.set('');this.success.set(false);try{await this.request('',body);this.action='';this.edit=null;this.successMessage=body.op==='ticket'?'noticeTicketUpdated':actionFeedback(body.op,body);this.success.set(true);const id=this.detail()?.booking?.id;await this.load();if(id)await this.openBooking(id);}catch(e:any){this.success.set(false);this.error.set(e.message||'serverError');}finally{this.busy.set(false);}}
  submit(){const r=this.target;this.mutate({op:this.action,id:r.id,version:Number(r.version),reason:this.reason,provider:this.provider,amount:this.amount,reference:this.reference,date:this.newDate?new Date(this.newDate).toISOString():null,value:this.action==='block'?!Number(r.blocked):!Number(r.approved)});}
  saveTicket(){this.mutate({op:'ticket',id:this.edit.id,reply:this.reply,status:this.ticketStatus});}
  saveSettings(){this.mutate({op:'settings',data:this.setting,version:this.settingVersion});}
@@ -46,7 +49,7 @@ export class AdminComponent implements OnInit {
  refundable(){const d=this.detail();return Math.max(0,Number(d?.payment?.amount||0)-Number(d?.refundSummary?.refunded||0)-Number(d?.refundSummary?.pending||0));}
  beginRefund(){this.refundAmount=this.refundable()/100;this.refundReason='';this.refundConfirmed=false;this.refundSent=false;this.refundOpen=true;}
  async submitRefund(){if(this.busy()||!this.canRefund()||!this.refundConfirmed||!this.refundReason.trim())return;const cents=Math.round(this.refundAmount*100);if(!Number.isSafeInteger(cents)||cents<1||cents>this.refundable()){this.error.set('invalid');return;}const id=this.detail().booking.id;const storageKey='fg-refund-'+id+'-'+cents;let requestKey:string;try{requestKey=sessionStorage.getItem(storageKey)||crypto.randomUUID();sessionStorage.setItem(storageKey,requestKey);}catch{this.error.set('serverError');return;}
- this.busy.set(true);this.error.set('');try{const r=await fetch('/api/features',{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':this.csrf},body:JSON.stringify({op:'refund',id,amount:cents,reason:this.refundReason,requestKey})});const result=await r.json();if(!r.ok)throw Error(result.error||'serverError');sessionStorage.removeItem(storageKey);this.refundOpen=false;await this.openBooking(id);this.refundSent=true;}catch(e:any){this.error.set(e.message||'serverError');}finally{this.busy.set(false);}}
+ this.busy.set(true);this.error.set('');try{const r=await fetch('/api/features',{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':this.csrf},body:JSON.stringify({op:'refund',id,amount:cents,reason:this.refundReason,requestKey})});const result=await r.json();if(!r.ok)throw Error(result.error||'serverError');sessionStorage.removeItem(storageKey);this.refundOpen=false;await this.openBooking(id);this.refundSent=true;}catch(e:any){this.success.set(false);this.error.set(e.message||'serverError');}finally{this.busy.set(false);}}
  stripeUrl(id:string){return 'https://dashboard.stripe.com/'+(this.detail()?.stripeTest?'test/':'')+'payments/'+encodeURIComponent(id);}
  json(v:any){return JSON.stringify(v,null,2);}
  exportPage(){const rows=this.result().rows||[];if(!rows.length)return;const safe=(v:any)=>{let s=typeof v==='object'?JSON.stringify(v):String(v??'');if(/^[\s]*[=+@-]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};const keys=Object.keys(rows[0]);const csv='\uFEFF'+[keys.map(safe).join(','),...rows.map((r:any)=>keys.map(k=>safe(r[k])).join(','))].join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));const a=document.createElement('a');a.href=url;a.download='favorago-'+this.tab+'-page-'+this.page+'.csv';a.click();URL.revokeObjectURL(url);}
