@@ -18,6 +18,23 @@ type Lang='de'|'en'|'it'|'fr'|'es';
 @Component({selector:'fg-app',imports:[FormsModule,Icon,Logo,AdminComponent,Features,Address],templateUrl:'./app.html'})
 export class App implements OnDestroy{
  announcementPaused=signal(false);
+ searchExampleText=signal('');searchFocused=false;
+ private searchExampleTimer?:ReturnType<typeof setTimeout>;
+ private exampleIndex=0;private exampleLength=0;private exampleDeleting=false;private exampleLanguage='';
+ private animateSearchExample(){
+  const schedule=(delay:number)=>{this.searchExampleTimer=setTimeout(()=>this.animateSearchExample(),delay);};
+  if(this.exampleLanguage!==this.lang()){this.exampleLanguage=this.lang();this.exampleIndex=0;this.exampleLength=0;this.exampleDeleting=false;this.searchExampleText.set('');}
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){this.searchExampleText.set(this.t('searchExample0'));this.exampleIndex=0;this.exampleLength=0;this.exampleDeleting=false;schedule(1000);return;}
+  if(document.hidden||this.route()!=='home'||this.search||this.searchFocused||this.announcementPaused()){schedule(250);return;}
+  const letters=Array.from(this.t('searchExample'+this.exampleIndex));
+  this.exampleLength+=this.exampleDeleting?-1:1;
+  this.exampleLength=Math.max(0,Math.min(letters.length,this.exampleLength));
+  this.searchExampleText.set(letters.slice(0,this.exampleLength).join(''));
+  if(!this.exampleDeleting&&this.exampleLength===letters.length){this.exampleDeleting=true;schedule(1800);return;}
+  if(this.exampleDeleting&&this.exampleLength===0){this.exampleDeleting=false;this.exampleIndex=(this.exampleIndex+1)%5;schedule(350);return;}
+  schedule(this.exampleDeleting?40:85);
+ }
+
  helpSearch='';helpCategory='all';ticketSearch='';ticketFilter='all';expandedTicket='';
  helpCategories=['all','booking','payments','account','providers'];
  helpCategoryKey(category:string){return ({all:'helpAll',booking:'helpBooking',payments:'helpPayments',account:'helpAccount',providers:'helpProviders'} as Record<string,string>)[category]||'helpAll';}
@@ -49,8 +66,8 @@ export class App implements OnDestroy{
  customerBookings=computed(()=>this.data().bookings.filter((b:any)=>b.customer===this.data().user?.id));providerBookings=computed(()=>this.data().bookings.filter((b:any)=>b.provider===this.data().user?.id));
  timer:ReturnType<typeof setInterval>;toastTimer?:ReturnType<typeof setTimeout>;
  hash=()=>{const r=location.hash.slice(1).split('?')[0]||'home';this.route.set(['home','services','how','partner','bookings','jobs','account','earnings','notifications','help','about','business','privacy','terms','admin','wallet','security'].includes(r)?r:'home');this.menu.set(false);this.error.set('');window.scrollTo(0,0);};
- constructor(){let l:Lang='de';try{const saved=localStorage.getItem('favorago-language');const detected=(navigator.languages||[navigator.language]).map(v=>v.split('-')[0].toLowerCase()).find(v=>this.languages.some(x=>x.id===v));l=(this.languages.some(x=>x.id===saved)?saved:detected||'de') as Lang;}catch{}this.changeLang(l);this.hash();window.addEventListener('hashchange',this.hash);this.refresh(true);this.timer=setInterval(()=>{if(document.visibilityState==='visible')this.refresh();},30000);}
- ngOnDestroy(){this.restorePrintTitle();clearInterval(this.timer);clearTimeout(this.toastTimer);window.removeEventListener('hashchange',this.hash);}
+ constructor(){let l:Lang='de';try{const saved=localStorage.getItem('favorago-language');const detected=(navigator.languages||[navigator.language]).map(v=>v.split('-')[0].toLowerCase()).find(v=>this.languages.some(x=>x.id===v));l=(this.languages.some(x=>x.id===saved)?saved:detected||'de') as Lang;}catch{}this.changeLang(l);this.hash();this.animateSearchExample();window.addEventListener('hashchange',this.hash);this.refresh(true);this.timer=setInterval(()=>{if(document.visibilityState==='visible')this.refresh();},30000);}
+ ngOnDestroy(){clearTimeout(this.searchExampleTimer);this.restorePrintTitle();clearInterval(this.timer);clearTimeout(this.toastTimer);window.removeEventListener('hashchange',this.hash);}
  t(k:string){if((helpLabels as any)[this.lang()]?.[k])return (helpLabels as any)[this.lang()][k];const isDesc=k.endsWith('Desc');const id=isDesc?k.slice(0,-4):k;const service=this.data().catalogue?.find((s:any)=>s.id===id);const custom=service?.details?.[isDesc?'descriptions':'names']?.[this.lang()];if(custom)return custom;if((featureLabels as any)[this.lang()]?.[k])return (featureLabels as any)[this.lang()][k];if(k==='authText')k='emailAuthText';if(k==='paymentNote'&&this.data().paymentsEnabled)k='paymentReady';return (translations[this.lang()] as Record<string,string>)[k]||k;}
  changeLang(v:string){if(!this.languages.some(l=>l.id===v))return;this.lang.set(v as Lang);document.documentElement.lang=v;document.title='FavoraGo · '+this.t('localHelp');try{localStorage.setItem('favorago-language',v);}catch{}}
  money(v:number){return new Intl.NumberFormat(this.lang()+'-CH',{style:'currency',currency:'CHF',maximumFractionDigits:2}).format(v||0);}

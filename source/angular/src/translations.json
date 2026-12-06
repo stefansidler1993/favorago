@@ -247,7 +247,13 @@
     "announcementServices": "Reinigung, Möbelmontage, Garten und mehr an einem Ort.",
     "announcementContact": "Sprich über die Plattform direkt mit deinem Dienstleister.",
     "announcementInsurance": "Versicherungsschutz gemäss den Bedingungen der Police.",
-    "announcementTraining": "Dienstleister mit überprüfter Qualifikation."
+    "announcementTraining": "Dienstleister mit überprüfter Qualifikation.",
+    "searchExample0": "Einen Schrank aufbauen",
+    "searchExample1": "Meine Wohnung reinigen",
+    "searchExample2": "Meinen Garten pflegen",
+    "searchExample3": "Einkäufe erledigen",
+    "searchExample4": "Meinen Computer einrichten",
+    "searchExamplesHelp": "Zum Beispiel: einen Schrank aufbauen, deine Wohnung reinigen oder deinen Garten pflegen."
   },
   "en": {
     "services": "Services",
@@ -497,7 +503,13 @@
     "announcementServices": "Cleaning, assembly, gardening and more in one place.",
     "announcementContact": "Talk directly to your service provider through the platform.",
     "announcementInsurance": "Insurance coverage subject to the policy terms.",
-    "announcementTraining": "Service providers with verified training."
+    "announcementTraining": "Service providers with verified training.",
+    "searchExample0": "Assemble a wardrobe",
+    "searchExample1": "Clean my apartment",
+    "searchExample2": "Look after my garden",
+    "searchExample3": "Do my shopping",
+    "searchExample4": "Set up my computer",
+    "searchExamplesHelp": "For example: assemble a wardrobe, clean your apartment or look after your garden."
   },
   "it": {
     "services": "Servizi",
@@ -747,7 +759,13 @@
     "announcementServices": "Pulizie, montaggio, giardinaggio e altro in un unico posto.",
     "announcementContact": "Comunica direttamente con il tuo collaboratore sulla piattaforma.",
     "announcementInsurance": "Copertura assicurativa secondo le condizioni della polizza.",
-    "announcementTraining": "Collaboratori con qualifiche verificate."
+    "announcementTraining": "Collaboratori con qualifiche verificate.",
+    "searchExample0": "Montare un armadio",
+    "searchExample1": "Pulire il mio appartamento",
+    "searchExample2": "Curare il mio giardino",
+    "searchExample3": "Fare la spesa",
+    "searchExample4": "Configurare il mio computer",
+    "searchExamplesHelp": "Ad esempio: montare un armadio, pulire il tuo appartamento o curare il tuo giardino."
   },
   "fr": {
     "services": "Services",
@@ -997,7 +1015,13 @@
     "announcementServices": "Ménage, montage, jardinage et plus au même endroit.",
     "announcementContact": "Échange directement avec ton prestataire sur la plateforme.",
     "announcementInsurance": "Couverture d’assurance selon les conditions de la police.",
-    "announcementTraining": "Prestataires dont les qualifications sont vérifiées."
+    "announcementTraining": "Prestataires dont les qualifications sont vérifiées.",
+    "searchExample0": "Monter une armoire",
+    "searchExample1": "Nettoyer mon appartement",
+    "searchExample2": "Entretenir mon jardin",
+    "searchExample3": "Faire mes courses",
+    "searchExample4": "Configurer mon ordinateur",
+    "searchExamplesHelp": "Par exemple : monter une armoire, nettoyer ton appartement ou entretenir ton jardin."
   },
   "es": {
     "services": "Servicios",
@@ -1247,6 +1271,12 @@
     "announcementServices": "Limpieza, montaje, jardín y más en un solo lugar.",
     "announcementContact": "Habla directamente con tu colaborador desde la plataforma.",
     "announcementInsurance": "Cobertura de seguro según las condiciones de la póliza.",
-    "announcementTraining": "Colaboradores con capacitación verificada."
+    "announcementTraining": "Colaboradores con capacitación verificada.",
+    "searchExample0": "Montar un armario",
+    "searchExample1": "Limpiar mi apartamento",
+    "searchExample2": "Cuidar mi jardín",
+    "searchExample3": "Hacer la compra",
+    "searchExample4": "Configurar mi ordenador",
+    "searchExamplesHelp": "Por ejemplo: montar un armario, limpiar tu apartamento o cuidar tu jardín."
   }
 }

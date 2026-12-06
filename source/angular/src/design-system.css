@@ -180,3 +180,22 @@
  fg-app>footer.site-footer .footer-bottom{margin-top:24px}
 }
 @media screen and (prefers-reduced-motion:reduce){.announcement-window{mask-image:none}.announcement-group{gap:6px 24px;padding-right:0}}
+
+/* Task examples replace the repeated placeholder without changing the search value. */
+@media screen{
+ fg-app main .hero .search-input>.search-example-field{position:relative;display:block;width:100%;min-width:0;height:40px}
+ fg-app main .hero .search-example-field input{display:block;width:100%;height:40px;min-height:40px;margin:0;padding:0;background:transparent;border:0;font-size:16px;line-height:40px;color:var(--fg-text)}
+ .search-example-window{position:absolute;inset:0;display:block;overflow:hidden;pointer-events:none}
+ fg-app main .hero .search-input>.search-example-help{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+}
+
+
+@media screen{
+ fg-app main .hero .search-input>.search-question{display:block;font-size:clamp(19px,1.6vw,24px);font-weight:750;line-height:1.3;color:var(--fg-text);margin-bottom:8px;letter-spacing:-.025em}
+ .search-typewriter{display:flex;align-items:center;height:40px;line-height:40px;color:#63778b;font-size:16px;font-weight:400;min-width:0}
+ .search-typewriter>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+ .search-typewriter>i{display:block;flex:0 0 2px;width:2px;height:19px;margin-left:3px;background:var(--fg-blue);animation:search-caret 1s step-end infinite}
+ .search-typewriter.paused>i{animation:none;opacity:.6}
+ @keyframes search-caret{50%{opacity:0}}
+}
+@media screen and (prefers-reduced-motion:reduce){.search-typewriter>i{animation:none;display:none}}
