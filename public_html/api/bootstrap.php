@@ -13,7 +13,7 @@ function uid():string{return bin2hex(random_bytes(16));}
 function nowms():int{return (int)round(microtime(true)*1000);}
 function clean(mixed $x,int $max=2000):string{return is_string($x)?mb_substr(trim($x),0,$max):'';}
 function unpackRow(array $r):array{$r['details']=json_decode($r['data'],true,512,JSON_THROW_ON_ERROR);unset($r['data']);if(isset($r['created']))$r['created']=(int)$r['created'];return $r;}
-function notice(string $owner,string $booking,string $kind):void{query('INSERT INTO notifications(id,owner,booking,kind,created) VALUES(?,?,?,?,?)',[uid(),$owner,$booking,$kind,nowms()]);if(featuresReady())enqueueMail($owner,'FavoraGo · Update','Your booking has an update. Open FavoraGo to view the details.');}
+function notice(string $owner,string $booking,string $kind):void{query('INSERT INTO notifications(id,owner,booking,kind,created) VALUES(?,?,?,?,?)',[uid(),$owner,$booking,$kind,nowms()]);if(featuresReady())enqueueEventMail($owner,$booking,$kind);}
 function startSession():void {session_name('favorago_session');session_start(['cookie_secure'=>!(PHP_SAPI==='cli-server'&&getenv('FAVORAGO_LOCAL_HTTP')==='1'),'cookie_httponly'=>true,'cookie_samesite'=>'Lax','use_strict_mode'=>true]);if(!isset($_SESSION['csrf']))$_SESSION['csrf']=bin2hex(random_bytes(32));}
 function user():?array{if(!isset($_SESSION['user']))return null;$sec=security($_SESSION['user']);if($sec['closed']||(int)($sec['session_version']??0)!==(int)($_SESSION['session_version']??0)){unset($_SESSION['user']);return null;}if(isBlocked($_SESSION['user'])){unset($_SESSION['user']);return null;}return query('SELECT id,email,name FROM users WHERE id=?',[$_SESSION['user']])->fetch()?:null;}
 function mutationGuard():void {global $cfg;if(($_SERVER['HTTP_ORIGIN']??'')!==rtrim($cfg['origin'],'/')||!hash_equals($_SESSION['csrf']??'',$_SERVER['HTTP_X_CSRF_TOKEN']??''))out(['error'=>'forbidden'],403);}
@@ -54,7 +54,7 @@ function providerBookingView(array $b):array {
  $d['estimate']=$net;$d['provider_earnings']=$net;
  if(isset($d['extra']['amount']))$d['extra']['amount']=providerNet(['estimate'=>$d['extra']['amount'],'commission_percent'=>$d['commission_percent']??null]);
  unset($d['commission_percent'],$d['quote']);
- if(($b['status']==='completed'&&!empty($b['cashEligible']))||in_array($d['payment']??'', ['cash_pending','cash_paid'],true)){
+ if(($d['payment_policy']??'')==='cash'||in_array($d['payment']??'', ['cash_pending','cash_paid'],true)){
   $d['cash_total']=$gross;$d['cash_due']=$net===null?null:round($gross-$net,2);
  }
  $b['details']=$d;$b['providerView']=true;

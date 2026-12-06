@@ -1,0 +1,62 @@
+[
+  {
+    "id": "book",
+    "category": "booking"
+  },
+  {
+    "id": "time",
+    "category": "booking"
+  },
+  {
+    "id": "match",
+    "category": "booking"
+  },
+  {
+    "id": "change",
+    "category": "booking"
+  },
+  {
+    "id": "recurring",
+    "category": "booking"
+  },
+  {
+    "id": "finish",
+    "category": "booking"
+  },
+  {
+    "id": "pay",
+    "category": "payments"
+  },
+  {
+    "id": "pendingPayment",
+    "category": "payments"
+  },
+  {
+    "id": "refund",
+    "category": "payments"
+  },
+  {
+    "id": "documents",
+    "category": "payments"
+  },
+  {
+    "id": "phone",
+    "category": "account"
+  },
+  {
+    "id": "account",
+    "category": "account"
+  },
+  {
+    "id": "verification",
+    "category": "providers"
+  },
+  {
+    "id": "withdraw",
+    "category": "providers"
+  },
+  {
+    "id": "cash",
+    "category": "providers"
+  }
+]

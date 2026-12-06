@@ -1,3 +1,4 @@
+import {downloadPaymentDocument} from './payment-documents';
 import {Component,Input,Output,EventEmitter,OnInit,signal} from '@angular/core';
 import {bookingTimeLabel} from './booking-time';
 import {FormsModule} from '@angular/forms';
@@ -7,6 +8,12 @@ import extraLabels from './features-i18n.json';
 import labels from './admin-i18n.json';
 @Component({selector:'fg-admin',imports:[FormsModule,Features],templateUrl:'./admin.html',styleUrl:'./admin.css'})
 export class AdminComponent implements OnInit {
+ documentBusy=signal('');documentSuccess=signal(false);
+ async downloadDocument(kind:'receipt'|'invoice',booking='',cycle=''){
+  if(this.documentBusy())return;this.documentBusy.set(kind);this.documentSuccess.set(false);this.error.set('');
+  try{await downloadPaymentDocument(kind,this.lang,this.csrf,booking,cycle);this.documentSuccess.set(true);}catch(e:any){this.error.set(e.message||'documentUnavailable');}finally{this.documentBusy.set('');}
+ }
+
  @Output() printBooking=new EventEmitter<any>();
  @Input() role=''; @Input() lang='es'; @Input() csrf='';
  tab='overview'; tabs=['overview','bookings','users','providers','payments','tickets','settings','audit','services','roles','finance','packages'];

@@ -1,0 +1,4 @@
+export const helpNormalize=(value:unknown)=>String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase().trim();
+export function helpMatches(query:string,...values:unknown[]):boolean {const text=helpNormalize(values.join(' '));return helpNormalize(query).split(/\s+/).filter(Boolean).every(term=>text.includes(term));}
+export function ticketActivity(ticket:any):number {return Math.max(Number(ticket.created)||0,...(ticket.details?.replies||[]).map((r:any)=>Number(r.created)||0));}
+export function helpTicketRows(tickets:any[],filter:string,query:string):any[]{return [...tickets].filter(v=>(filter==='all'||(v.details?.status||'open')===filter)&&helpMatches(query,v.id,v.details?.text,v.details?.booking,...(v.details?.replies||[]).map((r:any)=>r.text))).sort((a,b)=>ticketActivity(b)-ticketActivity(a)||String(a.id).localeCompare(String(b.id)));}

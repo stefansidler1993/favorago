@@ -18,7 +18,7 @@ function bankWithdrawalCandidates():array {
 }
 function bankWithdrawalHistory(?string $provider=null):array {
  $rows=query('SELECT w.id,w.provider,w.amount,w.status,w.reason,w.payout_id,w.arrival_date,w.created,u.name FROM bank_withdrawals w JOIN users u ON u.id=w.provider'.($provider?' WHERE w.provider=?':'').' ORDER BY w.created DESC LIMIT 200',$provider?[$provider]:[])->fetchAll();
- foreach($rows as &$row)$row['items']=query('SELECT i.booking,i.amount,b.service FROM bank_withdrawal_items i JOIN bookings b ON b.id=i.booking WHERE i.withdrawal=? ORDER BY i.booking',[$row['id']])->fetchAll();
+ foreach($rows as &$row){$row['cash_offset']=cashOffsetsReady()?(int)query('SELECT COALESCE(SUM(s.offset_amount),0) FROM cash_offset_settlements s JOIN bank_withdrawal_items i ON i.booking=s.booking WHERE i.withdrawal=?',[$row['id']])->fetchColumn():0;$row['gross_amount']=(int)$row['amount']+$row['cash_offset'];$row['items']=query('SELECT i.booking,i.amount,b.service FROM bank_withdrawal_items i JOIN bookings b ON b.id=i.booking WHERE i.withdrawal=? ORDER BY i.booking',[$row['id']])->fetchAll();}
  return $rows;
 }
 function approveBankWithdrawal(array $u,array $input):void {
@@ -101,10 +101,12 @@ function processBankWithdrawal(string $id):void {
    $booking=$item['booking'];syncBookingPayment($booking);
    if(!batchFundsSafe($booking))throw new RuntimeException('bankWithdrawalReview');
    $f=financial($booking);
-   if(empty($f['transfer_id']))transferBooking($booking,$id);
-   $f=financial($booking);if(empty($f['transfer_id'])||(int)$f['transfer_amount']!==(int)$item['amount']||!empty($f['transfer_reversed']))throw new RuntimeException('bankWithdrawalReview');
+   if(empty($f['transfer_id'])&&empty($f['cash_offset_only']))transferBooking($booking,$id);
+   $item=query('SELECT * FROM bank_withdrawal_items WHERE booking=?',[$booking])->fetch();$f=financial($booking);if((empty($f['cash_offset_only'])&&(empty($f['transfer_id'])||(int)$f['transfer_amount']!==(int)$item['amount']))||(!empty($f['cash_offset_only'])&&(int)$item['amount']!==0)||!empty($f['transfer_reversed'])||!empty($f['cash_offset_restored']))throw new RuntimeException('bankWithdrawalReview');
   }
   foreach($items as $item)query("UPDATE withdrawal_requests SET status='transferred',updated=? WHERE booking=?",[nowms(),$item['booking']]);
+  $batch=query('SELECT * FROM bank_withdrawals WHERE id=?',[$id])->fetch();
+  if((int)$batch['amount']===0){query("UPDATE bank_withdrawals SET status='paid',reason='cashOffsetOnly',updated=? WHERE id=?",[nowms(),$id]);return;}
   $balance=stripeApi('v1/balance',[],'GET',null,$batch['account']);$available=0;$card=0;
   foreach($balance['available']??[] as $v)if(($v['currency']??'')==='chf'){$available+=(int)$v['amount'];$card+=(int)($v['source_types']['card']??0);}
   if(min($available,$card)<(int)$batch['amount']){query("UPDATE bank_withdrawals SET status='waiting',reason='bankWithdrawalWaiting',updated=? WHERE id=?",[nowms(),$id]);return;}
@@ -115,7 +117,7 @@ function processBankWithdrawal(string $id):void {
   $p=stripeApi('v1/payouts',$payload,'POST','bank-withdrawal-'.$id,$batch['account']);recordBankPayout($p,$batch['account']);
  }catch(Throwable $e){
   if($db->inTransaction())$db->rollBack();error_log('FavoraGo bank withdrawal '.$id.': '.$e->getMessage());
-  $reason=in_array($e->getMessage(),['reconciliationRequired','bankWithdrawalNotReady','bankWithdrawalReview','ineligible'],true)?$e->getMessage():'bankWithdrawalRetry';
+  $reason=in_array($e->getMessage(),['reconciliationRequired','bankWithdrawalNotReady','bankWithdrawalReview','ineligible','cashOffsetReview','cashOffsetsMigration'],true)?$e->getMessage():'bankWithdrawalRetry';
   query("UPDATE bank_withdrawals SET status='review',reason=?,updated=? WHERE id=? AND payout_id IS NULL",[$reason,nowms(),$id]);
  }finally{query('SELECT RELEASE_LOCK(?)',[$lock]);}
 }

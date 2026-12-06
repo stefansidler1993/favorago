@@ -19,3 +19,152 @@
 /* Earnings chart: exact zero-based scale, keyboard/touch selection, no clipped labels. */
 .earnings-plot{margin:26px 0 18px;padding:24px;border:1px solid #e0e9f1;border-radius:20px;background:linear-gradient(180deg,#fff,#fafcfe)}.plot-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:28px}.earnings-plot .plot-heading h3{margin:0;font-size:17px;color:#173e5c}.plot-heading p{margin:7px 0 0;font-size:12px;color:#62798b}.plot-legend{display:flex;align-items:center;gap:7px;color:#4c6478;font-size:11px;white-space:nowrap}.plot-legend i{width:8px;height:8px;border-radius:50%;background:#058bd0}.plot-body{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px}.plot-axis{height:200px;display:flex;flex-direction:column;justify-content:space-between;color:#6b8192;font-size:11px;font-variant-numeric:tabular-nums;text-align:right}.plot-axis span{transform:translateY(-50%)}.plot-area{position:relative;min-width:0}.plot-grid{position:absolute;inset:0 0 auto;height:200px;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}.plot-grid>span{width:100%;border-top:1px dashed #dce6ed}.earnings-plot .earnings-chart{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;padding:0;margin:0}.earnings-plot .earnings-day{display:flex;flex-direction:column;align-items:center;gap:0;padding:0;background:none;border:0;border-radius:9px;cursor:pointer;min-width:0;color:#47667d;font:inherit}.earnings-plot .earnings-day:focus-visible{outline:3px solid #0878c5;outline-offset:5px}.earnings-plot .earnings-bar-track{height:200px;width:min(60%,46px);background:none;overflow:visible;border:0;border-radius:7px;display:flex;align-items:flex-end}.earnings-plot .earnings-bar-track>span{width:100%;background:linear-gradient(180deg,#40b7e7,#0874c7);border-radius:7px 7px 0 0;box-shadow:0 4px 10px #1688c81a;transition:height .3s ease}.earnings-plot .chart-selected .earnings-bar-track>span{background:linear-gradient(180deg,#77ce4f,#159d72)}.plot-day-name{margin-top:13px;font-size:12px;font-weight:600}.plot-day-number{margin-top:5px;width:26px;height:26px;display:grid;place-items:center;font-size:11px;border-radius:50%;color:#6d8193}.chart-selected .plot-day-number{background:#e3f4ea;color:#147247;font-weight:750}.plot-selection{display:flex;justify-content:space-between;gap:12px;align-items:center;background:#f0f6fa;border-radius:12px;padding:16px 20px;margin-top:22px;border:1px solid #e0ebf2}.plot-selection>div{display:grid;gap:5px;font-size:13px;font-weight:650;color:#254e6c}.plot-selection small{font-size:11px;font-weight:400;color:#617a8d}.plot-selection>strong{color:#0965aa;font-size:23px;font-variant-numeric:tabular-nums;letter-spacing:-.6px}
 @media(max-width:650px){.earnings-plot{padding:18px 12px}.plot-heading{flex-direction:column;gap:12px;margin-bottom:24px}.plot-body{grid-template-columns:36px minmax(0,1fr);gap:6px}.plot-axis{font-size:9px}.earnings-plot .earnings-chart{gap:6px}.earnings-plot .earnings-bar-track{width:65%}.plot-day-name{font-size:10px}.plot-selection{padding:13px}.plot-selection>strong{font-size:20px}}@media(prefers-reduced-motion:reduce){.earnings-plot .earnings-bar-track>span{transition:none}}
+
+/* Account security: clear status cards and progressive disclosure. */
+.security-center{grid-column:1/-1;min-width:0;order:-1}.security-overview{display:flex;align-items:center;gap:20px;padding:28px;border:1px solid #d9e9ee;border-radius:20px;background:linear-gradient(115deg,#eff7ff,#f4faf3);margin-bottom:22px}.security-emblem{display:flex;align-items:center;justify-content:center;flex:0 0 58px;height:58px;border-radius:18px;background:#fff;color:#087b62;box-shadow:0 4px 14px #17456c08}.security-emblem svg{width:32px;height:32px}.security-eyebrow{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#38617f;font-weight:700}.security-overview h2{margin:5px 0 8px}.security-overview p{margin:0;max-width:670px}.security-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:18px}.security-card{padding:26px;border:1px solid #dce7ee;border-radius:18px;background:white;box-shadow:0 4px 16px #163e5905;min-width:0}.security-card-head{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.security-card-head h3{margin:0;font-size:18px;color:#173f61}.security-badge{padding:6px 10px;border-radius:20px;background:#fff5df;color:#805c15;font-size:12px;font-weight:650}.security-badge.confirmed{background:#e8f7ed;color:#176b43}.security-card .security-value{font-size:17px;font-weight:650;color:#1d4a6b;margin:18px 0 10px;overflow-wrap:anywhere}.security-card>p{font-size:14px;margin-top:14px}.security-card .phone-editor{margin-top:20px;padding:0;border:1px solid #d3e2ee;border-radius:12px;overflow:hidden;background:#fff}.security-card .phone-editor>summary{padding:14px 16px;font-size:14px;font-weight:650;color:#075bb5;cursor:pointer;min-height:48px;box-sizing:border-box}.security-card .phone-editor[open]>summary{border-bottom:1px solid #e0eaf2;background:#f5f9fd}.security-card .phone-editor>form,.security-card .phone-editor>fg-features{display:block;padding:0 16px 18px}.security-card .phone-editor>fg-features{padding-top:10px}.security-card .phone-editor form button{width:100%;margin:12px 0 0}.security-card .phone-editor input{min-height:48px}.security-card .phone-editor:focus-within{border-color:#79a9cf}.security-recovery{display:inline-block;margin-top:18px;color:#075bb5;font-size:13px;text-underline-offset:3px}.feature-shell .security-danger{grid-column:1/-1;background:#fffcfc;border-color:#eddbdb;box-shadow:none}.security-danger h2{color:#8c3535}.security-danger>p{max-width:780px;font-size:14px}.security-danger .danger-zone{max-width:560px}.security-card summary:focus-visible,.security-card a:focus-visible{outline:3px solid #278cda;outline-offset:3px}@media(max-width:650px){.security-cards{grid-template-columns:1fr}.security-card{padding:20px}.security-overview{padding:20px;gap:14px;align-items:flex-start}.security-emblem{flex-basis:42px;height:42px;border-radius:12px}.security-emblem svg{width:26px;height:26px}.security-overview p{font-size:14px}.security-overview h2{font-size:23px}}
+
+.feature-shell{max-width:none;width:100%;box-sizing:border-box;margin:20px auto;padding-inline:var(--page-gutter,24px)}
+.security-card .feature-shell,.phone-editor .feature-shell{padding-inline:0;margin:12px 0}
+
+.delete-account-heading{display:flex;align-items:center;justify-content:space-between;gap:24px}.delete-account-heading>div{flex:1;min-width:0}.delete-account-heading>div p{margin-bottom:0}.delete-account-heading>.button{flex-shrink:0}.delete-account-confirm{max-width:620px;margin-top:24px;padding-top:22px;border-top:1px solid #eddbdb}.delete-account-confirm h3{margin:0 0 18px}.feature-shell label.delete-consent{display:flex;align-items:flex-start;gap:12px;font-weight:400;line-height:1.6;font-size:14px}.delete-consent input{width:20px;height:20px;flex-shrink:0;accent-color:#a83232;margin-top:2px}.delete-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.feature-shell .delete-actions button{margin:0}.delete-final{background:#a83232;color:white}.delete-final:hover{background:#882828}@media(max-width:650px){.delete-account-heading{align-items:stretch;flex-direction:column;gap:16px}.delete-actions{flex-direction:column}.delete-actions>.button{width:100%}}
+
+.feature-shell .delete-account-trigger{font-size:13px;padding:8px 13px;min-height:36px;border-radius:8px;width:auto;align-self:center;margin:0}.feature-shell .delete-account-trigger:hover{transform:none}@media(max-width:650px){.feature-shell .delete-account-trigger{align-self:flex-start;min-height:44px}}
+
+.feature-shell.booking-payment-content{padding:0;margin:20px 0 0;max-width:none}.cash-payment-summary{display:grid;gap:10px;margin:20px 0}.cash-payment-summary>div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 16px;background:#f5f9fc;border:1px solid #e7eff5;border-radius:10px}.cash-payment-summary dt{font-size:13px;color:#54738c}.cash-payment-summary dd{margin:0;font-size:14px;font-weight:650;color:#174a71;text-align:right;overflow-wrap:anywhere}.booking-payment-content>.status{display:inline-block;border-radius:20px;padding:8px 12px;font-size:13px;background:#fff6df;color:#765311}.booking-payment-content>.status[data-status=paid]{background:#e7f6ec;color:#17633d}@media(max-width:420px){.cash-payment-summary>div{flex-direction:column;gap:5px}.cash-payment-summary dd{text-align:left}}
+
+.cash-total-breakdown{border:1px solid #d9e7ef;border-radius:12px;padding:0;background:#f5f9fc}.cash-total-breakdown>summary{display:flex;align-items:center;gap:12px;list-style:none;padding:18px 16px;cursor:pointer;font-size:14px;color:#244d6e}.cash-total-breakdown>summary::-webkit-details-marker{display:none}.cash-total-breakdown>summary>strong{margin-left:auto;white-space:nowrap;font-size:18px;color:#075bb5}.cash-total-breakdown[open] .cash-breakdown-arrow{transform:rotate(180deg)}.cash-total-breakdown>.cash-payment-summary{margin:0;padding:0 12px 12px}.cash-total-breakdown>summary:focus-visible{outline:3px solid #278cda;outline-offset:2px}.cash-collect-reminder{padding:20px;border-radius:14px;background:#eff8f2;border:1px solid #cce7d6;margin:18px 0}.cash-collect-reminder>strong{font-size:28px;color:#166044}.cash-collect-reminder p{font-size:14px;margin:8px 0}
+
+/* Weekly earnings workspace. */
+.earnings-week-nav{flex-wrap:wrap}.earnings-date-control{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:18px 0 24px}.earnings-date-control label{display:flex;gap:12px;align-items:center;margin:0;font-size:13px}.earnings-date-control input{max-width:190px}.earnings-date-control>span{font-size:12px;color:#6d8194;flex:1}.weekly-insights{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:22px 0}.weekly-insights article{padding:20px;border:1px solid #e0e9f1;border-radius:15px;background:#f8fbfd;display:flex;flex-direction:column;gap:10px}.weekly-insights span{font-size:12px;color:#566f84;font-weight:650}.weekly-insights strong{font-size:24px;color:#153f62;letter-spacing:-.6px}.weekly-insights small{font-size:11px;color:#6d8191;line-height:1.5}.weekly-services{margin-top:32px;border:1px solid #dce7ef;border-radius:18px;overflow:hidden}.weekly-services-heading{display:flex;justify-content:space-between;gap:20px;align-items:center;padding:24px;background:#f7fbff;border-bottom:1px solid #e1ebf2}.weekly-services h2{font-size:22px;margin:8px 0}.weekly-services-heading p{font-size:13px;margin:0}.weekly-count{background:#e6f1fc;border-radius:24px;color:#075bb5;padding:8px 12px;white-space:nowrap;font-size:13px;font-weight:700}.weekly-service-filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px;padding:4px 24px 12px}.weekly-service-filters label{font-size:12px}.weekly-service-filters input,.weekly-service-filters select{margin-top:8px;min-height:44px}.weekly-service-list{padding:0 24px}.weekly-service-card{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:18px;padding:18px 0;border-top:1px solid #e5edf3}.weekly-service-date{display:flex;align-items:center;flex-direction:column;padding:9px;background:#edf5fb;border-radius:12px;color:#1e5a87}.weekly-service-date strong{font-size:21px}.weekly-service-date span{font-size:11px}.weekly-service-description h3{font-size:16px;margin:0 0 6px}.weekly-service-description>span,.weekly-service-description small{display:block;font-size:12px;color:#6b8398}.weekly-service-amount{display:flex;align-items:flex-end;flex-direction:column;gap:8px}.weekly-service-amount>strong{font-size:18px;color:#163f60}.weekly-service-amount .status{font-size:11px;max-width:240px;text-align:right}.weekly-service-note{padding:16px 24px;background:#fafcfe;border-top:1px solid #e5edf3;font-size:12px!important;margin:0!important}.earnings-account-snapshot{padding:24px;margin-top:28px;border:1px solid #dce7ef;border-radius:18px}.earnings-account-snapshot h2{font-size:22px}.earnings-account-snapshot>p{font-size:13px}.weekly-service-list .earnings-empty h3{font-size:18px}@media(max-width:900px){.weekly-insights{grid-template-columns:repeat(2,minmax(0,1fr))}.weekly-service-filters{grid-template-columns:1fr 1fr}.weekly-service-filters>label:first-child{grid-column:1/-1}}@media(max-width:540px){.weekly-services-heading,.earnings-account-snapshot{padding:18px}.weekly-service-filters{padding-inline:16px;grid-template-columns:1fr}.weekly-service-list{padding-inline:16px}.weekly-service-card{grid-template-columns:44px minmax(0,1fr);gap:12px}.weekly-service-amount{grid-column:2;align-items:flex-start}.weekly-service-amount .status{text-align:left}.weekly-insights article{padding:14px}.weekly-insights strong{font-size:20px}.earnings-date-control label{width:100%;justify-content:space-between}.weekly-service-note{padding:16px}}
+
+.cash-offset-preview{padding:22px;border:1px solid #cfe4d9;border-radius:16px;background:#f4faf7;margin:22px 0}.cash-offset-preview h3{margin:0 0 12px}.cash-offset-preview p{font-size:13px}.cash-offset-preview .cash-payment-summary>div:last-child{background:#e3f3e9;border-color:#bcdcc9}.cash-offset-preview .cash-payment-summary>div:last-child dd{font-size:20px;color:#17633d}
+
+/* Compact weekly layout, matching the previous summary and chart. */
+.earnings-overview{min-width:0}
+.earnings-week-heading{align-items:center;flex-wrap:wrap}
+.earnings-week-heading>div:first-child{min-width:0}
+.earnings-week-nav{align-items:center;flex-shrink:0}
+.earnings-week-nav button:first-child{width:auto;min-width:0;padding:0 14px;font-size:13px;white-space:nowrap}
+.earnings-date-control{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding-bottom:18px;margin:0 0 22px;border-bottom:1px solid #e0e9f1}
+.earnings-date-control label{min-width:0;gap:10px}
+.earnings-date-control input{min-width:0;width:170px;margin:0;min-height:44px}
+.earnings-date-control>.button{min-height:44px;margin:0}
+.earnings-hero{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center}
+.earnings-hero>div{min-width:0}
+.earnings-overview :is(strong,b,dd){font-variant-numeric:tabular-nums}
+.weekly-extra .weekly-insights{margin:0 0 18px}
+.cash-offset-preview .cash-payment-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 0}
+.cash-offset-preview .cash-payment-summary>div{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:10px;min-width:0;padding:16px;border:1px solid #d8e8df;border-radius:12px;background:#fff}
+.cash-offset-preview .cash-payment-summary dt{font-size:12px;line-height:1.5}
+.cash-offset-preview .cash-payment-summary dd{margin:0;font-size:20px;font-weight:750;text-align:left}
+.weekly-service-filters{align-items:end}
+.weekly-service-filters label{display:flex;flex-direction:column;gap:8px;min-width:0}
+.weekly-service-filters input,.weekly-service-filters select{width:100%;margin:0}
+.earnings-history-table :is(th,td):nth-child(3){text-align:right}
+@media(max-width:650px){
+ .earnings-week-heading{gap:14px}.earnings-week-nav{width:100%;justify-content:flex-end}
+ .earnings-date-control{grid-template-columns:minmax(0,1fr) auto;gap:12px}
+ .earnings-date-control label{grid-column:1/-1;width:100%;justify-content:space-between;flex-wrap:wrap}
+ .earnings-date-control>span{font-size:11px}
+ .earnings-hero{grid-template-columns:minmax(0,1fr)}
+ .cash-offset-preview{padding:18px}
+ .cash-offset-preview .cash-payment-summary{grid-template-columns:minmax(0,1fr)}
+ .cash-offset-preview .cash-payment-summary>div{flex-direction:row;align-items:center;gap:14px}
+ .cash-offset-preview .cash-payment-summary dd{white-space:nowrap;font-size:18px}
+}
+
+/* Earnings views share one compact, keyboard-accessible tab bar. */
+.earnings-tabs{display:flex;gap:6px;padding:6px;margin-bottom:26px;border:1px solid #dce7ef;border-radius:14px;background:#f2f6fa;overflow-x:auto}
+.feature-shell .earnings-tabs button{flex:1 0 auto;margin:0;padding:12px 16px;border:0;border-radius:10px;background:transparent;color:#4a657b;font:inherit;font-size:14px;font-weight:650;white-space:nowrap;min-height:46px;cursor:pointer}
+.feature-shell .earnings-tabs button[aria-selected=true]{background:#fff;color:#075da5;box-shadow:0 2px 8px #17334a12}
+.earnings-tabs button:focus-visible,.earnings-tab-panel:focus-visible{outline:3px solid #268bd2;outline-offset:3px}
+.earnings-tab-panel{min-width:0}
+.earnings-tab-panel>.weekly-services,.earnings-tab-panel>.earnings-month,.earnings-tab-panel>.cash-offset-preview{margin-top:0}
+.earnings-tab-panel>.earnings-month{padding-top:0;border-top:0}
+.earnings-tab-panel>h3{margin-top:28px}
+.earnings-withdraw-action{display:flex;justify-content:flex-end;margin:16px 0 24px}
+@media(max-width:600px){.feature-shell .earnings-tabs button{padding:11px 12px;font-size:13px}.earnings-tabs{margin-bottom:20px}.earnings-withdraw-action .button{width:100%;margin:0}}
+
+/* Administrative modules share the tables and surfaces of the main admin views. */
+.feature-shell.admin-feature-shell{width:100%;max-width:none;margin:0}
+.admin-feature-page{min-width:0;width:100%}
+.admin-feature-page>h2,.admin-feature-page>.feature-actions h2{margin:0;font-size:22px}
+.admin-feature-page>.feature-actions{justify-content:space-between;align-items:center;margin:0 0 20px;gap:16px}
+.admin-feature-page>.feature-actions p{margin:8px 0 0}
+.admin-feature-page>label{padding:16px;background:#fff;border:1px solid #dce5ed;border-radius:16px;margin:0 0 20px}
+.admin-feature-page>label input{margin-top:8px}
+.admin-feature-page .service-editor{max-width:none;width:100%;margin:20px 0}
+.admin-feature-page .admin-feature-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;margin:20px 0 24px;align-items:end}
+.admin-feature-form>label{margin:0;min-width:0}
+.admin-feature-form>label input,.admin-feature-form>label select,.admin-feature-form>label textarea{margin-top:8px}
+.admin-feature-form>label:has(textarea){grid-column:1/-1}
+.admin-feature-form>.button{justify-self:start;margin:0}
+.admin-feature-table{overflow-x:auto;max-width:100%;border:1px solid #dce5ed;border-radius:17px;background:#fff;margin:20px 0}
+.admin-feature-table table{width:100%;border-collapse:collapse;text-align:left;font-size:15px}
+.admin-feature-table th{padding:18px 20px;background:#f0f5fa;color:#345672;font-size:14px;white-space:nowrap}
+.admin-feature-table td{padding:18px 20px;border-top:1px solid #edf1f5;vertical-align:middle;overflow-wrap:anywhere;max-width:360px}
+.admin-feature-table td small{display:block;color:#6b8194;margin-top:6px}
+.admin-feature-table td code{font-size:12px}
+.admin-feature-table tbody tr:hover{background:#f8fbfe}
+.admin-feature-table .admin-feature-empty{text-align:center;padding:40px;color:#637987}
+.admin-feature-page>.package-card,.admin-feature-page>.withdrawal-card{background:#fff;border-radius:20px;border:1px solid #dce5ed;padding:24px;margin:16px 0;box-shadow:0 4px 16px #17334a04}
+.admin-feature-page>details{padding:18px 22px;margin:20px 0;background:#fff;border:1px solid #dce5ed;border-radius:16px}
+.admin-feature-page>details>summary{cursor:pointer;min-height:28px;font-weight:650;color:#174d78}
+.admin-feature-page pre{overflow-wrap:anywhere;max-width:100%}
+.admin-feature-page>.withdrawal-heading{margin:0 0 24px}
+.admin-feature-page>.withdrawal-heading h2{margin:0 0 10px}
+@media(max-width:650px){.admin-feature-page .admin-feature-form{grid-template-columns:minmax(0,1fr)}.admin-feature-form>.button{justify-self:stretch}.admin-feature-table th,.admin-feature-table td{padding:14px 16px}.admin-feature-page>.package-card,.admin-feature-page>.withdrawal-card{padding:18px}.admin-feature-page>.feature-actions>.button{width:auto}.admin-feature-page>.feature-actions{align-items:flex-start}}
+
+.admin-feature-page .package-editor>:is(p,.service-language-tabs){grid-column:1/-1;margin:0}.admin-feature-page .package-editor .service-language-tabs{gap:8px;flex-wrap:wrap}.admin-feature-page .package-editor .service-language-tabs button{margin:0;min-width:100px}.admin-feature-page .package-editor>label:has(input[name="packageName"]){grid-column:1/-1}
+
+/* Shared visual language for account, earnings and administrative modules. */
+@media screen{
+ :host .feature-shell{color:var(--fg-text,#18344c)}
+ :host .feature-shell .panel{border:1px solid var(--fg-border,#dce5ee);border-radius:var(--fg-radius,18px);background:white;box-shadow:var(--fg-shadow);padding:var(--panel-padding,24px)}
+ :host .feature-shell h2{font-size:22px;line-height:1.3;color:var(--fg-text);letter-spacing:-.025em}
+ :host .feature-shell h3{font-size:17px;line-height:1.4;color:var(--fg-text)}
+ :host .feature-shell p{color:var(--fg-muted);font-size:14px;line-height:1.65}
+ :host .feature-shell label{font-size:13px;font-weight:650;color:#35516a}
+ :host .feature-shell :is(.feature-row,.package-card,.withdrawal-card){background:white;border:1px solid var(--fg-border);border-radius:14px;box-shadow:none}
+ :host .feature-shell .feature-row{font-size:14px;padding:16px;gap:12px;line-height:1.5}
+ :host .feature-shell :is(.account-sections,.earnings-tabs){padding:5px;border:1px solid var(--fg-border);border-radius:12px;background:#eaf0f5;gap:4px;margin-bottom:24px}
+ :host .feature-shell :is(.account-sections,.earnings-tabs) button{border-radius:8px;font-size:13px;font-weight:650;padding:11px 16px;min-height:44px;margin:0;color:var(--fg-muted);box-shadow:none}
+ :host .feature-shell .account-sections button.current,:host .feature-shell .earnings-tabs button[aria-selected=true]{background:white;color:var(--fg-blue);box-shadow:0 2px 6px #17334a10;font-weight:750}
+ :host .feature-shell .feature-actions{gap:12px}
+ :host .feature-shell .feature-actions>.button{margin:0}
+ :host .feature-shell .earnings-hero{background:linear-gradient(120deg,#eff6fd,#f2f9f3);border-color:#d4e4ef;border-radius:16px;gap:24px;padding:24px}
+ :host .feature-shell .earnings-hero strong{color:var(--fg-blue);font-size:clamp(30px,3vw,44px);letter-spacing:-.04em}
+ :host .feature-shell .earnings-ready b{color:var(--fg-green);font-size:26px;font-variant-numeric:tabular-nums}
+ :host .feature-shell .earnings-ready{border-color:#d4e4ef}
+ :host .feature-shell .earnings-plot{border-color:var(--fg-border);border-radius:16px;background:white;padding:24px}
+ :host .feature-shell .earnings-metrics{gap:16px}
+ :host .feature-shell .earnings-metrics>div{background:#f6f9fc;border:1px solid #e2eaf1;border-radius:12px;padding:18px}
+ :host .feature-shell .earnings-metrics strong{font-size:24px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+ :host .feature-shell .earnings-metrics span{font-size:12px;line-height:1.5;color:var(--fg-muted)}
+ :host .feature-shell .cash-offset-preview{border-color:#cfe3d5;border-radius:16px;background:#f4faf6}
+ :host .feature-shell .cash-offset-preview .cash-payment-summary dd{font-variant-numeric:tabular-nums}
+ :host .feature-shell .admin-feature-table{border-radius:16px;border-color:var(--fg-border);box-shadow:var(--fg-shadow)}
+ :host .feature-shell .admin-feature-table th{font-size:12px;background:#f2f6fa;color:var(--fg-muted);padding:16px 20px}
+ :host .feature-shell .admin-feature-table td{font-size:14px;padding:16px 20px}
+ :host .feature-shell .admin-feature-table td:nth-child(2){font-variant-numeric:tabular-nums}
+ :host .feature-shell .admin-feature-table td:last-child>.button{margin:0;min-height:40px;padding:9px 14px}
+ :host .feature-shell .admin-feature-table .status{background:var(--fg-blue-soft);color:var(--fg-blue);border-radius:999px;padding:6px 10px;font-size:12px;font-weight:650}
+ :host .feature-shell .service-language-tabs{gap:8px;margin:20px 0}
+ :host .feature-shell .service-language-tabs button{border-radius:10px;border-color:var(--fg-border);padding:12px;margin:0;font-size:13px}
+ :host .feature-shell .service-language-tabs button.selected{border-color:#97bad9;background:var(--fg-blue-soft);color:var(--fg-blue);box-shadow:inset 0 0 0 1px #97bad9}
+ :host .feature-shell .service-language-tabs small{font-size:11px;line-height:1.4}
+ :host .feature-shell .service-preview{background:#f6f9fc;border-color:var(--fg-border);border-radius:14px}
+ :host .feature-shell .service-editor-actions{gap:12px}
+ :host .feature-shell .service-editor-actions .button{margin:0}
+ :host .feature-shell .alert{font-size:14px;line-height:1.6;border-radius:12px;padding:16px}
+ :host .feature-shell .error{color:#8d2929;background:#fff0f0;border:1px solid #efc8c8}
+ :host .feature-shell .success{color:#166237;background:#edf8f0;border:1px solid #c5e4cf}
+}
+@media screen and (max-width:650px){
+ :host .feature-shell .earnings-hero{padding:20px}
+ :host .feature-shell .earnings-plot{padding:18px 12px}
+ :host .feature-shell .earnings-metrics{gap:12px}
+ :host .feature-shell .earnings-metrics>div{padding:16px}
+ :host .feature-shell :is(.account-sections,.earnings-tabs) button{padding:11px 12px}
+ :host .feature-shell .admin-feature-table :is(th,td){padding:14px 16px}
+}

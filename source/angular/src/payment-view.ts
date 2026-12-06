@@ -8,4 +8,4 @@ export function customerPaymentView(b:any,userId:string|undefined,route:string,r
  return !!userId&&b?.customer===userId&&route!=='admin'&&role==='customer'&&!adminContext;
 }
 
-export function canStartBookingPayment(b:any):boolean {return !b?.paymentLocked&&['unpaid','unconfigured'].includes(bookingPaymentState(b));}
+export function canStartBookingPayment(b:any):boolean {return b?.details?.payment_policy!=='cash'&&!b?.paymentLocked&&['unpaid','unconfigured'].includes(bookingPaymentState(b));}

@@ -1,3 +1,4 @@
+import {downloadPaymentDocument} from './payment-documents';
 import {Component,Input,Output,EventEmitter,OnInit,OnDestroy,signal} from '@angular/core';
 import {FormsModule} from '@angular/forms';
 import {serviceSearchScore} from './service-search';
@@ -7,10 +8,34 @@ import labels from './features-i18n.json';
 import base from './translations.json';
 @Component({selector:'fg-features',imports:[FormsModule],templateUrl:'./features.html',styleUrl:'./features.css'})
 export class Features implements OnInit,OnDestroy {
+ deleteOpen=false;deleteAccepted=false;deletePassword='';
+ cancelDelete(){this.deleteOpen=false;this.deleteAccepted=false;this.deletePassword='';}
+ securityMessage='';currentPassword='';newPassword='';confirmPassword='';
+ async secureAction(op:string){this.securityMessage='';if(op==='passwordChange'&&this.newPassword!==this.confirmPassword){this.error.set('passwordMismatch');return;}if(await this.act(op,{currentPassword:this.currentPassword,newPassword:this.newPassword,confirmPassword:this.confirmPassword})){this.currentPassword='';this.newPassword='';this.confirmPassword='';this.securityMessage=op==='passwordChange'?'passwordChanged':'sessionsRevoked';}}
+ documentBusy=signal('');documentSuccess=signal(false);
+ async downloadDocument(kind:'receipt'|'invoice',booking='',cycle=''){
+  if(this.documentBusy())return;this.documentBusy.set(kind);this.documentSuccess.set(false);this.error.set('');
+  try{await downloadPaymentDocument(kind,this.lang,this.csrf,booking,cycle);this.documentSuccess.set(true);}catch(e:any){this.error.set(e.message||'documentUnavailable');}finally{this.documentBusy.set('');}
+ }
+
  uploadStatus=signal('');uploadedPhotoKB=signal(0);
  @Input() initialTab='security';
  @Input() accountView:'settings'|'earnings'='settings';
  withdrawalReasons:Record<string,string>={};packageDates:Record<string,string>={};packageProvider='';packageDraft:any=null;packageLang='de';
+ weeklySearch='';weeklyStatus='all';weeklyDay='';
+ readonly earningsTabs=['summary','services','history','withdrawals'];
+ earningsTab='summary';
+ earningsTabKey(event:KeyboardEvent,tab:string){
+  const i=this.earningsTabs.indexOf(tab);let next=i;
+  if(event.key==='ArrowRight')next=(i+1)%this.earningsTabs.length;
+  else if(event.key==='ArrowLeft')next=(i+this.earningsTabs.length-1)%this.earningsTabs.length;
+  else if(event.key==='Home')next=0;
+  else if(event.key==='End')next=this.earningsTabs.length-1;
+  else return;
+  event.preventDefault();this.earningsTab=this.earningsTabs[next];
+  const list=(event.currentTarget as HTMLElement).parentElement;
+  (list?.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next])?.focus();
+ }
  earningsWeek=monday(swissToday());earningsMonth=swissToday().slice(0,7);
  earningsHistory(){return this.data().earnings?.history||[];}
  weekRows(){return periodRows(this.earningsHistory(),this.earningsWeek,addDays(this.earningsWeek,7));}
@@ -22,10 +47,21 @@ export class Features implements OnInit,OnDestroy {
  chartNumber(v:number){return new Intl.NumberFormat(this.lang+'-CH',{maximumFractionDigits:v%100?2:0}).format(v/100);}
  barHeight(amount:number){return amount/this.chartMax()*100;}
  selectedChartDay(){const days=this.weeklyBars();return days.find(d=>d.day===this.chartDay)||days.find(d=>d.day===swissToday())||days.reduce((a,b)=>b.amount>a.amount?b:a,days[0]);}
- dayServiceCount(day:string){return this.earningsHistory().filter((r:any)=>r.day===day&&Number(r.earned)>0).length;}
- weekServiceCount(){return this.weekRows().filter((r:any)=>Number(r.earned)>0).length;}
+ dayServiceCount(day:string){return this.earningsHistory().filter((r:any)=>r.day===day).length;}
+ weekServiceCount(){return this.weekRows().length;}
+ weeklyList(){const q=this.weeklySearch.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();return this.weekRows().filter((r:any)=>(!this.weeklyDay||r.day===this.weeklyDay)&&(this.weeklyStatus==='all'||r.bucket===this.weeklyStatus)&&(!q||(this.t(r.service)+' '+r.booking).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(q)));}
+ weeklyStatuses(){return [...new Set<string>(this.weekRows().map((r:any)=>r.bucket))];}
+ weekPending(){return this.weekRows().filter((r:any)=>['awaitingCustomer','held'].includes(r.bucket)).reduce((n:number,r:any)=>n+(Number(r.amount)||0),0);}
+ weekAverage(){const rows=this.weekRows().filter((r:any)=>Number(r.earned)>0);return rows.length?Math.round(this.weekTotal()/rows.length):0;}
+ previousWeekTotal(){return earnedTotal(periodRows(this.earningsHistory(),addDays(this.earningsWeek,-7),this.earningsWeek));}
+ weekDifference(){return this.weekTotal()-this.previousWeekTotal();}
+ chooseEarningsWeek(value:string){if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return;const d=new Date(value+'T12:00:00Z');if(isNaN(d.getTime())||d.toISOString().slice(0,10)!==value||value>swissToday())return;this.earningsWeek=monday(value);this.clearWeeklyFilters();}
+ today(){return swissToday();}
+ clearWeeklyFilters(){this.weeklySearch='';this.weeklyStatus='all';this.weeklyDay='';this.chartDay='';}
+ selectEarningsDay(day:string){this.chartDay=day;this.weeklyDay=day;}
 
- shiftWeek(n:number){const next=addDays(this.earningsWeek,n*7);if(next<=monday(swissToday()))this.earningsWeek=next;}
+
+ shiftWeek(n:number){const next=addDays(this.earningsWeek,n*7);if(next<=monday(swissToday())){this.earningsWeek=next;this.clearWeeklyFilters();}}
  currentWeek(){return this.earningsWeek===monday(swissToday());}
  weekEnd(){return addDays(this.earningsWeek,6);}
  months(){return [...new Set<string>([swissToday().slice(0,7),...this.earningsHistory().map((r:any)=>String(r.day).slice(0,7))])].sort().reverse();}
@@ -40,7 +76,7 @@ export class Features implements OnInit,OnDestroy {
  decideWithdrawal(r:any,decision:string){this.act('withdrawalDecision',{id:r.booking,version:+r.version,decision,reason:this.withdrawalReasons[r.booking]||''});}
  legacyWithdrawals(){return (this.data().withdrawalRequests||[]).filter((i:any)=>Number(i.legacyTransfer));}
  withdrawalConfirmation:any=null;
- withdrawalGroups(){const groups=new Map<string,any>();for(const item of this.data().withdrawalRequests||[]){if(Number(item.legacyTransfer)||!['requested','blocked','rejected'].includes(item.status))continue;let g=groups.get(item.provider);if(!g){g={provider:item.provider,name:item.name,items:[],amount:0};groups.set(item.provider,g);}g.items.push(item);g.amount+=Number(item.amount);}return [...groups.values()];}
+ withdrawalGroups(){const groups=new Map<string,any>();for(const item of this.data().withdrawalRequests||[]){if(Number(item.legacyTransfer)||!['requested','blocked','rejected'].includes(item.status))continue;let g=groups.get(item.provider);if(!g){g={provider:item.provider,name:item.name,items:[],amount:0};groups.set(item.provider,g);}g.items.push(item);g.amount+=Number(item.amount);}return [...groups.values()].map(g=>{const debt=Number((this.data().cashDebts||[]).find((d:any)=>d.provider===g.provider)?.amount)||0;return {...g,cashOffset:Math.min(g.amount,debt),net:Math.max(0,g.amount-debt)};});}
  async approveBankGroup(){const g=this.withdrawalConfirmation;if(!g)return;if(await this.act('bankWithdrawalApprove',{provider:g.provider,items:g.items.map((i:any)=>({booking:i.booking,version:Number(i.version)}))}))this.withdrawalConfirmation=null;}
  @Input() mode='account';@Input() section='';@Input() lang='es';@Input() csrf='';@Input() booking:any=null;@Input() userId='';@Input() profile:any=null;
  @Output() verified=new EventEmitter<string>();@Output() updated=new EventEmitter<void>();
@@ -50,11 +86,12 @@ export class Features implements OnInit,OnDestroy {
  accountTab='security';serviceLang='es';serviceSearch='';languageNames:Record<string,string>={de:'Deutsch',en:'English',fr:'Français',it:'Italiano',es:'Español'};
  data=signal<any>({});busy=signal(false);error=signal('');success=signal(false);phone='';code='';sent=false;phoneOK=false;email='';password='';confirmation='';token='';purpose='';roleId='';role='support';edit:any=null;langs=['de','en','fr','it','es'];amount=0;reason='';reader='';requestKey=crypto.randomUUID();
  ngOnInit(){this.accountTab=this.initialTab;const p=new URLSearchParams(location.hash.split('?')[1]||'');this.token=p.get('token')||'';this.purpose=p.get('purpose')||'';if(this.mode==='account'&&this.accountView==='settings'&&(p.get('refresh')==='1'||p.get('return')==='1')){location.hash='earnings?'+p.toString();return;}if(this.mode==='account'||this.mode==='admin')this.load();if(this.mode==='account'&&p.get('refresh')==='1')this.error.set('connectRefreshLink');}
+ identityKey(status:string){return 'identityStatus_'+(['requires_input','processing','verified','canceled'].includes(status)?status:'none');}
  t(k:string):string{return (labels as any)[this.lang]?.[k]||(base as any)[this.lang]?.[k]||(labels as any).en[k]||k;}
  money(v:any){return new Intl.NumberFormat(this.lang+'-CH',{style:'currency',currency:'CHF'}).format((Number(v)||0)/100);}
  async request(body?:any,section='account'){const r=await fetch('/api/features'+(body?'':'?section='+section),body?{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':this.csrf},body:JSON.stringify(body)}:{});const d=await r.json();if(!r.ok)throw Error(d.error||'serverError');return d;}
  async load(){this.busy.set(true);try{this.data.set(await this.request(undefined,this.mode==='admin'?this.section:'account'));}catch(e:any){this.error.set(e.message);}finally{this.busy.set(false);}}
- async act(op:string,extra:any={}){if(this.busy())return;this.busy.set(true);this.error.set('');this.success.set(false);try{const d=await this.request({op,...extra});if(d.url){const u=new URL(d.url);if(u.protocol!=='https:'||!(u.hostname==='stripe.com'||u.hostname.endsWith('.stripe.com')))throw Error('paymentUnavailable');location.assign(u.href);return d;}this.success.set(true);this.updated.emit();if(this.mode==='account'||this.mode==='admin')await this.load();return d;}catch(e:any){this.error.set(e.message||'serverError');return null;}finally{this.busy.set(false);}}
+ async act(op:string,extra:any={}){if(this.busy())return;this.busy.set(true);this.error.set('');this.success.set(false);this.securityMessage='';try{const d=await this.request({op,...extra});if(d.url){const u=new URL(d.url);if(u.protocol!=='https:'||!(u.hostname==='stripe.com'||u.hostname.endsWith('.stripe.com')))throw Error('paymentUnavailable');location.assign(u.href);return d;}this.success.set(true);this.securityMessage=({emailSend:'verificationQueued',resetRequest:'resetQueued',resetConfirm:'passwordResetDone',verifyEmail:'emailVerifiedDone'} as Record<string,string>)[op]||'';if(op==='identityStart'||op==='identityRefresh')this.securityMessage=this.identityKey(d.identity);this.updated.emit();if(this.mode==='account'||this.mode==='admin')await this.load();return d;}catch(e:any){this.error.set(e.message||'serverError');return null;}finally{this.busy.set(false);}}
  async sendPhone(){if(this.cooldown()>0||this.busy())return;this.phone=this.phone.replace(/[\s().-]/g,'').replace(/^00/,'+');if(await this.act('phoneSend',{phone:this.phone})){this.sent=true;this.phoneOK=false;this.code='';this.verified.emit('');this.cooldown.set(60);clearInterval(this.cooldownTimer);this.cooldownTimer=setInterval(()=>{this.cooldown.update(v=>Math.max(0,v-1));if(!this.cooldown())clearInterval(this.cooldownTimer);},1000);}}
  async checkPhone(){if(!/^\d{4,10}$/.test(this.code.trim())){this.error.set('codeInvalid');return;}this.code=this.code.trim();if(await this.act('phoneCheck',{phone:this.phone,code:this.code})){this.phoneOK=true;this.verified.emit(this.phone);}}
  newService(){this.serviceLang=this.lang;this.error.set('');this.success.set(false);this.edit={id:'',version:-1,active:true,details:{rate:null,names:{},descriptions:{},tax_code:''}};}
@@ -69,7 +106,7 @@ export class Features implements OnInit,OnDestroy {
 
  async avatar(e:Event){const input=e.target as HTMLInputElement;if(!input.files?.length||this.busy())return;this.busy.set(true);this.error.set('');this.success.set(false);this.uploadedPhotoKB.set(0);try{this.uploadStatus.set('processingPhoto');const photo=await preparePhoto(input.files[0],'avatar');this.uploadStatus.set('uploadingPhoto');const body=new FormData();body.append('avatar',photo);const r=await fetch('/api/features',{method:'POST',headers:{'X-CSRF-Token':this.csrf},body});const d=await r.json();if(!r.ok)throw Error(d.error||'fileError');this.uploadedPhotoKB.set(Math.ceil(photo.size/1024));this.updated.emit();this.success.set(true);}catch(e:any){this.error.set(e.message||'fileError');}finally{this.uploadStatus.set('');this.busy.set(false);input.value='';}}
  async push(){this.error.set('');try{if(!('serviceWorker' in navigator)||!('PushManager' in window)||!this.data().pushKey)throw Error('pushNotConfigured');const permission=await Notification.requestPermission();if(permission!=='granted')throw Error('pushDenied');const registration=await navigator.serviceWorker.register('/sw.js');await navigator.serviceWorker.ready;const key=this.data().pushKey;const s=key.replace(/-/g,'+').replace(/_/g,'/');const bytes=Uint8Array.from(atob(s.padEnd(Math.ceil(s.length/4)*4,'=')),c=>c.charCodeAt(0));const subscription=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:bytes});await this.act('pushSubscribe',{subscription:subscription.toJSON()});}catch(e:any){this.error.set(e.message||'serverError');}}
- async closeAccount(){if(await this.act('closeAccount',{password:this.password,confirmation:this.confirmation}))location.assign('/#home');}
+ async closeAccount(){if(!this.deleteOpen||!this.deleteAccepted||!this.deletePassword||this.busy())return;if(await this.act('closeAccount',{password:this.deletePassword,confirmation:'DELETE'})){this.cancelDelete();location.assign('/#home');}}
  async refund(){if(await this.act('refund',{id:this.booking?.id||this.roleId,amount:Math.round(this.amount*100),reason:this.reason,requestKey:this.requestKey}))this.requestKey=crypto.randomUUID();}
  safeLink(url:string){try{const u=new URL(url);return u.protocol==='https:'&&(u.hostname==='stripe.com'||u.hostname.endsWith('.stripe.com'))?url:null;}catch{return null;}}
  json(v:any){return JSON.stringify(v,null,2);}

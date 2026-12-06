@@ -1,11 +1,13 @@
 <?php
 require_once __DIR__.'/earnings-history.php';
+require_once __DIR__.'/cash-offsets.php';
 require_once __DIR__.'/bank-withdrawals.php';
 function workflowsReady():bool {static $ready=null;if($ready!==null)return $ready;try{query('SELECT booking FROM withdrawal_requests LIMIT 1');query('SELECT id FROM recurring_packages LIMIT 1');query('SELECT invoice FROM recurring_cycles LIMIT 1');query('SELECT id FROM recurring_enrollments LIMIT 1');query('SELECT intent_id FROM payment_risk_flags LIMIT 1');return $ready=true;}catch(Throwable $e){return $ready=false;}}
 function requireWorkflows():void {if(!workflowsReady())throw new RuntimeException('workflowsMigration');}
 function earningsRows(string $id):array {return query("SELECT b.*,p.status pay_status,p.amount paid_amount,p.intent_id,f.data finance,s.amount settled_amount FROM bookings b LEFT JOIN payments p ON p.booking=b.id LEFT JOIN financial_records f ON f.booking=b.id LEFT JOIN manual_settlements s ON s.booking=b.id WHERE b.provider=? AND b.status='completed' ORDER BY b.created",[$id])->fetchAll();}
 function earningsBucket(array $row,?array $request):array {
  $d=json_decode($row['data'],true);$f=json_decode($row['finance']??'{}',true)?:[];$amount=providerNet($d);$net=$amount===null?0:(int)round($amount*100);
+ if(!empty($f['cash_offset_only']))return ['cashOffset',max(0,(int)($f['cash_offset_amount']??0)-(int)($f['cash_offset_restored']??0))];
  if(isset($row['settled_amount']))return ['manualPaid',(int)$row['settled_amount']];
  if(!empty($f['transfer_id']))return ['transferred',max(0,(int)($f['transfer_amount']??$net)-(int)($f['transfer_reversed']??0))];
  if(($d['payment']??'')==='cash_paid')return ['cashReceived',$net];
@@ -17,11 +19,11 @@ function earningsBucket(array $row,?array $request):array {
 }
 function earningsOverview(string $id):array {
  $requests=workflowsReady()?query('SELECT * FROM withdrawal_requests WHERE provider=? ORDER BY created DESC',[$id])->fetchAll():[];$by=[];foreach($requests as $r)$by[$r['booking']]=$r;
- $totals=array_fill_keys(['awaitingCustomer','available','requested','transferred','manualPaid','cashReceived','held','cashDebt'],0);
- $history=[];foreach(earningsRows($id) as $row){[$key,$amount]=earningsBucket($row,$by[$row['id']]??null);$totals[$key]+=$amount;$history[]=earningsHistoryEntry($row,$key,$amount);}
+ $totals=array_fill_keys(['awaitingCustomer','available','requested','transferred','manualPaid','cashReceived','held','cashDebt','cashOffset'],0);
+ $history=[];foreach(earningsRows($id) as $row){[$key,$amount]=earningsBucket($row,$by[$row['id']]??null);$totals[$key]+=$amount;if($key!=='cashOffset'){$of=json_decode($row['finance']??'{}',true)?:[];$totals['cashOffset']+=max(0,(int)($of['cash_offset_amount']??0)-(int)($of['cash_offset_restored']??0));}$history[]=earningsHistoryEntry($row,$key,$amount);}
  $totals['cashDebt']=(int)query("SELECT COALESCE(SUM(commission),0) FROM cash_ledger WHERE provider=? AND status<>'paid'",[$id])->fetchColumn();
  $a=connectedAccount($id);$account=$a?json_decode($a['data'],true):[];$payouts=[];foreach($account['payouts']??[] as $key=>$p)$payouts[]=['id'=>$key]+$p;
- return ['bankWithdrawals'=>bankWithdrawalsReady()?bankWithdrawalHistory($id):[],'history'=>$history,'totals'=>$totals,'requests'=>$requests,'payouts'=>$payouts,'ready'=>workflowsReady()];
+ return ['cashOffsetPreview'=>cashOffsetPreview($id,(int)$totals['available']),'bankWithdrawals'=>bankWithdrawalsReady()?bankWithdrawalHistory($id):[],'history'=>$history,'totals'=>$totals,'requests'=>$requests,'payouts'=>$payouts,'ready'=>workflowsReady()];
 }
 function requestWithdrawals(array $u):void {
  global $db;requireWorkflows();verifiedPhone($u['id']);if(!providerApproved($u['id']))throw new RuntimeException('ineligible');throttle('withdraw:'.$u['id'],3,300);
@@ -50,7 +52,7 @@ function decideWithdrawal(array $u,array $b):void {
 }
 function processApprovedWithdrawal(string $id):void {
  if(bankWithdrawalFor($id))return;
- try{transferBooking($id);$f=financial($id);if(!empty($f['transfer_id']))query("UPDATE withdrawal_requests SET status='transferred',version=version+1,updated=? WHERE booking=?",[nowms(),$id]);else query("UPDATE withdrawal_requests SET status='blocked',reason='withdrawalNotReady',version=version+1,updated=? WHERE booking=? AND status IN ('approved','processing')",[nowms(),$id]);}
+ try{transferBooking($id);$f=financial($id);if(!empty($f['transfer_id'])||!empty($f['cash_offset_only']))query("UPDATE withdrawal_requests SET status='transferred',version=version+1,updated=? WHERE booking=?",[nowms(),$id]);else query("UPDATE withdrawal_requests SET status='blocked',reason='withdrawalNotReady',version=version+1,updated=? WHERE booking=? AND status IN ('approved','processing')",[nowms(),$id]);}
  catch(Throwable $e){global $db;if($db->inTransaction())$db->rollBack();error_log('FavoraGo withdrawal: '.$e->getMessage());query("UPDATE withdrawal_requests SET status='blocked',reason='withdrawalRetryReview',version=version+1,updated=? WHERE booking=? AND status IN ('approved','processing')",[nowms(),$id]);}
 }
 
@@ -60,6 +62,7 @@ function intentRiskHeld(string $intent):bool {return workflowsReady()&&(bool)que
 function requiresPrepayment(array $d):bool {return ($d['payment_policy']??'')==='prepaid'||!empty($d['recurring_invoice']);}
 function bookingFundsReady(array $row):bool {
  $d=$row['details']??json_decode($row['data'],true);
+ if(($d['payment_policy']??'')==='cash')return cashBookingAuthorized($row,$d)&&!bookingPaymentLocked($row['id'])&&(in_array($row['status'],['onway','active','completion','completed'],true)||cashEligible($row['provider'],$row['customer']));
  if(!requiresPrepayment($d))return true; // Preserve existing contracts, including agreed cash bookings.
  $p=query('SELECT * FROM payments WHERE booking=?',[$row['id']])->fetch();$f=financial($row['id']);
  return $p&&$p['status']==='paid'&&!empty($p['intent_id'])&&(int)$p['amount']===(int)round(($d['estimate']??0)*100)&&($d['payment']??'')==='paid'&&empty($f['risk_hold'])&&empty($f['disputed'])&&empty($f['refunded'])&&!intentRiskHeld($p['intent_id']);

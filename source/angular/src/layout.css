@@ -1,0 +1,120 @@
+/* Shared page geometry. Screen-only rules preserve printable documents. */
+@media screen {
+ :root{--content-width:1120px;--workspace-width:1408px;--page-gutter:clamp(16px,3vw,32px);--page-inset:max(var(--page-gutter),calc((100% - var(--content-width))/2));--panel-padding:clamp(18px,2.2vw,28px)}
+ html{scroll-padding-top:110px}
+ fg-app{min-width:0}
+ fg-app>main{width:100%;min-width:0}
+ fg-app>header,fg-app>.topline{padding-inline:var(--page-inset)}
+ fg-app>header>a{flex:0 0 auto;line-height:0}
+ fg-app>header .header-actions{flex:0 0 auto}
+ fg-app>header nav{min-width:0}
+ fg-app>main:not(.workspace)>:is(.hero,.section,.how-section,.benefits){padding-inline:var(--page-inset)}
+ fg-app>main:not(.workspace)>.section.narrow{max-width:calc(var(--content-width) + 2 * var(--page-gutter));padding-inline:var(--page-gutter);margin-inline:auto}
+ fg-app>main .hero{gap:clamp(24px,4vw,56px)}
+ fg-app>main .hero>*{min-width:0}
+ fg-app>main .how-section{gap:clamp(24px,4vw,56px)}
+ fg-app>main .partner-section{width:calc(100% - 2 * var(--page-gutter));max-width:var(--content-width);margin:48px auto;padding:clamp(24px,4vw,48px);gap:32px}
+ fg-app>main.workspace{max-width:var(--workspace-width);margin-inline:auto;grid-template-columns:224px minmax(0,1fr);align-items:stretch}
+ fg-app>main.workspace>aside{min-width:0;padding:32px 16px}
+ fg-app>main.workspace>aside .tabs{gap:6px}
+ fg-app>main.workspace>aside .tabs button{flex:1;min-width:0;padding:10px 8px}
+ fg-app>main .dashboard{width:100%;max-width:none;margin:0;padding:32px var(--page-gutter) 48px;min-width:0}
+ fg-app>main .dashboard .feature-shell{max-width:none;width:100%;margin:0}
+ fg-app>main .dashboard :is(.section-head,.wallet-heading){margin:0 0 24px}
+ fg-app>main :is(.section-head,.wallet-heading,.admin-heading) h1{font-size:clamp(28px,3vw,38px);line-height:1.2;letter-spacing:-.035em;margin:8px 0 12px}
+ fg-app>main .section-head{gap:20px;flex-wrap:wrap;align-items:center}
+ fg-app>main .section-head>div{min-width:0;flex:1 1 220px}
+ fg-app>main :is(.panel,.admin-card){min-width:0}
+ fg-app>main .dashboard .panel{padding:var(--panel-padding)}
+ fg-app>main .form-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;align-items:start}
+ fg-app>main .form-grid>*,fg-app>main .choices{min-width:0}
+ fg-app>main :is(input,select,textarea){max-width:100%;min-width:0;box-sizing:border-box}
+ fg-app>main label{line-height:1.5}
+ fg-app>main .button{justify-content:center;text-align:center;line-height:1.4;white-space:normal}
+ fg-app>main .jobs-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}
+ fg-app>main .job-card{min-width:0;display:flex;flex-direction:column;text-align:left}
+ fg-app>main .job-card .total{margin-top:auto;padding-top:20px}
+ fg-app>main .job-card p{overflow-wrap:anywhere}
+ fg-app>main :is(.tabs,.choices){align-items:center;gap:8px}
+ fg-app>main .tabs button{min-height:44px}
+ fg-app>main .help-hero{padding:36px var(--page-gutter);gap:24px}
+ fg-app>main .help-content,fg-app>main .help-requests{padding-inline:var(--page-gutter);max-width:none}
+ fg-app>main:not(.workspace) .help-hero,fg-app>main:not(.workspace) .help-content,fg-app>main:not(.workspace) .help-requests{padding-inline:var(--page-inset)}
+ fg-app>main .admin-shell{max-width:none;min-height:0;width:100%;padding:32px var(--page-gutter) 48px}
+ fg-app>main .admin-heading{margin-bottom:24px;gap:20px;flex-wrap:wrap}
+ fg-app>main .admin-heading>div{min-width:0}
+ fg-app>main .admin-metrics{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+ fg-app>main .admin-metrics article{min-width:0;padding:20px}
+ fg-app>main .admin-metrics strong{font-size:clamp(24px,2.6vw,36px);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+ fg-app>main :is(.admin-nav,.account-sections,.earnings-tabs){max-width:100%;min-width:0;overscroll-behavior-inline:contain}
+ fg-app>main .table-wrap,fg-app>main .earnings-table-wrap{max-width:100%;min-width:0;overscroll-behavior-inline:contain}
+ fg-app>main .admin-toolbar{flex-wrap:wrap;gap:12px;align-items:center}
+ fg-app>main .admin-toolbar input{flex:1 1 220px;min-width:0}
+ fg-app>main .admin-toolbar select{flex:0 1 200px;min-width:0}
+ fg-app>main .feature-row{gap:12px;align-items:center}
+ fg-app>main .feature-row>span{min-width:0;overflow-wrap:anywhere}
+ fg-app>footer.site-footer .footer-grid,fg-app>footer.site-footer .footer-bottom{max-width:var(--content-width)}
+ fg-app>footer.site-footer{padding-inline:var(--page-inset)}
+ dialog{box-sizing:border-box;max-width:calc(100vw - 24px)}
+ dialog .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ dialog .actions{flex-wrap:wrap;gap:12px}
+ dialog .actions .button{min-width:0;white-space:normal}
+ dialog .booking-primary-actions{align-items:stretch}
+}
+@media screen and (max-width:1100px){
+ fg-app>main .admin-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ fg-app>main .jobs-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media screen and (max-width:850px){
+ fg-app>main.workspace{display:block;grid-template-columns:minmax(0,1fr)}
+ fg-app>main.workspace>aside{display:none}
+ fg-app>main .dashboard,fg-app>main .admin-shell{padding-top:28px}
+}
+@media screen and (max-width:600px){
+ fg-app>main .form-grid,dialog .form-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ fg-app>main .dashboard,fg-app>main .admin-shell{padding-top:24px;padding-bottom:32px}
+ fg-app>main .section-head{gap:14px}
+ fg-app>main .section-head>.button{width:auto;max-width:100%}
+ fg-app>main .admin-metrics{gap:12px}
+ fg-app>main .admin-metrics article{padding:16px}
+ fg-app>main .admin-toolbar select{flex:1 1 140px;width:auto}
+ fg-app>main .feature-row{align-items:flex-start}
+ fg-app>main .partner-section{margin-block:32px}
+ fg-app>main .hero-proof{flex-wrap:wrap}
+ fg-app>main .help-hero{padding-top:28px;padding-bottom:28px}
+}
+/* Use the menu before translated desktop links collide with account controls. */
+@media screen and (max-width:1000px){
+ fg-app>header{height:80px;gap:16px}
+ fg-app>header .mobile-menu{display:inline-flex}
+ fg-app>header>nav{display:none;position:absolute;inset:80px 0 auto;margin:0;padding:20px var(--page-gutter);background:#fff;border-bottom:1px solid #dce7ef;box-shadow:0 12px 24px #14334a12}
+ fg-app>header>nav.open{display:flex;flex-direction:column;align-items:stretch;gap:4px}
+ fg-app>header>nav a{min-height:44px;padding:10px 12px;display:flex;align-items:center;border-radius:8px}
+ fg-app>header>nav a.active{background:#edf6fc}
+ fg-app>header>nav a.active:after{display:none}
+ fg-app>header .header-actions{margin-left:auto}
+}
+@media screen and (max-width:600px){
+ fg-app>header{height:76px;gap:10px}
+ fg-app>header>nav{top:76px}
+ fg-app>header .brand img{width:clamp(104px,30vw,139px)}
+ fg-app>header .header-actions{gap:2px}
+ fg-app>header .header-actions>.avatar{display:none}
+ fg-app>header .language select{width:68px;padding-right:16px;font-size:12px}
+ fg-app>header .language>fg-icon{display:none}
+ fg-app>header .login{padding:8px;min-width:44px}
+ fg-app>header .login span{display:none}
+ fg-app>.bottom-nav a{flex:1;min-width:0;max-width:25%;text-align:center;line-height:1.25;padding:6px 4px;overflow-wrap:anywhere;min-height:48px}
+ body:has(fg-app>.bottom-nav){padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+}
+
+/* Fluid page content requested for desktop; shared side gutters remain. */
+@media screen{
+ fg-app>main.workspace{max-width:none;width:100%;margin-inline:0}
+ fg-app>main:not(.workspace)>:is(.hero,.section,.how-section,.benefits){padding-inline:var(--page-gutter)}
+ fg-app>main:not(.workspace)>.section.narrow{max-width:none;width:100%;padding-inline:var(--page-gutter)}
+ fg-app>main .partner-section{max-width:none}
+ fg-app>main:not(.workspace) :is(.help-hero,.help-content,.help-requests){padding-inline:var(--page-gutter)}
+ fg-app>main .admin-shell .admin-feature-shell{max-width:none;width:100%;margin:0}
+ fg-app>main .admin-shell .admin-feature-page{min-width:0;width:100%}
+}
