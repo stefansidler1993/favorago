@@ -2,6 +2,7 @@
 require_once __DIR__.'/earnings-history.php';
 require_once __DIR__.'/cash-offsets.php';
 require_once __DIR__.'/bank-withdrawals.php';
+require_once __DIR__.'/manual-bank.php';
 function workflowsReady():bool {static $ready=null;if($ready!==null)return $ready;try{query('SELECT booking FROM withdrawal_requests LIMIT 1');query('SELECT id FROM recurring_packages LIMIT 1');query('SELECT invoice FROM recurring_cycles LIMIT 1');query('SELECT id FROM recurring_enrollments LIMIT 1');query('SELECT intent_id FROM payment_risk_flags LIMIT 1');return $ready=true;}catch(Throwable $e){return $ready=false;}}
 function requireWorkflows():void {if(!workflowsReady())throw new RuntimeException('workflowsMigration');}
 function earningsRows(string $id):array {return query("SELECT b.*,p.status pay_status,p.amount paid_amount,p.intent_id,f.data finance,s.amount settled_amount FROM bookings b LEFT JOIN payments p ON p.booking=b.id LEFT JOIN financial_records f ON f.booking=b.id LEFT JOIN manual_settlements s ON s.booking=b.id WHERE b.provider=? AND b.status='completed' ORDER BY b.created",[$id])->fetchAll();}
