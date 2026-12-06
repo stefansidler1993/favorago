@@ -1,0 +1,1 @@
+{"require":{"php":">=8.2","ext-curl":"*","ext-pdo":"*","ext-mbstring":"*","ext-gd":"*","phpmailer/phpmailer":"^6.10","minishlink/web-push":"^9.0"},"config":{"sort-packages":true}}

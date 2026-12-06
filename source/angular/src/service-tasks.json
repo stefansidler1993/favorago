@@ -1,0 +1,540 @@
+{
+  "cleaning": {
+    "es": [
+      "Limpieza de cocina y baño",
+      "Aspirar y fregar suelos",
+      "Quitar polvo y limpiar ventanas",
+      "Limpiar horno y microondas",
+      "Limpiar nevera por dentro",
+      "Limpiar superficies y puertas de armarios",
+      "Cambiar sábanas y hacer camas",
+      "Limpieza puntual o periódica del hogar",
+      "Ordenar habitaciones y espacios de almacenamiento"
+    ],
+    "de": [
+      "Küche und Bad reinigen",
+      "Böden saugen und wischen",
+      "Staub entfernen und Fenster putzen",
+      "Backofen und Mikrowelle reinigen",
+      "Kühlschrank innen reinigen",
+      "Oberflächen und Schranktüren reinigen",
+      "Bettwäsche wechseln und Betten machen",
+      "Einmalige oder regelmässige Wohnungsreinigung",
+      "Zimmer und Aufbewahrungsbereiche ordnen"
+    ],
+    "en": [
+      "Kitchen and bathroom cleaning",
+      "Vacuuming and mopping floors",
+      "Dusting and window cleaning",
+      "Clean ovens and microwaves",
+      "Clean inside the fridge",
+      "Clean surfaces and cupboard doors",
+      "Change bed linen and make beds",
+      "One-off or regular home cleaning",
+      "Tidy rooms and storage areas"
+    ],
+    "fr": [
+      "Nettoyage de cuisine et salle de bains",
+      "Passer l’aspirateur et laver les sols",
+      "Dépoussiérage et nettoyage des fenêtres",
+      "Nettoyer le four et le micro-ondes",
+      "Nettoyer l’intérieur du réfrigérateur",
+      "Nettoyer les surfaces et portes de placards",
+      "Changer les draps et faire les lits",
+      "Ménage ponctuel ou régulier",
+      "Ranger les pièces et espaces de rangement"
+    ],
+    "it": [
+      "Pulizia di cucina e bagno",
+      "Aspirare e lavare i pavimenti",
+      "Spolverare e pulire le finestre",
+      "Pulire forno e microonde",
+      "Pulire l’interno del frigorifero",
+      "Pulire superfici e ante degli armadietti",
+      "Cambiare le lenzuola e rifare i letti",
+      "Pulizia occasionale o periodica della casa",
+      "Riordinare stanze e spazi di deposito"
+    ]
+  },
+  "assembly": {
+    "es": [
+      "Montar o desmontar armarios y roperos",
+      "Montaje de camas, mesas y sillas",
+      "Montaje de estanterías, cómodas y muebles IKEA",
+      "Montar escritorios y muebles de oficina",
+      "Montar mesitas de noche y zapateros",
+      "Montar muebles de televisión",
+      "Montar muebles de balcón y jardín",
+      "Ajustar puertas, bisagras y cajones de muebles",
+      "Desmontar muebles para una mudanza",
+      "Organizar las piezas y el embalaje después del montaje"
+    ],
+    "de": [
+      "Schränke und Kleiderschränke aufbauen oder abbauen",
+      "Betten, Tische und Stühle montieren",
+      "Regale, Kommoden und IKEA-Möbel aufbauen",
+      "Schreibtische und Büromöbel aufbauen",
+      "Nachttische und Schuhschränke montieren",
+      "TV-Möbel aufbauen",
+      "Balkon- und Gartenmöbel montieren",
+      "Möbeltüren, Scharniere und Schubladen einstellen",
+      "Möbel für einen Umzug abbauen",
+      "Teile und Verpackungen nach der Montage ordnen"
+    ],
+    "en": [
+      "Assembling or dismantling wardrobes and closets",
+      "Assembling beds, tables and chairs",
+      "Assembling shelves, chests of drawers and IKEA furniture",
+      "Assemble desks and office furniture",
+      "Assemble bedside tables and shoe cabinets",
+      "Assemble TV stands",
+      "Assemble balcony and garden furniture",
+      "Adjust furniture doors, hinges and drawers",
+      "Dismantle furniture for a move",
+      "Organise parts and packaging after assembly"
+    ],
+    "fr": [
+      "Monter ou démonter des armoires et penderies",
+      "Montage de lits, tables et chaises",
+      "Montage d’étagères, commodes et meubles IKEA",
+      "Monter bureaux et meubles de bureau",
+      "Monter tables de chevet et meubles à chaussures",
+      "Monter meubles TV",
+      "Monter meubles de balcon et de jardin",
+      "Régler portes, charnières et tiroirs de meubles",
+      "Démonter les meubles pour un déménagement",
+      "Ranger les pièces et emballages après montage"
+    ],
+    "it": [
+      "Montare o smontare armadi e guardaroba",
+      "Montaggio di letti, tavoli e sedie",
+      "Montaggio di scaffali, cassettiere e mobili IKEA",
+      "Montare scrivanie e mobili da ufficio",
+      "Montare comodini e scarpiere",
+      "Montare mobili TV",
+      "Montare mobili da balcone e giardino",
+      "Regolare ante, cerniere e cassetti",
+      "Smontare mobili per un trasloco",
+      "Riordinare pezzi e imballaggi dopo il montaggio"
+    ]
+  },
+  "shopping": {
+    "es": [
+      "Comprar alimentos en el supermercado",
+      "Recoger compras y paquetes",
+      "Realizar recados cotidianos",
+      "Comprar productos de higiene y limpieza",
+      "Recoger pedidos ya preparados",
+      "Llevar o recoger paquetes en un punto de entrega",
+      "Recoger ropa en la lavandería",
+      "Comprar artículos para mascotas",
+      "Ayuda para organizar una lista de compras"
+    ],
+    "de": [
+      "Lebensmittel im Supermarkt einkaufen",
+      "Einkäufe und Pakete abholen",
+      "Besorgungen im Alltag erledigen",
+      "Hygiene- und Reinigungsartikel einkaufen",
+      "Vorbereitete Bestellungen abholen",
+      "Pakete zur Abgabestelle bringen oder dort abholen",
+      "Kleidung aus der Reinigung abholen",
+      "Haustierbedarf einkaufen",
+      "Beim Erstellen einer Einkaufsliste helfen"
+    ],
+    "en": [
+      "Grocery shopping at the supermarket",
+      "Collecting shopping and parcels",
+      "Running everyday errands",
+      "Buy toiletries and cleaning supplies",
+      "Collect prepared orders",
+      "Drop off or collect parcels at a collection point",
+      "Collect laundry or dry cleaning",
+      "Buy pet supplies",
+      "Help organise a shopping list"
+    ],
+    "fr": [
+      "Courses alimentaires au supermarché",
+      "Récupération des achats et colis",
+      "Petites courses du quotidien",
+      "Acheter des produits d’hygiène et d’entretien",
+      "Récupérer des commandes préparées",
+      "Déposer ou récupérer des colis en point relais",
+      "Récupérer le linge au pressing",
+      "Acheter des articles pour animaux",
+      "Aider à préparer une liste de courses"
+    ],
+    "it": [
+      "Fare la spesa al supermercato",
+      "Ritirare acquisti e pacchi",
+      "Svolgere commissioni quotidiane",
+      "Acquistare prodotti per igiene e pulizia",
+      "Ritirare ordini già preparati",
+      "Consegnare o ritirare pacchi in un punto di ritiro",
+      "Ritirare capi in lavanderia",
+      "Acquistare articoli per animali",
+      "Aiutare a preparare la lista della spesa"
+    ]
+  },
+  "garden": {
+    "es": [
+      "Cortar el césped y recoger hojas",
+      "Regar plantas y cuidar macetas",
+      "Quitar malas hierbas y ordenar el jardín",
+      "Cuidar plantas del balcón",
+      "Trasplantar plantas pequeñas",
+      "Plantar flores y hierbas aromáticas",
+      "Barrer terrazas y caminos",
+      "Recoger ramas y restos vegetales",
+      "Preparar plantas para ausencias y vacaciones"
+    ],
+    "de": [
+      "Rasen mähen und Laub sammeln",
+      "Pflanzen giessen und Blumentöpfe pflegen",
+      "Unkraut entfernen und Garten aufräumen",
+      "Balkonpflanzen pflegen",
+      "Kleine Pflanzen umtopfen",
+      "Blumen und Küchenkräuter pflanzen",
+      "Terrassen und Wege kehren",
+      "Äste und Pflanzenreste sammeln",
+      "Pflanzenversorgung für Ferien vorbereiten"
+    ],
+    "en": [
+      "Mowing lawns and collecting leaves",
+      "Watering plants and caring for pots",
+      "Removing weeds and tidying the garden",
+      "Care for balcony plants",
+      "Repot small plants",
+      "Plant flowers and herbs",
+      "Sweep patios and paths",
+      "Collect branches and garden debris",
+      "Prepare plant care for holidays"
+    ],
+    "fr": [
+      "Tondre la pelouse et ramasser les feuilles",
+      "Arroser les plantes et entretenir les pots",
+      "Désherber et ranger le jardin",
+      "Entretenir les plantes du balcon",
+      "Rempoter de petites plantes",
+      "Planter fleurs et herbes aromatiques",
+      "Balayer terrasses et allées",
+      "Ramasser branches et déchets végétaux",
+      "Préparer l’entretien des plantes pendant les vacances"
+    ],
+    "it": [
+      "Tagliare il prato e raccogliere le foglie",
+      "Annaffiare le piante e curare i vasi",
+      "Togliere le erbacce e riordinare il giardino",
+      "Curare le piante sul balcone",
+      "Rinvasare piccole piante",
+      "Piantare fiori ed erbe aromatiche",
+      "Spazzare terrazze e vialetti",
+      "Raccogliere rami e residui vegetali",
+      "Preparare la cura delle piante durante le vacanze"
+    ]
+  },
+  "pets": {
+    "es": [
+      "Pasear perros",
+      "Dar comida y agua a gatos y otras mascotas",
+      "Visitas para el cuidado de mascotas",
+      "Cambiar agua y limpiar comederos",
+      "Limpiar el arenero del gato",
+      "Jugar y hacer compañía a la mascota",
+      "Cepillado básico del pelaje",
+      "Paseos puntuales o regulares",
+      "Enviar información de la visita al dueño"
+    ],
+    "de": [
+      "Hunde spazieren führen",
+      "Katzen und andere Haustiere füttern",
+      "Besuche zur Haustierbetreuung",
+      "Wasser wechseln und Futternäpfe reinigen",
+      "Katzenklo reinigen",
+      "Mit Haustieren spielen und Gesellschaft leisten",
+      "Einfaches Bürsten des Fells",
+      "Einmalige oder regelmässige Spaziergänge",
+      "Den Halter über den Besuch informieren"
+    ],
+    "en": [
+      "Dog walking",
+      "Feeding cats and other pets",
+      "Visits to look after pets",
+      "Refresh water and clean feeding bowls",
+      "Clean the cat litter tray",
+      "Play with pets and keep them company",
+      "Basic coat brushing",
+      "One-off or regular walks",
+      "Send the owner an update about the visit"
+    ],
+    "fr": [
+      "Promener les chiens",
+      "Nourrir les chats et autres animaux",
+      "Visites pour prendre soin des animaux",
+      "Changer l’eau et nettoyer les gamelles",
+      "Nettoyer la litière du chat",
+      "Jouer avec l’animal et lui tenir compagnie",
+      "Brossage simple du pelage",
+      "Promenades ponctuelles ou régulières",
+      "Informer le propriétaire du déroulement de la visite"
+    ],
+    "it": [
+      "Portare a spasso i cani",
+      "Dare da mangiare a gatti e altri animali",
+      "Visite per la cura degli animali domestici",
+      "Cambiare l’acqua e pulire le ciotole",
+      "Pulire la lettiera del gatto",
+      "Giocare e fare compagnia all’animale",
+      "Spazzolatura di base del pelo",
+      "Passeggiate occasionali o regolari",
+      "Aggiornare il proprietario sulla visita"
+    ]
+  },
+  "digital": {
+    "es": [
+      "Configurar móviles y ordenadores",
+      "Instalar impresoras y configurar wifi",
+      "Ayuda con aplicaciones, correo y videollamadas",
+      "Configurar un teléfono nuevo",
+      "Transferir fotos y contactos entre dispositivos",
+      "Organizar archivos y carpetas",
+      "Configurar copias de seguridad",
+      "Conectar una televisión inteligente",
+      "Aprender a usar WhatsApp y videollamadas",
+      "Configurar cuentas de correo y calendarios",
+      "Ayuda con actualizaciones de aplicaciones"
+    ],
+    "de": [
+      "Handy und Computer einrichten",
+      "Drucker installieren und WLAN einrichten",
+      "Hilfe mit Apps, E-Mail und Videoanrufen",
+      "Ein neues Handy einrichten",
+      "Fotos und Kontakte zwischen Geräten übertragen",
+      "Dateien und Ordner organisieren",
+      "Datensicherungen einrichten",
+      "Smart-TV verbinden",
+      "WhatsApp und Videoanrufe bedienen lernen",
+      "E-Mail-Konten und Kalender einrichten",
+      "Bei App-Updates helfen"
+    ],
+    "en": [
+      "Setting up phones and computers",
+      "Installing printers and setting up wifi",
+      "Help with apps, email and video calls",
+      "Set up a new phone",
+      "Transfer photos and contacts between devices",
+      "Organise files and folders",
+      "Set up backups",
+      "Connect a smart TV",
+      "Learn to use WhatsApp and video calls",
+      "Set up email accounts and calendars",
+      "Help with app updates"
+    ],
+    "fr": [
+      "Configurer téléphones et ordinateurs",
+      "Installer une imprimante et configurer le wifi",
+      "Aide avec les applications, e-mails et appels vidéo",
+      "Configurer un nouveau téléphone",
+      "Transférer photos et contacts entre appareils",
+      "Organiser fichiers et dossiers",
+      "Configurer les sauvegardes",
+      "Connecter une télévision intelligente",
+      "Apprendre à utiliser WhatsApp et les appels vidéo",
+      "Configurer comptes e-mail et calendriers",
+      "Aider avec les mises à jour des applications"
+    ],
+    "it": [
+      "Configurare cellulari e computer",
+      "Installare stampanti e configurare il wifi",
+      "Aiuto con applicazioni, e-mail e videochiamate",
+      "Configurare un telefono nuovo",
+      "Trasferire foto e contatti tra dispositivi",
+      "Organizzare file e cartelle",
+      "Configurare backup",
+      "Collegare una smart TV",
+      "Imparare a usare WhatsApp e le videochiamate",
+      "Configurare e-mail e calendari",
+      "Aiuto con gli aggiornamenti delle applicazioni"
+    ]
+  },
+  "admin": {
+    "es": [
+      "Ayuda para completar formularios",
+      "Organizar documentos y correspondencia",
+      "Reservar citas y gestionar trámites cotidianos",
+      "Escanear, imprimir y copiar documentos",
+      "Digitalizar y archivar recibos",
+      "Preparar documentos para una cita",
+      "Redactar cartas y correos sencillos",
+      "Introducir datos en hojas de cálculo",
+      "Organizar recordatorios y calendario",
+      "Ayuda para utilizar portales y formularios en línea"
+    ],
+    "de": [
+      "Hilfe beim Ausfüllen von Formularen",
+      "Dokumente und Post ordnen",
+      "Termine vereinbaren und Alltagsadministration erledigen",
+      "Dokumente scannen, drucken und kopieren",
+      "Belege digitalisieren und ablegen",
+      "Unterlagen für einen Termin vorbereiten",
+      "Einfache Briefe und E-Mails verfassen",
+      "Daten in Tabellen eingeben",
+      "Erinnerungen und Kalender organisieren",
+      "Bei Online-Portalen und Formularen helfen"
+    ],
+    "en": [
+      "Help filling in forms",
+      "Organising documents and correspondence",
+      "Booking appointments and everyday paperwork",
+      "Scan, print and copy documents",
+      "Digitise and file receipts",
+      "Prepare documents for an appointment",
+      "Draft simple letters and emails",
+      "Enter data into spreadsheets",
+      "Organise reminders and calendars",
+      "Help use online portals and forms"
+    ],
+    "fr": [
+      "Aide pour remplir des formulaires",
+      "Organiser les documents et le courrier",
+      "Prendre des rendez-vous et gérer les démarches courantes",
+      "Scanner, imprimer et copier des documents",
+      "Numériser et classer des reçus",
+      "Préparer les documents pour un rendez-vous",
+      "Rédiger des lettres et e-mails simples",
+      "Saisir des données dans des tableaux",
+      "Organiser rappels et calendrier",
+      "Aider à utiliser les portails et formulaires en ligne"
+    ],
+    "it": [
+      "Aiuto per compilare moduli",
+      "Organizzare documenti e corrispondenza",
+      "Prenotare appuntamenti e gestire pratiche quotidiane",
+      "Scansionare, stampare e copiare documenti",
+      "Digitalizzare e archiviare ricevute",
+      "Preparare documenti per un appuntamento",
+      "Scrivere lettere ed e-mail semplici",
+      "Inserire dati nei fogli di calcolo",
+      "Organizzare promemoria e calendario",
+      "Aiuto con portali e moduli online"
+    ]
+  },
+  "companionship": {
+    "es": [
+      "Acompañamiento a citas",
+      "Compañía para paseos y compras",
+      "Conversación y compañía en el día a día",
+      "Acompañamiento a citas médicas sin asistencia sanitaria",
+      "Acompañamiento a gestiones y oficinas",
+      "Paseos por el barrio o el parque",
+      "Lectura en compañía",
+      "Juegos de mesa y actividades tranquilas",
+      "Acompañamiento a actividades culturales",
+      "Ayuda para orientarse en trayectos cotidianos"
+    ],
+    "de": [
+      "Begleitung zu Terminen",
+      "Gesellschaft bei Spaziergängen und Einkäufen",
+      "Gespräche und Gesellschaft im Alltag",
+      "Begleitung zu Arztterminen ohne medizinische Betreuung",
+      "Begleitung zu Behörden und Büros",
+      "Spaziergänge im Quartier oder Park",
+      "Gemeinsam lesen",
+      "Brettspiele und ruhige Freizeitaktivitäten",
+      "Begleitung zu kulturellen Veranstaltungen",
+      "Orientierungshilfe auf alltäglichen Wegen"
+    ],
+    "en": [
+      "Accompaniment to appointments",
+      "Company for walks and shopping",
+      "Conversation and everyday companionship",
+      "Accompany medical appointments without providing healthcare",
+      "Accompany visits to offices and public services",
+      "Walks around the neighbourhood or park",
+      "Read together",
+      "Board games and quiet leisure activities",
+      "Accompany cultural outings",
+      "Help navigate everyday routes"
+    ],
+    "fr": [
+      "Accompagnement aux rendez-vous",
+      "Compagnie pour les promenades et les courses",
+      "Conversation et compagnie au quotidien",
+      "Accompagnement aux rendez-vous médicaux sans soins",
+      "Accompagnement aux démarches et bureaux",
+      "Promenades dans le quartier ou au parc",
+      "Lecture en compagnie",
+      "Jeux de société et activités calmes",
+      "Accompagnement aux sorties culturelles",
+      "Aide pour s’orienter dans les trajets quotidiens"
+    ],
+    "it": [
+      "Accompagnamento agli appuntamenti",
+      "Compagnia per passeggiate e spesa",
+      "Conversazione e compagnia quotidiana",
+      "Accompagnamento a visite mediche senza assistenza sanitaria",
+      "Accompagnamento presso uffici e servizi pubblici",
+      "Passeggiate nel quartiere o al parco",
+      "Lettura in compagnia",
+      "Giochi da tavolo e attività tranquille",
+      "Accompagnamento a eventi culturali",
+      "Aiuto per orientarsi nei percorsi quotidiani"
+    ]
+  },
+  "custom": {
+    "es": [
+      "Otras tareas cotidianas",
+      "Describe el trabajo que necesitas",
+      "Solicita un presupuesto personalizado",
+      "Ayuda para empaquetar y desempaquetar cajas",
+      "Organizar armarios y espacios de almacenamiento",
+      "Preparar una habitación para invitados",
+      "Ayuda con preparativos de una reunión",
+      "Combinar varias tareas en una solicitud",
+      "Consultar una tarea que no aparece en las categorías"
+    ],
+    "de": [
+      "Weitere Aufgaben im Alltag",
+      "Beschreibe deine gewünschte Aufgabe",
+      "Individuelle Offerte anfragen",
+      "Beim Ein- und Auspacken von Kartons helfen",
+      "Schränke und Aufbewahrungsbereiche organisieren",
+      "Ein Gästezimmer vorbereiten",
+      "Bei Vorbereitungen für ein Treffen helfen",
+      "Mehrere Aufgaben in einer Anfrage beschreiben",
+      "Eine nicht aufgeführte Aufgabe anfragen"
+    ],
+    "en": [
+      "Other everyday tasks",
+      "Describe the help you need",
+      "Request a personalised quote",
+      "Help pack and unpack boxes",
+      "Organise cupboards and storage areas",
+      "Prepare a guest room",
+      "Help prepare for a gathering",
+      "Describe several tasks in one request",
+      "Ask about a task not listed in the categories"
+    ],
+    "fr": [
+      "Autres tâches du quotidien",
+      "Décrivez votre besoin",
+      "Demandez un devis personnalisé",
+      "Aider à emballer et déballer des cartons",
+      "Organiser placards et espaces de rangement",
+      "Préparer une chambre d’amis",
+      "Aider aux préparatifs d’une rencontre",
+      "Décrire plusieurs tâches dans une demande",
+      "Demander une tâche absente des catégories"
+    ],
+    "it": [
+      "Altre attività quotidiane",
+      "Descrivi l’aiuto di cui hai bisogno",
+      "Richiedi un preventivo personalizzato",
+      "Aiutare a imballare e disimballare scatole",
+      "Organizzare armadi e spazi di deposito",
+      "Preparare una stanza per gli ospiti",
+      "Aiutare nei preparativi di un incontro",
+      "Descrivere più attività in una richiesta",
+      "Richiedere un’attività non presente nelle categorie"
+    ]
+  }
+}

@@ -1,0 +1,161 @@
+<?php
+require __DIR__.'/bootstrap.php';
+require_once __DIR__.'/finance-core.php';
+require_once __DIR__.'/booking-schedule.php';
+startSession();$u=user();$services=array_keys($cfg['rates']);
+$ready=!empty($cfg['payments_enabled'])&&!empty($cfg['rates_approved'])&&!empty($cfg['stripe_secret'])&&!empty($cfg['stripe_webhook_secret']);
+try {
+if($_SERVER['REQUEST_METHOD']==='GET'){
+ $result=['user'=>$u,'profile'=>null,'bookings'=>[],'jobs'=>[],'notifications'=>[],'tickets'=>[],'csrf'=>$_SESSION['csrf'],'paymentsEnabled'=>$ready,'twintEnabled'=>$ready&&!empty($cfg['twint_enabled']),'rates'=>$cfg['rates'],'disabledServices'=>$cfg['disabled_services']??[],'catalogue'=>catalogue(),'staffRole'=>$u?staffRole($u):'','phoneVerificationRequired'=>true,'admin'=>$u?isAdmin($u):false];
+ if(!$u)out($result);if(featuresReady()){$result['security']=security($u['id']);$result['cashEligible']=cashEligible($u['id']);}
+ if(isset($_GET['file'])){
+  $f=query('SELECT * FROM files WHERE id=?',[clean($_GET['file'],32)])->fetch();if(!$f)out(['error'=>'notFound'],404);
+  $allowed=canReadTaskPhoto($u,$f);if(featuresReady()&&query("SELECT id FROM profiles WHERE JSON_UNQUOTE(JSON_EXTRACT(data,'$.avatar'))=?",[$f['id']])->fetch())$allowed=true;
+  if(!$allowed)out(['error'=>'forbidden'],403);
+  $path=dirname($configPath).'/uploads/'.$f['id'];if(!is_file($path))out(['error'=>'notFound'],404);
+  header('Cache-Control: private, no-store');header('Content-Type: '.$f['mime']);header('X-Content-Type-Options: nosniff');readfile($path);exit;
+ }
+ $db->beginTransaction();
+ foreach(query("SELECT id,customer FROM bookings WHERE status='offered' AND expires<? FOR UPDATE",[nowms()])->fetchAll() as $expired){
+  query("UPDATE bookings SET data=JSON_REMOVE(data,'$.substitute_consent'),status='pending',offered=NULL,expires=NULL,version=version+1 WHERE id=?",[$expired['id']]);notice($expired['customer'],$expired['id'],'pending');
+ }$db->commit();
+ $pr=query('SELECT * FROM profiles WHERE id=?',[$u['id']])->fetch();$result['profile']=$pr?json_decode($pr['data'],true):null;
+ foreach(query('SELECT * FROM bookings WHERE customer=? OR provider=? ORDER BY created DESC',[$u['id'],$u['id']])->fetchAll() as $b){$b=unpackRow($b);$who=$b['customer']===$u['id']?$b['provider']:$b['customer'];$cp=$who?query('SELECT data FROM profiles WHERE id=?',[$who])->fetch():null;$b['counterpart']=$cp?['name'=>json_decode($cp['data'],true)['name'],'avatar'=>json_decode($cp['data'],true)['avatar']??null]:null;$b['messages']=array_map(fn($m)=>array_merge($m,['created'=>(int)$m['created']]),query('SELECT id,author,body,created FROM messages WHERE booking=? ORDER BY created',[$b['id']])->fetchAll());if(featuresReady()){$b['workPaymentReady']=bookingFundsReady($b);$b['paymentLocked']=bookingPaymentLocked($b['id']);$paymentStatus=query('SELECT status FROM payments WHERE booking=?',[$b['id']])->fetchColumn();$b['paymentState']=in_array($b['details']['payment']??'', ['paid','cash_paid','cash_pending'],true)?$b['details']['payment']:($paymentStatus?:($b['details']['payment']??'unpaid'));$b['finance']=financial($b['id']);$b['cashEligible']=$b['provider']?cashEligible($b['provider']):false;}if($b['customer']===$u['id']&&!empty($b['details']['preferred_provider'])){
+ $b['preferredName']=query('SELECT name FROM users WHERE id=?',[$b['details']['preferred_provider']])->fetchColumn()?:'';
+ $b['substituteOptions']=[];
+ if($b['status']==='pending'&&$b['start_at']>time()){
+  $candidateBooking=$b;$candidateBooking['data']='{}';unset($candidateBooking['details']);unset($candidateBooking['details']);
+  foreach(query('SELECT p.*,u.name FROM profiles p JOIN users u ON u.id=p.id WHERE p.id<>? AND p.id<>?',[$u['id'],$b['details']['preferred_provider']])->fetchAll() as $p){
+   if(!eligible($p,$candidateBooking))continue;
+   if(query("SELECT id FROM bookings WHERE (provider=? OR offered=?) AND status IN ('offered','confirmed','onway','active','completion') AND start_at<? AND end_at>?",[$p['id'],$p['id'],$b['end_at'],$b['start_at']])->fetch())continue;
+   $b['substituteOptions'][]=['id'=>$p['id'],'name'=>$p['name']];
+  }
+ }
+ }if($b['customer']!==$u['id'])$b=providerBookingView($b);$result['bookings'][]=$b;}
+ if($pr&&$result['profile']['provider'])foreach(query("SELECT * FROM bookings WHERE (status='pending' OR (status='offered' AND offered=?)) AND customer<>? AND start_at>? ORDER BY created DESC",[$u['id'],$u['id'],time()])->fetchAll() as $b)if(availableJobVisible($pr,$b)){$d=json_decode($b['data'],true);$result['jobs'][]=['id'=>$b['id'],'service'=>$b['service'],'postcode'=>$b['postcode'],'date'=>$b['date'],'status'=>$b['status'],'version'=>$b['version'],'providerView'=>true,'details'=>['text'=>$d['text']??'','photos'=>$d['photos']??[],'time_window'=>$d['time_window']??null,'hours'=>$d['hours'],'estimate'=>providerNet($d),'provider_earnings'=>providerNet($d)]];}
+ $result['notifications']=array_map(fn($n)=>array_merge($n,['created'=>(int)$n['created'],'seen'=>(int)$n['seen']]),query('SELECT * FROM notifications WHERE owner=? ORDER BY created DESC LIMIT 50',[$u['id']])->fetchAll());
+ $result['settledTotal']=adminTablesReady()?(int)query('SELECT COALESCE(SUM(amount),0) FROM manual_settlements WHERE provider=?',[$u['id']])->fetchColumn():0;
+ $result['tickets']=array_map('unpackRow',query('SELECT * FROM tickets WHERE owner=? ORDER BY created DESC',[$u['id']])->fetchAll());
+ out($result);
+}
+if($_SERVER['REQUEST_METHOD']!=='POST')out(['error'=>'invalid'],405);
+mutationGuard();
+if(isset($_FILES['file'])){
+ if(!$u)out(['error'=>'signIn'],401);$f=$_FILES['file'];$mime=(new finfo(FILEINFO_MIME_TYPE))->file($f['tmp_name']);
+ if($f['error']!==UPLOAD_ERR_OK||$f['size']>5*1024*1024||!in_array($mime,['image/jpeg','image/png','image/webp'],true)||!getimagesize($f['tmp_name']))out(['error'=>'fileError'],400);
+ $id=uid();$dir=dirname($configPath).'/uploads';if(!is_dir($dir))mkdir($dir,0700,true);if(!move_uploaded_file($f['tmp_name'],$dir.'/'.$id))out(['error'=>'fileError'],500);
+ query('INSERT INTO files VALUES(?,?,?,?)',[$id,$u['id'],clean($f['name'],150),$mime]);out(['id'=>$id]);
+}
+$b=json_decode(file_get_contents('php://input'),true,64,JSON_THROW_ON_ERROR);$op=$b['op']??'';
+if(in_array($op,['login','register'],true)){
+ $email=strtolower(clean($b['email']??'',254));$password=$b['password']??'';
+ $bucket=hash('sha256',($_SERVER['REMOTE_ADDR']??'unknown').':'.gmdate('Y-m-d-H').':'.intdiv((int)gmdate('i'),15));
+ query('INSERT INTO auth_attempts(bucket,attempts,expires) VALUES(?,1,?) ON DUPLICATE KEY UPDATE attempts=attempts+1',[$bucket,time()+900]);
+ if(query('SELECT attempts FROM auth_attempts WHERE bucket=?',[$bucket])->fetchColumn()>20)out(['error'=>'tooManyAttempts'],429);
+ if(!filter_var($email,FILTER_VALIDATE_EMAIL)||!is_string($password)||strlen($password)<12||strlen($password)>128)out(['error'=>'authInvalid'],400);
+ if($op==='register'){$name=clean($b['name']??'',100);if(!$name)out(['error'=>'invalid'],400);if(query('SELECT id FROM users WHERE email=?',[$email])->fetch())out(['error'=>'authInvalid'],400);requireFeatures();$phone=phoneNumber($b['phone']??'');$proof=$_SESSION['phone_proof']??[];if(($proof['phone']??'')!==$phone||($proof['expires']??0)<time())out(['error'=>'phoneRequired'],403);if(query('SELECT id FROM account_security WHERE phone=?',[$phone])->fetch())out(['error'=>'phoneInUse'],409);$id=uid();$db->beginTransaction();query('INSERT INTO users VALUES(?,?,?,?,?)',[$id,$email,$name,password_hash($password,PASSWORD_DEFAULT),nowms()]);query('INSERT INTO account_security(id,phone) VALUES(?,?)',[$id,$phone]);
+$profile=['name'=>$name,'phone'=>$phone,'language'=>in_array($b['language']??'', ['de','en','fr','it','es'],true)?$b['language']:'de','provider'=>($b['role']??'customer')==='provider','available'=>false,'area'=>'','address'=>'','city'=>'','services'=>[],'days'=>[1,2,3,4,5],'bio'=>'','notifications'=>true];
+query('INSERT INTO profiles(id,data,updated) VALUES(?,?,?)',[$id,json_encode($profile),nowms()]);$db->commit();unset($_SESSION['phone_proof']);sendAccessLink(['id'=>$id],'verify');}
+ else {$found=query('SELECT * FROM users WHERE email=?',[$email])->fetch();if(!$found||!password_verify($password,$found['password']))out(['error'=>'authInvalid'],400);$id=$found['id'];if(isBlocked($id))out(['error'=>'forbidden'],403);}
+ session_regenerate_id(true);$_SESSION['user']=$id;$_SESSION['session_version']=(int)security($id)['session_version'];$_SESSION['csrf']=bin2hex(random_bytes(32));out(['ok'=>true]);
+}
+if(!$u)out(['error'=>'signIn'],401);
+if($op==='logout'){$_SESSION=[];session_destroy();out(['ok'=>true]);}
+if(in_array($op,['approvePartner','resolveTicket'],true))out(['error'=>'forbidden'],403);
+if($op==='profile'){
+ $p=$b['profile'];$name=clean($p['name']??'',100);$area=clean($p['area']??'',4);if(!$name||!preg_match('/^\d{4}$/',$area))out(['error'=>'invalid'],400);
+ $old=query('SELECT data FROM profiles WHERE id=?',[$u['id']])->fetchColumn();$old=$old?json_decode($old,true):[];$p=['avatar'=>$old['avatar']??null,'name'=>$name,'phone'=>verifiedPhone($u['id']),'address'=>clean($p['address']??'',300),'city'=>clean($p['city']??'',100),'area'=>$area,'language'=>in_array($p['language']??'de',['de','en','it','fr','es'],true)?$p['language']:'de','provider'=>!empty($p['provider']),'available'=>!empty($p['available']),'services'=>array_values(array_intersect($services,$p['services']??[])),'days'=>array_values(array_filter($p['days']??[],fn($v)=>is_int($v)&&$v>=0&&$v<=6)),'bio'=>clean($p['bio']??''),'notifications'=>!empty($p['notifications'])];
+ $db->beginTransaction();
+ query('UPDATE users SET name=? WHERE id=?',[$name,$u['id']]);
+ query('INSERT INTO profiles(id,data,updated) VALUES(?,?,?) ON DUPLICATE KEY UPDATE data=VALUES(data),updated=VALUES(updated)',[$u['id'],json_encode($p),nowms()]);
+ $db->commit();out(['ok'=>true]);
+}
+if($op==='seen'){query('UPDATE notifications SET seen=1 WHERE owner=?',[$u['id']]);out(['ok'=>true]);}
+if(in_array($op,['ticket','business','deleteAccount'],true)){
+ if(!clean($b['text']??''))out(['error'=>'invalid'],400);$ref=clean($b['booking']??'',32);$db->beginTransaction();
+ if($ref){$issueBooking=query('SELECT * FROM bookings WHERE id=? FOR UPDATE',[$ref])->fetch();if(!$issueBooking||!in_array($u['id'],[$issueBooking['customer'],$issueBooking['provider']],true)){$db->rollBack();out(['error'=>'forbidden'],403);}$issueData=json_decode($issueBooking['data'],true);$issueData['completion_hold']=true;query('UPDATE bookings SET data=?,version=version+1 WHERE id=?',[json_encode($issueData),$ref]);}
+ $id=uid();query('INSERT INTO tickets VALUES(?,?,?,?)',[$id,$u['id'],json_encode(['text'=>clean($b['text']),'kind'=>$op,'status'=>'open','booking'=>$ref]),nowms()]);$db->commit();out(['ok'=>true,'id'=>$id]);
+}
+if($op==='create'){
+ verifiedPhone($u['id']);
+ $d=$b['details'];$service=$b['service'];$hours=$d['hours']??0;try{$schedule=bookingSchedule($d);}catch(InvalidArgumentException $e){out(['error'=>'invalidSchedule'],400);}$date=$schedule['date'];$start=$schedule['start'];$key=clean($b['requestKey']??'',80);
+ if(in_array($service,$cfg['disabled_services']??[],true)||!in_array($service,$services,true)||!preg_match('/^\d{4}$/',$d['postcode']??'')||!clean($d['address']??'')||!clean($d['text']??'')||!$start||$start<time()||!is_int($hours)||$hours<1||$hours>8||!$key)out(['error'=>'invalid'],400);
+ $prior=query('SELECT id FROM bookings WHERE request_key=? AND customer=?',[$key,$u['id']])->fetch();if($prior)out(['id'=>$prior['id']]);
+ $photos=array_slice($d['photos']??[],0,4);foreach($photos as $photo)if(!query('SELECT id FROM files WHERE id=? AND owner=?',[$photo,$u['id']])->fetch())out(['error'=>'fileError'],400);
+ $preferred=clean($d['preferred_provider']??'',32);
+ if($preferred&&!query("SELECT id FROM bookings WHERE customer=? AND provider=? AND status='completed' LIMIT 1",[$u['id'],$preferred])->fetch())out(['error'=>'ineligible'],403);
+ $db->beginTransaction();$offer=null;$end=$schedule['end'];
+ foreach(query('SELECT * FROM profiles WHERE id<>? ORDER BY updated',[$u['id']])->fetchAll() as $p){if($service==='custom')break;if($preferred&&$p['id']!==$preferred)continue;if(!eligible($p,['date'=>$date,'service'=>$service,'postcode'=>$d['postcode']]))continue;
+  query('SELECT id FROM profiles WHERE id=? FOR UPDATE',[$p['id']])->fetch();
+  $conflict=query("SELECT id FROM bookings WHERE (provider=? OR offered=?) AND status IN ('offered','confirmed','onway','active','completion') AND start_at<? AND end_at>?",[$p['id'],$p['id'],$end,$start])->fetch();
+  if(!$conflict){$offer=$p['id'];break;}
+ }
+ $id=uid();$status=$service==='custom'?'quote_pending':($offer?'offered':'pending');
+ $details=['time_window'=>$schedule['window'],'auto_confirm_hours'=>24,'payment_policy'=>'prepaid','preferred_provider'=>$preferred,'commission_percent'=>$cfg['commission_percent']??null,'address'=>clean($d['address'],300),'city'=>clean($d['city']??'',100),'text'=>clean($d['text']),'phone'=>clean($d['phone']??'',40),'hours'=>$hours,'photos'=>$photos,'estimate'=>$cfg['rates'][$service]*$hours,'payment'=>$ready?'unpaid':'unconfigured','review'=>null,'extra'=>null];
+ query('INSERT INTO bookings(id,customer,offered,expires,service,postcode,date,start_at,end_at,status,data,created,request_key) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)',[$id,$u['id'],$offer,$offer?nowms()+900000:null,$service,$d['postcode'],$date,$start,$end,$status,json_encode($details),nowms(),$key]);notice($u['id'],$id,$status);if($offer)notice($offer,$id,'offered');$db->commit();out(['id'=>$id]);
+}
+// Serialise all operations on a provider before taking a booking lock.
+$db->beginTransaction();if(in_array($op,['accept','approveSubstitute'],true))query('SELECT id FROM profiles WHERE id=? FOR UPDATE',[$op==='accept'?$u['id']:clean($b['provider']??'',32)])->fetch();
+$row=query('SELECT * FROM bookings WHERE id=? FOR UPDATE',[$b['id']??''])->fetch();if(!$row){$db->rollBack();out(['error'=>'notFound'],404);}
+$d=json_decode($row['data'],true);$customer=$row['customer']===$u['id'];$provider=$row['provider']===$u['id'];
+if($op==='approveSubstitute'){
+ $target=clean($b['provider']??'',32);
+ if(!$customer||$row['status']!=='pending'||empty($d['preferred_provider'])||(int)$row['version']!==($b['version']??-1)||$row['start_at']<=time()){$db->rollBack();out(['error'=>'conflict'],409);}
+ $p=query('SELECT * FROM profiles WHERE id=?',[$target])->fetch();$candidate=$row;$candidate['data']='{}';
+ if(!$p||$target===$u['id']||!eligible($p,$candidate)||query("SELECT id FROM bookings WHERE (provider=? OR offered=?) AND status IN ('offered','confirmed','onway','active','completion') AND start_at<? AND end_at>?",[$target,$target,$row['end_at'],$row['start_at']])->fetch()){$db->rollBack();out(['error'=>'taken'],409);}
+ $d['substitute_consent']=['provider'=>$target,'customer'=>$u['id'],'date'=>$row['date'],'accepted_at'=>nowms()];
+ query("UPDATE bookings SET data=?,status='offered',offered=?,expires=?,version=version+1 WHERE id=?",[json_encode($d),$target,nowms()+900000,$row['id']]);notice($target,$row['id'],'offered');notice($u['id'],$row['id'],'offered');$db->commit();out(['ok'=>true]);
+}
+if(in_array($op,['accept','start','onway'],true)&&!empty(financial($row['id'])['risk_hold'])){$db->rollBack();out(['error'=>'paymentReview'],409);}
+if(in_array($op,['onway','start','complete','confirm'],true)&&!bookingFundsReady($row)){$db->rollBack();out(['error'=>'prepaymentRequired'],409);}
+if($op==='accept'){
+ verifiedPhone($u['id']);
+ $p=query('SELECT * FROM profiles WHERE id=?',[$u['id']])->fetch();
+ if(!$p||!eligible($p,$row)||$customer||$row['start_at']<=time()){ $db->rollBack();out(['error'=>'ineligible'],403);}
+ $conflict=query("SELECT id FROM bookings WHERE provider=? AND status IN ('confirmed','onway','active','completion') AND start_at<? AND end_at>?",[$u['id'],$row['end_at'],$row['start_at']])->fetch();
+ if($conflict||!($row['status']==='pending'||($row['status']==='offered'&&$row['offered']===$u['id']&&$row['expires']>nowms()))){$db->rollBack();out(['error'=>'taken'],409);}
+ query("UPDATE bookings SET provider=?,offered=NULL,expires=NULL,status='confirmed',version=version+1 WHERE id=?",[$u['id'],$row['id']]);notice($row['customer'],$row['id'],'confirmed');$db->commit();out(['ok'=>true]);
+}
+if($op==='decline'&&$row['status']==='offered'&&$row['offered']===$u['id']){query("UPDATE bookings SET data=JSON_REMOVE(data,'$.substitute_consent'),offered=NULL,expires=NULL,status='pending',version=version+1 WHERE id=?",[$row['id']]);notice($row['customer'],$row['id'],'pending');$db->commit();out(['ok'=>true]);}
+if(!$customer&&!$provider){$db->rollBack();out(['error'=>'forbidden'],403);}
+if($op==='acceptQuote'){
+ if(!$customer||$row['status']!=='quote_sent'||(int)$row['version']!==($b['version']??-1)||$row['start_at']<=time()){$db->rollBack();out(['error'=>'conflict'],409);}
+ $d['estimate']=$d['quote']['amount'];$d['quote']['accepted']=nowms();query("UPDATE bookings SET status='pending',data=?,version=version+1 WHERE id=?",[json_encode($d),$row['id']]);notice($u['id'],$row['id'],'pending');$db->commit();out(['ok'=>true]);
+}
+if($op==='checkout'){
+ if(!$customer||!$ready||!in_array($row['status'],['pending','offered','confirmed','completed'],true)||$d['estimate']<=0||in_array($d['payment'],['paid','cash_pending','cash_paid'],true)){$db->rollBack();out(['error'=>'paymentUnavailable'],409);}
+ $method=($b['method']??'card')==='twint'?'twint':'card';if($method==='twint'&&(empty($cfg['twint_enabled'])||$d['estimate']>5000)){$db->rollBack();out(['error'=>'paymentUnavailable'],409);}
+ $payment=query('SELECT * FROM payments WHERE booking=?',[$row['id']])->fetch();
+ if($payment&&(!in_array($payment['status'],['creating','pending'],true)||(int)$payment['amount']!==(int)round($d['estimate']*100))){$db->rollBack();out(['error'=>'paymentReview'],409);}
+ if(($d['extra']['status']??'')==='pending'){$db->rollBack();out(['error'=>'conflict'],409);}
+ if(($b['method']??'')==='existing'&&!$payment){$db->rollBack();out(['error'=>'paymentUnavailable'],409);}
+ if($payment&&$payment['session_id']&&$payment['url']){$db->commit();out(existingCheckoutResult($payment));}
+ $pid=$payment['id']??uid();$amount=(int)round($d['estimate']*100);
+ if(!$payment)query("INSERT INTO payments(id,booking,amount,status,created,method,language) VALUES(?,?,?,'creating',?,?,?)",[$pid,$row['id'],$amount,nowms(),$method,in_array($b['lang']??'', ['de','en','fr','it','es'],true)?$b['lang']:'auto']);
+ // Persist idempotency identity before making an external request, including timeout retries.
+ $db->commit();$db->beginTransaction();query('SELECT id FROM bookings WHERE id=? FOR UPDATE',[$row['id']])->fetch();
+ $payment=query('SELECT * FROM payments WHERE id=? FOR UPDATE',[$pid])->fetch();
+ if($payment['url']){$db->commit();out(existingCheckoutResult($payment));}
+ $method=$payment['method'];
+ // Keep the transaction lock until the idempotent Checkout session is saved.
+ $key='checkout-v3-'.$pid;$oprow=query('SELECT * FROM money_operations WHERE request_key=?',[$key])->fetch();if(!$oprow){$params=checkoutParams($row,$payment,$u);$oprow=freezeOperation($row['id'],'checkout',$key,$amount,$params);}if($oprow['status']==='pending'&&(int)$oprow['created']<nowms()-23*3600000)throw new RuntimeException('reconciliationRequired');$db->commit();$s=stripeApi('v1/checkout/sessions',json_decode($oprow['data'],true),'POST',$key);$db->beginTransaction();query('SELECT id FROM bookings WHERE id=? FOR UPDATE',[$row['id']]);
+ query("UPDATE payments SET session_id=?,url=?,status='pending' WHERE id=?",[$s['id'],$s['url'],$pid]);$db->commit();out(['url'=>$s['url']]);
+}
+if($op==='message'){if(!clean($b['text']??'')||!$row['provider']){$db->rollBack();out(['error'=>'invalid'],400);}query('INSERT INTO messages VALUES(?,?,?,?,?)',[uid(),$row['id'],$u['id'],clean($b['text']),nowms()]);notice($customer?$row['provider']:$row['customer'],$row['id'],'message');$db->commit();out(['ok'=>true]);}
+$next=$row['status'];$assigned=$row['provider'];$offered=$row['offered'];$date=$row['date'];$start=$row['start_at'];$end=$row['end_at'];
+if($op==='cancel'&&$customer&&(!empty($d['recurring_invoice'])||bookingPaymentLocked($row['id']))){$db->rollBack();out(['error'=>'paymentReview'],409);}
+if($op==='cancel'&&$customer&&in_array($next,['pending','offered','confirmed','quote_pending','quote_sent'],true)){$next='cancelled';$offered=null;}
+elseif($op==='reschedule'&&$customer&&in_array($next,['pending','offered','confirmed'],true)){$date=clean($b['date']??'',32);$start=strtotime($date);if(!$start||$start<time()){$db->rollBack();out(['error'=>'invalid'],400);}$end=$start+$d['hours']*3600;unset($d['time_window']);$next='pending';$assigned=null;$offered=null;}
+elseif($op==='release'&&$provider&&in_array($next,['confirmed','onway'],true)){$next='pending';$assigned=null;$offered=null;}
+elseif($op==='onway'&&$provider&&$next==='confirmed')$next='onway';
+elseif($op==='start'&&$provider&&in_array($next,['confirmed','onway'],true))$next='active';
+elseif($op==='complete'&&$provider&&$next==='active'){$next='completion';$d['completed_reported_at']=nowms();if(($d['auto_confirm_hours']??0)===24)$d['auto_confirm_at']=nowms()+24*3600000;}
+elseif($op==='confirm'&&$customer&&$next==='completion'){if(!empty($d['completion_hold'])||bookingHasOpenIssue($row['id'])){$db->rollBack();out(['error'=>'paymentReview'],409);}$next='completed';$d['confirmed_at']=nowms();}
+elseif($op==='review'&&$customer&&$next==='completed'&&!$d['review']){if(!is_int($b['rating'])||$b['rating']<1||$b['rating']>5){$db->rollBack();out(['error'=>'invalid'],400);}$d['review']=['rating'=>$b['rating'],'text'=>clean($b['text']??'')];}
+elseif($op==='extra'&&!bookingPaymentLocked($row['id'])&&empty($d['recurring_invoice'])&&$provider&&in_array($next,['confirmed','onway','active'],true)&&($d['extra']['status']??'')!=='pending'){if(!is_numeric($b['amount']??null)||$b['amount']<=0||$b['amount']>10000||!clean($b['text']??'')){$db->rollBack();out(['error'=>'invalid'],400);}$percent=$d['commission_percent']??null;if($percent===null||$percent>=100){$db->rollBack();out(['error'=>'commissionMissing'],409);}$grossExtra=round((float)$b['amount']*100/(100-$percent),2);if($grossExtra>10000){$db->rollBack();out(['error'=>'invalid'],400);}$d['extra']=['text'=>clean($b['text']),'amount'=>$grossExtra,'status'=>'pending'];}
+elseif($op==='extraDecision'&&!bookingPaymentLocked($row['id'])&&$customer&&($d['extra']['status']??'')==='pending'&&in_array($next,['confirmed','onway','active','completion'],true)){$d['extra']['status']=!empty($b['accept'])?'accepted':'declined';if(!empty($b['accept']))$d['estimate']+=$d['extra']['amount'];}
+else{$db->rollBack();out(['error'=>'conflict'],409);}
+if($next==='pending')unset($d['substitute_consent']);
+if($next==='completed'&&($d['extra']['status']??'')==='pending'){$db->rollBack();out(['error'=>'conflict'],409);}
+query('UPDATE bookings SET status=?,data=?,provider=?,offered=?,date=?,start_at=?,end_at=?,version=version+1 WHERE id=?',[$next,json_encode($d),$assigned,$offered,$date,$start,$end,$row['id']]);notice($row['customer'],$row['id'],$next);if($row['provider'])notice($row['provider'],$row['id'],$next);$db->commit();out(['ok'=>true]);
+}catch(Throwable $e){if($db->inTransaction())$db->rollBack();error_log('FavoraGo operation: '.$e->getMessage());out(['error'=>'serverError'],500);}

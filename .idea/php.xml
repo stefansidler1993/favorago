@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="PhpIncludePathManager">
+    <include_path>
+      <path value="$PROJECT_DIR$/favorago-private/vendor/symfony/polyfill-ctype" />
+      <path value="$PROJECT_DIR$/favorago-private/vendor/symfony/polyfill-php82" />
+      <path value="$PROJECT_DIR$/favorago-private/vendor/brick/math" />
+      <path value="$PROJECT_DIR$/favorago-private/vendor/symfony/polyfill-php80" />
+      <path value="$PROJECT_DIR$/favorago-private/vendor/symfony/deprecation-contracts" />
+      <path value="$PROJECT_DIR$/favorago-private/vendor/ralouphie/getallheaders" />
+      <path value="$PROJECT_DIR$/favorago-private/vendor/web-token/jwt-rsa15" />
+      <path value="$PROJECT_DIR$/favorago-private/vendor/phpmailer/phpmailer" />
+      <path value="$PROJECT_DIR$/favorago-private/vendor/guzzlehttp/promises" />
+      <path value="$PROJECT_DIR$/favorago-private/vendor/guzzlehttp/psr7" />
+      <path value="$PROJECT_DIR$/favorago-private/vendor/web-token/jwt-unsecured" />
+      <path value="$PROJECT_DIR$/favorago-private/vendor/composer" />
+      <path value="$PROJECT_DIR$/favorago-private/vendor/web-token/jwt-library" />
+      <path value="$PROJECT_DIR$/favorago-private/vendor/spomky-labs/base64url" />
+      <path value="$PROJECT_DIR$/favorago-private/vendor/spomky-labs/pki-framework" />
+      <path value="$PROJECT_DIR$/favorago-private/vendor/guzzlehttp/guzzle" />
+      <path value="$PROJECT_DIR$/favorago-private/vendor/minishlink/web-push" />
+      <path value="$PROJECT_DIR$/favorago-private/vendor/psr/clock" />
+      <path value="$PROJECT_DIR$/favorago-private/vendor/psr/http-factory" />
+      <path value="$PROJECT_DIR$/favorago-private/vendor/psr/http-message" />
+      <path value="$PROJECT_DIR$/favorago-private/vendor/psr/http-client" />
+    </include_path>
+  </component>
+  <component name="PhpProjectSharedConfiguration" php_language_level="8.2">
+    <option name="suggestChangeDefaultLanguageLevel" value="false" />
+  </component>
+</project>

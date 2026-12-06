@@ -1,0 +1,39 @@
+# Contraseñas y claves
+**/config.php
+**/config.local.php
+.env
+.env.*
+**/.env
+**/.env.*
+!**/.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Dependencias y compilación temporal
+**/node_modules
+**/vendor
+**/.angular
+**/dist
+**/coverage
+
+# Datos de usuarios y copias de seguridad
+**/uploads/
+**/backups/
+**/dumps/
+*.sql.gz
+*.dump
+*.sqlite
+*.sqlite3
+*.bak
+*.zip
+
+# Archivos locales
+*.log
+worker.lock
+*.pid
+.DS_Store
+._*
+.idea/
+.vscode/
