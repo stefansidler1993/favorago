@@ -18,7 +18,13 @@
     "matchPendingHint": "Todavía no hay un colaborador confirmado. Las personas compatibles pueden ver y aceptar tu solicitud.",
     "matchOfferedHint": "Hemos enviado la solicitud a un colaborador. La reserva se confirmará cuando la acepte.",
     "matchNotify": "Te avisaremos cuando se confirme. Puedes seguir navegando.",
-    "matchSubmitting": "Guardando tu solicitud y buscando coincidencias…"
+    "matchSubmitting": "Guardando tu solicitud y buscando coincidencias…",
+    "substituteChoiceHelp": "Puedes proponer a esta persona para tu reserva.",
+    "substituteApprovalHelp": "Te avisaremos cuando acepte tu solicitud.",
+    "substituteCompactTitle": "¿Buscamos otro colaborador para ti?",
+    "substituteCompactHint": "Explora otros colaboradores para tu reserva.",
+    "substituteIntro": "Tu colaborador habitual aún no ha confirmado. Si lo prefieres, envía la solicitud a otra persona.",
+    "substituteRequest": "Solicitar a"
   },
   "en": {
     "embeddedPayTitle": "Secure payment on FavoraGo",
@@ -39,7 +45,13 @@
     "matchPendingHint": "No provider has confirmed yet. Eligible providers can view and accept your request.",
     "matchOfferedHint": "We have sent the request to a provider. Your booking is confirmed once they accept.",
     "matchNotify": "We will notify you when confirmed. You can keep browsing.",
-    "matchSubmitting": "Saving your request and checking for matches…"
+    "matchSubmitting": "Saving your request and checking for matches…",
+    "substituteChoiceHelp": "You can request this provider for your booking.",
+    "substituteApprovalHelp": "We will notify you when they accept your request.",
+    "substituteCompactTitle": "Shall we find another option for you?",
+    "substituteCompactHint": "Explore other providers for your booking.",
+    "substituteIntro": "Your usual provider has not confirmed yet. If you prefer, send the request to someone else.",
+    "substituteRequest": "Request"
   },
   "de": {
     "embeddedPayTitle": "Sicher bezahlen bei FavoraGo",
@@ -60,7 +72,13 @@
     "matchPendingHint": "Noch hat kein Partner zugesagt. Passende Partner können deine Anfrage sehen und annehmen.",
     "matchOfferedHint": "Wir haben die Anfrage an einen Partner gesendet. Nach seiner Annahme ist die Buchung bestätigt.",
     "matchNotify": "Wir informieren dich bei Bestätigung. Du kannst weiter stöbern.",
-    "matchSubmitting": "Anfrage speichern und passende Partner prüfen…"
+    "matchSubmitting": "Anfrage speichern und passende Partner prüfen…",
+    "substituteChoiceHelp": "Du kannst diesen Partner für deine Buchung anfragen.",
+    "substituteApprovalHelp": "Wir informieren dich, sobald deine Anfrage angenommen wird.",
+    "substituteCompactTitle": "Möchtest du eine andere Möglichkeit finden?",
+    "substituteCompactHint": "Entdecke weitere Partner für deine Buchung.",
+    "substituteIntro": "Dein gewohnter Partner hat noch nicht zugesagt. Wenn du möchtest, kannst du jemand anderen anfragen.",
+    "substituteRequest": "Anfragen:"
   },
   "fr": {
     "embeddedPayTitle": "Paiement sécurisé sur FavoraGo",
@@ -81,7 +99,13 @@
     "matchPendingHint": "Aucun prestataire n’a encore confirmé. Les prestataires éligibles peuvent voir et accepter votre demande.",
     "matchOfferedHint": "Nous avons envoyé la demande à un prestataire. La réservation sera confirmée après son acceptation.",
     "matchNotify": "Nous vous informerons dès la confirmation. Vous pouvez continuer à naviguer.",
-    "matchSubmitting": "Enregistrement de votre demande et recherche de prestataires…"
+    "matchSubmitting": "Enregistrement de votre demande et recherche de prestataires…",
+    "substituteChoiceHelp": "Vous pouvez solliciter cette personne pour votre réservation.",
+    "substituteApprovalHelp": "Nous vous informerons dès que votre demande sera acceptée.",
+    "substituteCompactTitle": "Et si nous trouvions une autre option ?",
+    "substituteCompactHint": "Découvrez d’autres prestataires pour votre réservation.",
+    "substituteIntro": "Votre prestataire habituel n’a pas encore confirmé. Si vous le souhaitez, envoyez la demande à une autre personne.",
+    "substituteRequest": "Solliciter"
   },
   "it": {
     "embeddedPayTitle": "Pagamento sicuro su FavoraGo",
@@ -102,6 +126,12 @@
     "matchPendingHint": "Nessun collaboratore ha ancora confermato. I collaboratori idonei possono vedere e accettare la richiesta.",
     "matchOfferedHint": "Abbiamo inviato la richiesta a un collaboratore. La prenotazione sarà confermata quando accetterà.",
     "matchNotify": "Ti avviseremo alla conferma. Puoi continuare a navigare.",
-    "matchSubmitting": "Salvataggio della richiesta e ricerca di collaboratori…"
+    "matchSubmitting": "Salvataggio della richiesta e ricerca di collaboratori…",
+    "substituteChoiceHelp": "Puoi richiedere questo collaboratore per la tua prenotazione.",
+    "substituteApprovalHelp": "Ti avviseremo quando la tua richiesta sarà accettata.",
+    "substituteCompactTitle": "Cerchiamo un’altra soluzione per te?",
+    "substituteCompactHint": "Scopri altri collaboratori per la tua prenotazione.",
+    "substituteIntro": "Il tuo collaboratore abituale non ha ancora confermato. Se preferisci, invia la richiesta a un’altra persona.",
+    "substituteRequest": "Richiedi"
   }
 }

@@ -257,3 +257,56 @@ fg-app .toast{display:flex;align-items:center;gap:12px;max-width:min(560px,calc(
 fg-app .toast>fg-icon{flex-shrink:0}fg-app .toast>span{min-width:0;overflow-wrap:anywhere}fg-app .toast>button{display:flex;align-items:center;justify-content:center;flex:0 0 36px;width:36px;height:36px;padding:6px;border:0;border-radius:10px;background:transparent;color:inherit;cursor:pointer}fg-app .toast>button:hover{background:#dcefe3}fg-app .toast>button:focus-visible{outline:2px solid #177448;outline-offset:2px}
 
 fg-app .dialog-content .toast-inline{position:static;inset:auto;transform:none;width:100%;max-width:100%;margin:12px 0 20px;box-shadow:none}
+
+/* Wider checkout only while its booking payment form is open. */
+fg-app dialog.booking-detail-dialog.checkout-dialog{width:min(1180px,calc(100vw - 40px));max-width:1180px}
+fg-app dialog.checkout-dialog .dialog-content{padding:clamp(16px,2.5vw,28px)}
+fg-stripe-embedded{display:block;width:100%;min-width:0;max-width:100%}
+.substitute-panel{margin:24px 0;padding:24px;border:1px solid #dce8f1;border-radius:22px;background:linear-gradient(145deg,#f2f8ff,#f6fbf8)}
+.substitute-heading{display:flex;align-items:flex-start;gap:14px;margin-bottom:20px}
+.substitute-heading-icon{display:grid;place-items:center;flex:0 0 44px;height:44px;border-radius:14px;background:#e0eefb;color:#0669b5}
+.substitute-heading h3{margin:0 0 8px;font-size:21px;line-height:1.3;color:#153b56}
+.substitute-heading p{margin:0;color:#526d82;line-height:1.6}
+.substitute-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.substitute-card{display:flex;flex-direction:column;gap:18px;min-width:0;padding:20px;border:1px solid #d9e6ee;border-radius:18px;background:#fff;box-shadow:0 4px 16px #123d5c06}
+.substitute-card:focus-within{border-color:#0074c5;box-shadow:0 0 0 3px #0074c51a}
+.substitute-person{display:flex;align-items:center;gap:14px;min-width:0}.substitute-person>div{min-width:0}
+.substitute-avatar{display:block;flex:0 0 64px;width:64px;height:64px;object-fit:cover;object-position:center;border-radius:50%;border:3px solid #edf5fa}
+.substitute-initial{display:grid;place-items:center;background:#e9f3fb;color:#0765ac;font-size:26px;font-weight:700;text-transform:uppercase}
+.substitute-person h4{margin:0 0 5px;font-size:18px;color:#173b55;overflow-wrap:anywhere}.substitute-service{color:#597184;font-size:13px}
+.substitute-card .substitute-card-help{margin:0;color:#526d82;font-size:14px;line-height:1.6}
+.substitute-card>.button{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;width:100%;white-space:normal;text-align:left}
+.substitute-footnote{margin:18px 0 0;color:#526d82;font-size:13px;line-height:1.6}
+.substitute-empty{grid-column:1/-1;display:flex;align-items:center;gap:16px;border:1px dashed #c7dae8;border-radius:16px;padding:22px;background:#fff}.substitute-empty p{margin:0;color:#526d82;line-height:1.6}
+@media(max-width:600px){fg-app dialog.booking-detail-dialog.checkout-dialog{width:calc(100vw - 16px);max-width:calc(100vw - 16px)}fg-app dialog.checkout-dialog .dialog-content{padding:18px 12px}.substitute-panel{padding:16px}.substitute-card{padding:16px}.substitute-heading h3{font-size:19px}}
+
+/* Compact, keyboard-accessible alternative-provider disclosure. */
+.substitute-disclosure{margin:18px 0;border:1px solid #d8e7f1;border-radius:16px;background:#f5faff;overflow:hidden}
+.substitute-disclosure>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:16px;cursor:pointer;color:#173b55}
+.substitute-disclosure>summary::-webkit-details-marker{display:none}
+.substitute-disclosure>summary:focus-visible{outline:3px solid #0879c7;outline-offset:-3px;border-radius:16px}
+.substitute-disclosure>summary:hover{background:#edf6fd}
+.substitute-summary-icon{flex:0 0 36px;height:36px;display:grid;place-items:center;border-radius:12px;background:#e0eefb;color:#0669b5}
+.substitute-summary-copy{display:grid;gap:4px;min-width:0;flex:1}.substitute-summary-copy strong{font-size:16px;line-height:1.4}.substitute-summary-copy>span{font-size:13px;line-height:1.5;color:#597184}
+.substitute-chevron{font-size:24px;line-height:1;transition:transform .18s ease}.substitute-disclosure[open] .substitute-chevron{transform:rotate(180deg)}
+.substitute-disclosure-body{padding:0 16px 16px}.substitute-intro{margin:0 0 14px;color:#526d82;font-size:14px;line-height:1.6}
+.substitute-disclosure .substitute-grid{display:flex;flex-direction:column;gap:10px;max-height:min(320px,45dvh);overflow-y:auto;overscroll-behavior:contain;padding:3px}
+.substitute-disclosure .substitute-card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;padding:12px;border-radius:14px;box-shadow:none}
+.substitute-disclosure .substitute-avatar{width:48px;height:48px;flex-basis:48px;font-size:20px}.substitute-disclosure .substitute-person{gap:10px}.substitute-disclosure .substitute-person h4{font-size:15px}
+.substitute-disclosure .substitute-card>.button{width:auto;max-width:240px;font-size:13px;padding:10px 14px;margin:0}.substitute-disclosure .substitute-footnote{margin-top:12px;font-size:12px}
+@media(max-width:540px){.substitute-disclosure>summary{padding:14px;gap:10px}.substitute-disclosure .substitute-card{grid-template-columns:minmax(0,1fr)}.substitute-disclosure .substitute-card>.button{width:100%;max-width:none}.substitute-summary-copy strong{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.substitute-chevron{transition:none}}
+
+/* Denser alternative-provider disclosure, retaining comfortable touch targets. */
+.substitute-disclosure{margin:12px 0;border-radius:14px}
+.substitute-disclosure>summary{padding:10px 14px;gap:10px;min-height:44px;box-sizing:border-box}
+.substitute-summary-icon{flex-basis:30px;height:30px;border-radius:10px}
+.substitute-summary-copy{gap:2px}.substitute-summary-copy strong{font-size:15px;line-height:1.3}.substitute-summary-copy>span{font-size:12px;line-height:1.35}
+.substitute-disclosure-body{padding:0 12px 12px}.substitute-intro{margin:0 0 10px;font-size:13px;line-height:1.45}
+.substitute-disclosure .substitute-grid{max-height:min(240px,35dvh);gap:8px}
+.substitute-disclosure .substitute-card{padding:8px 10px;gap:8px}
+.substitute-disclosure .substitute-avatar{width:40px;height:40px;flex-basis:40px;font-size:18px}
+.substitute-disclosure .substitute-person h4{margin-bottom:2px;font-size:14px}
+.substitute-disclosure .substitute-card>.button{min-height:44px;padding:8px 12px}
+.substitute-disclosure .substitute-footnote{margin-top:8px;line-height:1.4}
+@media(max-width:540px){.substitute-disclosure>summary{padding:10px 12px}.substitute-disclosure .substitute-card{gap:8px}}

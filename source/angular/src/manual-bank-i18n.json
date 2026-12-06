@@ -23,7 +23,8 @@
     "manualBankSetup": "No se pueden proteger o leer los datos bancarios. Revisa bank_details_key con el administrador.",
     "manualBankMissing": "El colaborador debe guardar primero su titular e IBAN en Ganancias.",
     "manualBankInvalid": "Revisa el titular y un IBAN válido de Suiza o Liechtenstein.",
-    "manualZero": "Importe a transferir: cero. Todo queda compensado con el efectivo pendiente."
+    "manualZero": "Importe a transferir: cero. Todo queda compensado con el efectivo pendiente.",
+    "manualCancelEdit": "Cancelar cambios"
   },
   "en": {
     "manualBankTitle": "Manual bank transfer",
@@ -49,7 +50,8 @@
     "manualBankSetup": "Bank details cannot be protected or read. Ask the administrator to check bank_details_key.",
     "manualBankMissing": "The provider must first save their account holder and IBAN in Earnings.",
     "manualBankInvalid": "Check the holder and a valid Swiss or Liechtenstein IBAN.",
-    "manualZero": "Transfer amount: zero. All earnings are offset against outstanding cash."
+    "manualZero": "Transfer amount: zero. All earnings are offset against outstanding cash.",
+    "manualCancelEdit": "Cancel changes"
   },
   "de": {
     "manualBankTitle": "Manuelle Banküberweisung",
@@ -75,7 +77,8 @@
     "manualBankSetup": "Bankdaten können nicht geschützt oder gelesen werden. Der Administrator muss bank_details_key prüfen.",
     "manualBankMissing": "Der Partner muss zuerst Kontoinhaber und IBAN unter Einnahmen speichern.",
     "manualBankInvalid": "Prüfe den Kontoinhaber und eine gültige IBAN aus der Schweiz oder Liechtenstein.",
-    "manualZero": "Überweisungsbetrag: null. Alles wird mit offenem Bargeld verrechnet."
+    "manualZero": "Überweisungsbetrag: null. Alles wird mit offenem Bargeld verrechnet.",
+    "manualCancelEdit": "Änderungen verwerfen"
   },
   "fr": {
     "manualBankTitle": "Virement bancaire manuel",
@@ -101,7 +104,8 @@
     "manualBankSetup": "Les données bancaires ne peuvent pas être protégées ou lues. Faites vérifier bank_details_key.",
     "manualBankMissing": "Le prestataire doit d’abord enregistrer son titulaire et son IBAN dans Revenus.",
     "manualBankInvalid": "Vérifiez le titulaire et un IBAN suisse ou liechtensteinois valide.",
-    "manualZero": "Montant à virer : zéro. Tout est compensé par les espèces dues."
+    "manualZero": "Montant à virer : zéro. Tout est compensé par les espèces dues.",
+    "manualCancelEdit": "Annuler les modifications"
   },
   "it": {
     "manualBankTitle": "Bonifico bancario manuale",
@@ -127,6 +131,7 @@
     "manualBankSetup": "Impossibile proteggere o leggere i dati bancari. Fai verificare bank_details_key.",
     "manualBankMissing": "Il collaboratore deve prima salvare intestatario e IBAN in Guadagni.",
     "manualBankInvalid": "Verifica intestatario e IBAN svizzero o del Liechtenstein valido.",
-    "manualZero": "Importo da trasferire: zero. Tutto è compensato con i contanti dovuti."
+    "manualZero": "Importo da trasferire: zero. Tutto è compensato con i contanti dovuti.",
+    "manualCancelEdit": "Annulla modifiche"
   }
 }

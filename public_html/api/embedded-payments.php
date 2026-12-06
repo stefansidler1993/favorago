@@ -22,4 +22,10 @@ function embeddedAccountParams(string $account):array {
   'notification_banner'=>['enabled'=>'true','features'=>['external_account_collection'=>'true']]
  ]];
 }
-function embeddedMethodPolicy():array {global $cfg;return empty($cfg['twint_enabled'])?['excluded_payment_method_types'=>['twint']]:[];}
+function embeddedMethodPolicy():array {
+ global $cfg;
+ // Wallet controls keep the other Dashboard-managed payment methods available.
+ $policy=['wallet_options'=>['link'=>['display'=>'never']]];
+ if(empty($cfg['twint_enabled']))$policy['excluded_payment_method_types']=['twint'];
+ return $policy;
+}

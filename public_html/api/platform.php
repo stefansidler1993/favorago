@@ -30,7 +30,8 @@ if($_SERVER['REQUEST_METHOD']==='GET'){
   foreach(query('SELECT p.*,u.name FROM profiles p JOIN users u ON u.id=p.id WHERE p.id<>? AND p.id<>?',[$u['id'],$b['details']['preferred_provider']])->fetchAll() as $p){
    if(!eligible($p,$candidateBooking))continue;
    if(query("SELECT id FROM bookings WHERE (provider=? OR offered=?) AND status IN ('offered','confirmed','onway','active','completion') AND start_at<? AND end_at>?",[$p['id'],$p['id'],$b['end_at'],$b['start_at']])->fetch())continue;
-   $b['substituteOptions'][]=['id'=>$p['id'],'name'=>$p['name']];
+   $candidateProfile=json_decode($p['data'],true)?:[];
+   $b['substituteOptions'][]=['id'=>$p['id'],'name'=>$p['name'],'avatar'=>$candidateProfile['avatar']??null];
   }
  }
  }if($b['customer']!==$u['id'])$b=providerBookingView($b);$result['bookings'][]=$b;}
