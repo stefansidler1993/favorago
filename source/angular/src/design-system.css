@@ -111,3 +111,72 @@
  fg-app>main.workspace>aside .tabs button{flex:1}
 }
 @media screen and (prefers-reduced-motion:reduce){fg-app :is(.button,.job-card,.service-category){transition:none}}
+
+/* Useful announcements, with an explicit pause control and reduced-motion fallback. */
+@media screen{
+ fg-app>.topline.announcement-bar{display:flex;align-items:center;gap:12px;min-height:44px;padding-block:4px;background:#103d61;color:#f4f9fd;border:0;font-size:12px;line-height:1.5}
+ .announcement-window{flex:1;min-width:0;overflow:hidden}
+ .announcement-track{display:flex;width:max-content;animation:announcement-scroll 65s linear infinite;will-change:transform}
+ .announcement-group{display:flex;align-items:center;gap:36px;flex:0 0 auto;padding-right:36px}
+ .announcement-group>span{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;font-weight:500}
+ .announcement-group i{display:block;width:6px;height:6px;flex:0 0 6px;border-radius:50%;background:#98db8a}
+ .announcement-track.paused,.announcement-bar:hover .announcement-track,.announcement-bar:focus-within .announcement-track{animation-play-state:paused}
+ fg-app>.announcement-bar .announcement-toggle{display:grid;place-items:center;flex:0 0 36px;width:36px;min-width:36px;height:36px;min-height:36px;padding:8px;border:1px solid #ffffff40;border-radius:8px;background:#ffffff0a;color:white;cursor:pointer}
+ .announcement-toggle svg{width:18px;height:18px;fill:currentColor}
+ fg-app>.announcement-bar .announcement-toggle:hover{background:#ffffff1f}
+ fg-app>.announcement-bar .announcement-toggle:focus-visible{outline:2px solid #b0e6a1;outline-offset:2px}
+ @keyframes announcement-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+}
+@media screen and (prefers-reduced-motion:reduce){
+ .announcement-track{animation:none;transform:none;width:100%;will-change:auto}
+ .announcement-group{flex:1;flex-wrap:wrap;gap:6px 24px;padding:6px 0}
+ .announcement-group>span{white-space:normal}
+ .announcement-group[aria-hidden=true],fg-app>.announcement-bar .announcement-toggle{display:none}
+ .announcement-window{overflow:visible}
+}
+
+/* One shared alignment for the page, header, announcement bar and footer. */
+@media screen{
+ fg-app>header,fg-app>.topline.announcement-bar,fg-app>footer.site-footer{padding-inline:var(--page-gutter)}
+ fg-app>header{height:84px;gap:24px;background:#fffffffa}
+ fg-app>header .brand img{width:176px;height:auto}
+ fg-app>header .header-actions{gap:10px}
+ fg-app>footer.site-footer{background:#10334f;padding-top:40px;padding-bottom:20px}
+ fg-app>footer.site-footer .footer-grid{max-width:none;width:100%;grid-template-columns:minmax(200px,.9fr) minmax(280px,1.15fr) minmax(280px,1fr);gap:32px}
+ fg-app>footer.site-footer .footer-bottom{max-width:none;width:100%;margin-top:30px}
+ fg-app>footer.site-footer .footer-grid>.footer-navigation{gap:24px}
+ fg-app>footer.site-footer .footer-brand fg-logo{width:196px;padding:10px 14px}
+ fg-app>footer.site-footer .footer-brand p{max-width:32ch}
+ fg-app>footer.site-footer .footer-payment{background:#ffffff07;border-color:#ffffff24;padding:20px}
+ fg-app>footer.site-footer .payment-help-link{margin-top:12px}
+ fg-app>.topline.announcement-bar{min-height:44px;gap:16px;padding-block:4px;background:#10334f;font-size:13px;color:#f5f9fc}
+ .announcement-window{mask-image:linear-gradient(to right,transparent,#000 20px,#000 calc(100% - 20px),transparent)}
+ .announcement-group{gap:40px;padding-right:40px}
+ .announcement-group>span{letter-spacing:.01em}
+ .announcement-group i{background:#a3de93;width:5px;height:5px;flex-basis:5px}
+ fg-app>.announcement-bar .announcement-toggle{width:36px;min-width:36px;height:36px;min-height:36px;border-color:#ffffff30;background:#ffffff08;border-radius:9px}
+}
+@media screen and (min-width:1001px){
+ fg-app>header>nav{flex:1;justify-content:center;margin-left:0;gap:clamp(16px,2vw,30px)}
+ fg-app>header>nav a{font-size:14px;white-space:nowrap}
+ fg-app>header .header-actions{margin-left:0}
+}
+@media screen and (max-width:1100px){
+ fg-app>footer.site-footer .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+ fg-app>footer.site-footer .footer-payment{grid-column:1/-1}
+}
+@media screen and (max-width:1000px){fg-app>header{height:80px;gap:16px}fg-app>header>nav{top:80px}}
+@media screen and (max-width:600px){
+ fg-app>header{height:72px;gap:10px}
+ fg-app>header>nav{top:72px}
+ fg-app>header .brand img{width:clamp(104px,30vw,139px)}
+ fg-app>header .header-actions{gap:2px}
+ fg-app>.topline.announcement-bar{font-size:12px;gap:8px;min-height:42px}
+ .announcement-window{mask-image:linear-gradient(to right,transparent,#000 10px,#000 calc(100% - 10px),transparent)}
+ fg-app>footer.site-footer{padding-top:30px}
+ fg-app>footer.site-footer .footer-grid{grid-template-columns:minmax(0,1fr);gap:24px}
+ fg-app>footer.site-footer .footer-grid>div,fg-app>footer.site-footer .footer-payment{grid-column:1}
+ fg-app>footer.site-footer .footer-grid>.footer-navigation{gap:20px}
+ fg-app>footer.site-footer .footer-bottom{margin-top:24px}
+}
+@media screen and (prefers-reduced-motion:reduce){.announcement-window{mask-image:none}.announcement-group{gap:6px 24px;padding-right:0}}

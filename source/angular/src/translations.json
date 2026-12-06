@@ -237,7 +237,17 @@
     "digitalPitch": "Technik soll deinen Alltag erleichtern. Erhalte praktische Hilfe mit deinen Geräten, Schritt für Schritt.",
     "adminPitch": "Weniger Papierkram, mehr Überblick. Finde Unterstützung für Dokumente und alltägliche Erledigungen.",
     "companionshipPitch": "Ein Spaziergang, ein Gespräch oder ein Termin: Finde Gesellschaft, die deinen Alltag angenehmer macht.",
-    "customPitch": "Du brauchst etwas anderes? Beschreibe deine Idee und frage passende Unterstützung für deine Aufgabe an."
+    "customPitch": "Du brauchst etwas anderes? Beschreibe deine Idee und frage passende Unterstützung für deine Aufgabe an.",
+    "announcementBooking": "Buche Dienstleistungen für dein Zuhause und deinen Alltag",
+    "announcementSchedule": "Wähle ein Datum und Zeitfenster, das zu dir passt.",
+    "announcementPayment": "Bezahle im Voraus mit Karte oder TWINT",
+    "announcementPause": "Hinweise anhalten",
+    "announcementResume": "Hinweise fortsetzen",
+    "announcementTime": "Weniger Aufgaben. Mehr Zeit für dich.",
+    "announcementServices": "Reinigung, Möbelmontage, Garten und mehr an einem Ort.",
+    "announcementContact": "Sprich über die Plattform direkt mit deinem Dienstleister.",
+    "announcementInsurance": "Versicherungsschutz gemäss den Bedingungen der Police.",
+    "announcementTraining": "Dienstleister mit überprüfter Qualifikation."
   },
   "en": {
     "services": "Services",
@@ -477,7 +487,17 @@
     "digitalPitch": "Make technology work for you. Get practical help with your devices, one step at a time.",
     "adminPitch": "Less paperwork, more peace of mind. Find support organising documents and handling everyday admin.",
     "companionshipPitch": "Share a walk, a conversation or an appointment. Find company to brighten your day.",
-    "customPitch": "Need something different? Tell us your idea and request help tailored to your task."
+    "customPitch": "Need something different? Tell us your idea and request help tailored to your task.",
+    "announcementBooking": "Book services for your home and everyday life",
+    "announcementSchedule": "Choose a date and time slot that suit you.",
+    "announcementPayment": "Pay in advance by card or TWINT",
+    "announcementPause": "Pause messages",
+    "announcementResume": "Resume messages",
+    "announcementTime": "Fewer tasks on your list. More time for you.",
+    "announcementServices": "Cleaning, assembly, gardening and more in one place.",
+    "announcementContact": "Talk directly to your service provider through the platform.",
+    "announcementInsurance": "Insurance coverage subject to the policy terms.",
+    "announcementTraining": "Service providers with verified training."
   },
   "it": {
     "services": "Servizi",
@@ -717,7 +737,17 @@
     "digitalPitch": "La tecnologia dovrebbe semplificarti la vita. Ricevi aiuto pratico con i dispositivi, passo dopo passo.",
     "adminPitch": "Meno scartoffie, più tranquillità. Trova supporto per organizzare documenti e pratiche quotidiane.",
     "companionshipPitch": "Condividi una passeggiata, una conversazione o un appuntamento. Trova compagnia per rendere più piacevole la giornata.",
-    "customPitch": "Hai un’esigenza diversa? Raccontaci la tua idea e richiedi aiuto su misura per la tua attività."
+    "customPitch": "Hai un’esigenza diversa? Raccontaci la tua idea e richiedi aiuto su misura per la tua attività.",
+    "announcementBooking": "Prenota servizi per la casa e la vita quotidiana",
+    "announcementSchedule": "Scegli la data e la fascia oraria più comode per te.",
+    "announcementPayment": "Paga in anticipo con carta o TWINT",
+    "announcementPause": "Metti in pausa i messaggi",
+    "announcementResume": "Riprendi i messaggi",
+    "announcementTime": "Meno impegni. Più tempo per te.",
+    "announcementServices": "Pulizie, montaggio, giardinaggio e altro in un unico posto.",
+    "announcementContact": "Comunica direttamente con il tuo collaboratore sulla piattaforma.",
+    "announcementInsurance": "Copertura assicurativa secondo le condizioni della polizza.",
+    "announcementTraining": "Collaboratori con qualifiche verificate."
   },
   "fr": {
     "services": "Services",
@@ -957,7 +987,17 @@
     "digitalPitch": "La technologie doit vous simplifier la vie. Recevez une aide pratique avec vos appareils, pas à pas.",
     "adminPitch": "Moins de paperasse, plus de sérénité. Trouvez du soutien pour vos documents et démarches quotidiennes.",
     "companionshipPitch": "Partagez une promenade, une conversation ou un rendez-vous. Trouvez de la compagnie pour égayer votre journée.",
-    "customPitch": "Un besoin différent ? Décrivez votre idée et demandez une aide adaptée à votre tâche."
+    "customPitch": "Un besoin différent ? Décrivez votre idée et demandez une aide adaptée à votre tâche.",
+    "announcementBooking": "Réserve des services pour ta maison et ton quotidien",
+    "announcementSchedule": "Choisis une date et un créneau qui te conviennent.",
+    "announcementPayment": "Paie à l’avance par carte ou TWINT",
+    "announcementPause": "Mettre les messages en pause",
+    "announcementResume": "Reprendre les messages",
+    "announcementTime": "Moins de tâches. Plus de temps pour toi.",
+    "announcementServices": "Ménage, montage, jardinage et plus au même endroit.",
+    "announcementContact": "Échange directement avec ton prestataire sur la plateforme.",
+    "announcementInsurance": "Couverture d’assurance selon les conditions de la police.",
+    "announcementTraining": "Prestataires dont les qualifications sont vérifiées."
   },
   "es": {
     "services": "Servicios",
@@ -1197,6 +1237,16 @@
     "digitalPitch": "Haz que la tecnología trabaje para ti. Recibe ayuda práctica con tus dispositivos, paso a paso.",
     "adminPitch": "Menos papeleo, más tranquilidad. Encuentra apoyo para organizar documentos y resolver gestiones cotidianas.",
     "companionshipPitch": "Comparte un paseo, una conversación o una cita. Encuentra compañía para hacer tu día más agradable.",
-    "customPitch": "¿Necesitas algo diferente? Cuéntanos tu idea y solicita ayuda adaptada a tu tarea."
+    "customPitch": "¿Necesitas algo diferente? Cuéntanos tu idea y solicita ayuda adaptada a tu tarea.",
+    "announcementBooking": "Reserva servicios para tu hogar y tu día a día",
+    "announcementSchedule": "Elige la fecha y la franja horaria que te convengan.",
+    "announcementPayment": "Paga por adelantado con tarjeta o TWINT",
+    "announcementPause": "Pausar los mensajes",
+    "announcementResume": "Reanudar los mensajes",
+    "announcementTime": "Menos tareas pendientes. Más tiempo para ti.",
+    "announcementServices": "Limpieza, montaje, jardín y más en un solo lugar.",
+    "announcementContact": "Habla directamente con tu colaborador desde la plataforma.",
+    "announcementInsurance": "Cobertura de seguro según las condiciones de la póliza.",
+    "announcementTraining": "Colaboradores con capacitación verificada."
   }
 }

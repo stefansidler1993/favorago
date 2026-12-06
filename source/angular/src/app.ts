@@ -17,6 +17,7 @@ import translations from './translations.json';
 type Lang='de'|'en'|'it'|'fr'|'es';
 @Component({selector:'fg-app',imports:[FormsModule,Icon,Logo,AdminComponent,Features,Address],templateUrl:'./app.html'})
 export class App implements OnDestroy{
+ announcementPaused=signal(false);
  helpSearch='';helpCategory='all';ticketSearch='';ticketFilter='all';expandedTicket='';
  helpCategories=['all','booking','payments','account','providers'];
  helpCategoryKey(category:string){return ({all:'helpAll',booking:'helpBooking',payments:'helpPayments',account:'helpAccount',providers:'helpProviders'} as Record<string,string>)[category]||'helpAll';}
