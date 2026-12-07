@@ -203,7 +203,7 @@
     "cancelConfirm": "Möchtest du diesen Auftrag wirklich stornieren?",
     "discover": "Entdecken",
     "easyBooking": "Einfach buchen",
-    "heroTag": "Kleine Aufgaben. Mehr Lebenszeit.",
+    "heroTag": "Dein Alltag, einfacher. Zuverlässige Hilfe, wenn du sie brauchst.",
     "howIntro": "Beschreibe deine Aufgabe. Wir suchen passende Unterstützung in deiner Nähe.",
     "independentPartners": "Selbständige Partner",
     "moreLife": "Mehr Zeit für dich",
@@ -258,7 +258,7 @@
     "publicReviewsTitle": "Lerne uns durch ihre Erfahrungen kennen.",
     "publicReviewsIntro": "Lies, was Kunden nach einer Buchung bei FavoraGo berichten.",
     "publicReviewsCount": "geteilte Bewertungen",
-    "publicReviewsPrivacy": "Mit Einwilligung geteilte Bewertungen, ohne Namen oder Buchungsdaten.",
+    "publicReviewsPrivacy": "Mit Einwilligung geteilte Bewertungen. Jeder Kunde entscheidet, ob sein Name angezeigt wird.",
     "publicReviewsWrite": "Teile deine Erfahrung",
     "publicReviewsLatest": "Neueste geteilte Bewertungen",
     "publicReviewNoComment": "Bewertung ohne Kommentar.",
@@ -268,9 +268,11 @@
     "publicReviewsMore": "Mehr Bewertungen",
     "publicReviewsEmptyTitle": "Deine Erfahrung kann anderen helfen.",
     "publicReviewsEmptyText": "Hier erscheinen Bewertungen, die Kunden nach Abschluss ihrer Dienstleistungen teilen möchten.",
-    "publicReviewConsent": "Ich stimme zu, diese Bewertung und den Kommentar ohne meinen Namen auf der Startseite zu veröffentlichen.",
+    "publicReviewConsent": "Ich stimme zu, dass diese Bewertung und mein Kommentar auf der Startseite mit meinem Vornamen und dem Anfangsbuchstaben meines Nachnamens veröffentlicht werden.",
     "publicReviewConsentHelp": "Freiwillig. Bitte keine Telefonnummern, Adressen oder anderen persönlichen Daten angeben. Du kannst die Veröffentlichung über diese Buchung zurücknehmen.",
-    "publicReviewHide": "Von der Startseite entfernen"
+    "publicReviewHide": "Von der Startseite entfernen",
+    "publicReviewNameConsent": "Meinen Vornamen und den Anfangsbuchstaben meines Nachnamens bei dieser Bewertung anzeigen.",
+    "withdrawalReactivated": "Auszahlungsanfrage reaktiviert. Prüfung ausstehend."
   },
   "en": {
     "services": "Services",
@@ -476,7 +478,7 @@
     "cancelConfirm": "Would you like to cancel this booking?",
     "discover": "Discover",
     "easyBooking": "Easy booking",
-    "heroTag": "Small tasks. More time for life.",
+    "heroTag": "Everyday life made easier. Reliable help when you need it.",
     "howIntro": "Tell us what you need. We will look for suitable help near you.",
     "independentPartners": "Independent partners",
     "moreLife": "More time for you",
@@ -531,7 +533,7 @@
     "publicReviewsTitle": "Get to know us through their experiences.",
     "publicReviewsIntro": "Read what customers say after booking a service with FavoraGo.",
     "publicReviewsCount": "shared ratings",
-    "publicReviewsPrivacy": "Reviews shared with permission, without names or booking details.",
+    "publicReviewsPrivacy": "Reviews shared with permission. Each customer chooses whether to show their name.",
     "publicReviewsWrite": "Share your experience",
     "publicReviewsLatest": "Latest shared reviews",
     "publicReviewNoComment": "Rating without a comment.",
@@ -541,9 +543,11 @@
     "publicReviewsMore": "Show more reviews",
     "publicReviewsEmptyTitle": "Your experience can help someone else.",
     "publicReviewsEmptyText": "Reviews will appear here when customers choose to share them after completing their services.",
-    "publicReviewConsent": "I agree to publish this rating and comment on the homepage without showing my name.",
+    "publicReviewConsent": "I agree to publish this rating and comment on the homepage with my first name and surname initial.",
     "publicReviewConsentHelp": "Optional. Do not include phone numbers, addresses or other personal information. You can remove it from the homepage through this booking.",
-    "publicReviewHide": "Remove from homepage"
+    "publicReviewHide": "Remove from homepage",
+    "publicReviewNameConsent": "Show my first name and surname initial with this review.",
+    "withdrawalReactivated": "Withdrawal request reactivated. Awaiting review."
   },
   "it": {
     "services": "Servizi",
@@ -749,7 +753,7 @@
     "cancelConfirm": "Vuoi annullare questa prenotazione?",
     "discover": "Scopri",
     "easyBooking": "Prenotazione semplice",
-    "heroTag": "Piccoli impegni. Più tempo per vivere.",
+    "heroTag": "La tua quotidianità, più semplice. Un aiuto affidabile quando ne hai bisogno.",
     "howIntro": "Descrivi ciò che ti serve. Cercheremo una persona adatta vicino a te.",
     "independentPartners": "Collaboratori indipendenti",
     "moreLife": "Più tempo per te",
@@ -804,7 +808,7 @@
     "publicReviewsTitle": "Conoscici attraverso le loro esperienze.",
     "publicReviewsIntro": "Leggi cosa raccontano i clienti che hanno prenotato un servizio con FavoraGo.",
     "publicReviewsCount": "valutazioni condivise",
-    "publicReviewsPrivacy": "Recensioni condivise con consenso, senza nomi né dettagli della prenotazione.",
+    "publicReviewsPrivacy": "Recensioni pubblicate con consenso. Ogni cliente sceglie se mostrare il proprio nome.",
     "publicReviewsWrite": "Condividi la tua esperienza",
     "publicReviewsLatest": "Ultime recensioni condivise",
     "publicReviewNoComment": "Valutazione senza commento.",
@@ -814,9 +818,11 @@
     "publicReviewsMore": "Mostra più recensioni",
     "publicReviewsEmptyTitle": "La tua esperienza può aiutare qualcun altro.",
     "publicReviewsEmptyText": "Qui appariranno le recensioni che i clienti decidono di condividere dopo i servizi completati.",
-    "publicReviewConsent": "Autorizzo la pubblicazione di questa valutazione e del commento sulla homepage senza mostrare il mio nome.",
+    "publicReviewConsent": "Autorizzo la pubblicazione di questa valutazione e del commento sulla homepage con il mio nome e l’iniziale del cognome.",
     "publicReviewConsentHelp": "Facoltativo. Non includere numeri di telefono, indirizzi o altri dati personali. Puoi rimuoverla dalla homepage tramite questa prenotazione.",
-    "publicReviewHide": "Rimuovi dalla homepage"
+    "publicReviewHide": "Rimuovi dalla homepage",
+    "publicReviewNameConsent": "Mostra il mio nome e l’iniziale del cognome con questa recensione.",
+    "withdrawalReactivated": "Richiesta di prelievo riattivata. In attesa di verifica."
   },
   "fr": {
     "services": "Services",
@@ -1022,7 +1028,7 @@
     "cancelConfirm": "Souhaitez-vous annuler cette réservation ?",
     "discover": "Découvrir",
     "easyBooking": "Réservation facile",
-    "heroTag": "Petites tâches. Plus de temps pour vivre.",
+    "heroTag": "Votre quotidien, plus simple. Une aide de confiance quand vous en avez besoin.",
     "howIntro": "Décrivez votre besoin. Nous chercherons une personne adaptée près de chez vous.",
     "independentPartners": "Partenaires indépendants",
     "moreLife": "Plus de temps pour vous",
@@ -1077,7 +1083,7 @@
     "publicReviewsTitle": "Découvre-nous à travers leurs expériences.",
     "publicReviewsIntro": "Lis les témoignages de clients qui ont réservé un service avec FavoraGo.",
     "publicReviewsCount": "évaluations partagées",
-    "publicReviewsPrivacy": "Avis partagés avec autorisation, sans noms ni détails de réservation.",
+    "publicReviewsPrivacy": "Avis publiés avec autorisation. Chaque client choisit d’afficher ou non son nom.",
     "publicReviewsWrite": "Partage ton expérience",
     "publicReviewsLatest": "Derniers avis partagés",
     "publicReviewNoComment": "Évaluation sans commentaire.",
@@ -1087,9 +1093,11 @@
     "publicReviewsMore": "Voir plus d’avis",
     "publicReviewsEmptyTitle": "Ton expérience peut aider quelqu’un.",
     "publicReviewsEmptyText": "Les avis apparaîtront ici lorsque les clients choisiront de les partager après leurs prestations.",
-    "publicReviewConsent": "J’autorise la publication de cette évaluation et de ce commentaire sur la page d’accueil sans afficher mon nom.",
+    "publicReviewConsent": "J’autorise la publication de cette note et de mon commentaire sur la page d’accueil avec mon prénom et l’initiale de mon nom.",
     "publicReviewConsentHelp": "Facultatif. Ne mentionne ni téléphone, ni adresse, ni données personnelles. Tu peux retirer cet avis de la page d’accueil depuis cette réservation.",
-    "publicReviewHide": "Retirer de la page d’accueil"
+    "publicReviewHide": "Retirer de la page d’accueil",
+    "publicReviewNameConsent": "Afficher mon prénom et l’initiale de mon nom avec cet avis.",
+    "withdrawalReactivated": "Demande de retrait réactivée. En attente de vérification."
   },
   "es": {
     "services": "Servicios",
@@ -1295,7 +1303,7 @@
     "cancelConfirm": "¿Quieres cancelar este pedido?",
     "discover": "Descubrir",
     "easyBooking": "Reserva fácilmente",
-    "heroTag": "Pequeñas tareas. Más tiempo para vivir.",
+    "heroTag": "Tu día a día, más fácil. Ayuda de confianza cuando la necesitas.",
     "howIntro": "Cuéntanos qué necesitas. Buscaremos una persona compatible cerca de ti.",
     "independentPartners": "Colaboradores independientes",
     "moreLife": "Más tiempo para ti",
@@ -1350,7 +1358,7 @@
     "publicReviewsTitle": "La mejor forma de conocernos: sus experiencias.",
     "publicReviewsIntro": "Descubre lo que cuentan quienes ya han reservado un servicio con FavoraGo.",
     "publicReviewsCount": "valoraciones compartidas",
-    "publicReviewsPrivacy": "Opiniones compartidas con autorización, sin mostrar nombres ni datos de la reserva.",
+    "publicReviewsPrivacy": "Opiniones publicadas con autorización. Cada cliente decide si muestra su nombre.",
     "publicReviewsWrite": "Comparte tu experiencia",
     "publicReviewsLatest": "Últimas opiniones compartidas",
     "publicReviewNoComment": "Valoración sin comentario.",
@@ -1360,8 +1368,10 @@
     "publicReviewsMore": "Ver más opiniones",
     "publicReviewsEmptyTitle": "Tu experiencia puede ayudar a alguien más.",
     "publicReviewsEmptyText": "Aquí aparecerán las opiniones que los clientes decidan compartir después de completar sus servicios.",
-    "publicReviewConsent": "Autorizo a publicar esta valoración y su comentario en la página de inicio sin mostrar mi nombre.",
+    "publicReviewConsent": "Autorizo a publicar esta valoración y su comentario en la página de inicio, mostrando mi nombre y la inicial de mi apellido.",
     "publicReviewConsentHelp": "Es opcional. No incluyas teléfonos, direcciones ni otros datos personales. Podrás retirarla de la página de inicio desde esta reserva.",
-    "publicReviewHide": "Retirar de la página de inicio"
+    "publicReviewHide": "Retirar de la página de inicio",
+    "publicReviewNameConsent": "Mostrar mi nombre y la inicial de mi apellido junto a esta reseña.",
+    "withdrawalReactivated": "Solicitud de retiro reactivada. Pendiente de revisión."
   }
 }

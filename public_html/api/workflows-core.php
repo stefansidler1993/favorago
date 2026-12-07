@@ -12,7 +12,6 @@ function earningsBucket(array $row,?array $request):array {
  if(isset($row['settled_amount']))return ['manualPaid',(int)$row['settled_amount']];
  if(!empty($f['transfer_id']))return ['transferred',max(0,(int)($f['transfer_amount']??$net)-(int)($f['transfer_reversed']??0))];
  if(($d['payment']??'')==='cash_paid')return ['cashReceived',$net];
- if(($request['status']??'')==='rejected')return ['held',$net];
  if(!empty($d['completion_hold'])||$amount===null||!empty($f['risk_hold'])||!empty($f['disputed'])||($f['refunded']??0)>0||in_array($row['pay_status']??'', ['refunded','partially_refunded','disputed'],true))return ['held',$net];
  if(($row['pay_status']??'')!=='paid'||empty($row['intent_id']))return ['awaitingCustomer',$net];
  if($request&&in_array($request['status'],['requested','approved','processing'],true))return ['requested',(int)$request['amount']];
@@ -21,23 +20,46 @@ function earningsBucket(array $row,?array $request):array {
 function earningsOverview(string $id):array {
  $requests=workflowsReady()?query('SELECT * FROM withdrawal_requests WHERE provider=? ORDER BY created DESC',[$id])->fetchAll():[];$by=[];foreach($requests as $r)$by[$r['booking']]=$r;
  $totals=array_fill_keys(['awaitingCustomer','available','requested','transferred','manualPaid','cashReceived','held','cashDebt','cashOffset'],0);
- $history=[];foreach(earningsRows($id) as $row){[$key,$amount]=earningsBucket($row,$by[$row['id']]??null);$totals[$key]+=$amount;if($key!=='cashOffset'){$of=json_decode($row['finance']??'{}',true)?:[];$totals['cashOffset']+=max(0,(int)($of['cash_offset_amount']??0)-(int)($of['cash_offset_restored']??0));}$history[]=earningsHistoryEntry($row,$key,$amount);}
+ $history=[];foreach(earningsRows($id) as $row){[$key,$amount]=earningsBucket($row,$by[$row['id']]??null);$totals[$key]+=$amount;if($key!=='cashOffset'){$of=json_decode($row['finance']??'{}',true)?:[];$totals['cashOffset']+=max(0,(int)($of['cash_offset_amount']??0)-(int)($of['cash_offset_restored']??0));}$serviceNet=providerNet(json_decode($row['data'],true)?:[]);$history[]=earningsHistoryEntry($row,$key,$amount,$serviceNet===null?null:(int)round($serviceNet*100));}
  $totals['cashDebt']=(int)query("SELECT COALESCE(SUM(commission),0) FROM cash_ledger WHERE provider=? AND status<>'paid'",[$id])->fetchColumn();
  $a=connectedAccount($id);$account=$a?json_decode($a['data'],true):[];$payouts=[];foreach($account['payouts']??[] as $key=>$p)$payouts[]=['id'=>$key]+$p;
  return ['cashOffsetPreview'=>cashOffsetPreview($id,(int)$totals['available']),'bankWithdrawals'=>bankWithdrawalsReady()?bankWithdrawalHistory($id):[],'history'=>$history,'totals'=>$totals,'requests'=>$requests,'payouts'=>$payouts,'ready'=>workflowsReady()];
 }
 function requestWithdrawals(array $u):void {
- global $db;requireWorkflows();verifiedPhone($u['id']);if(!providerApproved($u['id']))throw new RuntimeException('ineligible');throttle('withdraw:'.$u['id'],3,300);
+ global $db;requireWorkflows();verifiedPhone($u['id']);if(!providerApproved($u['id']))throw new RuntimeException('ineligible');
+ $checks=providerChecklist($u['id']);foreach(['phone','email','photo','identity','approval'] as $check)if(empty($checks[$check]))throw new RuntimeException('verificationIncomplete');
+ if(empty($checks['bank'])&&!providerBank($u['id']))throw new RuntimeException('manualBankMissing');
+ throttle('withdraw:'.$u['id'],3,300);
  $db->beginTransaction();query('SELECT id FROM profiles WHERE id=? FOR UPDATE',[$u['id']]);$count=0;
  foreach(earningsRows($u['id']) as $row){
   // Serialize against payments, refunds and administrator decisions.
   query('SELECT id FROM bookings WHERE id=? FOR UPDATE',[$row['id']]);$fresh=query("SELECT b.*,p.status pay_status,p.amount paid_amount,p.intent_id,f.data finance,s.amount settled_amount FROM bookings b LEFT JOIN payments p ON p.booking=b.id LEFT JOIN financial_records f ON f.booking=b.id LEFT JOIN manual_settlements s ON s.booking=b.id WHERE b.id=? FOR UPDATE",[$row['id']])->fetch();
   $req=query('SELECT * FROM withdrawal_requests WHERE booking=? FOR UPDATE',[$row['id']])->fetch()?:null;[$bucket,$amount]=earningsBucket($fresh,$req);
-  if(bankWithdrawalFor($row['id'])||$bucket!=='available'||$amount<=0||($req&&$req['status']==='rejected'))continue;
+  if(bankWithdrawalFor($row['id'])||$bucket!=='available'||$amount<=0)continue;
   query("INSERT INTO withdrawal_requests(booking,provider,amount,status,created,updated) VALUES(?,?,?,'requested',?,?) ON DUPLICATE KEY UPDATE amount=VALUES(amount),status='requested',reason='',actor=NULL,version=version+1,updated=VALUES(updated)",[$row['id'],$u['id'],$amount,nowms(),nowms()]);$count++;
  }
  if(!$count){$db->rollBack();throw new RuntimeException('noEligibleEarnings');}
  featureAudit($u['id'],'withdrawalRequested',$u['id'],['bookings'=>$count]);notice($u['id'],'','withdrawalRequested');$db->commit();out(['ok'=>true]);
+}
+function rejectWithdrawalGroup(array $u,array $input,bool $reactivate=false):void {
+ global $db;requireWorkflows();if(!allowStaff($u,'finance'))out(['error'=>'forbidden'],403);
+ $provider=clean($input['provider']??'',32);$reason=clean($input['reason']??'',1000);$items=$input['items']??[];
+ if(!$provider||!$reason||($input['confirmed']??false)!==true||!is_array($items)||!count($items)||count($items)>1000)throw new RuntimeException('invalid');
+ $seen=[];foreach($items as $item){if(!is_array($item)||!is_string($item['booking']??null)||!preg_match('/^[a-f0-9]{32}$/',$item['booking'])||!is_int($item['version']??null)||isset($seen[$item['booking']]))throw new RuntimeException('invalid');$seen[$item['booking']]=true;}
+ usort($items,fn($a,$b)=>strcmp($a['booking'],$b['booking']));
+ $db->beginTransaction();
+ try{
+  query('SELECT id FROM profiles WHERE id=? FOR UPDATE',[$provider]);
+  foreach($items as $item){
+   $id=$item['booking'];query('SELECT id FROM bookings WHERE id=? FOR UPDATE',[$id]);
+   $r=query('SELECT * FROM withdrawal_requests WHERE booking=? FOR UPDATE',[$id])->fetch();
+   if(!$r||$r['provider']!==$provider||(int)$r['version']!==$item['version']||!in_array($r['status'],$reactivate?['rejected']:['requested','blocked'],true)||bankWithdrawalFor($id))throw new RuntimeException('conflict');
+   if(query("SELECT id FROM money_operations WHERE booking=? AND kind='transfer'",[$id])->fetch()||query('SELECT id FROM manual_settlements WHERE booking=?',[$id])->fetch())throw new RuntimeException('reconciliationRequired');
+  }
+  foreach($items as $item){$id=$item['booking'];query("UPDATE withdrawal_requests SET status=?,reason=?,actor=?,version=version+1,updated=? WHERE booking=?",[$reactivate?'requested':'rejected',$reason,$u['id'],nowms(),$id]);featureAudit($u['id'],'withdrawalDecision',$id,['decision'=>$reactivate?'reactivate':'reject','reason'=>$reason,'group_provider'=>$provider]);notice($provider,$id,$reactivate?'withdrawalReactivated':'withdrawalRejected');}
+  $db->commit();
+ }catch(Throwable $e){if($db->inTransaction())$db->rollBack();throw $e;}
+ out(['ok'=>true]);
 }
 function decideWithdrawal(array $u,array $b):void {
  global $db;requireWorkflows();if(!allowStaff($u,'finance'))out(['error'=>'forbidden'],403);$id=clean($b['id']??'',32);$decision=$b['decision']??'';$reason=clean($b['reason']??'',1000);

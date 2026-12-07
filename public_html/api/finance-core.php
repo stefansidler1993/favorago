@@ -47,6 +47,8 @@ function handleFinance(string $op,array $b,array $u):void {global $cfg,$db;
  }
  if($op==='bankWithdrawalApprove'){approveBankWithdrawal($u,$b);out(['ok'=>true]);}
  if($op==='bankWithdrawalRetry'){if(!allowStaff($u,'finance'))out(['error'=>'forbidden'],403);$id=clean($b['id']??'',32);featureAudit($u['id'],'bankWithdrawalRetry',$id);processBankWithdrawal($id);out(['ok'=>true]);}
+ if($op==='withdrawalGroupReactivate')rejectWithdrawalGroup($u,$b,true);
+ if($op==='withdrawalGroupReject')rejectWithdrawalGroup($u,$b);
  if($op==='withdraw')requestWithdrawals($u);
  if($op==='withdrawalDecision')decideWithdrawal($u,$b);
  if(in_array($op,['identityStart','identityRefresh'],true)) {

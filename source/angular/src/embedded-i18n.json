@@ -24,7 +24,17 @@
     "substituteCompactTitle": "¿Buscamos otro colaborador para ti?",
     "substituteCompactHint": "Explora otros colaboradores para tu reserva.",
     "substituteIntro": "Tu colaborador habitual aún no ha confirmado. Si lo prefieres, envía la solicitud a otra persona.",
-    "substituteRequest": "Solicitar a"
+    "substituteRequest": "Solicitar a",
+    "calendarToday": "Hoy",
+    "calendarChooseDate": "Elegir fecha en el calendario",
+    "preferredPickHelp": "¿Quieres volver a contar con alguien que ya conoces?",
+    "preferredAutoHelp": "Buscaremos una persona compatible con tu servicio.",
+    "preferredKnown": "Ya ha trabajado contigo",
+    "receivedReviews": "Mis valoraciones",
+    "receivedReviewsHelp": "Aquí puedes leer las opiniones de tus clientes sobre los servicios que has realizado.",
+    "receivedReviewBooking": "Ver servicio",
+    "receivedReviewsEmpty": "Aún no tienes valoraciones",
+    "receivedReviewsEmptyHelp": "Cuando un cliente valore un servicio completado, aparecerá aquí."
   },
   "en": {
     "embeddedPayTitle": "Secure payment on FavoraGo",
@@ -51,7 +61,17 @@
     "substituteCompactTitle": "Shall we find another option for you?",
     "substituteCompactHint": "Explore other providers for your booking.",
     "substituteIntro": "Your usual provider has not confirmed yet. If you prefer, send the request to someone else.",
-    "substituteRequest": "Request"
+    "substituteRequest": "Request",
+    "calendarToday": "Today",
+    "calendarChooseDate": "Choose a date in the calendar",
+    "preferredPickHelp": "Would you like to book someone you already know?",
+    "preferredAutoHelp": "We will look for a provider who matches your service.",
+    "preferredKnown": "Has worked with you before",
+    "receivedReviews": "My reviews",
+    "receivedReviewsHelp": "Read your customers’ feedback on the services you have completed.",
+    "receivedReviewBooking": "View service",
+    "receivedReviewsEmpty": "No reviews yet",
+    "receivedReviewsEmptyHelp": "When a customer reviews a completed service, it will appear here."
   },
   "de": {
     "embeddedPayTitle": "Sicher bezahlen bei FavoraGo",
@@ -78,7 +98,17 @@
     "substituteCompactTitle": "Möchtest du eine andere Möglichkeit finden?",
     "substituteCompactHint": "Entdecke weitere Partner für deine Buchung.",
     "substituteIntro": "Dein gewohnter Partner hat noch nicht zugesagt. Wenn du möchtest, kannst du jemand anderen anfragen.",
-    "substituteRequest": "Anfragen:"
+    "substituteRequest": "Anfragen:",
+    "calendarToday": "Heute",
+    "calendarChooseDate": "Datum im Kalender wählen",
+    "preferredPickHelp": "Möchtest du jemanden buchen, den du bereits kennst?",
+    "preferredAutoHelp": "Wir suchen einen passenden Partner für deinen Auftrag.",
+    "preferredKnown": "War bereits für dich im Einsatz",
+    "receivedReviews": "Meine Bewertungen",
+    "receivedReviewsHelp": "Lies das Feedback deiner Kunden zu deinen abgeschlossenen Aufträgen.",
+    "receivedReviewBooking": "Auftrag ansehen",
+    "receivedReviewsEmpty": "Noch keine Bewertungen",
+    "receivedReviewsEmptyHelp": "Sobald ein Kunde einen abgeschlossenen Auftrag bewertet, erscheint die Bewertung hier."
   },
   "fr": {
     "embeddedPayTitle": "Paiement sécurisé sur FavoraGo",
@@ -105,7 +135,17 @@
     "substituteCompactTitle": "Et si nous trouvions une autre option ?",
     "substituteCompactHint": "Découvrez d’autres prestataires pour votre réservation.",
     "substituteIntro": "Votre prestataire habituel n’a pas encore confirmé. Si vous le souhaitez, envoyez la demande à une autre personne.",
-    "substituteRequest": "Solliciter"
+    "substituteRequest": "Solliciter",
+    "calendarToday": "Aujourd’hui",
+    "calendarChooseDate": "Choisir une date dans le calendrier",
+    "preferredPickHelp": "Envie de retrouver une personne que vous connaissez déjà ?",
+    "preferredAutoHelp": "Nous chercherons un prestataire adapté à votre service.",
+    "preferredKnown": "A déjà travaillé avec vous",
+    "receivedReviews": "Mes évaluations",
+    "receivedReviewsHelp": "Consultez les avis de vos clients sur les services que vous avez réalisés.",
+    "receivedReviewBooking": "Voir le service",
+    "receivedReviewsEmpty": "Aucun avis pour le moment",
+    "receivedReviewsEmptyHelp": "Les avis de vos clients sur les services terminés apparaîtront ici."
   },
   "it": {
     "embeddedPayTitle": "Pagamento sicuro su FavoraGo",
@@ -132,6 +172,16 @@
     "substituteCompactTitle": "Cerchiamo un’altra soluzione per te?",
     "substituteCompactHint": "Scopri altri collaboratori per la tua prenotazione.",
     "substituteIntro": "Il tuo collaboratore abituale non ha ancora confermato. Se preferisci, invia la richiesta a un’altra persona.",
-    "substituteRequest": "Richiedi"
+    "substituteRequest": "Richiedi",
+    "calendarToday": "Oggi",
+    "calendarChooseDate": "Scegli una data nel calendario",
+    "preferredPickHelp": "Vuoi prenotare qualcuno che conosci già?",
+    "preferredAutoHelp": "Cercheremo un collaboratore adatto al tuo servizio.",
+    "preferredKnown": "Ha già lavorato con te",
+    "receivedReviews": "Le mie recensioni",
+    "receivedReviewsHelp": "Leggi le opinioni dei clienti sui servizi che hai completato.",
+    "receivedReviewBooking": "Vedi servizio",
+    "receivedReviewsEmpty": "Ancora nessuna recensione",
+    "receivedReviewsEmptyHelp": "Quando un cliente recensisce un servizio completato, la recensione apparirà qui."
   }
 }
