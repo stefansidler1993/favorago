@@ -20,7 +20,7 @@ function documentService(array $b,string $lang):string {
 }
 function documentBookingContext(array $b,string $lang,array $company):array {
  $d=json_decode($b['data'],true);$snapshot=mailBookingSnapshot($b,$b['customer'],$lang);$customer=query('SELECT name FROM users WHERE id=?',[$b['customer']])->fetch();$provider=!empty($b['provider'])?query('SELECT name FROM users WHERE id=?',[$b['provider']])->fetchColumn():null;
- return ['company'=>$company,'customer'=>['name'=>$customer['name']??'','address'=>trim(($d['address']??'')."\n".($b['postcode']??'').' '.($d['city']??''))],'booking'=>$b['id'],'appointment'=>$snapshot['date']??'','service'=>documentService($b,$lang),'quantity'=>$d['hours']??1,'duration'=>$d['hours']??null,'booked_at'=>isset($b['created'])?(int)($b['created']/1000):null,'provider_name'=>$provider?:null,'service_scope'=>$d['text']??''];
+ return ['company'=>$company,'customer'=>['name'=>$customer['name']??'','address'=>trim(($d['address']??'')."\n".($b['postcode']??'').' '.($d['city']??''))],'booking'=>$b['id'],'appointment'=>$snapshot['date']??'','service'=>documentService($b,$lang),'quantity'=>$d['hours']??1,'duration'=>!empty($d['duration_pending'])?null:($d['hours']??null),'booked_at'=>isset($b['created'])?(int)($b['created']/1000):null,'provider_name'=>$provider?:null,'service_scope'=>$d['text']??''];
 }
 function documentMethod(array $summary,array $t):string {
  if(($summary['method']??'')==='cash')return $t['docCash'];if(($summary['method']??'')==='twint')return 'TWINT';

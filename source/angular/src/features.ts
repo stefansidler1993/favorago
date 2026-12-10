@@ -1,3 +1,8 @@
+import {removedTaskIds} from './service-task-delete';
+import {taskPlan} from './task-estimate';
+import taskLabels from './task-i18n.json';
+import {BankModal} from './bank-modal';
+import {ActionNotice} from './action-notice';
 import manualLabels from './manual-bank-i18n.json';
 import feedbackLabels from './feedback-i18n.json';
 import {actionFeedback} from './action-feedback';
@@ -11,7 +16,7 @@ import {swissToday,addDays,monday,periodRows,earnedTotal,weekDays} from './earni
 import {preparePhoto} from './image-upload';
 import labels from './features-i18n.json';
 import base from './translations.json';
-@Component({selector:'fg-features',imports:[FormsModule,StripeEmbedded],templateUrl:'./features.html',styleUrl:'./features.css'})
+@Component({selector:'fg-features',imports:[BankModal,ActionNotice,FormsModule,StripeEmbedded],templateUrl:'./features.html',styleUrl:'./features.css'})
 export class Features implements OnInit,OnDestroy {
 providerWithdrawalGroups(){const groups=new Map<string,any>();for(const r of this.data().earnings?.requests||[]){const key=JSON.stringify([r.status,r.reason||'']);let g=groups.get(key);if(!g){g={id:key,status:r.status,reason:r.reason||'',items:[],amount:0,updated:0};groups.set(key,g);}g.items.push(r);g.amount+=Number(r.amount)||0;g.updated=Math.max(g.updated,Number(r.updated||r.created)||0);}return [...groups.values()].sort((a,b)=>b.updated-a.updated);}
  providerRejectedGroups(){return this.providerWithdrawalGroups().filter((g:any)=>g.status==='rejected');}
@@ -26,9 +31,10 @@ providerWithdrawalGroups(){const groups=new Map<string,any>();for(const r of thi
  embeddedPayment=signal<any>(null);
  fetchFeatureCheckout=async()=>this.embeddedPayment();
  async paymentUpdated(){await this.load();this.updated.emit();}
+ bankSetupMethod:'manual'|'stripe'='manual';
  bankMode=signal<'onboarding'|'management'|null>(null);
  fetchBankSession=()=>this.request({op:'connectSession'});
- async bankUpdated(){try{await this.request({op:'connectRefresh'});await this.load();this.updated.emit();}catch(e:any){this.error.set(e.message||'serverError');}}
+ async bankUpdated(){if(this.busy())return;this.busy.set(true);this.error.set('');this.success.set(false);try{await this.request({op:'connectRefresh'});await this.load();this.updated.emit();this.securityMessage='noticeDone';this.success.set(true);}catch(e:any){this.error.set(e.message||'serverError');}finally{this.busy.set(false);}}
  deleteOpen=false;deleteAccepted=false;deletePassword='';
  cancelDelete(){this.deleteOpen=false;this.deleteAccepted=false;this.deletePassword='';}
  securityMessage='';currentPassword='';newPassword='';confirmPassword='';
@@ -42,7 +48,7 @@ providerWithdrawalGroups(){const groups=new Map<string,any>();for(const r of thi
  uploadStatus=signal('');uploadedPhotoKB=signal(0);
  @Input() initialTab='security';
  @Input() accountView:'settings'|'earnings'='settings';
- withdrawalReasons:Record<string,string>={};packageDates:Record<string,string>={};packageProvider='';packageDraft:any=null;packageLang='de';
+ packageConsents:Record<string,boolean>={};withdrawalReasons:Record<string,string>={};packageDates:Record<string,string>={};packageProvider='';packageDraft:any=null;packageLang='de';
  weeklySearch='';weeklyStatus='all';weeklyDay='';
  readonly earningsTabs=['summary','services','history','withdrawals'];
  earningsTab='summary';
@@ -90,9 +96,9 @@ providerWithdrawalGroups(){const groups=new Map<string,any>();for(const r of thi
  monthTotal(){return earnedTotal(this.monthRows());}
  historyDate(day:string,kind='date'){return new Intl.DateTimeFormat(this.lang+'-CH',kind==='month'?{month:'long',year:'numeric',timeZone:'Europe/Zurich'}:kind==='weekday'?{weekday:'short',timeZone:'Europe/Zurich'}:{day:'numeric',month:'short',timeZone:'Europe/Zurich'}).format(new Date(day+'T12:00:00Z'));}
  payoutDate(v:number){if(!v)return '—';return new Intl.DateTimeFormat(this.lang+'-CH',{dateStyle:'medium',timeZone:'Europe/Zurich'}).format(new Date(v*1000));}
- newPackage(){this.packageLang=this.lang;this.packageDraft={active:false,details:{names:{},service:'cleaning',visits:4,hours:2,price_id:''}};}
+ newPackage(request?:any){this.packageLang=this.lang;this.packageDraft={active:false,details:{names:{},service:'cleaning',visits:request?({weekly:4,fortnightly:2,monthly:1} as any)[request.details.cleaning_frequency]:4,hours:2,price_id:'',source_booking:request?.id||''}};if(request)for(const l of this.langs)this.packageDraft.details.names[l]=request.name+' · '+request.id.slice(0,8);}
  async savePackage(){for(const l of this.langs)if(!this.packageDraft.details.names[l]?.trim()){this.packageLang=l;this.error.set('translationsRequired');return;}if(await this.act('packageSave',this.packageDraft))this.packageDraft=null;}
- subscribePackage(p:any){const date=new Date(this.packageDates[p.id]);if(isNaN(date.getTime())){this.error.set('packageDateInvalid');return;}this.act('packageSubscribe',{plan:p.id,firstDate:date.toISOString(),provider:this.packageProvider});}
+ subscribePackage(p:any){const date=new Date(this.packageDates[p.id]);if(isNaN(date.getTime())){this.error.set('packageDateInvalid');return;}this.act('packageSubscribe',{plan:p.id,firstDate:date.toISOString(),provider:this.packageProvider,consent:!!this.packageConsents[p.id]});}
  reschedulePackage(c:any){const date=new Date(this.packageDates[c.invoice]);if(isNaN(date.getTime())){this.error.set('packageDateInvalid');return;}this.act('packageSchedule',{invoice:c.invoice,firstDate:date.toISOString()});}
  decideWithdrawal(r:any,decision:string){this.act('withdrawalDecision',{id:r.booking,version:+r.version,decision,reason:this.withdrawalReasons[r.booking]||''});}
  legacyWithdrawals(){return (this.data().withdrawalRequests||[]).filter((i:any)=>Number(i.legacyTransfer));}
@@ -120,20 +126,24 @@ providerWithdrawalGroups(){const groups=new Map<string,any>();for(const r of thi
  data=signal<any>({});busy=signal(false);error=signal('');success=signal(false);phone='';code='';sent=false;phoneOK=false;email='';password='';confirmation='';token='';purpose='';roleId='';role='support';edit:any=null;langs=['de','en','fr','it','es'];amount=0;reason='';reader='';requestKey=crypto.randomUUID();
  ngOnInit(){this.accountTab=this.initialTab;const p=new URLSearchParams(location.hash.split('?')[1]||'');this.token=p.get('token')||'';this.purpose=p.get('purpose')||'';if(this.mode==='account'&&this.accountView==='settings'&&(p.get('refresh')==='1'||p.get('return')==='1')){location.hash='earnings?'+p.toString();return;}if(this.mode==='account'||this.mode==='admin')this.load();if(this.mode==='account'&&p.get('refresh')==='1')this.error.set('connectRefreshLink');}
  identityKey(status:string){return 'identityStatus_'+(['requires_input','processing','verified','canceled'].includes(status)?status:'none');}
- t(k:string):string{if((manualLabels as any)[this.lang]?.[k])return (manualLabels as any)[this.lang][k];if((feedbackLabels as any)[this.lang]?.[k])return (feedbackLabels as any)[this.lang][k];if((embeddedLabels as any)[this.lang]?.[k])return (embeddedLabels as any)[this.lang][k];return (labels as any)[this.lang]?.[k]||(base as any)[this.lang]?.[k]||(labels as any).en[k]||k;}
+ t(k:string):string{if((taskLabels as any)[this.lang]?.[k])return (taskLabels as any)[this.lang][k];if((manualLabels as any)[this.lang]?.[k])return (manualLabels as any)[this.lang][k];if((feedbackLabels as any)[this.lang]?.[k])return (feedbackLabels as any)[this.lang][k];if((embeddedLabels as any)[this.lang]?.[k])return (embeddedLabels as any)[this.lang][k];return (labels as any)[this.lang]?.[k]||(base as any)[this.lang]?.[k]||(labels as any).en[k]||k;}
  money(v:any){return new Intl.NumberFormat(this.lang+'-CH',{style:'currency',currency:'CHF'}).format((Number(v)||0)/100);}
  async request(body?:any,section='account'){const r=await fetch('/api/features'+(body?'':'?section='+section),body?{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':this.csrf},body:JSON.stringify(body)}:{});const d=await r.json();if(!r.ok)throw Error(d.error||'serverError');return d;}
  async load(){this.busy.set(true);try{this.data.set(await this.request(undefined,this.mode==='admin'?this.section:'account'));}catch(e:any){this.error.set(e.message);}finally{this.busy.set(false);}}
  async act(op:string,extra:any={}){if(this.busy())return;this.busy.set(true);this.error.set('');this.success.set(false);this.securityMessage='';try{const d=await this.request({op,...extra});if(d.manualDetail)return d;if(d.clientSecret||d.pending){this.embeddedPayment.set(d);return d;}if(d.url){const u=new URL(d.url);if(u.protocol!=='https:'||!(u.hostname==='stripe.com'||u.hostname.endsWith('.stripe.com')))throw Error('paymentUnavailable');location.assign(u.href);return d;}this.success.set(true);this.securityMessage=({emailSend:'verificationQueued',resetRequest:'resetQueued',resetConfirm:'passwordResetDone',verifyEmail:'emailVerifiedDone'} as Record<string,string>)[op]||(({withdrawalGroupReactivate:'withdrawalReactivated',manualBankSave:'manualBankSaved',manualBankPaid:'manualRecorded',manualBankCancel:'manualCancelled'} as Record<string,string>)[op]||(op==='bankWithdrawalApprove'&&extra.method==='manual'?'manualPrepared':actionFeedback(op,extra)));if(op==='identityStart'||op==='identityRefresh')this.securityMessage=this.identityKey(d.identity);this.updated.emit();if(this.mode==='account'||this.mode==='admin')await this.load();return d;}catch(e:any){this.success.set(false);this.error.set(e.message||'serverError');return null;}finally{this.busy.set(false);}}
  async sendPhone(){if(this.cooldown()>0||this.busy())return;this.phone=this.phone.replace(/[\s().-]/g,'').replace(/^00/,'+');if(await this.act('phoneSend',{phone:this.phone})){this.sent=true;this.phoneOK=false;this.code='';this.verified.emit('');this.cooldown.set(60);clearInterval(this.cooldownTimer);this.cooldownTimer=setInterval(()=>{this.cooldown.update(v=>Math.max(0,v-1));if(!this.cooldown())clearInterval(this.cooldownTimer);},1000);}}
  async checkPhone(){if(!/^\d{4,10}$/.test(this.code.trim())){this.error.set('codeInvalid');return;}this.code=this.code.trim();if(await this.act('phoneCheck',{phone:this.phone,code:this.code})){this.phoneOK=true;this.verified.emit(this.phone);}}
- newService(){this.serviceLang=this.lang;this.error.set('');this.success.set(false);this.edit={id:'',version:-1,active:true,details:{rate:null,names:{},descriptions:{},tax_code:''}};}
- editService(r:any){this.serviceLang=this.lang;this.error.set('');this.success.set(false);this.edit=structuredClone(r);for(const l of this.langs){this.edit.details.names[l] ||= (base as any)[l][r.id]||r.id;this.edit.details.descriptions[l] ||= (base as any)[l][r.id+'Desc']||'';}}
+ taskIndicativePrice(task:any){return Number.isFinite(task.minutes)&&task.minutes>0?this.money(this.edit.details.rate*task.minutes/60*100):this.t('quote');}
+ serviceBeforeEdit:any=null;
+ newService(){this.serviceBeforeEdit=null;this.serviceLang=this.lang;this.error.set('');this.success.set(false);this.edit={id:'',version:-1,active:true,details:{rate:null,names:{},descriptions:{},tax_code:'',task_plan:taskPlan('custom',null)}};}
+ editService(r:any){this.serviceLang=this.lang;this.error.set('');this.success.set(false);this.edit=structuredClone(r);this.edit.details.task_plan=taskPlan(r.id,this.edit.details);for(const l of this.langs){this.edit.details.names[l] ||= (base as any)[l][r.id]||r.id;this.edit.details.descriptions[l] ||= (base as any)[l][r.id+'Desc']||'';}this.serviceBeforeEdit=structuredClone(this.edit);}
  serviceComplete(l:string){return !!this.edit?.details.names[l]?.trim();}
  completedLanguages(){return this.langs.filter(l=>this.serviceComplete(l)).length;}
  serviceRows(){return (this.data().rows||[]).map((s:any)=>({service:s,score:serviceSearchScore(this.serviceSearch,s.id,[...Object.values(s.details.names||{}),...Object.values(s.details.descriptions||{})])})).filter((s:any)=>s.score>0).sort((a:any,b:any)=>b.score-a.score).map((s:any)=>s.service);}
 
- async saveService(){const missing=this.langs.find(l=>!this.serviceComplete(l));if(missing){this.serviceLang=missing;this.error.set('translationsRequired');return;}
+ addTask(){this.edit.details.task_plan.tasks.push({id:'task_'+crypto.randomUUID().slice(0,8),names:Object.fromEntries(this.langs.map(l=>[l,''])),unit:'each',minutes:null,complex_minutes:null});}
+ deletionOnly(){return !!removedTaskIds(this.serviceBeforeEdit,this.edit);}
+ async saveService(){const removed=removedTaskIds(this.serviceBeforeEdit,this.edit);if(removed){if(await this.act('serviceTasksDelete',{id:this.edit.id,version:this.edit.version,taskIds:removed}))this.edit=null;return;}const missingTask=this.langs.find(l=>this.edit.details.task_plan.tasks.some((t:any)=>!t.names[l]?.trim()));if(missingTask){this.serviceLang=missingTask;this.error.set('translationsRequired');return;}const missing=this.langs.find(l=>!this.serviceComplete(l));if(missing){this.serviceLang=missing;this.error.set('translationsRequired');return;}
  if(!this.edit.id&&this.edit.version===-1){const n=this.edit.details.names.en.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,25);this.edit.id='s-'+(n||'service')+'-'+crypto.randomUUID().slice(0,6);}
  if(await this.act('serviceSave',this.edit))this.edit=null;}
 

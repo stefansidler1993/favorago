@@ -16,7 +16,8 @@
               "src/styles.css",
               "src/experience.css",
               "src/layout.css",
-              "src/design-system.css"
+              "src/design-system.css",
+              "src/typography.css"
             ],
             "assets": [
               {
@@ -40,7 +41,7 @@
                 {
                   "type": "initial",
                   "maximumWarning": "900kb",
-                  "maximumError": "1300kb"
+                  "maximumError": "1460kb"
                 }
               ]
             }

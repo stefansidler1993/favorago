@@ -1,0 +1,674 @@
+{
+  "bed": {
+    "es": {
+      "small": "Individual",
+      "medium": "Doble",
+      "large": "Litera completa",
+      "xl": "Cama especial"
+    },
+    "en": {
+      "small": "Single",
+      "medium": "Double",
+      "large": "Complete bunk bed",
+      "xl": "Special bed"
+    },
+    "de": {
+      "small": "Einzelbett",
+      "medium": "Doppelbett",
+      "large": "Ganzes Etagenbett",
+      "xl": "Spezialbett"
+    },
+    "fr": {
+      "small": "Lit simple",
+      "medium": "Lit double",
+      "large": "Lit superposé complet",
+      "xl": "Lit spécial"
+    },
+    "it": {
+      "small": "Singolo",
+      "medium": "Matrimoniale",
+      "large": "Letto a castello completo",
+      "xl": "Letto speciale"
+    }
+  },
+  "window": {
+    "es": {
+      "small": "Ventana pequeña",
+      "medium": "Ventana doble",
+      "large": "Puerta acristalada",
+      "xl": "Gran ventanal"
+    },
+    "en": {
+      "small": "Small window",
+      "medium": "Double window",
+      "large": "Glazed patio door",
+      "xl": "Panoramic glazing"
+    },
+    "de": {
+      "small": "Kleines Fenster",
+      "medium": "Doppelfenster",
+      "large": "Glastür",
+      "xl": "Panoramafenster"
+    },
+    "fr": {
+      "small": "Petite fenêtre",
+      "medium": "Fenêtre double",
+      "large": "Porte vitrée",
+      "xl": "Grande baie vitrée"
+    },
+    "it": {
+      "small": "Finestra piccola",
+      "medium": "Finestra doppia",
+      "large": "Portafinestra",
+      "xl": "Grande vetrata"
+    }
+  },
+  "fridge": {
+    "es": {
+      "small": "Pequeña",
+      "medium": "Estándar",
+      "large": "Americana",
+      "xl": "Profesional"
+    },
+    "en": {
+      "small": "Small",
+      "medium": "Standard",
+      "large": "Side-by-side",
+      "xl": "Commercial"
+    },
+    "de": {
+      "small": "Klein",
+      "medium": "Standard",
+      "large": "Side-by-Side",
+      "xl": "Gewerblich"
+    },
+    "fr": {
+      "small": "Petit",
+      "medium": "Standard",
+      "large": "Américain",
+      "xl": "Professionnel"
+    },
+    "it": {
+      "small": "Piccolo",
+      "medium": "Standard",
+      "large": "Americano",
+      "xl": "Professionale"
+    }
+  },
+  "oven": {
+    "es": {
+      "small": "Compacto",
+      "medium": "Estándar",
+      "large": "Doble",
+      "xl": "Profesional"
+    },
+    "en": {
+      "small": "Compact",
+      "medium": "Standard",
+      "large": "Double",
+      "xl": "Professional"
+    },
+    "de": {
+      "small": "Kompakt",
+      "medium": "Standard",
+      "large": "Doppelbackofen",
+      "xl": "Profigerät"
+    },
+    "fr": {
+      "small": "Compact",
+      "medium": "Standard",
+      "large": "Double",
+      "xl": "Professionnel"
+    },
+    "it": {
+      "small": "Compatto",
+      "medium": "Standard",
+      "large": "Doppio",
+      "xl": "Professionale"
+    }
+  },
+  "table": {
+    "es": {
+      "small": "Pequeña",
+      "medium": "Mediana",
+      "large": "Extensible",
+      "xl": "A medida"
+    },
+    "en": {
+      "small": "Small",
+      "medium": "Medium",
+      "large": "Extendable",
+      "xl": "Custom"
+    },
+    "de": {
+      "small": "Klein",
+      "medium": "Mittel",
+      "large": "Ausziehbar",
+      "xl": "Massanfertigung"
+    },
+    "fr": {
+      "small": "Petite",
+      "medium": "Moyenne",
+      "large": "Extensible",
+      "xl": "Sur mesure"
+    },
+    "it": {
+      "small": "Piccolo",
+      "medium": "Medio",
+      "large": "Allungabile",
+      "xl": "Su misura"
+    }
+  },
+  "chair": {
+    "es": {
+      "small": "Sencilla",
+      "medium": "Tapizada",
+      "large": "De oficina",
+      "xl": "Reclinable"
+    },
+    "en": {
+      "small": "Simple",
+      "medium": "Upholstered",
+      "large": "Office",
+      "xl": "Recliner"
+    },
+    "de": {
+      "small": "Einfach",
+      "medium": "Gepolstert",
+      "large": "Bürostuhl",
+      "xl": "Relaxsessel"
+    },
+    "fr": {
+      "small": "Simple",
+      "medium": "Rembourrée",
+      "large": "De bureau",
+      "xl": "Inclinable"
+    },
+    "it": {
+      "small": "Semplice",
+      "medium": "Imbottita",
+      "large": "Da ufficio",
+      "xl": "Reclinabile"
+    }
+  },
+  "shelf": {
+    "es": {
+      "small": "Baja",
+      "medium": "Mediana",
+      "large": "Alta",
+      "xl": "Modular"
+    },
+    "en": {
+      "small": "Low",
+      "medium": "Medium",
+      "large": "Tall",
+      "xl": "Modular"
+    },
+    "de": {
+      "small": "Niedrig",
+      "medium": "Mittel",
+      "large": "Hoch",
+      "xl": "Modular"
+    },
+    "fr": {
+      "small": "Basse",
+      "medium": "Moyenne",
+      "large": "Haute",
+      "xl": "Modulable"
+    },
+    "it": {
+      "small": "Basso",
+      "medium": "Medio",
+      "large": "Alto",
+      "xl": "Modulare"
+    }
+  },
+  "chest": {
+    "es": {
+      "small": "Pequeña",
+      "medium": "Mediana",
+      "large": "Ancha",
+      "xl": "A medida"
+    },
+    "en": {
+      "small": "Small",
+      "medium": "Medium",
+      "large": "Wide",
+      "xl": "Custom"
+    },
+    "de": {
+      "small": "Klein",
+      "medium": "Mittel",
+      "large": "Breit",
+      "xl": "Massanfertigung"
+    },
+    "fr": {
+      "small": "Petite",
+      "medium": "Moyenne",
+      "large": "Large",
+      "xl": "Sur mesure"
+    },
+    "it": {
+      "small": "Piccola",
+      "medium": "Media",
+      "large": "Larga",
+      "xl": "Su misura"
+    }
+  },
+  "plant": {
+    "es": {
+      "small": "Pequeña",
+      "medium": "Mediana",
+      "large": "Grande",
+      "xl": "Muy grande"
+    },
+    "en": {
+      "small": "Small",
+      "medium": "Medium",
+      "large": "Large",
+      "xl": "Extra large"
+    },
+    "de": {
+      "small": "Klein",
+      "medium": "Mittel",
+      "large": "Gross",
+      "xl": "Sehr gross"
+    },
+    "fr": {
+      "small": "Petite",
+      "medium": "Moyenne",
+      "large": "Grande",
+      "xl": "Très grande"
+    },
+    "it": {
+      "small": "Piccola",
+      "medium": "Media",
+      "large": "Grande",
+      "xl": "Molto grande"
+    }
+  },
+  "terrace": {
+    "es": {
+      "small": "Balcón pequeño",
+      "medium": "Terraza mediana",
+      "large": "Terraza grande",
+      "xl": "Patio amplio"
+    },
+    "en": {
+      "small": "Small balcony",
+      "medium": "Medium terrace",
+      "large": "Large terrace",
+      "xl": "Large courtyard"
+    },
+    "de": {
+      "small": "Kleiner Balkon",
+      "medium": "Mittlere Terrasse",
+      "large": "Grosse Terrasse",
+      "xl": "Grosser Innenhof"
+    },
+    "fr": {
+      "small": "Petit balcon",
+      "medium": "Terrasse moyenne",
+      "large": "Grande terrasse",
+      "xl": "Grande cour"
+    },
+    "it": {
+      "small": "Balcone piccolo",
+      "medium": "Terrazza media",
+      "large": "Terrazza grande",
+      "xl": "Cortile ampio"
+    }
+  },
+  "hedge": {
+    "es": {
+      "small": "Bajo y corto",
+      "medium": "Mediano",
+      "large": "Largo o alto",
+      "xl": "Especial"
+    },
+    "en": {
+      "small": "Low and short",
+      "medium": "Medium",
+      "large": "Long or tall",
+      "xl": "Special"
+    },
+    "de": {
+      "small": "Niedrig und kurz",
+      "medium": "Mittel",
+      "large": "Lang oder hoch",
+      "xl": "Spezial"
+    },
+    "fr": {
+      "small": "Basse et courte",
+      "medium": "Moyenne",
+      "large": "Longue ou haute",
+      "xl": "Spéciale"
+    },
+    "it": {
+      "small": "Bassa e corta",
+      "medium": "Media",
+      "large": "Lunga o alta",
+      "xl": "Speciale"
+    }
+  },
+  "smallplant": {
+    "es": {
+      "small": "Pequeña",
+      "medium": "Mediana",
+      "large": "Grande",
+      "xl": "Muy grande"
+    },
+    "en": {
+      "small": "Small",
+      "medium": "Medium",
+      "large": "Large",
+      "xl": "Extra large"
+    },
+    "de": {
+      "small": "Klein",
+      "medium": "Mittel",
+      "large": "Gross",
+      "xl": "Sehr gross"
+    },
+    "fr": {
+      "small": "Petite",
+      "medium": "Moyenne",
+      "large": "Grande",
+      "xl": "Très grande"
+    },
+    "it": {
+      "small": "Piccola",
+      "medium": "Media",
+      "large": "Grande",
+      "xl": "Molto grande"
+    }
+  },
+  "desk": {
+    "es": {
+      "small": "Escritorio sencillo",
+      "medium": "Con cajones",
+      "large": "Escritorio en L",
+      "xl": "A medida"
+    },
+    "en": {
+      "small": "Simple desk",
+      "medium": "With drawers",
+      "large": "L-shaped desk",
+      "xl": "Custom workstation"
+    },
+    "de": {
+      "small": "Einfacher Schreibtisch",
+      "medium": "Mit Schubladen",
+      "large": "Eckschreibtisch",
+      "xl": "Massanfertigung"
+    },
+    "fr": {
+      "small": "Bureau simple",
+      "medium": "Avec tiroirs",
+      "large": "Bureau en L",
+      "xl": "Sur mesure"
+    },
+    "it": {
+      "small": "Scrivania semplice",
+      "medium": "Con cassetti",
+      "large": "Scrivania ad angolo",
+      "xl": "Su misura"
+    }
+  },
+  "nightstand": {
+    "es": {
+      "small": "Abierta",
+      "medium": "Dos cajones",
+      "large": "Tres cajones",
+      "xl": "Diseño especial"
+    },
+    "en": {
+      "small": "Open shelf",
+      "medium": "Two drawers",
+      "large": "Three drawers",
+      "xl": "Special design"
+    },
+    "de": {
+      "small": "Offenes Fach",
+      "medium": "Zwei Schubladen",
+      "large": "Drei Schubladen",
+      "xl": "Sonderausführung"
+    },
+    "fr": {
+      "small": "Niche ouverte",
+      "medium": "Deux tiroirs",
+      "large": "Trois tiroirs",
+      "xl": "Modèle spécial"
+    },
+    "it": {
+      "small": "Vano aperto",
+      "medium": "Due cassetti",
+      "large": "Tre cassetti",
+      "xl": "Modello speciale"
+    }
+  },
+  "shoecabinet": {
+    "es": {
+      "small": "Zapatero bajo",
+      "medium": "Mediano",
+      "large": "Alto",
+      "xl": "Modular"
+    },
+    "en": {
+      "small": "Low shoe rack",
+      "medium": "Medium cabinet",
+      "large": "Tall cabinet",
+      "xl": "Modular storage"
+    },
+    "de": {
+      "small": "Niedriges Schuhregal",
+      "medium": "Mittlerer Schrank",
+      "large": "Hoher Schrank",
+      "xl": "Modular"
+    },
+    "fr": {
+      "small": "Étagère basse",
+      "medium": "Meuble moyen",
+      "large": "Meuble haut",
+      "xl": "Modulable"
+    },
+    "it": {
+      "small": "Scarpiera bassa",
+      "medium": "Mobile medio",
+      "large": "Mobile alto",
+      "xl": "Modulare"
+    }
+  },
+  "tvstand": {
+    "es": {
+      "small": "Pequeño",
+      "medium": "Mediano",
+      "large": "Largo con cajones",
+      "xl": "Pared modular"
+    },
+    "en": {
+      "small": "Small stand",
+      "medium": "Medium console",
+      "large": "Long with drawers",
+      "xl": "Modular media wall"
+    },
+    "de": {
+      "small": "Klein",
+      "medium": "Mittel",
+      "large": "Lang mit Schubladen",
+      "xl": "Modulare Wohnwand"
+    },
+    "fr": {
+      "small": "Petit meuble",
+      "medium": "Console moyenne",
+      "large": "Long avec tiroirs",
+      "xl": "Mur multimédia modulable"
+    },
+    "it": {
+      "small": "Mobile piccolo",
+      "medium": "Mobile medio",
+      "large": "Lungo con cassetti",
+      "xl": "Parete modulare"
+    }
+  },
+  "outdoor": {
+    "es": {
+      "small": "Conjunto bistró",
+      "medium": "Mesa y sillas",
+      "large": "Conjunto lounge",
+      "xl": "Conjunto especial"
+    },
+    "en": {
+      "small": "Bistro set",
+      "medium": "Table and chairs",
+      "large": "Lounge set",
+      "xl": "Special set"
+    },
+    "de": {
+      "small": "Bistro-Set",
+      "medium": "Tisch und Stühle",
+      "large": "Lounge-Set",
+      "xl": "Spezial-Set"
+    },
+    "fr": {
+      "small": "Ensemble bistrot",
+      "medium": "Table et chaises",
+      "large": "Ensemble lounge",
+      "xl": "Ensemble spécial"
+    },
+    "it": {
+      "small": "Set bistrot",
+      "medium": "Tavolo e sedie",
+      "large": "Set lounge",
+      "xl": "Set speciale"
+    }
+  },
+  "apartment": {
+    "es": {
+      "small": "Estudio",
+      "medium": "1 dormitorio",
+      "large": "2 dormitorios",
+      "xl": "3 o más dormitorios"
+    },
+    "en": {
+      "small": "Studio",
+      "medium": "1 bedroom",
+      "large": "2 bedrooms",
+      "xl": "3+ bedrooms"
+    },
+    "de": {
+      "small": "Studio",
+      "medium": "1 Schlafzimmer",
+      "large": "2 Schlafzimmer",
+      "xl": "3+ Schlafzimmer"
+    },
+    "fr": {
+      "small": "Studio",
+      "medium": "1 chambre",
+      "large": "2 chambres",
+      "xl": "3 chambres ou plus"
+    },
+    "it": {
+      "small": "Monolocale",
+      "medium": "1 camera",
+      "large": "2 camere",
+      "xl": "3 o più camere"
+    }
+  },
+  "house": {
+    "es": {
+      "small": "Compacta",
+      "medium": "Mediana",
+      "large": "Grande",
+      "xl": "Muy grande"
+    },
+    "en": {
+      "small": "Compact",
+      "medium": "Medium",
+      "large": "Large",
+      "xl": "Extra large"
+    },
+    "de": {
+      "small": "Kompakt",
+      "medium": "Mittel",
+      "large": "Gross",
+      "xl": "Sehr gross"
+    },
+    "fr": {
+      "small": "Compacte",
+      "medium": "Moyenne",
+      "large": "Grande",
+      "xl": "Très grande"
+    },
+    "it": {
+      "small": "Compatta",
+      "medium": "Media",
+      "large": "Grande",
+      "xl": "Molto grande"
+    }
+  },
+  "office": {
+    "es": {
+      "small": "Pequeña",
+      "medium": "Mediana",
+      "large": "Grande",
+      "xl": "Amplia"
+    },
+    "en": {
+      "small": "Small",
+      "medium": "Medium",
+      "large": "Large",
+      "xl": "Expansive"
+    },
+    "de": {
+      "small": "Klein",
+      "medium": "Mittel",
+      "large": "Gross",
+      "xl": "Weitläufig"
+    },
+    "fr": {
+      "small": "Petite",
+      "medium": "Moyenne",
+      "large": "Grande",
+      "xl": "Très grande"
+    },
+    "it": {
+      "small": "Piccolo",
+      "medium": "Medio",
+      "large": "Grande",
+      "xl": "Molto grande"
+    }
+  },
+  "car": {
+    "es": {
+      "small": "Compacto",
+      "medium": "Berlina / familiar",
+      "large": "SUV / 7 plazas",
+      "xl": "Furgoneta"
+    },
+    "en": {
+      "small": "Compact",
+      "medium": "Sedan / estate",
+      "large": "SUV / 7 seats",
+      "xl": "Van"
+    },
+    "de": {
+      "small": "Kleinwagen",
+      "medium": "Limousine / Kombi",
+      "large": "SUV / 7 Sitze",
+      "xl": "Kleinbus"
+    },
+    "fr": {
+      "small": "Citadine",
+      "medium": "Berline / break",
+      "large": "SUV / 7 places",
+      "xl": "Fourgon"
+    },
+    "it": {
+      "small": "Compatta",
+      "medium": "Berlina / station wagon",
+      "large": "SUV / 7 posti",
+      "xl": "Furgone"
+    }
+  }
+}

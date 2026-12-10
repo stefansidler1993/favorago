@@ -1,0 +1,32 @@
+{
+  "es": [
+    "Dormitorios",
+    "Baños",
+    "Cocinas",
+    "Espacios de trabajo"
+  ],
+  "en": [
+    "Bedrooms",
+    "Bathrooms",
+    "Kitchens",
+    "Workspaces"
+  ],
+  "de": [
+    "Schlafzimmer",
+    "Bäder",
+    "Küchen",
+    "Arbeitsräume"
+  ],
+  "fr": [
+    "Chambres",
+    "Salles de bains",
+    "Cuisines",
+    "Espaces de travail"
+  ],
+  "it": [
+    "Camere da letto",
+    "Bagni",
+    "Cucine",
+    "Spazi di lavoro"
+  ]
+}

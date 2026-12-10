@@ -34,7 +34,8 @@
     "receivedReviewsHelp": "Aquí puedes leer las opiniones de tus clientes sobre los servicios que has realizado.",
     "receivedReviewBooking": "Ver servicio",
     "receivedReviewsEmpty": "Aún no tienes valoraciones",
-    "receivedReviewsEmptyHelp": "Cuando un cliente valore un servicio completado, aparecerá aquí."
+    "receivedReviewsEmptyHelp": "Cuando un cliente valore un servicio completado, aparecerá aquí.",
+    "preferredOptional": "Elegir un colaborador habitual (opcional)"
   },
   "en": {
     "embeddedPayTitle": "Secure payment on FavoraGo",
@@ -71,7 +72,8 @@
     "receivedReviewsHelp": "Read your customers’ feedback on the services you have completed.",
     "receivedReviewBooking": "View service",
     "receivedReviewsEmpty": "No reviews yet",
-    "receivedReviewsEmptyHelp": "When a customer reviews a completed service, it will appear here."
+    "receivedReviewsEmptyHelp": "When a customer reviews a completed service, it will appear here.",
+    "preferredOptional": "Choose a regular provider (optional)"
   },
   "de": {
     "embeddedPayTitle": "Sicher bezahlen bei FavoraGo",
@@ -108,7 +110,8 @@
     "receivedReviewsHelp": "Lies das Feedback deiner Kunden zu deinen abgeschlossenen Aufträgen.",
     "receivedReviewBooking": "Auftrag ansehen",
     "receivedReviewsEmpty": "Noch keine Bewertungen",
-    "receivedReviewsEmptyHelp": "Sobald ein Kunde einen abgeschlossenen Auftrag bewertet, erscheint die Bewertung hier."
+    "receivedReviewsEmptyHelp": "Sobald ein Kunde einen abgeschlossenen Auftrag bewertet, erscheint die Bewertung hier.",
+    "preferredOptional": "Gewohnte Fachperson wählen (optional)"
   },
   "fr": {
     "embeddedPayTitle": "Paiement sécurisé sur FavoraGo",
@@ -145,7 +148,8 @@
     "receivedReviewsHelp": "Consultez les avis de vos clients sur les services que vous avez réalisés.",
     "receivedReviewBooking": "Voir le service",
     "receivedReviewsEmpty": "Aucun avis pour le moment",
-    "receivedReviewsEmptyHelp": "Les avis de vos clients sur les services terminés apparaîtront ici."
+    "receivedReviewsEmptyHelp": "Les avis de vos clients sur les services terminés apparaîtront ici.",
+    "preferredOptional": "Choisir un prestataire habituel (facultatif)"
   },
   "it": {
     "embeddedPayTitle": "Pagamento sicuro su FavoraGo",
@@ -182,6 +186,7 @@
     "receivedReviewsHelp": "Leggi le opinioni dei clienti sui servizi che hai completato.",
     "receivedReviewBooking": "Vedi servizio",
     "receivedReviewsEmpty": "Ancora nessuna recensione",
-    "receivedReviewsEmptyHelp": "Quando un cliente recensisce un servizio completato, la recensione apparirà qui."
+    "receivedReviewsEmptyHelp": "Quando un cliente recensisce un servizio completato, la recensione apparirà qui.",
+    "preferredOptional": "Scegli un collaboratore abituale (facoltativo)"
   }
 }

@@ -1,0 +1,2360 @@
+{
+  "cleaning": {
+    "rate": 39.9,
+    "plan": {
+      "preparation": 10,
+      "tasks": [
+        {
+          "id": "clean_apartment",
+          "names": {
+            "es": "Limpieza completa de apartamento",
+            "en": "Full apartment cleaning",
+            "de": "Komplette Wohnungsreinigung",
+            "fr": "Nettoyage complet d’appartement",
+            "it": "Pulizia completa dell’appartamento"
+          },
+          "unit": "each",
+          "minutes": 120,
+          "complex_minutes": 180.0
+        },
+        {
+          "id": "clean_house",
+          "names": {
+            "es": "Limpieza completa de casa",
+            "en": "Full house cleaning",
+            "de": "Komplette Hausreinigung",
+            "fr": "Nettoyage complet de maison",
+            "it": "Pulizia completa della casa"
+          },
+          "unit": "each",
+          "minutes": 180,
+          "complex_minutes": 270.0
+        },
+        {
+          "id": "clean_office",
+          "names": {
+            "es": "Limpieza de oficina",
+            "en": "Office cleaning",
+            "de": "Büroreinigung",
+            "fr": "Nettoyage de bureaux",
+            "it": "Pulizia dell’ufficio"
+          },
+          "unit": "each",
+          "minutes": 120,
+          "complex_minutes": 180.0
+        },
+        {
+          "id": "clean_rooms",
+          "names": {
+            "es": "Habitaciones y salón",
+            "en": "Bedrooms and living room",
+            "de": "Schlaf- und Wohnzimmer",
+            "fr": "Chambres et salon",
+            "it": "Camere e soggiorno"
+          },
+          "unit": "room",
+          "minutes": 30,
+          "complex_minutes": 45.0,
+          "size_minutes": {
+            "small": 22.5,
+            "medium": 30,
+            "large": 45.0
+          }
+        },
+        {
+          "id": "clean_bathrooms",
+          "names": {
+            "es": "Baños y aseos",
+            "en": "Bathrooms and toilets",
+            "de": "Bäder und WC",
+            "fr": "Salles de bains et WC",
+            "it": "Bagni e WC"
+          },
+          "unit": "each",
+          "minutes": 45,
+          "complex_minutes": 67.5,
+          "size_minutes": {
+            "small": 33.75,
+            "medium": 45,
+            "large": 67.5
+          }
+        },
+        {
+          "id": "clean_kitchens",
+          "names": {
+            "es": "Cocina",
+            "en": "Kitchen",
+            "de": "Küche",
+            "fr": "Cuisine",
+            "it": "Cucina"
+          },
+          "unit": "each",
+          "minutes": 45,
+          "complex_minutes": 67.5,
+          "size_minutes": {
+            "small": 33.75,
+            "medium": 45,
+            "large": 67.5
+          }
+        },
+        {
+          "id": "clean_windows",
+          "names": {
+            "es": "Ventanas accesibles",
+            "en": "Accessible windows",
+            "de": "Erreichbare Fenster",
+            "fr": "Fenêtres accessibles",
+            "it": "Finestre accessibili"
+          },
+          "unit": "each",
+          "minutes": 20,
+          "complex_minutes": 30.0,
+          "size_minutes": {
+            "small": 15.0,
+            "medium": 20,
+            "large": 30.0
+          }
+        },
+        {
+          "id": "clean_ovens",
+          "names": {
+            "es": "Interior del horno",
+            "en": "Oven interior",
+            "de": "Backofen innen",
+            "fr": "Intérieur du four",
+            "it": "Interno del forno"
+          },
+          "unit": "each",
+          "minutes": 45,
+          "complex_minutes": 67.5,
+          "size_minutes": {
+            "small": 33.75,
+            "medium": 45,
+            "large": 67.5
+          }
+        },
+        {
+          "id": "clean_fridges",
+          "names": {
+            "es": "Interior de la nevera",
+            "en": "Fridge interior",
+            "de": "Kühlschrank innen",
+            "fr": "Intérieur du réfrigérateur",
+            "it": "Interno del frigorifero"
+          },
+          "unit": "each",
+          "minutes": 30,
+          "complex_minutes": 45.0,
+          "size_minutes": {
+            "small": 22.5,
+            "medium": 30,
+            "large": 45.0
+          }
+        },
+        {
+          "id": "clean_beds",
+          "names": {
+            "es": "Cambiar sábanas y hacer camas",
+            "en": "Change linen and make beds",
+            "de": "Bettwäsche wechseln und Betten machen",
+            "fr": "Changer les draps et faire les lits",
+            "it": "Cambiare lenzuola e rifare i letti"
+          },
+          "unit": "each",
+          "minutes": 10,
+          "complex_minutes": 15.0,
+          "size_minutes": {
+            "small": 7.5,
+            "medium": 10,
+            "large": 15.0
+          }
+        },
+        {
+          "id": "clean_tidying",
+          "names": {
+            "es": "Organización básica",
+            "en": "Basic tidying",
+            "de": "Einfaches Aufräumen",
+            "fr": "Rangement simple",
+            "it": "Riordino di base"
+          },
+          "unit": "room",
+          "minutes": 30,
+          "complex_minutes": 45.0,
+          "size_minutes": {
+            "small": 22.5,
+            "medium": 30,
+            "large": 45.0
+          }
+        },
+        {
+          "id": "clean_microwave",
+          "names": {
+            "es": "Limpiar el interior del microondas",
+            "en": "Clean the microwave interior",
+            "de": "Mikrowelle innen reinigen",
+            "fr": "Nettoyer l’intérieur du micro-ondes",
+            "it": "Pulire l’interno del microonde"
+          },
+          "unit": "each",
+          "minutes": 15,
+          "complex_minutes": 22.5
+        },
+        {
+          "id": "clean_cupboard",
+          "names": {
+            "es": "Limpiar el interior de un armario vacío",
+            "en": "Clean inside an empty cupboard",
+            "de": "Leeren Schrank innen reinigen",
+            "fr": "Nettoyer l’intérieur d’un placard vide",
+            "it": "Pulire l’interno di un armadio vuoto"
+          },
+          "unit": "each",
+          "minutes": 20,
+          "complex_minutes": 30.0
+        },
+        {
+          "id": "clean_hood",
+          "names": {
+            "es": "Campana extractora y filtros lavables",
+            "en": "Extractor hood and washable filters",
+            "de": "Dunstabzug und waschbare Filter",
+            "fr": "Hotte et filtres lavables",
+            "it": "Cappa e filtri lavabili"
+          },
+          "unit": "each",
+          "minutes": 45,
+          "complex_minutes": 67.5
+        },
+        {
+          "id": "clean_dishwasher",
+          "names": {
+            "es": "Lavavajillas por dentro",
+            "en": "Dishwasher interior",
+            "de": "Geschirrspüler innen",
+            "fr": "Intérieur du lave-vaisselle",
+            "it": "Interno lavastoviglie"
+          },
+          "unit": "each",
+          "minutes": 30,
+          "complex_minutes": 45.0
+        },
+        {
+          "id": "clean_blinds",
+          "names": {
+            "es": "Persianas accesibles",
+            "en": "Accessible blinds",
+            "de": "Erreichbare Storen",
+            "fr": "Stores accessibles",
+            "it": "Persiane accessibili"
+          },
+          "unit": "each",
+          "minutes": 20,
+          "complex_minutes": 30.0
+        },
+        {
+          "id": "clean_frames",
+          "names": {
+            "es": "Marcos y rieles de ventanas",
+            "en": "Window frames and tracks",
+            "de": "Fensterrahmen und Schienen",
+            "fr": "Cadres et rails de fenêtres",
+            "it": "Telai e guide delle finestre"
+          },
+          "unit": "each",
+          "minutes": 15,
+          "complex_minutes": 22.5
+        },
+        {
+          "id": "clean_balcony",
+          "names": {
+            "es": "Limpieza de balcón o terraza",
+            "en": "Balcony or terrace cleaning",
+            "de": "Balkon- oder Terrassenreinigung",
+            "fr": "Nettoyage de balcon ou terrasse",
+            "it": "Pulizia balcone o terrazza"
+          },
+          "unit": "each",
+          "minutes": 45,
+          "complex_minutes": 67.5
+        },
+        {
+          "id": "clean_sofa_deep",
+          "names": {
+            "es": "Limpieza profunda de sofá",
+            "en": "Deep sofa cleaning",
+            "de": "Sofa-Tiefenreinigung",
+            "fr": "Nettoyage approfondi de canapé",
+            "it": "Pulizia profonda divano"
+          },
+          "unit": "each",
+          "minutes": 150,
+          "complex_minutes": 225.0
+        },
+        {
+          "id": "clean_mattress_deep",
+          "names": {
+            "es": "Limpieza profunda de colchón",
+            "en": "Deep mattress cleaning",
+            "de": "Matratzen-Tiefenreinigung",
+            "fr": "Nettoyage approfondi de matelas",
+            "it": "Pulizia profonda materasso"
+          },
+          "unit": "each",
+          "minutes": 105,
+          "complex_minutes": 157.5
+        },
+        {
+          "id": "clean_carpet_deep",
+          "names": {
+            "es": "Limpieza profunda de alfombra",
+            "en": "Deep rug cleaning",
+            "de": "Teppich-Tiefenreinigung",
+            "fr": "Nettoyage approfondi de tapis",
+            "it": "Pulizia profonda tappeto"
+          },
+          "unit": "each",
+          "minutes": 75,
+          "complex_minutes": 112.5
+        },
+        {
+          "id": "clean_ironing",
+          "names": {
+            "es": "Planchado de ropa",
+            "en": "Ironing clothes",
+            "de": "Kleider bügeln",
+            "fr": "Repassage du linge",
+            "it": "Stirare vestiti"
+          },
+          "unit": "each",
+          "minutes": 6,
+          "complex_minutes": 9.0
+        },
+        {
+          "id": "clean_laundry_wash",
+          "names": {
+            "es": "Lavado de ropa a máquina",
+            "en": "Machine laundry washing",
+            "de": "Wäsche in der Maschine waschen",
+            "fr": "Lavage du linge en machine",
+            "it": "Lavaggio biancheria in lavatrice"
+          },
+          "unit": "each",
+          "minutes": 20,
+          "complex_minutes": 30.0
+        },
+        {
+          "id": "clean_laundry_dry",
+          "names": {
+            "es": "Secado de ropa",
+            "en": "Drying laundry",
+            "de": "Wäsche trocknen",
+            "fr": "Séchage du linge",
+            "it": "Asciugatura biancheria"
+          },
+          "unit": "each",
+          "minutes": 15,
+          "complex_minutes": 22.5
+        },
+        {
+          "id": "clean_laundry_fold",
+          "names": {
+            "es": "Doblar y guardar ropa limpia",
+            "en": "Fold and put away clean laundry",
+            "de": "Saubere Wäsche falten und versorgen",
+            "fr": "Plier et ranger le linge propre",
+            "it": "Piegare e riporre biancheria pulita"
+          },
+          "unit": "each",
+          "minutes": 20,
+          "complex_minutes": 30.0
+        },
+        {
+          "id": "clean_dishes",
+          "names": {
+            "es": "Fregar platos y utensilios",
+            "en": "Wash dishes and utensils",
+            "de": "Geschirr und Besteck abwaschen",
+            "fr": "Laver vaisselle et ustensiles",
+            "it": "Lavare piatti e utensili"
+          },
+          "unit": "each",
+          "minutes": 20,
+          "complex_minutes": 30.0
+        },
+        {
+          "id": "other",
+          "names": {
+            "es": "Otra tarea",
+            "en": "Other task",
+            "de": "Andere Aufgabe",
+            "fr": "Autre tâche",
+            "it": "Altra attività"
+          },
+          "unit": "each",
+          "minutes": 60,
+          "complex_minutes": 90
+        }
+      ]
+    }
+  },
+  "assembly": {
+    "rate": 49.9,
+    "plan": {
+      "preparation": 10,
+      "tasks": [
+        {
+          "id": "task_01",
+          "names": {
+            "es": "Montar o desmontar armarios y roperos",
+            "en": "Assembling or dismantling wardrobes and closets",
+            "de": "Schränke und Kleiderschränke aufbauen oder abbauen",
+            "fr": "Monter ou démonter des armoires et penderies",
+            "it": "Montare o smontare armadi e guardaroba"
+          },
+          "unit": "each",
+          "minutes": 150,
+          "complex_minutes": 225.0,
+          "size_minutes": {
+            "small": 112.5,
+            "medium": 150,
+            "large": 225.0
+          }
+        },
+        {
+          "id": "assemble_bed",
+          "names": {
+            "es": "Montar una cama",
+            "en": "Assemble a bed",
+            "de": "Bett aufbauen",
+            "fr": "Monter un lit",
+            "it": "Montare un letto"
+          },
+          "unit": "each",
+          "minutes": 60,
+          "complex_minutes": 90.0,
+          "size_minutes": {
+            "small": 45.0,
+            "medium": 60,
+            "large": 90.0
+          }
+        },
+        {
+          "id": "assemble_table",
+          "names": {
+            "es": "Montar una mesa",
+            "en": "Assemble a table",
+            "de": "Tisch aufbauen",
+            "fr": "Monter une table",
+            "it": "Montare un tavolo"
+          },
+          "unit": "each",
+          "minutes": 45,
+          "complex_minutes": 67.5,
+          "size_minutes": {
+            "small": 33.75,
+            "medium": 45,
+            "large": 67.5
+          }
+        },
+        {
+          "id": "assemble_chair",
+          "names": {
+            "es": "Montar una silla",
+            "en": "Assemble a chair",
+            "de": "Stuhl montieren",
+            "fr": "Monter une chaise",
+            "it": "Montare una sedia"
+          },
+          "unit": "each",
+          "minutes": 15,
+          "complex_minutes": 22.5,
+          "size_minutes": {
+            "small": 11.25,
+            "medium": 15,
+            "large": 22.5
+          }
+        },
+        {
+          "id": "assemble_shelf",
+          "names": {
+            "es": "Montar una estantería",
+            "en": "Assemble a bookcase",
+            "de": "Regal aufbauen",
+            "fr": "Monter une étagère",
+            "it": "Montare uno scaffale"
+          },
+          "unit": "each",
+          "minutes": 60,
+          "complex_minutes": 90.0,
+          "size_minutes": {
+            "small": 45.0,
+            "medium": 60,
+            "large": 90.0
+          }
+        },
+        {
+          "id": "assemble_chest",
+          "names": {
+            "es": "Montar una cómoda",
+            "en": "Assemble a chest of drawers",
+            "de": "Kommode aufbauen",
+            "fr": "Monter une commode",
+            "it": "Montare una cassettiera"
+          },
+          "unit": "each",
+          "minutes": 60,
+          "complex_minutes": 90.0,
+          "size_minutes": {
+            "small": 45.0,
+            "medium": 60,
+            "large": 90.0
+          }
+        },
+        {
+          "id": "task_04",
+          "names": {
+            "es": "Montar escritorios y muebles de oficina",
+            "en": "Assemble desks and office furniture",
+            "de": "Schreibtische und Büromöbel aufbauen",
+            "fr": "Monter bureaux et meubles de bureau",
+            "it": "Montare scrivanie e mobili da ufficio"
+          },
+          "unit": "each",
+          "minutes": 90,
+          "complex_minutes": 135.0,
+          "size_minutes": {
+            "small": 67.5,
+            "medium": 90,
+            "large": 135.0
+          }
+        },
+        {
+          "id": "task_06",
+          "names": {
+            "es": "Montar muebles de televisión",
+            "en": "Assemble TV stands",
+            "de": "TV-Möbel aufbauen",
+            "fr": "Monter meubles TV",
+            "it": "Montare mobili TV"
+          },
+          "unit": "each",
+          "minutes": 90,
+          "complex_minutes": 135.0,
+          "size_minutes": {
+            "small": 67.5,
+            "medium": 90,
+            "large": 135.0
+          }
+        },
+        {
+          "id": "task_07",
+          "names": {
+            "es": "Montar muebles de balcón y jardín",
+            "en": "Assemble balcony and garden furniture",
+            "de": "Balkon- und Gartenmöbel montieren",
+            "fr": "Monter meubles de balcon et de jardin",
+            "it": "Montare mobili da balcone e giardino"
+          },
+          "unit": "each",
+          "minutes": 60,
+          "complex_minutes": 90.0,
+          "size_minutes": {
+            "small": 45.0,
+            "medium": 60,
+            "large": 90.0
+          }
+        },
+        {
+          "id": "task_08",
+          "names": {
+            "es": "Ajustar puertas, bisagras y cajones de muebles",
+            "en": "Adjust furniture doors, hinges and drawers",
+            "de": "Möbeltüren, Scharniere und Schubladen einstellen",
+            "fr": "Régler portes, charnières et tiroirs de meubles",
+            "it": "Regolare ante, cerniere e cassetti"
+          },
+          "unit": "each",
+          "minutes": 20,
+          "complex_minutes": 30.0
+        },
+        {
+          "id": "task_09",
+          "names": {
+            "es": "Desmontar muebles para una mudanza",
+            "en": "Dismantle furniture for a move",
+            "de": "Möbel für einen Umzug abbauen",
+            "fr": "Démonter les meubles pour un déménagement",
+            "it": "Smontare mobili per un trasloco"
+          },
+          "unit": "each",
+          "minutes": 60,
+          "complex_minutes": 90.0
+        },
+        {
+          "id": "task_10",
+          "names": {
+            "es": "Organizar las piezas y el embalaje después del montaje",
+            "en": "Organise parts and packaging after assembly",
+            "de": "Teile und Verpackungen nach der Montage ordnen",
+            "fr": "Ranger les pièces et emballages après montage",
+            "it": "Riordinare pezzi e imballaggi dopo il montaggio"
+          },
+          "unit": "each",
+          "minutes": 15,
+          "complex_minutes": 22.5
+        },
+        {
+          "id": "assemble_nightstand",
+          "names": {
+            "es": "Montar una mesita de noche",
+            "en": "Assemble a bedside table",
+            "de": "Nachttisch aufbauen",
+            "fr": "Monter une table de chevet",
+            "it": "Montare un comodino"
+          },
+          "unit": "each",
+          "minutes": 30,
+          "complex_minutes": 45.0,
+          "size_minutes": {
+            "small": 22.5,
+            "medium": 30,
+            "large": 45.0
+          }
+        },
+        {
+          "id": "assemble_shoe",
+          "names": {
+            "es": "Montar un zapatero",
+            "en": "Assemble a shoe cabinet",
+            "de": "Schuhschrank aufbauen",
+            "fr": "Monter un meuble à chaussures",
+            "it": "Montare una scarpiera"
+          },
+          "unit": "each",
+          "minutes": 45,
+          "complex_minutes": 67.5,
+          "size_minutes": {
+            "small": 33.75,
+            "medium": 45,
+            "large": 67.5
+          }
+        },
+        {
+          "id": "assemble_bench",
+          "names": {
+            "es": "Montar un banco con almacenaje",
+            "en": "Assemble a storage bench",
+            "de": "Sitzbank mit Stauraum aufbauen",
+            "fr": "Monter un banc de rangement",
+            "it": "Montare una panca contenitore"
+          },
+          "unit": "each",
+          "minutes": 45,
+          "complex_minutes": 67.5
+        },
+        {
+          "id": "assemble_sideboard",
+          "names": {
+            "es": "Montar un aparador",
+            "en": "Assemble a sideboard",
+            "de": "Sideboard montieren",
+            "fr": "Monter un buffet",
+            "it": "Montare una credenza"
+          },
+          "unit": "each",
+          "minutes": 90,
+          "complex_minutes": 135.0
+        },
+        {
+          "id": "assemble_cart",
+          "names": {
+            "es": "Montar un carrito auxiliar",
+            "en": "Assemble a utility cart",
+            "de": "Beistellwagen montieren",
+            "fr": "Monter une desserte",
+            "it": "Montare un carrello di servizio"
+          },
+          "unit": "each",
+          "minutes": 30,
+          "complex_minutes": 45.0
+        },
+        {
+          "id": "other",
+          "names": {
+            "es": "Otra tarea",
+            "en": "Other task",
+            "de": "Andere Aufgabe",
+            "fr": "Autre tâche",
+            "it": "Altra attività"
+          },
+          "unit": "each",
+          "minutes": 60,
+          "complex_minutes": 90
+        }
+      ]
+    }
+  },
+  "shopping": {
+    "rate": 34.9,
+    "plan": {
+      "preparation": 0,
+      "tasks": [
+        {
+          "id": "task_01",
+          "names": {
+            "es": "Comprar alimentos en el supermercado",
+            "en": "Grocery shopping at the supermarket",
+            "de": "Lebensmittel im Supermarkt einkaufen",
+            "fr": "Courses alimentaires au supermarché",
+            "it": "Fare la spesa al supermercato"
+          },
+          "unit": "each",
+          "minutes": 60,
+          "complex_minutes": 90.0
+        },
+        {
+          "id": "task_02",
+          "names": {
+            "es": "Recoger compras y paquetes",
+            "en": "Collecting shopping and parcels",
+            "de": "Einkäufe und Pakete abholen",
+            "fr": "Récupération des achats et colis",
+            "it": "Ritirare acquisti e pacchi"
+          },
+          "unit": "each",
+          "minutes": 30,
+          "complex_minutes": 45.0
+        },
+        {
+          "id": "task_03",
+          "names": {
+            "es": "Realizar recados cotidianos",
+            "en": "Running everyday errands",
+            "de": "Besorgungen im Alltag erledigen",
+            "fr": "Petites courses du quotidien",
+            "it": "Svolgere commissioni quotidiane"
+          },
+          "unit": "each",
+          "minutes": 45,
+          "complex_minutes": 67.5
+        },
+        {
+          "id": "task_04",
+          "names": {
+            "es": "Comprar productos de higiene y limpieza",
+            "en": "Buy toiletries and cleaning supplies",
+            "de": "Hygiene- und Reinigungsartikel einkaufen",
+            "fr": "Acheter des produits d’hygiène et d’entretien",
+            "it": "Acquistare prodotti per igiene e pulizia"
+          },
+          "unit": "each",
+          "minutes": 45,
+          "complex_minutes": 67.5
+        },
+        {
+          "id": "task_05",
+          "names": {
+            "es": "Recoger pedidos ya preparados",
+            "en": "Collect prepared orders",
+            "de": "Vorbereitete Bestellungen abholen",
+            "fr": "Récupérer des commandes préparées",
+            "it": "Ritirare ordini già preparati"
+          },
+          "unit": "each",
+          "minutes": 30,
+          "complex_minutes": 45.0
+        },
+        {
+          "id": "task_06",
+          "names": {
+            "es": "Llevar o recoger paquetes en un punto de entrega",
+            "en": "Drop off or collect parcels at a collection point",
+            "de": "Pakete zur Abgabestelle bringen oder dort abholen",
+            "fr": "Déposer ou récupérer des colis en point relais",
+            "it": "Consegnare o ritirare pacchi in un punto di ritiro"
+          },
+          "unit": "each",
+          "minutes": 30,
+          "complex_minutes": 45.0
+        },
+        {
+          "id": "task_07",
+          "names": {
+            "es": "Recoger ropa en la lavandería",
+            "en": "Collect laundry or dry cleaning",
+            "de": "Kleidung aus der Reinigung abholen",
+            "fr": "Récupérer le linge au pressing",
+            "it": "Ritirare capi in lavanderia"
+          },
+          "unit": "each",
+          "minutes": 30,
+          "complex_minutes": 45.0
+        },
+        {
+          "id": "task_08",
+          "names": {
+            "es": "Comprar artículos para mascotas",
+            "en": "Buy pet supplies",
+            "de": "Haustierbedarf einkaufen",
+            "fr": "Acheter des articles pour animaux",
+            "it": "Acquistare articoli per animali"
+          },
+          "unit": "each",
+          "minutes": 45,
+          "complex_minutes": 67.5
+        },
+        {
+          "id": "task_09",
+          "names": {
+            "es": "Ayuda para organizar una lista de compras",
+            "en": "Help organise a shopping list",
+            "de": "Beim Erstellen einer Einkaufsliste helfen",
+            "fr": "Aider à préparer une liste de courses",
+            "it": "Aiutare a preparare la lista della spesa"
+          },
+          "unit": "each",
+          "minutes": 20,
+          "complex_minutes": 30.0
+        },
+        {
+          "id": "errand_return",
+          "names": {
+            "es": "Devolver una compra con autorización del cliente",
+            "en": "Return a purchase with customer authorisation",
+            "de": "Einkauf mit Kundenvollmacht zurückgeben",
+            "fr": "Retourner un achat avec autorisation du client",
+            "it": "Restituire un acquisto con autorizzazione del cliente"
+          },
+          "unit": "each",
+          "minutes": 45,
+          "complex_minutes": 67.5
+        },
+        {
+          "id": "errand_flowers",
+          "names": {
+            "es": "Recoger flores o un regalo ya preparado",
+            "en": "Collect flowers or a prepared gift",
+            "de": "Blumen oder vorbereitetes Geschenk abholen",
+            "fr": "Récupérer des fleurs ou un cadeau préparé",
+            "it": "Ritirare fiori o un regalo preparato"
+          },
+          "unit": "each",
+          "minutes": 30,
+          "complex_minutes": 45.0
+        },
+        {
+          "id": "errand_recycling",
+          "names": {
+            "es": "Llevar reciclables al punto de recogida",
+            "en": "Take recyclables to a collection point",
+            "de": "Recycling zur Sammelstelle bringen",
+            "fr": "Déposer le recyclage au point de collecte",
+            "it": "Portare materiali riciclabili al punto di raccolta"
+          },
+          "unit": "each",
+          "minutes": 45,
+          "complex_minutes": 67.5
+        },
+        {
+          "id": "errand_post",
+          "names": {
+            "es": "Llevar cartas o documentos a Correos",
+            "en": "Take letters or documents to the post office",
+            "de": "Briefe oder Dokumente zur Post bringen",
+            "fr": "Déposer lettres ou documents à la poste",
+            "it": "Portare lettere o documenti alla posta"
+          },
+          "unit": "each",
+          "minutes": 30,
+          "complex_minutes": 45.0
+        },
+        {
+          "id": "other",
+          "names": {
+            "es": "Otra tarea",
+            "en": "Other task",
+            "de": "Andere Aufgabe",
+            "fr": "Autre tâche",
+            "it": "Altra attività"
+          },
+          "unit": "each",
+          "minutes": 60,
+          "complex_minutes": 90
+        }
+      ]
+    }
+  },
+  "garden": {
+    "rate": 49.9,
+    "plan": {
+      "preparation": 10,
+      "tasks": [
+        {
+          "id": "task_01",
+          "names": {
+            "es": "Cortar el césped y recoger hojas",
+            "en": "Mowing lawns and collecting leaves",
+            "de": "Rasen mähen und Laub sammeln",
+            "fr": "Tondre la pelouse et ramasser les feuilles",
+            "it": "Tagliare il prato e raccogliere le foglie"
+          },
+          "unit": "m2",
+          "minutes": 0.3,
+          "complex_minutes": 0.45
+        },
+        {
+          "id": "task_02",
+          "names": {
+            "es": "Regar plantas y cuidar macetas",
+            "en": "Watering plants and caring for pots",
+            "de": "Pflanzen giessen und Blumentöpfe pflegen",
+            "fr": "Arroser les plantes et entretenir les pots",
+            "it": "Annaffiare le piante e curare i vasi"
+          },
+          "unit": "each",
+          "minutes": 5,
+          "complex_minutes": 7.5,
+          "size_minutes": {
+            "small": 3.75,
+            "medium": 5,
+            "large": 7.5
+          }
+        },
+        {
+          "id": "task_03",
+          "names": {
+            "es": "Quitar malas hierbas y ordenar el jardín",
+            "en": "Removing weeds and tidying the garden",
+            "de": "Unkraut entfernen und Garten aufräumen",
+            "fr": "Désherber et ranger le jardin",
+            "it": "Togliere le erbacce e riordinare il giardino"
+          },
+          "unit": "m2",
+          "minutes": 3,
+          "complex_minutes": 4.5
+        },
+        {
+          "id": "task_04",
+          "names": {
+            "es": "Cuidar plantas del balcón",
+            "en": "Care for balcony plants",
+            "de": "Balkonpflanzen pflegen",
+            "fr": "Entretenir les plantes du balcon",
+            "it": "Curare le piante sul balcone"
+          },
+          "unit": "each",
+          "minutes": 10,
+          "complex_minutes": 15.0,
+          "size_minutes": {
+            "small": 7.5,
+            "medium": 10,
+            "large": 15.0
+          }
+        },
+        {
+          "id": "task_05",
+          "names": {
+            "es": "Trasplantar plantas pequeñas",
+            "en": "Repot small plants",
+            "de": "Kleine Pflanzen umtopfen",
+            "fr": "Rempoter de petites plantes",
+            "it": "Rinvasare piccole piante"
+          },
+          "unit": "each",
+          "minutes": 15,
+          "complex_minutes": 22.5,
+          "size_minutes": {
+            "small": 11.25,
+            "medium": 15,
+            "large": 22.5
+          }
+        },
+        {
+          "id": "task_06",
+          "names": {
+            "es": "Plantar flores y hierbas aromáticas",
+            "en": "Plant flowers and herbs",
+            "de": "Blumen und Küchenkräuter pflanzen",
+            "fr": "Planter fleurs et herbes aromatiques",
+            "it": "Piantare fiori ed erbe aromatiche"
+          },
+          "unit": "each",
+          "minutes": 10,
+          "complex_minutes": 15.0
+        },
+        {
+          "id": "task_07",
+          "names": {
+            "es": "Barrer terrazas y caminos",
+            "en": "Sweep patios and paths",
+            "de": "Terrassen und Wege kehren",
+            "fr": "Balayer terrasses et allées",
+            "it": "Spazzare terrazze e vialetti"
+          },
+          "unit": "m2",
+          "minutes": 0.5,
+          "complex_minutes": 0.75
+        },
+        {
+          "id": "task_08",
+          "names": {
+            "es": "Recoger ramas y restos vegetales",
+            "en": "Collect branches and garden debris",
+            "de": "Äste und Pflanzenreste sammeln",
+            "fr": "Ramasser branches et déchets végétaux",
+            "it": "Raccogliere rami e residui vegetali"
+          },
+          "unit": "each",
+          "minutes": 30,
+          "complex_minutes": 45.0
+        },
+        {
+          "id": "task_09",
+          "names": {
+            "es": "Preparar plantas para ausencias y vacaciones",
+            "en": "Prepare plant care for holidays",
+            "de": "Pflanzenversorgung für Ferien vorbereiten",
+            "fr": "Préparer l’entretien des plantes pendant les vacances",
+            "it": "Preparare la cura delle piante durante le vacanze"
+          },
+          "unit": "each",
+          "minutes": 15,
+          "complex_minutes": 22.5,
+          "size_minutes": {
+            "small": 11.25,
+            "medium": 15,
+            "large": 22.5
+          }
+        },
+        {
+          "id": "garden_hedge",
+          "names": {
+            "es": "Recortar setos accesibles (presupuesto)",
+            "en": "Trim accessible hedges (quote)",
+            "de": "Erreichbare Hecken schneiden (Offerte)",
+            "fr": "Tailler les haies accessibles (devis)",
+            "it": "Tagliare siepi accessibili (preventivo)"
+          },
+          "unit": "each",
+          "minutes": 60,
+          "complex_minutes": 90.0,
+          "size_minutes": {
+            "small": 45.0,
+            "medium": 60,
+            "large": 90.0
+          }
+        },
+        {
+          "id": "garden_pots",
+          "names": {
+            "es": "Limpiar macetas vacías y bandejas",
+            "en": "Clean empty pots and trays",
+            "de": "Leere Pflanztöpfe und Untersetzer reinigen",
+            "fr": "Nettoyer pots vides et soucoupes",
+            "it": "Pulire vasi vuoti e sottovasi"
+          },
+          "unit": "each",
+          "minutes": 10,
+          "complex_minutes": 15.0
+        },
+        {
+          "id": "garden_tools",
+          "names": {
+            "es": "Limpiar y ordenar herramientas manuales de jardín",
+            "en": "Clean and organise hand garden tools",
+            "de": "Handgartengeräte reinigen und ordnen",
+            "fr": "Nettoyer et ranger les outils de jardin manuels",
+            "it": "Pulire e ordinare attrezzi manuali da giardino"
+          },
+          "unit": "each",
+          "minutes": 30,
+          "complex_minutes": 45.0
+        },
+        {
+          "id": "garden_mulch",
+          "names": {
+            "es": "Distribuir mantillo en un parterre",
+            "en": "Spread mulch in a flower bed",
+            "de": "Mulch im Beet verteilen",
+            "fr": "Étaler du paillis dans un massif",
+            "it": "Distribuire pacciamatura in aiuola"
+          },
+          "unit": "each",
+          "minutes": 45,
+          "complex_minutes": 67.5
+        },
+        {
+          "id": "garden_support",
+          "names": {
+            "es": "Colocar tutores para plantas",
+            "en": "Install plant supports",
+            "de": "Pflanzenstützen anbringen",
+            "fr": "Installer des tuteurs pour plantes",
+            "it": "Installare sostegni per piante"
+          },
+          "unit": "each",
+          "minutes": 10,
+          "complex_minutes": 15.0
+        },
+        {
+          "id": "other",
+          "names": {
+            "es": "Otra tarea",
+            "en": "Other task",
+            "de": "Andere Aufgabe",
+            "fr": "Autre tâche",
+            "it": "Altra attività"
+          },
+          "unit": "each",
+          "minutes": 60,
+          "complex_minutes": 90
+        }
+      ]
+    }
+  },
+  "pets": {
+    "rate": 39.9,
+    "plan": {
+      "preparation": 0,
+      "tasks": [
+        {
+          "id": "task_01",
+          "names": {
+            "es": "Pasear perros",
+            "en": "Dog walking",
+            "de": "Hunde spazieren führen",
+            "fr": "Promener les chiens",
+            "it": "Portare a spasso i cani"
+          },
+          "unit": "each",
+          "minutes": 30,
+          "complex_minutes": 45.0
+        },
+        {
+          "id": "task_02",
+          "names": {
+            "es": "Dar comida y agua a gatos y otras mascotas",
+            "en": "Feeding cats and other pets",
+            "de": "Katzen und andere Haustiere füttern",
+            "fr": "Nourrir les chats et autres animaux",
+            "it": "Dare da mangiare a gatti e altri animali"
+          },
+          "unit": "each",
+          "minutes": 15,
+          "complex_minutes": 22.5
+        },
+        {
+          "id": "task_03",
+          "names": {
+            "es": "Visitas para el cuidado de mascotas",
+            "en": "Visits to look after pets",
+            "de": "Besuche zur Haustierbetreuung",
+            "fr": "Visites pour prendre soin des animaux",
+            "it": "Visite per la cura degli animali domestici"
+          },
+          "unit": "each",
+          "minutes": 30,
+          "complex_minutes": 45.0
+        },
+        {
+          "id": "task_04",
+          "names": {
+            "es": "Cambiar agua y limpiar comederos",
+            "en": "Refresh water and clean feeding bowls",
+            "de": "Wasser wechseln und Futternäpfe reinigen",
+            "fr": "Changer l’eau et nettoyer les gamelles",
+            "it": "Cambiare l’acqua e pulire le ciotole"
+          },
+          "unit": "each",
+          "minutes": 10,
+          "complex_minutes": 15.0
+        },
+        {
+          "id": "task_05",
+          "names": {
+            "es": "Limpiar el arenero del gato",
+            "en": "Clean the cat litter tray",
+            "de": "Katzenklo reinigen",
+            "fr": "Nettoyer la litière du chat",
+            "it": "Pulire la lettiera del gatto"
+          },
+          "unit": "each",
+          "minutes": 15,
+          "complex_minutes": 22.5
+        },
+        {
+          "id": "task_06",
+          "names": {
+            "es": "Jugar y hacer compañía a la mascota",
+            "en": "Play with pets and keep them company",
+            "de": "Mit Haustieren spielen und Gesellschaft leisten",
+            "fr": "Jouer avec l’animal et lui tenir compagnie",
+            "it": "Giocare e fare compagnia all’animale"
+          },
+          "unit": "each",
+          "minutes": 30,
+          "complex_minutes": 45.0
+        },
+        {
+          "id": "task_07",
+          "names": {
+            "es": "Cepillado básico del pelaje",
+            "en": "Basic coat brushing",
+            "de": "Einfaches Bürsten des Fells",
+            "fr": "Brossage simple du pelage",
+            "it": "Spazzolatura di base del pelo"
+          },
+          "unit": "each",
+          "minutes": 20,
+          "complex_minutes": 30.0
+        },
+        {
+          "id": "task_08",
+          "names": {
+            "es": "Paseos puntuales o regulares",
+            "en": "One-off or regular walks",
+            "de": "Einmalige oder regelmässige Spaziergänge",
+            "fr": "Promenades ponctuelles ou régulières",
+            "it": "Passeggiate occasionali o regolari"
+          },
+          "unit": "each",
+          "minutes": 60,
+          "complex_minutes": 90.0
+        },
+        {
+          "id": "task_09",
+          "names": {
+            "es": "Enviar información de la visita al dueño",
+            "en": "Send the owner an update about the visit",
+            "de": "Den Halter über den Besuch informieren",
+            "fr": "Informer le propriétaire du déroulement de la visite",
+            "it": "Aggiornare il proprietario sulla visita"
+          },
+          "unit": "each",
+          "minutes": 5,
+          "complex_minutes": 7.5
+        },
+        {
+          "id": "pet_cage",
+          "names": {
+            "es": "Limpiar la jaula de una mascota pequeña",
+            "en": "Clean a small pet cage",
+            "de": "Kleintierkäfig reinigen",
+            "fr": "Nettoyer la cage d’un petit animal",
+            "it": "Pulire la gabbia di un piccolo animale"
+          },
+          "unit": "each",
+          "minutes": 30,
+          "complex_minutes": 45.0
+        },
+        {
+          "id": "pet_space",
+          "names": {
+            "es": "Preparar el espacio para la llegada de una mascota",
+            "en": "Prepare a space for a new pet",
+            "de": "Bereich für ein neues Haustier vorbereiten",
+            "fr": "Préparer l’espace pour un nouvel animal",
+            "it": "Preparare lo spazio per un nuovo animale"
+          },
+          "unit": "each",
+          "minutes": 30,
+          "complex_minutes": 45.0
+        },
+        {
+          "id": "pet_bedding",
+          "names": {
+            "es": "Lavar mantas y camas de mascotas",
+            "en": "Wash pet blankets and beds",
+            "de": "Tierdecken und Tierbetten waschen",
+            "fr": "Laver couvertures et couchages des animaux",
+            "it": "Lavare coperte e cucce degli animali"
+          },
+          "unit": "each",
+          "minutes": 20,
+          "complex_minutes": 30.0
+        },
+        {
+          "id": "pet_toys",
+          "names": {
+            "es": "Limpiar juguetes y accesorios de mascotas",
+            "en": "Clean pet toys and accessories",
+            "de": "Tierspielzeug und Zubehör reinigen",
+            "fr": "Nettoyer jouets et accessoires des animaux",
+            "it": "Pulire giochi e accessori degli animali"
+          },
+          "unit": "each",
+          "minutes": 15,
+          "complex_minutes": 22.5
+        },
+        {
+          "id": "other",
+          "names": {
+            "es": "Otra tarea",
+            "en": "Other task",
+            "de": "Andere Aufgabe",
+            "fr": "Autre tâche",
+            "it": "Altra attività"
+          },
+          "unit": "each",
+          "minutes": 60,
+          "complex_minutes": 90
+        }
+      ]
+    }
+  },
+  "digital": {
+    "rate": 59.9,
+    "plan": {
+      "preparation": 0,
+      "tasks": [
+        {
+          "id": "task_01",
+          "names": {
+            "es": "Configurar móviles y ordenadores",
+            "en": "Setting up phones and computers",
+            "de": "Handy und Computer einrichten",
+            "fr": "Configurer téléphones et ordinateurs",
+            "it": "Configurare cellulari e computer"
+          },
+          "unit": "each",
+          "minutes": 60,
+          "complex_minutes": 90.0
+        },
+        {
+          "id": "task_02",
+          "names": {
+            "es": "Instalar impresoras y configurar wifi",
+            "en": "Installing printers and setting up wifi",
+            "de": "Drucker installieren und WLAN einrichten",
+            "fr": "Installer une imprimante et configurer le wifi",
+            "it": "Installare stampanti e configurare il wifi"
+          },
+          "unit": "each",
+          "minutes": 60,
+          "complex_minutes": 90.0
+        },
+        {
+          "id": "task_03",
+          "names": {
+            "es": "Ayuda con aplicaciones, correo y videollamadas",
+            "en": "Help with apps, email and video calls",
+            "de": "Hilfe mit Apps, E-Mail und Videoanrufen",
+            "fr": "Aide avec les applications, e-mails et appels vidéo",
+            "it": "Aiuto con applicazioni, e-mail e videochiamate"
+          },
+          "unit": "each",
+          "minutes": 45,
+          "complex_minutes": 67.5
+        },
+        {
+          "id": "task_04",
+          "names": {
+            "es": "Configurar un teléfono nuevo",
+            "en": "Set up a new phone",
+            "de": "Ein neues Handy einrichten",
+            "fr": "Configurer un nouveau téléphone",
+            "it": "Configurare un telefono nuovo"
+          },
+          "unit": "each",
+          "minutes": 60,
+          "complex_minutes": 90.0
+        },
+        {
+          "id": "task_05",
+          "names": {
+            "es": "Transferir fotos y contactos entre dispositivos",
+            "en": "Transfer photos and contacts between devices",
+            "de": "Fotos und Kontakte zwischen Geräten übertragen",
+            "fr": "Transférer photos et contacts entre appareils",
+            "it": "Trasferire foto e contatti tra dispositivi"
+          },
+          "unit": "each",
+          "minutes": 60,
+          "complex_minutes": 90.0
+        },
+        {
+          "id": "task_06",
+          "names": {
+            "es": "Organizar archivos y carpetas",
+            "en": "Organise files and folders",
+            "de": "Dateien und Ordner organisieren",
+            "fr": "Organiser fichiers et dossiers",
+            "it": "Organizzare file e cartelle"
+          },
+          "unit": "each",
+          "minutes": 45,
+          "complex_minutes": 67.5
+        },
+        {
+          "id": "task_07",
+          "names": {
+            "es": "Configurar copias de seguridad",
+            "en": "Set up backups",
+            "de": "Datensicherungen einrichten",
+            "fr": "Configurer les sauvegardes",
+            "it": "Configurare backup"
+          },
+          "unit": "each",
+          "minutes": 60,
+          "complex_minutes": 90.0
+        },
+        {
+          "id": "task_08",
+          "names": {
+            "es": "Conectar una televisión inteligente",
+            "en": "Connect a smart TV",
+            "de": "Smart-TV verbinden",
+            "fr": "Connecter une télévision intelligente",
+            "it": "Collegare una smart TV"
+          },
+          "unit": "each",
+          "minutes": 45,
+          "complex_minutes": 67.5
+        },
+        {
+          "id": "task_09",
+          "names": {
+            "es": "Aprender a usar WhatsApp y videollamadas",
+            "en": "Learn to use WhatsApp and video calls",
+            "de": "WhatsApp und Videoanrufe bedienen lernen",
+            "fr": "Apprendre à utiliser WhatsApp et les appels vidéo",
+            "it": "Imparare a usare WhatsApp e le videochiamate"
+          },
+          "unit": "each",
+          "minutes": 45,
+          "complex_minutes": 67.5
+        },
+        {
+          "id": "task_10",
+          "names": {
+            "es": "Configurar cuentas de correo y calendarios",
+            "en": "Set up email accounts and calendars",
+            "de": "E-Mail-Konten und Kalender einrichten",
+            "fr": "Configurer comptes e-mail et calendriers",
+            "it": "Configurare e-mail e calendari"
+          },
+          "unit": "each",
+          "minutes": 30,
+          "complex_minutes": 45.0
+        },
+        {
+          "id": "task_11",
+          "names": {
+            "es": "Ayuda con actualizaciones de aplicaciones",
+            "en": "Help with app updates",
+            "de": "Bei App-Updates helfen",
+            "fr": "Aider avec les mises à jour des applications",
+            "it": "Aiuto con gli aggiornamenti delle applicazioni"
+          },
+          "unit": "each",
+          "minutes": 30,
+          "complex_minutes": 45.0
+        },
+        {
+          "id": "digital_accessibility",
+          "names": {
+            "es": "Ajustar tamaño de letra y accesibilidad del dispositivo",
+            "en": "Adjust device text size and accessibility",
+            "de": "Schriftgrösse und Bedienungshilfen einstellen",
+            "fr": "Régler la taille du texte et l’accessibilité",
+            "it": "Regolare dimensione testo e accessibilità"
+          },
+          "unit": "each",
+          "minutes": 30,
+          "complex_minutes": 45.0
+        },
+        {
+          "id": "digital_peripherals",
+          "names": {
+            "es": "Conectar teclado, ratón y monitor",
+            "en": "Connect keyboard, mouse and monitor",
+            "de": "Tastatur, Maus und Monitor anschliessen",
+            "fr": "Connecter clavier, souris et écran",
+            "it": "Collegare tastiera, mouse e monitor"
+          },
+          "unit": "each",
+          "minutes": 30,
+          "complex_minutes": 45.0
+        },
+        {
+          "id": "digital_scanner",
+          "names": {
+            "es": "Configurar un escáner",
+            "en": "Set up a scanner",
+            "de": "Scanner einrichten",
+            "fr": "Configurer un scanner",
+            "it": "Configurare uno scanner"
+          },
+          "unit": "each",
+          "minutes": 30,
+          "complex_minutes": 45.0
+        },
+        {
+          "id": "digital_passwords",
+          "names": {
+            "es": "Ayuda para configurar un gestor de contraseñas",
+            "en": "Help set up a password manager",
+            "de": "Passwortmanager einrichten helfen",
+            "fr": "Aider à configurer un gestionnaire de mots de passe",
+            "it": "Aiuto per configurare un gestore di password"
+          },
+          "unit": "each",
+          "minutes": 45,
+          "complex_minutes": 67.5
+        },
+        {
+          "id": "other",
+          "names": {
+            "es": "Otra tarea",
+            "en": "Other task",
+            "de": "Andere Aufgabe",
+            "fr": "Autre tâche",
+            "it": "Altra attività"
+          },
+          "unit": "each",
+          "minutes": 60,
+          "complex_minutes": 90
+        }
+      ]
+    }
+  },
+  "admin": {
+    "rate": 39.9,
+    "plan": {
+      "preparation": 0,
+      "tasks": [
+        {
+          "id": "task_01",
+          "names": {
+            "es": "Ayuda para completar formularios",
+            "en": "Help filling in forms",
+            "de": "Hilfe beim Ausfüllen von Formularen",
+            "fr": "Aide pour remplir des formulaires",
+            "it": "Aiuto per compilare moduli"
+          },
+          "unit": "each",
+          "minutes": 45,
+          "complex_minutes": 67.5
+        },
+        {
+          "id": "task_02",
+          "names": {
+            "es": "Organizar documentos y correspondencia",
+            "en": "Organising documents and correspondence",
+            "de": "Dokumente und Post ordnen",
+            "fr": "Organiser les documents et le courrier",
+            "it": "Organizzare documenti e corrispondenza"
+          },
+          "unit": "each",
+          "minutes": 60,
+          "complex_minutes": 90.0
+        },
+        {
+          "id": "task_03",
+          "names": {
+            "es": "Reservar citas y gestionar trámites cotidianos",
+            "en": "Booking appointments and everyday paperwork",
+            "de": "Termine vereinbaren und Alltagsadministration erledigen",
+            "fr": "Prendre des rendez-vous et gérer les démarches courantes",
+            "it": "Prenotare appuntamenti e gestire pratiche quotidiane"
+          },
+          "unit": "each",
+          "minutes": 30,
+          "complex_minutes": 45.0
+        },
+        {
+          "id": "task_04",
+          "names": {
+            "es": "Escanear, imprimir y copiar documentos",
+            "en": "Scan, print and copy documents",
+            "de": "Dokumente scannen, drucken und kopieren",
+            "fr": "Scanner, imprimer et copier des documents",
+            "it": "Scansionare, stampare e copiare documenti"
+          },
+          "unit": "each",
+          "minutes": 30,
+          "complex_minutes": 45.0
+        },
+        {
+          "id": "task_05",
+          "names": {
+            "es": "Digitalizar y archivar recibos",
+            "en": "Digitise and file receipts",
+            "de": "Belege digitalisieren und ablegen",
+            "fr": "Numériser et classer des reçus",
+            "it": "Digitalizzare e archiviare ricevute"
+          },
+          "unit": "each",
+          "minutes": 30,
+          "complex_minutes": 45.0
+        },
+        {
+          "id": "task_06",
+          "names": {
+            "es": "Preparar documentos para una cita",
+            "en": "Prepare documents for an appointment",
+            "de": "Unterlagen für einen Termin vorbereiten",
+            "fr": "Préparer les documents pour un rendez-vous",
+            "it": "Preparare documenti per un appuntamento"
+          },
+          "unit": "each",
+          "minutes": 30,
+          "complex_minutes": 45.0
+        },
+        {
+          "id": "task_07",
+          "names": {
+            "es": "Redactar cartas y correos sencillos",
+            "en": "Draft simple letters and emails",
+            "de": "Einfache Briefe und E-Mails verfassen",
+            "fr": "Rédiger des lettres et e-mails simples",
+            "it": "Scrivere lettere ed e-mail semplici"
+          },
+          "unit": "each",
+          "minutes": 30,
+          "complex_minutes": 45.0
+        },
+        {
+          "id": "task_08",
+          "names": {
+            "es": "Introducir datos en hojas de cálculo",
+            "en": "Enter data into spreadsheets",
+            "de": "Daten in Tabellen eingeben",
+            "fr": "Saisir des données dans des tableaux",
+            "it": "Inserire dati nei fogli di calcolo"
+          },
+          "unit": "each",
+          "minutes": 60,
+          "complex_minutes": 90.0
+        },
+        {
+          "id": "task_09",
+          "names": {
+            "es": "Organizar recordatorios y calendario",
+            "en": "Organise reminders and calendars",
+            "de": "Erinnerungen und Kalender organisieren",
+            "fr": "Organiser rappels et calendrier",
+            "it": "Organizzare promemoria e calendario"
+          },
+          "unit": "each",
+          "minutes": 30,
+          "complex_minutes": 45.0
+        },
+        {
+          "id": "task_10",
+          "names": {
+            "es": "Ayuda para utilizar portales y formularios en línea",
+            "en": "Help use online portals and forms",
+            "de": "Bei Online-Portalen und Formularen helfen",
+            "fr": "Aider à utiliser les portails et formulaires en ligne",
+            "it": "Aiuto con portali e moduli online"
+          },
+          "unit": "each",
+          "minutes": 45,
+          "complex_minutes": 67.5
+        },
+        {
+          "id": "admin_labels",
+          "names": {
+            "es": "Preparar etiquetas y sobres para envíos",
+            "en": "Prepare shipping labels and envelopes",
+            "de": "Versandetiketten und Umschläge vorbereiten",
+            "fr": "Préparer étiquettes et enveloppes d’envoi",
+            "it": "Preparare etichette e buste per spedizioni"
+          },
+          "unit": "each",
+          "minutes": 30,
+          "complex_minutes": 45.0
+        },
+        {
+          "id": "admin_inventory",
+          "names": {
+            "es": "Crear un inventario doméstico con fotos",
+            "en": "Create a home inventory with photos",
+            "de": "Haushaltsinventar mit Fotos erstellen",
+            "fr": "Créer un inventaire du domicile avec photos",
+            "it": "Creare un inventario domestico con foto"
+          },
+          "unit": "each",
+          "minutes": 60,
+          "complex_minutes": 90.0
+        },
+        {
+          "id": "admin_expenses",
+          "names": {
+            "es": "Organizar una lista de gastos domésticos",
+            "en": "Organise a household expense list",
+            "de": "Haushaltsausgaben auflisten",
+            "fr": "Organiser une liste des dépenses du foyer",
+            "it": "Organizzare un elenco di spese domestiche"
+          },
+          "unit": "each",
+          "minutes": 45,
+          "complex_minutes": 67.5
+        },
+        {
+          "id": "admin_contacts",
+          "names": {
+            "es": "Organizar una agenda de contactos",
+            "en": "Organise a contact directory",
+            "de": "Kontaktverzeichnis ordnen",
+            "fr": "Organiser un carnet de contacts",
+            "it": "Organizzare una rubrica di contatti"
+          },
+          "unit": "each",
+          "minutes": 30,
+          "complex_minutes": 45.0
+        },
+        {
+          "id": "other",
+          "names": {
+            "es": "Otra tarea",
+            "en": "Other task",
+            "de": "Andere Aufgabe",
+            "fr": "Autre tâche",
+            "it": "Altra attività"
+          },
+          "unit": "each",
+          "minutes": 60,
+          "complex_minutes": 90
+        }
+      ]
+    }
+  },
+  "companionship": {
+    "rate": 34.9,
+    "plan": {
+      "preparation": 0,
+      "tasks": [
+        {
+          "id": "task_01",
+          "names": {
+            "es": "Acompañamiento a citas",
+            "en": "Accompaniment to appointments",
+            "de": "Begleitung zu Terminen",
+            "fr": "Accompagnement aux rendez-vous",
+            "it": "Accompagnamento agli appuntamenti"
+          },
+          "unit": "each",
+          "minutes": 120,
+          "complex_minutes": 180.0
+        },
+        {
+          "id": "task_02",
+          "names": {
+            "es": "Compañía para paseos y compras",
+            "en": "Company for walks and shopping",
+            "de": "Gesellschaft bei Spaziergängen und Einkäufen",
+            "fr": "Compagnie pour les promenades et les courses",
+            "it": "Compagnia per passeggiate e spesa"
+          },
+          "unit": "each",
+          "minutes": 60,
+          "complex_minutes": 90.0
+        },
+        {
+          "id": "task_03",
+          "names": {
+            "es": "Conversación y compañía en el día a día",
+            "en": "Conversation and everyday companionship",
+            "de": "Gespräche und Gesellschaft im Alltag",
+            "fr": "Conversation et compagnie au quotidien",
+            "it": "Conversazione e compagnia quotidiana"
+          },
+          "unit": "each",
+          "minutes": 60,
+          "complex_minutes": 90.0
+        },
+        {
+          "id": "task_04",
+          "names": {
+            "es": "Acompañamiento a citas médicas sin asistencia sanitaria",
+            "en": "Accompany medical appointments without providing healthcare",
+            "de": "Begleitung zu Arztterminen ohne medizinische Betreuung",
+            "fr": "Accompagnement aux rendez-vous médicaux sans soins",
+            "it": "Accompagnamento a visite mediche senza assistenza sanitaria"
+          },
+          "unit": "each",
+          "minutes": 120,
+          "complex_minutes": 180.0
+        },
+        {
+          "id": "task_05",
+          "names": {
+            "es": "Acompañamiento a gestiones y oficinas",
+            "en": "Accompany visits to offices and public services",
+            "de": "Begleitung zu Behörden und Büros",
+            "fr": "Accompagnement aux démarches et bureaux",
+            "it": "Accompagnamento presso uffici e servizi pubblici"
+          },
+          "unit": "each",
+          "minutes": 90,
+          "complex_minutes": 135.0
+        },
+        {
+          "id": "task_06",
+          "names": {
+            "es": "Paseos por el barrio o el parque",
+            "en": "Walks around the neighbourhood or park",
+            "de": "Spaziergänge im Quartier oder Park",
+            "fr": "Promenades dans le quartier ou au parc",
+            "it": "Passeggiate nel quartiere o al parco"
+          },
+          "unit": "each",
+          "minutes": 60,
+          "complex_minutes": 90.0
+        },
+        {
+          "id": "task_07",
+          "names": {
+            "es": "Lectura en compañía",
+            "en": "Read together",
+            "de": "Gemeinsam lesen",
+            "fr": "Lecture en compagnie",
+            "it": "Lettura in compagnia"
+          },
+          "unit": "each",
+          "minutes": 60,
+          "complex_minutes": 90.0
+        },
+        {
+          "id": "task_08",
+          "names": {
+            "es": "Juegos de mesa y actividades tranquilas",
+            "en": "Board games and quiet leisure activities",
+            "de": "Brettspiele und ruhige Freizeitaktivitäten",
+            "fr": "Jeux de société et activités calmes",
+            "it": "Giochi da tavolo e attività tranquille"
+          },
+          "unit": "each",
+          "minutes": 60,
+          "complex_minutes": 90.0
+        },
+        {
+          "id": "task_09",
+          "names": {
+            "es": "Acompañamiento a actividades culturales",
+            "en": "Accompany cultural outings",
+            "de": "Begleitung zu kulturellen Veranstaltungen",
+            "fr": "Accompagnement aux sorties culturelles",
+            "it": "Accompagnamento a eventi culturali"
+          },
+          "unit": "each",
+          "minutes": 120,
+          "complex_minutes": 180.0
+        },
+        {
+          "id": "task_10",
+          "names": {
+            "es": "Ayuda para orientarse en trayectos cotidianos",
+            "en": "Help navigate everyday routes",
+            "de": "Orientierungshilfe auf alltäglichen Wegen",
+            "fr": "Aide pour s’orienter dans les trajets quotidiens",
+            "it": "Aiuto per orientarsi nei percorsi quotidiani"
+          },
+          "unit": "each",
+          "minutes": 60,
+          "complex_minutes": 90.0
+        },
+        {
+          "id": "companion_crafts",
+          "names": {
+            "es": "Hacer manualidades sencillas en compañía",
+            "en": "Do simple crafts together",
+            "de": "Gemeinsam einfache Bastelarbeiten machen",
+            "fr": "Faire des activités créatives simples ensemble",
+            "it": "Fare semplici lavoretti creativi insieme"
+          },
+          "unit": "each",
+          "minutes": 60,
+          "complex_minutes": 90.0
+        },
+        {
+          "id": "companion_family",
+          "names": {
+            "es": "Acompañamiento a una reunión familiar",
+            "en": "Companionship at a family gathering",
+            "de": "Begleitung zu einem Familientreffen",
+            "fr": "Accompagnement à une réunion familiale",
+            "it": "Accompagnamento a un incontro familiare"
+          },
+          "unit": "each",
+          "minutes": 120,
+          "complex_minutes": 180.0
+        },
+        {
+          "id": "companion_cooking",
+          "names": {
+            "es": "Preparar una receta sencilla en compañía",
+            "en": "Prepare a simple recipe together",
+            "de": "Gemeinsam ein einfaches Rezept zubereiten",
+            "fr": "Préparer ensemble une recette simple",
+            "it": "Preparare insieme una ricetta semplice"
+          },
+          "unit": "each",
+          "minutes": 90,
+          "complex_minutes": 135.0
+        },
+        {
+          "id": "companion_photos",
+          "names": {
+            "es": "Organizar recuerdos y álbumes en compañía",
+            "en": "Organise memories and albums together",
+            "de": "Gemeinsam Erinnerungen und Alben ordnen",
+            "fr": "Organiser ensemble souvenirs et albums",
+            "it": "Organizzare insieme ricordi e album"
+          },
+          "unit": "each",
+          "minutes": 60,
+          "complex_minutes": 90.0
+        },
+        {
+          "id": "other",
+          "names": {
+            "es": "Otra tarea",
+            "en": "Other task",
+            "de": "Andere Aufgabe",
+            "fr": "Autre tâche",
+            "it": "Altra attività"
+          },
+          "unit": "each",
+          "minutes": 60,
+          "complex_minutes": 90
+        }
+      ]
+    }
+  },
+  "moving": {
+    "rate": 49.9,
+    "plan": {
+      "preparation": 10,
+      "tasks": [
+        {
+          "id": "moving_pack_boxes",
+          "names": {
+            "es": "Embalar libros y objetos en cajas",
+            "en": "Pack books and items into boxes",
+            "de": "Bücher und Gegenstände einpacken",
+            "fr": "Emballer livres et objets en cartons",
+            "it": "Imballare libri e oggetti in scatole"
+          },
+          "unit": "each",
+          "minutes": 10,
+          "complex_minutes": 15.0
+        },
+        {
+          "id": "moving_pack_fragile",
+          "names": {
+            "es": "Proteger y embalar objetos frágiles",
+            "en": "Protect and pack fragile items",
+            "de": "Zerbrechliche Gegenstände verpacken",
+            "fr": "Protéger et emballer les objets fragiles",
+            "it": "Proteggere e imballare oggetti fragili"
+          },
+          "unit": "each",
+          "minutes": 15,
+          "complex_minutes": 22.5
+        },
+        {
+          "id": "moving_seal_boxes",
+          "names": {
+            "es": "Cerrar y asegurar cajas",
+            "en": "Seal and secure boxes",
+            "de": "Kartons verschliessen und sichern",
+            "fr": "Fermer et sécuriser les cartons",
+            "it": "Chiudere e fissare le scatole"
+          },
+          "unit": "each",
+          "minutes": 5,
+          "complex_minutes": 7.5
+        },
+        {
+          "id": "moving_unpack",
+          "names": {
+            "es": "Desembalar y colocar el contenido de cajas",
+            "en": "Unpack boxes and put contents away",
+            "de": "Kartons auspacken und Inhalt einräumen",
+            "fr": "Déballer et ranger le contenu des cartons",
+            "it": "Disimballare e sistemare il contenuto"
+          },
+          "unit": "each",
+          "minutes": 10,
+          "complex_minutes": 15.0
+        },
+        {
+          "id": "moving_carry_boxes",
+          "names": {
+            "es": "Transportar cajas dentro del inmueble",
+            "en": "Carry boxes within the property",
+            "de": "Kartons innerhalb des Gebäudes tragen",
+            "fr": "Porter les cartons dans le bâtiment",
+            "it": "Trasportare scatole all’interno dell’immobile"
+          },
+          "unit": "each",
+          "minutes": 5,
+          "complex_minutes": 7.5
+        },
+        {
+          "id": "moving_sofa",
+          "names": {
+            "es": "Ayuda para trasladar un sofá",
+            "en": "Help move a sofa",
+            "de": "Hilfe beim Tragen eines Sofas",
+            "fr": "Aide au déplacement d’un canapé",
+            "it": "Aiuto per spostare un divano"
+          },
+          "unit": "each",
+          "minutes": 30,
+          "complex_minutes": 45.0
+        },
+        {
+          "id": "moving_load",
+          "names": {
+            "es": "Ayuda para cargar un vehículo · bloque de 1 h",
+            "en": "Help load a vehicle · 1-hour block",
+            "de": "Fahrzeug beladen · 1-Stunden-Block",
+            "fr": "Aide au chargement · bloc de 1 h",
+            "it": "Aiuto per caricare un veicolo · blocco di 1 ora"
+          },
+          "unit": "each",
+          "minutes": 60,
+          "complex_minutes": 90.0
+        },
+        {
+          "id": "moving_unload",
+          "names": {
+            "es": "Ayuda para descargar un vehículo · bloque de 1 h",
+            "en": "Help unload a vehicle · 1-hour block",
+            "de": "Fahrzeug entladen · 1-Stunden-Block",
+            "fr": "Aide au déchargement · bloc de 1 h",
+            "it": "Aiuto per scaricare un veicolo · blocco di 1 ora"
+          },
+          "unit": "each",
+          "minutes": 60,
+          "complex_minutes": 90.0
+        },
+        {
+          "id": "moving_disassemble",
+          "names": {
+            "es": "Desmontar una cama o mueble sencillo",
+            "en": "Disassemble a bed or simple furniture",
+            "de": "Bett oder einfaches Möbel abbauen",
+            "fr": "Démonter un lit ou un meuble simple",
+            "it": "Smontare un letto o un mobile semplice"
+          },
+          "unit": "each",
+          "minutes": 60,
+          "complex_minutes": 90.0
+        },
+        {
+          "id": "moving_assemble",
+          "names": {
+            "es": "Montar una cama o mueble sencillo tras la mudanza",
+            "en": "Reassemble a bed or simple furniture",
+            "de": "Bett oder einfaches Möbel wieder aufbauen",
+            "fr": "Remonter un lit ou un meuble simple",
+            "it": "Rimontare un letto o un mobile semplice"
+          },
+          "unit": "each",
+          "minutes": 60,
+          "complex_minutes": 90.0
+        },
+        {
+          "id": "moving_protect",
+          "names": {
+            "es": "Proteger un mueble con mantas o fundas",
+            "en": "Protect furniture with blankets or covers",
+            "de": "Möbel mit Decken oder Hüllen schützen",
+            "fr": "Protéger un meuble avec couvertures ou housses",
+            "it": "Proteggere un mobile con coperte o fodere"
+          },
+          "unit": "each",
+          "minutes": 15,
+          "complex_minutes": 22.5
+        },
+        {
+          "id": "moving_appliance",
+          "names": {
+            "es": "Ayuda para mover un electrodoméstico desconectado",
+            "en": "Help move a disconnected appliance",
+            "de": "Abgetrenntes Haushaltsgerät transportieren helfen",
+            "fr": "Aider à déplacer un appareil débranché",
+            "it": "Aiutare a spostare un elettrodomestico scollegato"
+          },
+          "unit": "each",
+          "minutes": 30,
+          "complex_minutes": 45.0
+        },
+        {
+          "id": "moving_sort",
+          "names": {
+            "es": "Distribuir cajas por habitaciones · lote de 10",
+            "en": "Sort boxes by room · batch of 10",
+            "de": "Kartons nach Zimmer sortieren · 10 Stück",
+            "fr": "Répartir les cartons par pièce · lot de 10",
+            "it": "Distribuire scatole per stanza · lotto di 10"
+          },
+          "unit": "each",
+          "minutes": 30,
+          "complex_minutes": 45.0
+        },
+        {
+          "id": "moving_cardboard",
+          "names": {
+            "es": "Plegar y agrupar cartones vacíos · lote de 10",
+            "en": "Flatten and bundle empty boxes · batch of 10",
+            "de": "Leere Kartons falten und bündeln · 10 Stück",
+            "fr": "Plier et regrouper les cartons vides · lot de 10",
+            "it": "Piegare e raggruppare scatole vuote · lotto di 10"
+          },
+          "unit": "each",
+          "minutes": 20,
+          "complex_minutes": 30.0
+        },
+        {
+          "id": "moving_clothes",
+          "names": {
+            "es": "Trasladar ropa protegida dentro del inmueble",
+            "en": "Move protected clothes within the property",
+            "de": "Geschützte Kleidung im Gebäude transportieren",
+            "fr": "Déplacer les vêtements protégés dans le bâtiment",
+            "it": "Spostare abiti protetti all’interno dell’immobile"
+          },
+          "unit": "each",
+          "minutes": 20,
+          "complex_minutes": 30.0
+        },
+        {
+          "id": "moving_table",
+          "names": {
+            "es": "Ayuda para trasladar una mesa",
+            "en": "Help move a table",
+            "de": "Hilfe beim Tragen eines Tisches",
+            "fr": "Aide au déplacement d’une table",
+            "it": "Aiuto per spostare un tavolo"
+          },
+          "unit": "each",
+          "minutes": 20,
+          "complex_minutes": 30.0
+        }
+      ]
+    }
+  },
+  "carwash": {
+    "rate": 44.9,
+    "plan": {
+      "preparation": 10,
+      "tasks": [
+        {
+          "id": "carwash_exterior",
+          "names": {
+            "es": "Lavar la carrocería a mano",
+            "en": "Hand-wash car body",
+            "de": "Karosserie von Hand waschen",
+            "fr": "Laver la carrosserie à la main",
+            "it": "Lavare la carrozzeria a mano"
+          },
+          "unit": "each",
+          "minutes": 45,
+          "complex_minutes": 67.5
+        },
+        {
+          "id": "carwash_wheels",
+          "names": {
+            "es": "Limpiar una llanta",
+            "en": "Clean one wheel",
+            "de": "Eine Felge reinigen",
+            "fr": "Nettoyer une jante",
+            "it": "Pulire un cerchione"
+          },
+          "unit": "each",
+          "minutes": 10,
+          "complex_minutes": 15.0
+        },
+        {
+          "id": "carwash_dry",
+          "names": {
+            "es": "Secar la carrocería con microfibra",
+            "en": "Dry car body with microfiber",
+            "de": "Karosserie mit Mikrofasertuch trocknen",
+            "fr": "Sécher la carrosserie à la microfibre",
+            "it": "Asciugare la carrozzeria con microfibra"
+          },
+          "unit": "each",
+          "minutes": 20,
+          "complex_minutes": 30.0
+        },
+        {
+          "id": "carwash_glass_out",
+          "names": {
+            "es": "Limpiar cristales exteriores",
+            "en": "Clean exterior glass",
+            "de": "Scheiben aussen reinigen",
+            "fr": "Nettoyer les vitres extérieures",
+            "it": "Pulire i vetri esterni"
+          },
+          "unit": "each",
+          "minutes": 20,
+          "complex_minutes": 30.0
+        },
+        {
+          "id": "carwash_vacuum_floor",
+          "names": {
+            "es": "Aspirar suelos del habitáculo",
+            "en": "Vacuum cabin floors",
+            "de": "Fahrzeugböden saugen",
+            "fr": "Aspirer les sols de l’habitacle",
+            "it": "Aspirare i pavimenti dell’abitacolo"
+          },
+          "unit": "each",
+          "minutes": 25,
+          "complex_minutes": 37.5
+        },
+        {
+          "id": "carwash_mats",
+          "names": {
+            "es": "Limpiar una alfombrilla extraíble",
+            "en": "Clean one removable floor mat",
+            "de": "Eine herausnehmbare Fussmatte reinigen",
+            "fr": "Nettoyer un tapis amovible",
+            "it": "Pulire un tappetino rimovibile"
+          },
+          "unit": "each",
+          "minutes": 5,
+          "complex_minutes": 7.5
+        },
+        {
+          "id": "carwash_dashboard",
+          "names": {
+            "es": "Limpiar salpicadero y consola",
+            "en": "Clean dashboard and console",
+            "de": "Armaturenbrett und Konsole reinigen",
+            "fr": "Nettoyer tableau de bord et console",
+            "it": "Pulire cruscotto e console"
+          },
+          "unit": "each",
+          "minutes": 20,
+          "complex_minutes": 30.0
+        },
+        {
+          "id": "carwash_glass_in",
+          "names": {
+            "es": "Limpiar cristales interiores",
+            "en": "Clean interior glass",
+            "de": "Scheiben innen reinigen",
+            "fr": "Nettoyer les vitres intérieures",
+            "it": "Pulire i vetri interni"
+          },
+          "unit": "each",
+          "minutes": 20,
+          "complex_minutes": 30.0
+        },
+        {
+          "id": "carwash_vacuum_seat",
+          "names": {
+            "es": "Aspirar un asiento",
+            "en": "Vacuum one seat",
+            "de": "Einen Sitz absaugen",
+            "fr": "Aspirer un siège",
+            "it": "Aspirare un sedile"
+          },
+          "unit": "each",
+          "minutes": 5,
+          "complex_minutes": 7.5
+        },
+        {
+          "id": "carwash_textile_seat",
+          "names": {
+            "es": "Limpieza profunda de un asiento textil",
+            "en": "Deep-clean one fabric seat",
+            "de": "Einen Stoffsitz tiefenreinigen",
+            "fr": "Nettoyer un siège textile en profondeur",
+            "it": "Pulire a fondo un sedile in tessuto"
+          },
+          "unit": "each",
+          "minutes": 30,
+          "complex_minutes": 45.0
+        },
+        {
+          "id": "carwash_leather_seat",
+          "names": {
+            "es": "Limpiar y cuidar un asiento de cuero",
+            "en": "Clean and care for one leather seat",
+            "de": "Einen Ledersitz reinigen und pflegen",
+            "fr": "Nettoyer et entretenir un siège en cuir",
+            "it": "Pulire e trattare un sedile in pelle"
+          },
+          "unit": "each",
+          "minutes": 20,
+          "complex_minutes": 30.0
+        },
+        {
+          "id": "carwash_boot",
+          "names": {
+            "es": "Aspirar el maletero vacío",
+            "en": "Vacuum an empty boot",
+            "de": "Leeren Kofferraum saugen",
+            "fr": "Aspirer le coffre vide",
+            "it": "Aspirare il bagagliaio vuoto"
+          },
+          "unit": "each",
+          "minutes": 15,
+          "complex_minutes": 22.5
+        },
+        {
+          "id": "carwash_door_jambs",
+          "names": {
+            "es": "Limpiar marcos interiores de las puertas",
+            "en": "Clean door jambs",
+            "de": "Türfalze reinigen",
+            "fr": "Nettoyer les encadrements de portes",
+            "it": "Pulire le battute delle portiere"
+          },
+          "unit": "each",
+          "minutes": 15,
+          "complex_minutes": 22.5
+        },
+        {
+          "id": "carwash_pet_hair",
+          "names": {
+            "es": "Retirar pelo de animales · zona de asientos",
+            "en": "Remove pet hair from seating area",
+            "de": "Tierhaare im Sitzbereich entfernen",
+            "fr": "Retirer les poils d’animaux des sièges",
+            "it": "Rimuovere peli di animali dalla zona sedili"
+          },
+          "unit": "each",
+          "minutes": 30,
+          "complex_minutes": 45.0
+        },
+        {
+          "id": "carwash_vents",
+          "names": {
+            "es": "Limpiar rejillas de ventilación accesibles",
+            "en": "Clean accessible air vents",
+            "de": "Erreichbare Lüftungsdüsen reinigen",
+            "fr": "Nettoyer les aérateurs accessibles",
+            "it": "Pulire le bocchette di ventilazione accessibili"
+          },
+          "unit": "each",
+          "minutes": 15,
+          "complex_minutes": 22.5
+        },
+        {
+          "id": "carwash_wax",
+          "names": {
+            "es": "Aplicar cera protectora a mano",
+            "en": "Apply protective wax by hand",
+            "de": "Schutzwachs von Hand auftragen",
+            "fr": "Appliquer une cire protectrice à la main",
+            "it": "Applicare cera protettiva a mano"
+          },
+          "unit": "each",
+          "minutes": 45,
+          "complex_minutes": 67.5
+        }
+      ]
+    }
+  }
+}

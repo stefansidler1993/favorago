@@ -1,6 +1,10 @@
 <?php
 // Copy outside public_html as ~/favorago-private/config.php. Never commit real secrets.
 return [
+    // 32 random bytes in base64; keep stable and private to decrypt bank details.
+    'bank_details_key' => '',
+    // Public pk_test_ / pk_live_ key from the SAME Stripe account and environment.
+    'stripe_publishable_key' => '',
  'origin' => 'https://www.favorago.ch',
  'db_host' => 'localhost', 'db_port' => 3306,
  'db_name' => 'CPANEL_DATABASE', 'db_user' => 'CPANEL_USER', 'db_password' => '',

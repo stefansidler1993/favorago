@@ -49,6 +49,8 @@ try{
    $from='admin_audit a JOIN users u ON u.id=a.actor';$select='a.*,u.name actor_name';$order='a.created DESC';if($term){$where.=' AND (a.action LIKE ? OR a.target LIKE ? OR u.name LIKE ?)';$args=["%$term%","%$term%","%$term%"] ;}
   }else failAdmin('invalid');
   $total=(int)query("SELECT COUNT(*) FROM $from WHERE $where",$args)->fetchColumn();$rows=query("SELECT $select FROM $from WHERE $where ORDER BY $order LIMIT $limit OFFSET $offset",$args)->fetchAll();foreach($rows as &$r)if(isset($r['data'])){$r['details']=json_decode($r['data'],true);unset($r['data']);if($section==='providers')$r['verification']=providerChecklist($r['id']);}
+  unset($r);
+  if(in_array($section,['users','providers'],true)){foreach($rows as &$r){$role=staffRole(['id'=>$r['id']]);$r['account_types']=[];if($role)$r['account_types'][]=$role==='owner'?'administrator':'accountStaff';if(!empty($r['details']['provider']))$r['account_types'][]='provider';elseif(!$role)$r['account_types'][]='customer';}unset($r);}
   out(['rows'=>$rows,'total'=>$total,'page'=>$page,'pages'=>(int)ceil($total/$limit)]);
  }
  if($_SERVER['REQUEST_METHOD']!=='POST')failAdmin('invalid',405);mutationGuard();$b=json_decode(file_get_contents('php://input'),true,64,JSON_THROW_ON_ERROR);$op=$b['op']??'';$area=match($op){'ticket'=>'tickets','approve'=>'providers','block'=>'users','assign','release','cancel','rescheduleAdmin','quote','confirmCompletion'=>'bookings','settlement'=>'payments',default=>'settings'};if(!allowStaff($u,$area))failAdmin('forbidden',403);$id=clean($b['id']??'',32);
@@ -72,7 +74,7 @@ try{
  if($op==='cancel'){
   $before=query('SELECT * FROM bookings WHERE id=?',[$id])->fetch();if(!$before)failAdmin('notFound',404);
   if((int)$before['version']!==($b['version']??-1))failAdmin('conflict',409);
-  $beforeDetails=json_decode($before['data'],true);
+  $beforeDetails=json_decode($before['data'],true);if(!empty($beforeDetails['recurring_requested'])&&recurringSourceLocked($id))failAdmin('recurringOfferRequired',409);
   if(!in_array($before['status'],['pending','offered','confirmed','quote_pending','quote_sent'],true))failAdmin('conflict',409);
   if(!empty($beforeDetails['recurring_invoice']))failAdmin('packageRefundReview',409);
   $payment=query('SELECT * FROM payments WHERE booking=?',[$id])->fetch();
@@ -94,13 +96,14 @@ try{
   if($r['status']!=='completion'||bookingHasOpenIssue($id)||!bookingFundsReady($r)||($d['extra']['status']??'')==='pending')failAdmin('paymentReview',409);$d['completion_hold']=false;$d['confirmed_by_admin']=$u['id'];$d['confirmed_at']=nowms();query("UPDATE bookings SET status='completed',data=?,version=version+1 WHERE id=?",[json_encode($d),$id]);notice($r['customer'],$id,'completed');if($r['provider'])notice($r['provider'],$id,'completed');
  }elseif($op==='release'){
   if(!in_array($r['status'],['offered','confirmed'],true))failAdmin('conflict',409);query("UPDATE bookings SET data=JSON_REMOVE(data,'$.substitute_consent'),provider=NULL,offered=NULL,expires=NULL,status='pending',version=version+1 WHERE id=?",[$id]);notice($r['customer'],$id,'pending');if($r['provider'])notice($r['provider'],$id,'pending');
- }elseif($op==='cancel'){
+ }elseif($op==='cancel'){if(!empty($d['recurring_requested'])&&recurringSourceLocked($id))failAdmin('recurringOfferRequired',409);
   if(!in_array($r['status'],['pending','offered','confirmed','quote_pending','quote_sent'],true))failAdmin('conflict',409);$payment=query('SELECT * FROM payments WHERE booking=? FOR UPDATE',[$id])->fetch();if(!cancellationPaymentCleared($payment?:null,financial($id),$d))failAdmin('paymentReview',409);query("UPDATE bookings SET status='cancelled',offered=NULL,expires=NULL,version=version+1 WHERE id=?",[$id]);notice($r['customer'],$id,'cancelled');if($r['provider'])notice($r['provider'],$id,'cancelled');
- }elseif($op==='rescheduleAdmin'){
+ }elseif($op==='rescheduleAdmin'){if(!empty($d['recurring_requested'])&&recurringSourceLocked($id))failAdmin('recurringOfferRequired',409);
   $date=clean($b['date']??'',32);$start=strtotime($date);if(!in_array($r['status'],['pending','offered','confirmed'],true)||!$start||$start<=time())failAdmin('invalid');if(query('SELECT id FROM payments WHERE booking=?',[$id])->fetch())failAdmin('paymentReview',409);
   query("UPDATE bookings SET data=JSON_REMOVE(data,'$.substitute_consent','$.time_window'),date=?,start_at=?,end_at=?,provider=NULL,offered=NULL,expires=NULL,status='pending',version=version+1 WHERE id=?",[$date,$start,$start+(int)$d['hours']*3600,$id]);notice($r['customer'],$id,'pending');if($r['provider'])notice($r['provider'],$id,'pending');
  }elseif($op==='quote'){
-  if(!in_array($r['status'],['quote_pending','quote_sent'],true)||!is_numeric($b['amount']??null)||!is_finite((float)$b['amount'])||$b['amount']<=0||$b['amount']>100000)failAdmin('invalid');$d['quote']=['amount'=>round((float)$b['amount'],2),'text'=>$reason,'created'=>nowms()];query("UPDATE bookings SET data=?,status='quote_sent',version=version+1 WHERE id=?",[json_encode($d),$id]);notice($r['customer'],$id,'quote_sent');
+  if(!empty($d['recurring_requested']))failAdmin('recurringOfferRequired',409);
+  if(!in_array($r['status'],['quote_pending','quote_sent'],true)||!is_numeric($b['amount']??null)||!is_finite((float)$b['amount'])||$b['amount']<=0||$b['amount']>100000)failAdmin('invalid');if(!is_int($b['hours']??null)||$b['hours']<1||$b['hours']>8)failAdmin('invalid');$end=(int)$r['end_at']+($b['hours']-(int)$d['hours'])*3600;$d['hours']=$b['hours'];$d['duration_pending']=false;$d['quote']=['hours'=>$b['hours'],'amount'=>round((float)$b['amount'],2),'text'=>$reason,'created'=>nowms()];query("UPDATE bookings SET end_at=?,data=?,status='quote_sent',version=version+1 WHERE id=?",[$end,json_encode($d),$id]);notice($r['customer'],$id,'quote_sent');
  }elseif($op==='settlement'){
   if(bankWithdrawalFor($id))failAdmin('conflict',409);
   if(!empty($d['completion_hold'])||bookingHasOpenIssue($id))failAdmin('paymentReview',409);$payment=query("SELECT * FROM payments WHERE booking=? AND status='paid' FOR UPDATE",[$id])->fetch();if(workflowsReady()&&query("SELECT booking FROM withdrawal_requests WHERE booking=? AND status IN ('requested','approved','processing','transferred')",[$id])->fetch())failAdmin('conflict',409);if(featuresReady()&&((financial($id)['transfer_id']??null)||query("SELECT id FROM money_operations WHERE booking=? AND kind IN ('transfer','refund')",[$id])->fetch()))failAdmin('conflict',409);if(!$payment||!$r['provider']||$r['status']!=='completed')failAdmin('paymentReview',409);$percent=$d['commission_percent']??null;if($percent===null)failAdmin('commissionMissing',409);$amount=(int)round((int)$payment['amount']*(100-(float)$percent)/100);$ref=clean($b['reference']??'',150);if(!$ref||$amount<=0)failAdmin('invalid');if(query('SELECT id FROM manual_settlements WHERE booking=? OR reference=?',[$id,$ref])->fetch())failAdmin('conflict',409);

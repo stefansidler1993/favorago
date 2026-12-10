@@ -82,7 +82,9 @@
     "providerCancelledBody": "Diese Buchung wurde storniert. Es ist kein Einsatz mehr vorgesehen. Bei Fragen hilft dir der Support.",
     "legacyUpdateTitle": "Neuigkeiten in deinem FavoraGo-Konto",
     "legacyUpdateBody": "In deinem Konto gibt es eine neue Mitteilung. Im Mitteilungsverlauf findest du den Anlass und die betroffene Buchung. Öffne sie, um Termin, Details und mögliche nächste Schritte zu prüfen.",
-    "viewNotifications": "Mitteilungen ansehen"
+    "viewNotifications": "Mitteilungen ansehen",
+    "service_moving": "Umzugshilfe",
+    "service_carwash": "Autoreinigung"
   },
   "en": {
     "hello": "Hello",
@@ -167,7 +169,9 @@
     "providerCancelledBody": "This booking has been cancelled and the service is no longer scheduled. Contact support if you have questions.",
     "legacyUpdateTitle": "News in your FavoraGo account",
     "legacyUpdateBody": "There is a new notification in your account. Your notification history identifies the update and the related booking. Open it to review the schedule, details and any next steps.",
-    "viewNotifications": "View notifications"
+    "viewNotifications": "View notifications",
+    "service_moving": "Moving help",
+    "service_carwash": "Car cleaning"
   },
   "es": {
     "hello": "Hola",
@@ -252,7 +256,9 @@
     "providerCancelledBody": "Esta reserva se ha cancelado y el servicio ya no está programado. Si tienes dudas, contacta con soporte.",
     "legacyUpdateTitle": "Tienes novedades en FavoraGo",
     "legacyUpdateBody": "Hay una nueva notificación en tu cuenta. En el historial encontrarás qué ha cambiado y a qué reserva corresponde. Ábrela para consultar la fecha, los detalles y los próximos pasos.",
-    "viewNotifications": "Ver notificaciones"
+    "viewNotifications": "Ver notificaciones",
+    "service_moving": "Ayuda para mudanzas",
+    "service_carwash": "Lavado de coches"
   },
   "fr": {
     "hello": "Bonjour",
@@ -337,7 +343,9 @@
     "providerCancelledBody": "Cette réservation a été annulée et le service n’est plus prévu. Contacte l’assistance si tu as des questions.",
     "legacyUpdateTitle": "Des nouvelles sur ton compte FavoraGo",
     "legacyUpdateBody": "Une nouvelle notification est disponible dans ton compte. L’historique indique la mise à jour et la réservation concernée. Ouvre-la pour consulter le rendez-vous, les détails et les prochaines étapes.",
-    "viewNotifications": "Voir les notifications"
+    "viewNotifications": "Voir les notifications",
+    "service_moving": "Aide au déménagement",
+    "service_carwash": "Nettoyage automobile"
   },
   "it": {
     "hello": "Ciao",
@@ -422,6 +430,8 @@
     "providerCancelledBody": "Questa prenotazione è stata annullata e il servizio non è più previsto. Contatta l’assistenza per eventuali domande.",
     "legacyUpdateTitle": "Novità nel tuo account FavoraGo",
     "legacyUpdateBody": "C’è una nuova notifica nel tuo account. La cronologia indica l’aggiornamento e la prenotazione interessata. Aprila per consultare orario, dettagli e prossimi passi.",
-    "viewNotifications": "Vedi notifiche"
+    "viewNotifications": "Vedi notifiche",
+    "service_moving": "Aiuto traslochi",
+    "service_carwash": "Pulizia auto"
   }
 }

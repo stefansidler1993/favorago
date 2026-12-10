@@ -1,0 +1,37 @@
+{
+  "clean_ironing": {
+    "es": "Prendas",
+    "en": "Garments",
+    "de": "Kleidungsstücke",
+    "fr": "Vêtements",
+    "it": "Capi"
+  },
+  "clean_laundry_wash": {
+    "es": "Cargas de lavadora",
+    "en": "Machine loads",
+    "de": "Waschladungen",
+    "fr": "Charges de lavage",
+    "it": "Carichi lavatrice"
+  },
+  "clean_laundry_dry": {
+    "es": "Cargas de ropa",
+    "en": "Laundry loads",
+    "de": "Wäscheladungen",
+    "fr": "Charges de linge",
+    "it": "Carichi biancheria"
+  },
+  "clean_laundry_fold": {
+    "es": "Cestas",
+    "en": "Baskets",
+    "de": "Körbe",
+    "fr": "Paniers",
+    "it": "Cesti"
+  },
+  "clean_dishes": {
+    "es": "Lotes (hasta 4 comensales)",
+    "en": "Batches (up to 4 diners)",
+    "de": "Geschirrladungen (bis 4 Personen)",
+    "fr": "Lots (jusqu’à 4 personnes)",
+    "it": "Lotti (fino a 4 persone)"
+  }
+}

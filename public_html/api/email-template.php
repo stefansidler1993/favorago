@@ -20,7 +20,7 @@ function mailBookingSnapshot(array $b,string $owner,string $language,array $cata
  if(!$customer&&!$provider)return [];
  $t=mailCopy($language);$service=$b['service']??'';
  $name=$catalog['names'][$language]??$catalog['names']['de']??$t['service_'.$service]??$t['service'];
- $snapshot=['reference'=>$b['id'],'service'=>$name,'date'=>mailDate($b['date']??''),'postcode'=>$b['postcode']??'','hours'=>$d['hours']??''];
+ $snapshot=['reference'=>$b['id'],'service'=>$name,'date'=>mailDate($b['date']??''),'postcode'=>$b['postcode']??'','hours'=>!empty($d['duration_pending'])?'':($d['hours']??'')];
  $w=$d['time_window']??null;
  if(is_array($w)&&preg_match('/^\d{4}-\d{2}-\d{2}$/',$w['day']??'')&&preg_match('/^\d{2}:\d{2}$/',$w['from']??'')&&preg_match('/^\d{2}:\d{2}$/',$w['to']??'')){
   $snapshot['date']=substr($w['day'],8,2).'.'.substr($w['day'],5,2).'.'.substr($w['day'],0,4).' · '.$w['from'].'–'.$w['to'];$snapshot['window']=true;

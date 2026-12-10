@@ -1,0 +1,116 @@
+{
+  "fridge": {
+    "image": "appliances-options-3d.png",
+    "row": 0,
+    "rows": 2
+  },
+  "oven": {
+    "image": "appliances-options-3d.png",
+    "row": 1,
+    "rows": 2
+  },
+  "table": {
+    "image": "furniture-options-3d.png",
+    "row": 0,
+    "rows": 4
+  },
+  "chair": {
+    "image": "furniture-options-3d.png",
+    "row": 1,
+    "rows": 4
+  },
+  "shelf": {
+    "image": "furniture-options-3d.png",
+    "row": 2,
+    "rows": 4
+  },
+  "chest": {
+    "image": "furniture-options-3d.png",
+    "row": 3,
+    "rows": 4
+  },
+  "plant": {
+    "image": "garden-options-3d.png",
+    "row": 0,
+    "rows": 3
+  },
+  "terrace": {
+    "image": "garden-options-3d.png",
+    "row": 1,
+    "rows": 3,
+    "area": [
+      10,
+      30,
+      60
+    ]
+  },
+  "hedge": {
+    "image": "garden-options-3d.png",
+    "row": 2,
+    "rows": 3
+  },
+  "garden": {
+    "image": "service-sizes-3d.png",
+    "row": 1,
+    "rows": 3,
+    "area": [
+      25,
+      75,
+      150
+    ]
+  },
+  "smallplant": {
+    "image": "garden-options-3d.png",
+    "row": 0,
+    "rows": 3,
+    "choices": [
+      "small",
+      "medium"
+    ]
+  },
+  "desk": {
+    "image": "furniture-extra-3d.png",
+    "row": 0,
+    "rows": 4
+  },
+  "nightstand": {
+    "image": "furniture-extra-3d.png",
+    "row": 1,
+    "rows": 4
+  },
+  "shoecabinet": {
+    "image": "furniture-extra-3d.png",
+    "row": 2,
+    "rows": 4
+  },
+  "tvstand": {
+    "image": "furniture-extra-3d.png",
+    "row": 3,
+    "rows": 4
+  },
+  "outdoor": {
+    "image": "assembly-actions-3d.png",
+    "row": 0,
+    "rows": 2
+  },
+  "apartment": {
+    "image": "property-cleaning-bathrooms-v8.png",
+    "row": 0,
+    "rows": 3
+  },
+  "house": {
+    "image": "property-cleaning-bathrooms-v8.png",
+    "row": 1,
+    "rows": 3
+  },
+  "office": {
+    "image": "property-cleaning-bathrooms-v8.png",
+    "row": 2,
+    "rows": 3
+  },
+  "car": {
+    "image": "carwash-packages-v34.png",
+    "rows": 2,
+    "row": 0
+  }
+}

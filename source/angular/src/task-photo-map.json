@@ -1,0 +1,564 @@
+{
+  "cleaning": {
+    "clean_microwave": [
+      "clean",
+      0
+    ],
+    "clean_cupboard": [
+      "clean",
+      1
+    ],
+    "clean_hood": [
+      "clean",
+      2
+    ],
+    "clean_dishwasher": [
+      "clean",
+      3
+    ],
+    "clean_blinds": [
+      "clean",
+      4
+    ],
+    "clean_frames": [
+      "clean",
+      5
+    ],
+    "clean_balcony": [
+      "clean",
+      6
+    ],
+    "clean_sofa_deep": [
+      "clean",
+      7
+    ],
+    "clean_mattress_deep": [
+      "clean",
+      8
+    ],
+    "clean_carpet_deep": [
+      "clean",
+      9
+    ],
+    "clean_ironing": [
+      "clean",
+      10
+    ],
+    "clean_laundry_wash": [
+      "clean",
+      11
+    ],
+    "clean_laundry_dry": [
+      "clean",
+      12
+    ],
+    "clean_laundry_fold": [
+      "clean",
+      13
+    ],
+    "clean_dishes": [
+      "clean",
+      14
+    ],
+    "clean_tidying": [
+      "clean",
+      15
+    ]
+  },
+  "assembly": {
+    "assemble_sideboard": [
+      "pets",
+      13
+    ],
+    "assemble_cart": [
+      "pets",
+      14
+    ]
+  },
+  "shopping": {
+    "task_01": [
+      "outdoor",
+      0
+    ],
+    "task_02": [
+      "outdoor",
+      1
+    ],
+    "task_03": [
+      "outdoor",
+      4
+    ],
+    "task_04": [
+      "outdoor",
+      2
+    ],
+    "task_05": [
+      "outdoor",
+      1
+    ],
+    "task_06": [
+      "outdoor",
+      1
+    ],
+    "task_07": [
+      "outdoor",
+      6
+    ],
+    "task_09": [
+      "outdoor",
+      7
+    ],
+    "errand_flowers": [
+      "outdoor",
+      3
+    ],
+    "errand_recycling": [
+      "outdoor",
+      5
+    ],
+    "errand_post": [
+      "outdoor",
+      4
+    ],
+    "task_08": [
+      "companionship",
+      14
+    ],
+    "errand_return": [
+      "companionship",
+      15
+    ]
+  },
+  "garden": {
+    "task_03": [
+      "outdoor",
+      8
+    ],
+    "task_06": [
+      "outdoor",
+      9
+    ],
+    "task_08": [
+      "outdoor",
+      10
+    ],
+    "garden_hedge": [
+      "outdoor",
+      11
+    ],
+    "garden_pots": [
+      "outdoor",
+      12
+    ],
+    "garden_tools": [
+      "outdoor",
+      13
+    ],
+    "garden_mulch": [
+      "outdoor",
+      14
+    ],
+    "garden_support": [
+      "outdoor",
+      15
+    ]
+  },
+  "pets": {
+    "task_01": [
+      "pets",
+      0
+    ],
+    "task_02": [
+      "pets",
+      1
+    ],
+    "task_03": [
+      "pets",
+      2
+    ],
+    "task_04": [
+      "pets",
+      3
+    ],
+    "task_05": [
+      "pets",
+      4
+    ],
+    "task_06": [
+      "pets",
+      5
+    ],
+    "task_07": [
+      "pets",
+      6
+    ],
+    "task_08": [
+      "pets",
+      7
+    ],
+    "task_09": [
+      "pets",
+      8
+    ],
+    "pet_cage": [
+      "pets",
+      9
+    ],
+    "pet_space": [
+      "pets",
+      10
+    ],
+    "pet_bedding": [
+      "pets",
+      11
+    ],
+    "pet_toys": [
+      "pets",
+      12
+    ]
+  },
+  "digital": {
+    "task_01": [
+      "digital",
+      0
+    ],
+    "task_02": [
+      "digital",
+      1
+    ],
+    "task_03": [
+      "digital",
+      2
+    ],
+    "task_04": [
+      "digital",
+      3
+    ],
+    "task_05": [
+      "digital",
+      4
+    ],
+    "task_06": [
+      "digital",
+      5
+    ],
+    "task_07": [
+      "digital",
+      6
+    ],
+    "task_08": [
+      "digital",
+      7
+    ],
+    "task_09": [
+      "digital",
+      8
+    ],
+    "task_10": [
+      "digital",
+      9
+    ],
+    "task_11": [
+      "digital",
+      10
+    ],
+    "digital_accessibility": [
+      "digital",
+      11
+    ],
+    "digital_peripherals": [
+      "digital",
+      12
+    ],
+    "digital_scanner": [
+      "digital",
+      13
+    ],
+    "digital_passwords": [
+      "digital",
+      14
+    ]
+  },
+  "admin": {
+    "task_01": [
+      "organisation",
+      0
+    ],
+    "task_02": [
+      "organisation",
+      1
+    ],
+    "task_03": [
+      "organisation",
+      2
+    ],
+    "task_05": [
+      "organisation",
+      3
+    ],
+    "task_06": [
+      "organisation",
+      4
+    ],
+    "task_07": [
+      "organisation",
+      5
+    ],
+    "task_09": [
+      "organisation",
+      2
+    ],
+    "task_10": [
+      "organisation",
+      5
+    ],
+    "admin_labels": [
+      "organisation",
+      6
+    ],
+    "admin_inventory": [
+      "organisation",
+      7
+    ],
+    "admin_contacts": [
+      "organisation",
+      8
+    ],
+    "task_04": [
+      "digital",
+      13
+    ],
+    "task_08": [
+      "digital",
+      15
+    ],
+    "admin_expenses": [
+      "digital",
+      15
+    ]
+  },
+  "companionship": {
+    "task_01": [
+      "companionship",
+      0
+    ],
+    "task_02": [
+      "companionship",
+      1
+    ],
+    "task_03": [
+      "companionship",
+      2
+    ],
+    "task_04": [
+      "companionship",
+      3
+    ],
+    "task_05": [
+      "companionship",
+      4
+    ],
+    "task_06": [
+      "companionship",
+      5
+    ],
+    "task_07": [
+      "companionship",
+      6
+    ],
+    "task_08": [
+      "companionship",
+      7
+    ],
+    "task_09": [
+      "companionship",
+      8
+    ],
+    "task_10": [
+      "companionship",
+      9
+    ],
+    "companion_crafts": [
+      "companionship",
+      10
+    ],
+    "companion_family": [
+      "companionship",
+      11
+    ],
+    "companion_cooking": [
+      "companionship",
+      12
+    ],
+    "companion_photos": [
+      "companionship",
+      13
+    ]
+  },
+  "custom": {
+    "task_04": [
+      "organisation",
+      9
+    ],
+    "task_05": [
+      "organisation",
+      10
+    ],
+    "task_06": [
+      "organisation",
+      11
+    ],
+    "task_07": [
+      "organisation",
+      12
+    ],
+    "custom_seasonal": [
+      "organisation",
+      13
+    ],
+    "custom_labels": [
+      "organisation",
+      14
+    ],
+    "custom_sort": [
+      "organisation",
+      15
+    ],
+    "custom_light_move": [
+      "pets",
+      15
+    ]
+  },
+  "moving": {
+    "moving_pack_boxes": [
+      "moving",
+      0
+    ],
+    "moving_pack_fragile": [
+      "moving",
+      1
+    ],
+    "moving_seal_boxes": [
+      "moving",
+      2
+    ],
+    "moving_unpack": [
+      "moving",
+      3
+    ],
+    "moving_carry_boxes": [
+      "moving",
+      4
+    ],
+    "moving_sofa": [
+      "moving",
+      5
+    ],
+    "moving_load": [
+      "moving",
+      6
+    ],
+    "moving_unload": [
+      "moving",
+      7
+    ],
+    "moving_disassemble": [
+      "moving",
+      8
+    ],
+    "moving_assemble": [
+      "moving",
+      9
+    ],
+    "moving_protect": [
+      "moving",
+      10
+    ],
+    "moving_appliance": [
+      "moving",
+      11
+    ],
+    "moving_sort": [
+      "moving",
+      12
+    ],
+    "moving_cardboard": [
+      "moving",
+      13
+    ],
+    "moving_clothes": [
+      "moving",
+      14
+    ],
+    "moving_table": [
+      "moving",
+      15
+    ]
+  },
+  "carwash": {
+    "carwash_exterior": [
+      "carwash",
+      0
+    ],
+    "carwash_wheels": [
+      "carwash",
+      1
+    ],
+    "carwash_dry": [
+      "carwash",
+      2
+    ],
+    "carwash_glass_out": [
+      "carwash",
+      3
+    ],
+    "carwash_vacuum_floor": [
+      "carwash",
+      4
+    ],
+    "carwash_mats": [
+      "carwash",
+      5
+    ],
+    "carwash_dashboard": [
+      "carwash",
+      6
+    ],
+    "carwash_glass_in": [
+      "carwash",
+      7
+    ],
+    "carwash_vacuum_seat": [
+      "carwash",
+      8
+    ],
+    "carwash_textile_seat": [
+      "carwash",
+      9
+    ],
+    "carwash_leather_seat": [
+      "carwash",
+      10
+    ],
+    "carwash_boot": [
+      "carwash",
+      11
+    ],
+    "carwash_door_jambs": [
+      "carwash",
+      12
+    ],
+    "carwash_pet_hair": [
+      "carwash",
+      13
+    ],
+    "carwash_vents": [
+      "carwash",
+      14
+    ],
+    "carwash_wax": [
+      "carwash",
+      15
+    ]
+  }
+}

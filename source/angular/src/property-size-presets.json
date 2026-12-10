@@ -1,0 +1,68 @@
+{
+  "apartment": {
+    "small": {
+      "rooms": 0,
+      "bathrooms": 1,
+      "kitchens": 1
+    },
+    "medium": {
+      "rooms": 1,
+      "bathrooms": 1,
+      "kitchens": 1
+    },
+    "large": {
+      "rooms": 2,
+      "bathrooms": 1,
+      "kitchens": 1
+    },
+    "xl": {
+      "rooms": 3,
+      "bathrooms": 1,
+      "kitchens": 1
+    }
+  },
+  "house": {
+    "small": {
+      "rooms": 1,
+      "bathrooms": 1,
+      "kitchens": 1
+    },
+    "medium": {
+      "rooms": 2,
+      "bathrooms": 1,
+      "kitchens": 1
+    },
+    "large": {
+      "rooms": 3,
+      "bathrooms": 1,
+      "kitchens": 1
+    },
+    "xl": {
+      "rooms": 3,
+      "bathrooms": 2,
+      "kitchens": 1
+    }
+  },
+  "office": {
+    "small": {
+      "rooms": 1,
+      "bathrooms": 1,
+      "kitchens": 1
+    },
+    "medium": {
+      "rooms": 2,
+      "bathrooms": 1,
+      "kitchens": 1
+    },
+    "large": {
+      "rooms": 3,
+      "bathrooms": 2,
+      "kitchens": 1
+    },
+    "xl": {
+      "rooms": 4,
+      "bathrooms": 2,
+      "kitchens": 1
+    }
+  }
+}

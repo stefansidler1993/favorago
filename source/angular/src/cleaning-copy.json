@@ -1,0 +1,653 @@
+{
+  "clean_rooms": {
+    "es": {
+      "description": "Quitar polvo de superficies accesibles, aspirar y fregar. No incluye cocina, baños, ventanas ni ordenar.",
+      "quantity": "Número de habitaciones y salones"
+    },
+    "en": {
+      "description": "Dust accessible surfaces, vacuum and mop. Excludes kitchen, bathrooms, windows and tidying.",
+      "quantity": "Number of bedrooms and living rooms"
+    },
+    "de": {
+      "description": "Erreichbare Flächen abstauben, saugen und wischen. Ohne Küche, Bad, Fenster und Aufräumen.",
+      "quantity": "Anzahl Schlaf- und Wohnzimmer"
+    },
+    "fr": {
+      "description": "Dépoussiérer les surfaces accessibles, aspirer et laver les sols. Hors cuisine, sanitaires, fenêtres et rangement.",
+      "quantity": "Nombre de chambres et salons"
+    },
+    "it": {
+      "description": "Spolverare superfici accessibili, aspirare e lavare. Esclusi cucina, bagni, finestre e riordino.",
+      "quantity": "Numero di camere e soggiorni"
+    }
+  },
+  "clean_bathrooms": {
+    "es": {
+      "description": "Inodoro, lavabo, ducha o bañera, espejo y suelo. Cuenta cada baño o aseo una vez.",
+      "quantity": "Número de baños y aseos"
+    },
+    "en": {
+      "description": "Toilet, basin, shower or bath, mirror and floor. Count each bathroom or toilet room once.",
+      "quantity": "Number of bathrooms and toilets"
+    },
+    "de": {
+      "description": "WC, Waschbecken, Dusche oder Wanne, Spiegel und Boden. Jeden Raum einmal zählen.",
+      "quantity": "Anzahl Bäder und WC"
+    },
+    "fr": {
+      "description": "WC, lavabo, douche ou baignoire, miroir et sol. Compter chaque pièce une fois.",
+      "quantity": "Nombre de salles de bains et WC"
+    },
+    "it": {
+      "description": "WC, lavabo, doccia o vasca, specchio e pavimento. Contare ogni locale una volta.",
+      "quantity": "Numero di bagni e WC"
+    }
+  },
+  "clean_kitchens": {
+    "es": {
+      "description": "Encimera, fregadero, placa, exterior de muebles y suelo. Horno y nevera por dentro se eligen aparte.",
+      "quantity": "Número de cocinas"
+    },
+    "en": {
+      "description": "Worktop, sink, hob, cabinet exteriors and floor. Oven and fridge interiors are separate extras.",
+      "quantity": "Number of kitchens"
+    },
+    "de": {
+      "description": "Arbeitsfläche, Spüle, Kochfeld, Schrankfronten und Boden. Backofen und Kühlschrank innen separat wählen.",
+      "quantity": "Anzahl Küchen"
+    },
+    "fr": {
+      "description": "Plan de travail, évier, plaques, façades et sol. Intérieur du four et du réfrigérateur en supplément.",
+      "quantity": "Nombre de cuisines"
+    },
+    "it": {
+      "description": "Piano di lavoro, lavello, piano cottura, ante esterne e pavimento. Interno di forno e frigorifero a parte.",
+      "quantity": "Numero di cucine"
+    }
+  },
+  "clean_windows": {
+    "es": {
+      "description": "Cristales y marcos accesibles sin trabajo en altura. Una abertura cuenta como una ventana; indica ventanales grandes en la descripción.",
+      "quantity": "Número de ventanas"
+    },
+    "en": {
+      "description": "Glass and frames reachable without work at height. Count each opening as one window; describe large glazed areas below.",
+      "quantity": "Number of windows"
+    },
+    "de": {
+      "description": "Glas und Rahmen ohne Höhenarbeiten. Jede Öffnung als ein Fenster zählen; grosse Glasflächen unten beschreiben.",
+      "quantity": "Anzahl Fenster"
+    },
+    "fr": {
+      "description": "Vitres et cadres accessibles sans travail en hauteur. Une ouverture compte pour une fenêtre ; préciser les grandes baies ci-dessous.",
+      "quantity": "Nombre de fenêtres"
+    },
+    "it": {
+      "description": "Vetri e telai accessibili senza lavori in quota. Ogni apertura conta come una finestra; descrivere sotto le grandi vetrate.",
+      "quantity": "Numero di finestre"
+    }
+  },
+  "clean_ovens": {
+    "es": {
+      "description": "Limpiar interior y bandejas del horno. No incluye microondas.",
+      "quantity": "Número de hornos"
+    },
+    "en": {
+      "description": "Clean the oven interior and trays. Microwave not included.",
+      "quantity": "Number of ovens"
+    },
+    "de": {
+      "description": "Innenraum und Backbleche reinigen. Ohne Mikrowelle.",
+      "quantity": "Anzahl Backöfen"
+    },
+    "fr": {
+      "description": "Nettoyer l’intérieur et les plaques du four. Micro-ondes non compris.",
+      "quantity": "Nombre de fours"
+    },
+    "it": {
+      "description": "Pulire interno e teglie del forno. Microonde escluso.",
+      "quantity": "Numero di forni"
+    }
+  },
+  "clean_fridges": {
+    "es": {
+      "description": "Limpiar estantes y cajones de la nevera vacía. No incluye descongelar el congelador.",
+      "quantity": "Número de neveras"
+    },
+    "en": {
+      "description": "Clean shelves and drawers of an empty fridge. Freezer defrosting not included.",
+      "quantity": "Number of fridges"
+    },
+    "de": {
+      "description": "Ablagen und Schubladen im leeren Kühlschrank reinigen. Ohne Gefrierfach abtauen.",
+      "quantity": "Anzahl Kühlschränke"
+    },
+    "fr": {
+      "description": "Nettoyer les étagères et tiroirs du réfrigérateur vide. Hors dégivrage du congélateur.",
+      "quantity": "Nombre de réfrigérateurs"
+    },
+    "it": {
+      "description": "Pulire ripiani e cassetti del frigorifero vuoto. Sbrinamento del congelatore escluso.",
+      "quantity": "Numero di frigoriferi"
+    }
+  },
+  "clean_beds": {
+    "es": {
+      "description": "Con sábanas limpias proporcionadas por ti. No incluye lavar ropa ni limpiar colchones.",
+      "quantity": "Número de camas"
+    },
+    "en": {
+      "description": "Using clean linen supplied by you. Laundry and mattress cleaning not included.",
+      "quantity": "Number of beds"
+    },
+    "de": {
+      "description": "Mit deiner frischen Bettwäsche. Ohne Wäschewaschen und Matratzenreinigung.",
+      "quantity": "Anzahl Betten"
+    },
+    "fr": {
+      "description": "Avec les draps propres fournis par vous. Hors lessive et nettoyage des matelas.",
+      "quantity": "Nombre de lits"
+    },
+    "it": {
+      "description": "Con lenzuola pulite fornite da te. Lavaggio biancheria e materassi escluso.",
+      "quantity": "Numero di letti"
+    }
+  },
+  "clean_tidying": {
+    "es": {
+      "description": "Ordenar objetos y superficies de una habitación según tus indicaciones. No incluye limpieza ni retirada de residuos voluminosos.",
+      "quantity": "Habitaciones para ordenar"
+    },
+    "en": {
+      "description": "Tidy objects and surfaces in one room following your instructions. Cleaning and bulky waste removal not included.",
+      "quantity": "Rooms to tidy"
+    },
+    "de": {
+      "description": "Gegenstände und Flächen eines Zimmers nach deinen Angaben ordnen. Ohne Reinigung und Sperrgutentsorgung.",
+      "quantity": "Zimmer zum Aufräumen"
+    },
+    "fr": {
+      "description": "Ranger les objets et surfaces d’une pièce selon vos indications. Hors nettoyage et enlèvement des encombrants.",
+      "quantity": "Pièces à ranger"
+    },
+    "it": {
+      "description": "Riordinare oggetti e superfici di una stanza secondo le tue indicazioni. Pulizia e ritiro ingombranti esclusi.",
+      "quantity": "Stanze da riordinare"
+    }
+  },
+  "clean_apartment": {
+    "es": {
+      "description": "Limpieza de dormitorios, salón y pasillos: polvo de superficies accesibles, aspirado y fregado; cocina (encimera, fregadero y exteriores) y baños (inodoro, lavabo, ducha o bañera y espejo). Solo el interior del apartamento.",
+      "quantity": "Un inmueble",
+      "excluded": "Ventanas, interiores de muebles y electrodomésticos, ropa de cama y organización se solicitan aparte. Sin limpieza de fin de obra ni garantía de entrega. Lavandería, planchado, vajilla y limpieza profunda de textiles se eligen aparte."
+    },
+    "en": {
+      "description": "Bedrooms, living room and hallways: dust accessible surfaces, vacuum and mop; kitchen (worktop, sink and exterior surfaces) and bathrooms (toilet, basin, shower or bath and mirror). Apartment interior only.",
+      "quantity": "One property",
+      "excluded": "Windows, furniture and appliance interiors, bed linen and tidying are separate extras. No post-construction or guaranteed handover cleaning. Laundry, ironing, dishwashing and deep textile cleaning are separate extras."
+    },
+    "de": {
+      "description": "Schlafzimmer, Wohnzimmer und Flure: erreichbare Flächen abstauben, saugen und wischen; Küche (Arbeitsfläche, Spüle und Aussenflächen) und Bad (WC, Waschbecken, Dusche oder Wanne und Spiegel). Nur innerhalb der Wohnung.",
+      "quantity": "Ein Objekt",
+      "excluded": "Fenster, Möbel- und Geräteinnenräume, Bettwäsche und Aufräumen separat anfragen. Keine Baureinigung oder Abnahmegarantie. Wäsche, Bügeln, Abwasch und Textil-Tiefenreinigung separat wählen."
+    },
+    "fr": {
+      "description": "Chambres, salon et couloirs : dépoussiérage des surfaces accessibles, aspiration et lavage ; cuisine (plan de travail, évier et surfaces extérieures) et sanitaires (WC, lavabo, douche ou baignoire et miroir). Intérieur de l’appartement uniquement.",
+      "quantity": "Un bien",
+      "excluded": "Fenêtres, intérieur des meubles et appareils, linge de lit et rangement à demander séparément. Sans nettoyage de chantier ni garantie de remise. Linge, repassage, vaisselle et nettoyage approfondi des textiles en supplément."
+    },
+    "it": {
+      "description": "Camere, soggiorno e corridoi: spolverare le superfici accessibili, aspirare e lavare; cucina (piano di lavoro, lavello e superfici esterne) e bagni (WC, lavabo, doccia o vasca e specchio). Solo interni dell’appartamento.",
+      "quantity": "Un immobile",
+      "excluded": "Finestre, interni di mobili ed elettrodomestici, biancheria e riordino da richiedere a parte. Esclusa pulizia post-cantiere o garanzia di riconsegna. Biancheria, stiro, stoviglie e pulizia profonda tessili da scegliere a parte."
+    }
+  },
+  "clean_house": {
+    "es": {
+      "description": "Limpieza interior de las plantas seleccionadas: dormitorios, salón, pasillos y escaleras interiores; polvo, aspirado y fregado, cocina y baños.",
+      "quantity": "Un inmueble",
+      "excluded": "Jardín, fachada, garaje y sótano no incluidos. Ventanas, interiores de muebles y electrodomésticos, ropa de cama y organización se solicitan aparte. Sin limpieza de fin de obra ni garantía de entrega. Lavandería, planchado, vajilla y limpieza profunda de textiles se eligen aparte."
+    },
+    "en": {
+      "description": "Interior cleaning on the selected floors: bedrooms, living room, hallways and internal stairs; dusting, vacuuming, mopping, kitchen and bathrooms.",
+      "quantity": "One property",
+      "excluded": "Garden, facade, garage and basement excluded. Windows, furniture and appliance interiors, bed linen and tidying are separate extras. No post-construction or guaranteed handover cleaning. Laundry, ironing, dishwashing and deep textile cleaning are separate extras."
+    },
+    "de": {
+      "description": "Innenreinigung der gewählten Etagen: Schlafzimmer, Wohnzimmer, Flure und Innentreppen; abstauben, saugen, wischen, Küche und Bäder.",
+      "quantity": "Ein Objekt",
+      "excluded": "Ohne Garten, Fassade, Garage und Keller. Fenster, Möbel- und Geräteinnenräume, Bettwäsche und Aufräumen separat anfragen. Keine Baureinigung oder Abnahmegarantie. Wäsche, Bügeln, Abwasch und Textil-Tiefenreinigung separat wählen."
+    },
+    "fr": {
+      "description": "Nettoyage intérieur des niveaux sélectionnés : chambres, salon, couloirs et escaliers intérieurs ; poussière, aspiration, sols, cuisine et sanitaires.",
+      "quantity": "Un bien",
+      "excluded": "Jardin, façade, garage et cave exclus. Fenêtres, intérieur des meubles et appareils, linge de lit et rangement à demander séparément. Sans nettoyage de chantier ni garantie de remise. Linge, repassage, vaisselle et nettoyage approfondi des textiles en supplément."
+    },
+    "it": {
+      "description": "Pulizia interna dei piani selezionati: camere, soggiorno, corridoi e scale interne; polvere, aspirazione, pavimenti, cucina e bagni.",
+      "quantity": "Un immobile",
+      "excluded": "Esclusi giardino, facciata, garage e cantina. Finestre, interni di mobili ed elettrodomestici, biancheria e riordino da richiedere a parte. Esclusa pulizia post-cantiere o garanzia di riconsegna. Biancheria, stiro, stoviglie e pulizia profonda tessili da scegliere a parte."
+    }
+  },
+  "clean_office": {
+    "es": {
+      "description": "Limpieza de escritorios despejados, superficies accesibles, salas de reunión y zonas comunes; aspirado y fregado, zona de cocina y aseos.",
+      "quantity": "Un inmueble",
+      "excluded": "No incluye equipos electrónicos ni ordenar documentos. Ventanas, interiores de muebles y electrodomésticos, ropa de cama y organización se solicitan aparte. Sin limpieza de fin de obra ni garantía de entrega. Lavandería, planchado, vajilla y limpieza profunda de textiles se eligen aparte."
+    },
+    "en": {
+      "description": "Clear desks, accessible surfaces, meeting rooms and common areas; vacuuming, mopping, kitchenette and toilets.",
+      "quantity": "One property",
+      "excluded": "Excludes electronic equipment and organising documents. Windows, furniture and appliance interiors, bed linen and tidying are separate extras. No post-construction or guaranteed handover cleaning. Laundry, ironing, dishwashing and deep textile cleaning are separate extras."
+    },
+    "de": {
+      "description": "Freigeräumte Schreibtische, erreichbare Flächen, Sitzungsräume und Gemeinschaftsbereiche; saugen, wischen, Teeküche und WC.",
+      "quantity": "Ein Objekt",
+      "excluded": "Ohne elektronische Geräte und Ordnen von Unterlagen. Fenster, Möbel- und Geräteinnenräume, Bettwäsche und Aufräumen separat anfragen. Keine Baureinigung oder Abnahmegarantie. Wäsche, Bügeln, Abwasch und Textil-Tiefenreinigung separat wählen."
+    },
+    "fr": {
+      "description": "Bureaux dégagés, surfaces accessibles, salles de réunion et espaces communs ; aspiration, sols, kitchenette et sanitaires.",
+      "quantity": "Un bien",
+      "excluded": "Hors appareils électroniques et rangement des documents. Fenêtres, intérieur des meubles et appareils, linge de lit et rangement à demander séparément. Sans nettoyage de chantier ni garantie de remise. Linge, repassage, vaisselle et nettoyage approfondi des textiles en supplément."
+    },
+    "it": {
+      "description": "Scrivanie sgombre, superfici accessibili, sale riunioni e aree comuni; aspirazione, pavimenti, angolo cucina e servizi igienici.",
+      "quantity": "Un immobile",
+      "excluded": "Esclusi dispositivi elettronici e riordino dei documenti. Finestre, interni di mobili ed elettrodomestici, biancheria e riordino da richiedere a parte. Esclusa pulizia post-cantiere o garanzia di riconsegna. Biancheria, stiro, stoviglie e pulizia profonda tessili da scegliere a parte."
+    }
+  },
+  "clean_hood": {
+    "es": {
+      "description": "Exterior de la campana y filtros desmontables lavables. No incluye conductos ni cambiar filtros.",
+      "quantity": "Unidades"
+    },
+    "en": {
+      "description": "Hood exterior and removable washable filters. Excludes ducts and filter replacement.",
+      "quantity": "Items"
+    },
+    "de": {
+      "description": "Haube aussen und abnehmbare waschbare Filter. Ohne Abluftkanäle oder Filterersatz.",
+      "quantity": "Stück"
+    },
+    "fr": {
+      "description": "Extérieur et filtres amovibles lavables. Hors conduits et remplacement des filtres.",
+      "quantity": "Unités"
+    },
+    "it": {
+      "description": "Esterno cappa e filtri rimovibili lavabili. Esclusi condotti e sostituzione filtri.",
+      "quantity": "Unità"
+    }
+  },
+  "clean_dishwasher": {
+    "es": {
+      "description": "Interior, juntas y filtro accesible, siguiendo las instrucciones del fabricante. No incluye reparaciones.",
+      "quantity": "Unidades"
+    },
+    "en": {
+      "description": "Interior, seals and accessible filter following manufacturer instructions. No repairs.",
+      "quantity": "Items"
+    },
+    "de": {
+      "description": "Innenraum, Dichtungen und zugänglicher Filter nach Herstellerangaben. Keine Reparaturen.",
+      "quantity": "Stück"
+    },
+    "fr": {
+      "description": "Intérieur, joints et filtre accessible selon le fabricant. Sans réparation.",
+      "quantity": "Unités"
+    },
+    "it": {
+      "description": "Interno, guarnizioni e filtro accessibile secondo il produttore. Nessuna riparazione.",
+      "quantity": "Unità"
+    }
+  },
+  "clean_blinds": {
+    "es": {
+      "description": "Quitar polvo y limpiar lamas accesibles sin desmontaje ni trabajo en altura.",
+      "quantity": "Unidades"
+    },
+    "en": {
+      "description": "Dust and wipe accessible slats, without dismantling or working at height.",
+      "quantity": "Items"
+    },
+    "de": {
+      "description": "Erreichbare Lamellen abstauben und reinigen, ohne Demontage oder Höhenarbeit.",
+      "quantity": "Stück"
+    },
+    "fr": {
+      "description": "Dépoussiérer et nettoyer les lames accessibles, sans démontage ni travail en hauteur.",
+      "quantity": "Unités"
+    },
+    "it": {
+      "description": "Spolverare e pulire lamelle accessibili, senza smontaggio o lavori in quota.",
+      "quantity": "Unità"
+    }
+  },
+  "clean_frames": {
+    "es": {
+      "description": "Limpieza detallada de marcos y rieles accesibles, sin cristales. Si eliges ventanas, su limpieza básica de marcos ya está incluida.",
+      "quantity": "Unidades"
+    },
+    "en": {
+      "description": "Detailed cleaning of accessible frames and tracks, without glass. Basic frame cleaning is already included when you choose windows.",
+      "quantity": "Items"
+    },
+    "de": {
+      "description": "Gründliche Reinigung erreichbarer Rahmen und Schienen, ohne Glas. Die einfache Rahmenreinigung ist bei Fenstern bereits enthalten.",
+      "quantity": "Stück"
+    },
+    "fr": {
+      "description": "Nettoyage détaillé des cadres et rails accessibles, sans vitres. Le nettoyage simple des cadres est déjà inclus avec les fenêtres.",
+      "quantity": "Unités"
+    },
+    "it": {
+      "description": "Pulizia accurata di telai e guide accessibili, senza vetri. La pulizia di base dei telai è già inclusa con le finestre.",
+      "quantity": "Unità"
+    }
+  },
+  "clean_balcony": {
+    "es": {
+      "description": "Barrer y fregar el suelo accesible. Indica el tamaño en las notas. Sin hidrolimpiadora ni fachada.",
+      "quantity": "Unidades"
+    },
+    "en": {
+      "description": "Sweep and mop accessible flooring. Add the size in notes. No pressure washing or facade cleaning.",
+      "quantity": "Items"
+    },
+    "de": {
+      "description": "Erreichbaren Boden kehren und wischen. Grösse in Notizen angeben. Ohne Hochdruck- oder Fassadenreinigung.",
+      "quantity": "Stück"
+    },
+    "fr": {
+      "description": "Balayer et laver le sol accessible. Préciser la taille dans les notes. Sans haute pression ni façade.",
+      "quantity": "Unités"
+    },
+    "it": {
+      "description": "Spazzare e lavare il pavimento accessibile. Indica dimensioni nelle note. Senza idropulitrice o facciata.",
+      "quantity": "Unità"
+    }
+  },
+  "clean_sofa_deep": {
+    "es": {
+      "description": "Una pieza. Indica plazas, tejido y manchas y añade una foto. Requiere equipo compatible y confirmación previa; no se garantiza eliminar todas las manchas.",
+      "quantity": "Unidades"
+    },
+    "en": {
+      "description": "One item. Add seat count, fabric, stains and a photo. Compatible equipment and prior confirmation required; not all stains can be guaranteed removed.",
+      "quantity": "Items"
+    },
+    "de": {
+      "description": "Ein Möbelstück. Sitzplätze, Stoff, Flecken und Foto angeben. Passendes Gerät und Bestätigung erforderlich; keine vollständige Fleckenentfernung garantiert.",
+      "quantity": "Stück"
+    },
+    "fr": {
+      "description": "Une pièce. Indiquer places, tissu, taches et photo. Matériel adapté et confirmation nécessaires ; élimination totale des taches non garantie.",
+      "quantity": "Unités"
+    },
+    "it": {
+      "description": "Un pezzo. Indica posti, tessuto, macchie e foto. Attrezzatura adatta e conferma necessarie; rimozione completa delle macchie non garantita.",
+      "quantity": "Unità"
+    }
+  },
+  "clean_mattress_deep": {
+    "es": {
+      "description": "Un colchón. Indica tamaño, material y caras a limpiar. Requiere equipo compatible y tiempo de secado.",
+      "quantity": "Unidades"
+    },
+    "en": {
+      "description": "One mattress. Specify size, material and sides. Compatible equipment and drying time required.",
+      "quantity": "Items"
+    },
+    "de": {
+      "description": "Eine Matratze. Grösse, Material und Seiten angeben. Passendes Gerät und Trocknungszeit nötig.",
+      "quantity": "Stück"
+    },
+    "fr": {
+      "description": "Un matelas. Préciser taille, matière et faces. Matériel adapté et temps de séchage nécessaires.",
+      "quantity": "Unités"
+    },
+    "it": {
+      "description": "Un materasso. Indica dimensioni, materiale e lati. Attrezzatura adatta e tempo di asciugatura necessari.",
+      "quantity": "Unità"
+    }
+  },
+  "clean_carpet_deep": {
+    "es": {
+      "description": "Una alfombra. Indica medidas y material. Requiere equipo compatible; alfombras delicadas se revisan antes.",
+      "quantity": "Unidades"
+    },
+    "en": {
+      "description": "One rug. Specify dimensions and material. Compatible equipment required; delicate rugs reviewed first.",
+      "quantity": "Items"
+    },
+    "de": {
+      "description": "Ein Teppich. Masse und Material angeben. Passendes Gerät erforderlich; empfindliche Teppiche vorher prüfen.",
+      "quantity": "Stück"
+    },
+    "fr": {
+      "description": "Un tapis. Préciser dimensions et matière. Matériel adapté requis ; tapis délicats examinés avant.",
+      "quantity": "Unités"
+    },
+    "it": {
+      "description": "Un tappeto. Indica dimensioni e materiale. Attrezzatura adatta; tappeti delicati da valutare prima.",
+      "quantity": "Unità"
+    }
+  },
+  "clean_ironing": {
+    "es": {
+      "description": "Cantidad por prenda. Plancha y tabla disponibles en el domicilio; respetamos la etiqueta del tejido.",
+      "quantity": "Prendas"
+    },
+    "en": {
+      "description": "Quantity per garment. Iron and board available at the property; follow fabric care labels.",
+      "quantity": "Garments"
+    },
+    "de": {
+      "description": "Anzahl Kleidungsstücke. Bügeleisen und Brett vor Ort; Pflegeetikett beachten.",
+      "quantity": "Kleidungsstücke"
+    },
+    "fr": {
+      "description": "Quantité par vêtement. Fer et table disponibles sur place ; respecter les étiquettes.",
+      "quantity": "Vêtements"
+    },
+    "it": {
+      "description": "Quantità per capo. Ferro e asse disponibili sul posto; rispettare le etichette.",
+      "quantity": "Capi"
+    }
+  },
+  "clean_laundry_wash": {
+    "es": {
+      "description": "Cantidad por carga de lavadora. Separar prendas y poner el ciclo autorizado con tu máquina y detergente. Secado y planchado aparte; duración del ciclo por confirmar.",
+      "quantity": "Cargas de lavadora"
+    },
+    "en": {
+      "description": "Quantity per machine load. Sort and start the agreed cycle using your machine and detergent. Drying and ironing separate; cycle duration to confirm.",
+      "quantity": "Machine loads"
+    },
+    "de": {
+      "description": "Anzahl Maschinenladungen. Sortieren und vereinbarten Waschgang mit deiner Maschine und Waschmittel starten. Trocknen/Bügeln separat; Dauer klären.",
+      "quantity": "Waschladungen"
+    },
+    "fr": {
+      "description": "Quantité par charge. Trier et lancer le cycle convenu avec votre machine et lessive. Séchage/repassage séparés ; durée à confirmer.",
+      "quantity": "Charges de lavage"
+    },
+    "it": {
+      "description": "Quantità per carico. Separare e avviare il ciclo concordato con lavatrice e detersivo del cliente. Asciugatura/stiro separati; durata da confermare.",
+      "quantity": "Carichi lavatrice"
+    }
+  },
+  "clean_laundry_dry": {
+    "es": {
+      "description": "Cantidad por carga. Tender o usar tu secadora según las etiquetas. No incluye lavado; el secado completo depende del ciclo y del tejido.",
+      "quantity": "Cargas de ropa"
+    },
+    "en": {
+      "description": "Quantity per load. Hang or use your dryer following labels. Washing excluded; full drying depends on cycle and fabric.",
+      "quantity": "Laundry loads"
+    },
+    "de": {
+      "description": "Anzahl Ladungen. Aufhängen oder eigenen Trockner nach Pflegeetikett nutzen. Ohne Waschen; Dauer abhängig von Programm und Stoff.",
+      "quantity": "Wäscheladungen"
+    },
+    "fr": {
+      "description": "Quantité par charge. Étendre ou utiliser votre sèche-linge selon les étiquettes. Sans lavage ; séchage selon cycle et matière.",
+      "quantity": "Charges de linge"
+    },
+    "it": {
+      "description": "Quantità per carico. Stendere o usare la tua asciugatrice secondo le etichette. Lavaggio escluso; durata secondo ciclo e tessuto.",
+      "quantity": "Carichi biancheria"
+    }
+  },
+  "clean_laundry_fold": {
+    "es": {
+      "description": "Cantidad por cesta de ropa limpia y seca. Doblar y colocar donde indiques; sin lavado ni planchado.",
+      "quantity": "Cestas"
+    },
+    "en": {
+      "description": "Quantity per basket of clean dry laundry. Fold and store as instructed; no washing or ironing.",
+      "quantity": "Baskets"
+    },
+    "de": {
+      "description": "Anzahl Körbe sauberer trockener Wäsche. Falten und nach Wunsch versorgen; ohne Waschen oder Bügeln.",
+      "quantity": "Körbe"
+    },
+    "fr": {
+      "description": "Quantité par panier de linge propre et sec. Plier et ranger selon vos consignes ; sans lavage ni repassage.",
+      "quantity": "Paniers"
+    },
+    "it": {
+      "description": "Quantità per cesto di biancheria pulita e asciutta. Piegare e riporre secondo indicazioni; senza lavaggio o stiro.",
+      "quantity": "Cesti"
+    }
+  },
+  "clean_dishes": {
+    "es": {
+      "description": "Cantidad por lote para hasta 4 comensales: platos, vasos y cubiertos. Indica ollas o suciedad adherida en las notas.",
+      "quantity": "Lotes (hasta 4 comensales)"
+    },
+    "en": {
+      "description": "Quantity per batch for up to 4 diners: plates, glasses and cutlery. Mention pots or stuck-on food in notes.",
+      "quantity": "Batches (up to 4 diners)"
+    },
+    "de": {
+      "description": "Anzahl Portionen Geschirr für bis zu 4 Personen: Teller, Gläser, Besteck. Töpfe oder Verkrustungen in Notizen angeben.",
+      "quantity": "Geschirrladungen (bis 4 Personen)"
+    },
+    "fr": {
+      "description": "Quantité par lot pour 4 personnes maximum : assiettes, verres et couverts. Préciser casseroles ou résidus incrustés.",
+      "quantity": "Lots (jusqu’à 4 personnes)"
+    },
+    "it": {
+      "description": "Quantità per lotto fino a 4 persone: piatti, bicchieri e posate. Indica pentole o sporco incrostato nelle note.",
+      "quantity": "Lotti (fino a 4 persone)"
+    }
+  },
+  "carwash_package_exterior": {
+    "es": {
+      "description": "Lavar la carrocería a mano; Limpiar una llanta; Secar la carrocería con microfibra; Limpiar cristales exteriores. Las operaciones indicadas cubren todas las piezas correspondientes de un vehículo: por ejemplo, todas las llantas si están incluidas.",
+      "quantity": "Vehículos",
+      "excluded": "No incluye pulido, motor, techo interior, cuero, olores persistentes ni manchas garantizadas. Pelo de animales y cera se reservan aparte. El paquete profundo requiere máquina de extracción y tiempo de secado; los demás no incluyen lavado húmedo de asientos."
+    },
+    "en": {
+      "description": "Hand-wash car body; Clean one wheel; Dry car body with microfiber; Clean exterior glass. All wheels, mats and seats covered by the selected package.",
+      "quantity": "Vehicles",
+      "excluded": "Excludes polishing, engine, headliner, leather care and guaranteed stain or odour removal. Pet hair and wax are extras. Deep cleaning requires extraction equipment and drying time; other packages exclude wet seat cleaning."
+    },
+    "de": {
+      "description": "Karosserie von Hand waschen; Eine Felge reinigen; Karosserie mit Mikrofasertuch trocknen; Scheiben aussen reinigen. Alle im Paket enthaltenen Räder, Matten und Sitzplätze des Fahrzeugs.",
+      "quantity": "Fahrzeuge",
+      "excluded": "Ohne Politur, Motor, Dachhimmel, Lederpflege und Garantie auf Flecken- oder Geruchsentfernung. Tierhaare und Wachs sind Extras. Intensivreinigung benötigt ein Extraktionsgerät und Trocknungszeit; sonst keine Nassreinigung der Sitze."
+    },
+    "fr": {
+      "description": "Laver la carrosserie à la main; Nettoyer une jante; Sécher la carrosserie à la microfibre; Nettoyer les vitres extérieures. Toutes les roues, tapis et places prévus par le forfait choisi.",
+      "quantity": "Véhicules",
+      "excluded": "Sans polissage, moteur, ciel de toit, soin du cuir ni garantie sur les taches ou odeurs. Poils et cire en supplément. Le nettoyage approfondi nécessite un extracteur et un temps de séchage ; les autres forfaits excluent le lavage humide des sièges."
+    },
+    "it": {
+      "description": "Lavare la carrozzeria a mano; Pulire un cerchione; Asciugare la carrozzeria con microfibra; Pulire i vetri esterni. Tutte le ruote, i tappetini e i posti previsti dal pacchetto scelto.",
+      "quantity": "Veicoli",
+      "excluded": "Esclusi lucidatura, motore, cielo, trattamento pelle e garanzia su macchie o odori. Peli e cera sono extra. La pulizia profonda richiede estrattore e tempo di asciugatura; gli altri pacchetti escludono il lavaggio umido dei sedili."
+    }
+  },
+  "carwash_package_interior": {
+    "es": {
+      "description": "Aspirar suelos del habitáculo; Limpiar una alfombrilla extraíble; Limpiar salpicadero y consola; Limpiar cristales interiores; Aspirar un asiento; Aspirar el maletero vacío; Limpiar marcos interiores de las puertas; Limpiar rejillas de ventilación accesibles. Las operaciones indicadas cubren todas las piezas correspondientes de un vehículo: por ejemplo, todas las llantas si están incluidas.",
+      "quantity": "Vehículos",
+      "excluded": "No incluye pulido, motor, techo interior, cuero, olores persistentes ni manchas garantizadas. Pelo de animales y cera se reservan aparte. El paquete profundo requiere máquina de extracción y tiempo de secado; los demás no incluyen lavado húmedo de asientos."
+    },
+    "en": {
+      "description": "Vacuum cabin floors; Clean one removable floor mat; Clean dashboard and console; Clean interior glass; Vacuum one seat; Vacuum an empty boot; Clean door jambs; Clean accessible air vents. All wheels, mats and seats covered by the selected package.",
+      "quantity": "Vehicles",
+      "excluded": "Excludes polishing, engine, headliner, leather care and guaranteed stain or odour removal. Pet hair and wax are extras. Deep cleaning requires extraction equipment and drying time; other packages exclude wet seat cleaning."
+    },
+    "de": {
+      "description": "Fahrzeugböden saugen; Eine herausnehmbare Fussmatte reinigen; Armaturenbrett und Konsole reinigen; Scheiben innen reinigen; Einen Sitz absaugen; Leeren Kofferraum saugen; Türfalze reinigen; Erreichbare Lüftungsdüsen reinigen. Alle im Paket enthaltenen Räder, Matten und Sitzplätze des Fahrzeugs.",
+      "quantity": "Fahrzeuge",
+      "excluded": "Ohne Politur, Motor, Dachhimmel, Lederpflege und Garantie auf Flecken- oder Geruchsentfernung. Tierhaare und Wachs sind Extras. Intensivreinigung benötigt ein Extraktionsgerät und Trocknungszeit; sonst keine Nassreinigung der Sitze."
+    },
+    "fr": {
+      "description": "Aspirer les sols de l’habitacle; Nettoyer un tapis amovible; Nettoyer tableau de bord et console; Nettoyer les vitres intérieures; Aspirer un siège; Aspirer le coffre vide; Nettoyer les encadrements de portes; Nettoyer les aérateurs accessibles. Toutes les roues, tapis et places prévus par le forfait choisi.",
+      "quantity": "Véhicules",
+      "excluded": "Sans polissage, moteur, ciel de toit, soin du cuir ni garantie sur les taches ou odeurs. Poils et cire en supplément. Le nettoyage approfondi nécessite un extracteur et un temps de séchage ; les autres forfaits excluent le lavage humide des sièges."
+    },
+    "it": {
+      "description": "Aspirare i pavimenti dell’abitacolo; Pulire un tappetino rimovibile; Pulire cruscotto e console; Pulire i vetri interni; Aspirare un sedile; Aspirare il bagagliaio vuoto; Pulire le battute delle portiere; Pulire le bocchette di ventilazione accessibili. Tutte le ruote, i tappetini e i posti previsti dal pacchetto scelto.",
+      "quantity": "Veicoli",
+      "excluded": "Esclusi lucidatura, motore, cielo, trattamento pelle e garanzia su macchie o odori. Peli e cera sono extra. La pulizia profonda richiede estrattore e tempo di asciugatura; gli altri pacchetti escludono il lavaggio umido dei sedili."
+    }
+  },
+  "carwash_package_complete": {
+    "es": {
+      "description": "Lavar la carrocería a mano; Limpiar una llanta; Secar la carrocería con microfibra; Limpiar cristales exteriores; Aspirar suelos del habitáculo; Limpiar una alfombrilla extraíble; Limpiar salpicadero y consola; Limpiar cristales interiores; Aspirar un asiento; Aspirar el maletero vacío; Limpiar marcos interiores de las puertas; Limpiar rejillas de ventilación accesibles. Las operaciones indicadas cubren todas las piezas correspondientes de un vehículo: por ejemplo, todas las llantas si están incluidas.",
+      "quantity": "Vehículos",
+      "excluded": "No incluye pulido, motor, techo interior, cuero, olores persistentes ni manchas garantizadas. Pelo de animales y cera se reservan aparte. El paquete profundo requiere máquina de extracción y tiempo de secado; los demás no incluyen lavado húmedo de asientos."
+    },
+    "en": {
+      "description": "Hand-wash car body; Clean one wheel; Dry car body with microfiber; Clean exterior glass; Vacuum cabin floors; Clean one removable floor mat; Clean dashboard and console; Clean interior glass; Vacuum one seat; Vacuum an empty boot; Clean door jambs; Clean accessible air vents. All wheels, mats and seats covered by the selected package.",
+      "quantity": "Vehicles",
+      "excluded": "Excludes polishing, engine, headliner, leather care and guaranteed stain or odour removal. Pet hair and wax are extras. Deep cleaning requires extraction equipment and drying time; other packages exclude wet seat cleaning."
+    },
+    "de": {
+      "description": "Karosserie von Hand waschen; Eine Felge reinigen; Karosserie mit Mikrofasertuch trocknen; Scheiben aussen reinigen; Fahrzeugböden saugen; Eine herausnehmbare Fussmatte reinigen; Armaturenbrett und Konsole reinigen; Scheiben innen reinigen; Einen Sitz absaugen; Leeren Kofferraum saugen; Türfalze reinigen; Erreichbare Lüftungsdüsen reinigen. Alle im Paket enthaltenen Räder, Matten und Sitzplätze des Fahrzeugs.",
+      "quantity": "Fahrzeuge",
+      "excluded": "Ohne Politur, Motor, Dachhimmel, Lederpflege und Garantie auf Flecken- oder Geruchsentfernung. Tierhaare und Wachs sind Extras. Intensivreinigung benötigt ein Extraktionsgerät und Trocknungszeit; sonst keine Nassreinigung der Sitze."
+    },
+    "fr": {
+      "description": "Laver la carrosserie à la main; Nettoyer une jante; Sécher la carrosserie à la microfibre; Nettoyer les vitres extérieures; Aspirer les sols de l’habitacle; Nettoyer un tapis amovible; Nettoyer tableau de bord et console; Nettoyer les vitres intérieures; Aspirer un siège; Aspirer le coffre vide; Nettoyer les encadrements de portes; Nettoyer les aérateurs accessibles. Toutes les roues, tapis et places prévus par le forfait choisi.",
+      "quantity": "Véhicules",
+      "excluded": "Sans polissage, moteur, ciel de toit, soin du cuir ni garantie sur les taches ou odeurs. Poils et cire en supplément. Le nettoyage approfondi nécessite un extracteur et un temps de séchage ; les autres forfaits excluent le lavage humide des sièges."
+    },
+    "it": {
+      "description": "Lavare la carrozzeria a mano; Pulire un cerchione; Asciugare la carrozzeria con microfibra; Pulire i vetri esterni; Aspirare i pavimenti dell’abitacolo; Pulire un tappetino rimovibile; Pulire cruscotto e console; Pulire i vetri interni; Aspirare un sedile; Aspirare il bagagliaio vuoto; Pulire le battute delle portiere; Pulire le bocchette di ventilazione accessibili. Tutte le ruote, i tappetini e i posti previsti dal pacchetto scelto.",
+      "quantity": "Veicoli",
+      "excluded": "Esclusi lucidatura, motore, cielo, trattamento pelle e garanzia su macchie o odori. Peli e cera sono extra. La pulizia profonda richiede estrattore e tempo di asciugatura; gli altri pacchetti escludono il lavaggio umido dei sedili."
+    }
+  },
+  "carwash_package_deep": {
+    "es": {
+      "description": "Aspirar suelos del habitáculo; Limpiar una alfombrilla extraíble; Limpiar salpicadero y consola; Limpiar cristales interiores; Aspirar un asiento; Aspirar el maletero vacío; Limpiar marcos interiores de las puertas; Limpiar rejillas de ventilación accesibles; Limpieza profunda de un asiento textil. Las operaciones indicadas cubren todas las piezas correspondientes de un vehículo: por ejemplo, todas las llantas si están incluidas.",
+      "quantity": "Vehículos",
+      "excluded": "No incluye pulido, motor, techo interior, cuero, olores persistentes ni manchas garantizadas. Pelo de animales y cera se reservan aparte. El paquete profundo requiere máquina de extracción y tiempo de secado; los demás no incluyen lavado húmedo de asientos."
+    },
+    "en": {
+      "description": "Vacuum cabin floors; Clean one removable floor mat; Clean dashboard and console; Clean interior glass; Vacuum one seat; Vacuum an empty boot; Clean door jambs; Clean accessible air vents; Deep-clean one fabric seat. All wheels, mats and seats covered by the selected package.",
+      "quantity": "Vehicles",
+      "excluded": "Excludes polishing, engine, headliner, leather care and guaranteed stain or odour removal. Pet hair and wax are extras. Deep cleaning requires extraction equipment and drying time; other packages exclude wet seat cleaning."
+    },
+    "de": {
+      "description": "Fahrzeugböden saugen; Eine herausnehmbare Fussmatte reinigen; Armaturenbrett und Konsole reinigen; Scheiben innen reinigen; Einen Sitz absaugen; Leeren Kofferraum saugen; Türfalze reinigen; Erreichbare Lüftungsdüsen reinigen; Einen Stoffsitz tiefenreinigen. Alle im Paket enthaltenen Räder, Matten und Sitzplätze des Fahrzeugs.",
+      "quantity": "Fahrzeuge",
+      "excluded": "Ohne Politur, Motor, Dachhimmel, Lederpflege und Garantie auf Flecken- oder Geruchsentfernung. Tierhaare und Wachs sind Extras. Intensivreinigung benötigt ein Extraktionsgerät und Trocknungszeit; sonst keine Nassreinigung der Sitze."
+    },
+    "fr": {
+      "description": "Aspirer les sols de l’habitacle; Nettoyer un tapis amovible; Nettoyer tableau de bord et console; Nettoyer les vitres intérieures; Aspirer un siège; Aspirer le coffre vide; Nettoyer les encadrements de portes; Nettoyer les aérateurs accessibles; Nettoyer un siège textile en profondeur. Toutes les roues, tapis et places prévus par le forfait choisi.",
+      "quantity": "Véhicules",
+      "excluded": "Sans polissage, moteur, ciel de toit, soin du cuir ni garantie sur les taches ou odeurs. Poils et cire en supplément. Le nettoyage approfondi nécessite un extracteur et un temps de séchage ; les autres forfaits excluent le lavage humide des sièges."
+    },
+    "it": {
+      "description": "Aspirare i pavimenti dell’abitacolo; Pulire un tappetino rimovibile; Pulire cruscotto e console; Pulire i vetri interni; Aspirare un sedile; Aspirare il bagagliaio vuoto; Pulire le battute delle portiere; Pulire le bocchette di ventilazione accessibili; Pulire a fondo un sedile in tessuto. Tutte le ruote, i tappetini e i posti previsti dal pacchetto scelto.",
+      "quantity": "Veicoli",
+      "excluded": "Esclusi lucidatura, motore, cielo, trattamento pelle e garanzia su macchie o odori. Peli e cera sono extra. La pulizia profonda richiede estrattore e tempo di asciugatura; gli altri pacchetti escludono il lavaggio umido dei sedili."
+    }
+  }
+}

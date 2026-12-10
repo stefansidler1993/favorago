@@ -1,0 +1,43 @@
+{
+  "cleaning": {
+    "clean_rooms": "room",
+    "clean_tidying": "room",
+    "clean_bathrooms": "bathroom",
+    "clean_kitchens": "kitchen",
+    "clean_windows": "window",
+    "clean_beds": "bed",
+    "clean_ovens": "oven",
+    "clean_fridges": "fridge",
+    "clean_apartment": "apartment",
+    "clean_house": "house",
+    "clean_office": "office"
+  },
+  "assembly": {
+    "task_01": "furniture",
+    "assemble_bed": "bed",
+    "assemble_table": "table",
+    "assemble_chair": "chair",
+    "assemble_shelf": "shelf",
+    "assemble_chest": "chest",
+    "task_04": "desk",
+    "task_06": "tvstand",
+    "task_07": "outdoor",
+    "assemble_nightstand": "nightstand",
+    "assemble_shoe": "shoecabinet"
+  },
+  "garden": {
+    "task_01": "garden",
+    "task_02": "plant",
+    "task_04": "plant",
+    "task_05": "smallplant",
+    "task_07": "terrace",
+    "task_09": "plant",
+    "garden_hedge": "hedge"
+  },
+  "carwash": {
+    "carwash_package_exterior": "car",
+    "carwash_package_interior": "car",
+    "carwash_package_complete": "car",
+    "carwash_package_deep": "car"
+  }
+}

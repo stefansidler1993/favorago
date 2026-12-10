@@ -1,0 +1,18 @@
+{
+  "whole": [
+    "clean_apartment",
+    "clean_house",
+    "clean_office"
+  ],
+  "included": [
+    "clean_rooms",
+    "clean_bathrooms",
+    "clean_kitchens",
+    "task_01",
+    "task_02",
+    "task_03",
+    "task_06",
+    "task_08"
+  ],
+  "max_levels": 10
+}

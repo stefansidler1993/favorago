@@ -1,0 +1,14 @@
+<section class="section page services-catalog legal-page">
+ <header class="catalog-intro">
+  <div class="catalog-intro-copy"><span class="eyebrow">FavoraGo · {{copy.updated}}</span><h1>{{kind==='terms'?copy.termsTitle:copy.privacyTitle}}</h1><p>{{kind==='terms'?copy.termsIntro:copy.privacyIntro}}</p></div>
+  <aside class="catalog-guide legal-contact"><span class="catalog-guide-label">{{kind==='privacy'?copy.contact:copy.bookingContact}}</span><p><strong>Stefan Sidler Lachapell</strong><br>FavoraGo<br>General Herzog-Strasse 41<br>5600 Lenzburg, Aargau, Schweiz</p><a [href]="kind==='privacy'?'mailto:datenschutz@favorago.ch':'mailto:support@favorago.ch'">{{kind==='privacy'?'datenschutz@favorago.ch':'support@favorago.ch'}}</a></aside>
+ </header>
+ @if(kind==='terms'){
+ <section class="legal-summary" aria-labelledby="cancellation-summary"><div class="legal-summary-heading"><span class="icon-tile"><fg-icon name="calendar"/></span><h2 id="cancellation-summary">{{copy.cancellationTitle}}</h2></div><div class="legal-summary-grid"><div class="legal-rule"><span>{{copy.early}}</span><strong>{{copy.free}}</strong></div><div class="legal-rule legal-rule-late"><span>{{copy.late}}</span><strong>{{copy.full}}</strong></div></div><button type="button" class="legal-text-link" (click)="jump(3)">{{sections[3][0]}} <span aria-hidden="true">→</span></button></section>
+ }@else{
+ <aside class="legal-review" aria-labelledby="privacy-review"><span class="icon-tile"><fg-icon name="help"/></span><div><h2 id="privacy-review">{{copy.reviewTitle}}</h2><p>{{copy.reviewText}}</p></div></aside>
+ }
+ <div class="legal-layout"><nav class="legal-index" [attr.aria-label]="copy.contents"><h2>{{copy.contents}}</h2>@for(section of sections;track $index;let i=$index){<button type="button" (click)="jump(i)"><span aria-hidden="true">{{i+1}}.</span>{{section[0]}}</button>}</nav>
+ <div class="legal-sections">@for(section of sections;track $index;let i=$index){<section class="legal-article" [attr.aria-labelledby]="sectionId(i)"><h2 [id]="sectionId(i)" tabindex="-1"><span aria-hidden="true">{{i+1}}.</span> {{section[0]}}</h2><p>{{section[1]}}</p></section>}</div></div>
+ <footer class="legal-bottom"><a class="button outline" [href]="kind==='terms'?'#privacy':'#terms'">{{kind==='terms'?copy.privacyLink:copy.termsLink}}</a><a class="button primary" [href]="kind==='privacy'?'mailto:datenschutz@favorago.ch':'mailto:support@favorago.ch'">{{kind==='privacy'?copy.contact:copy.bookingContact}} <span aria-hidden="true">↗</span></a></footer>
+</section>

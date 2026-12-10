@@ -1,0 +1,43 @@
+{
+  "carwash_package_exterior": [
+    "carwash_exterior",
+    "carwash_wheels",
+    "carwash_dry",
+    "carwash_glass_out"
+  ],
+  "carwash_package_interior": [
+    "carwash_vacuum_floor",
+    "carwash_mats",
+    "carwash_dashboard",
+    "carwash_glass_in",
+    "carwash_vacuum_seat",
+    "carwash_boot",
+    "carwash_door_jambs",
+    "carwash_vents"
+  ],
+  "carwash_package_complete": [
+    "carwash_exterior",
+    "carwash_wheels",
+    "carwash_dry",
+    "carwash_glass_out",
+    "carwash_vacuum_floor",
+    "carwash_mats",
+    "carwash_dashboard",
+    "carwash_glass_in",
+    "carwash_vacuum_seat",
+    "carwash_boot",
+    "carwash_door_jambs",
+    "carwash_vents"
+  ],
+  "carwash_package_deep": [
+    "carwash_vacuum_floor",
+    "carwash_mats",
+    "carwash_dashboard",
+    "carwash_glass_in",
+    "carwash_vacuum_seat",
+    "carwash_boot",
+    "carwash_door_jambs",
+    "carwash_vents",
+    "carwash_textile_seat"
+  ]
+}

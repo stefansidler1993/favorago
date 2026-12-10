@@ -2,6 +2,7 @@
 require __DIR__.'/bootstrap.php';
 require_once __DIR__.'/finance-core.php';
 require_once __DIR__.'/documents-core.php';
+require_once __DIR__.'/service-task-delete.php';
 startSession();$u=user();requireFeatures();
 try {
  if($_SERVER['REQUEST_METHOD']==='GET') {
@@ -12,7 +13,7 @@ try {
    out(['manualBankReady'=>manualBankReady(),'manualBank'=>providerBank($u['id']),'habitualProviders'=>query("SELECT DISTINCT u.id,u.name FROM bookings b JOIN users u ON u.id=b.provider WHERE b.customer=? AND b.status='completed'",[$u['id']])->fetchAll(),'recurring'=>recurringAccount($u['id']),'earnings'=>earningsOverview($u['id']),'verification'=>providerChecklist($u['id']),'canClose'=>!isAdmin($u),'security'=>array_merge(security($u['id']),['email'=>$u['email']]),'connect'=>$a?json_decode($a['data'],true):null,'cashEnabled'=>!empty($cfg['cash_enabled']),'cashEligible'=>cashEligible($u['id']),'cash'=>query('SELECT booking,amount,commission,status,created FROM cash_ledger WHERE provider=? ORDER BY created DESC',[$u['id']])->fetchAll(),'transfers'=>query("SELECT m.booking,m.amount,m.status,m.created FROM money_operations m JOIN bookings b ON b.id=m.booking WHERE b.provider=? AND m.kind='transfer' ORDER BY m.created DESC",[$u['id']])->fetchAll(),'subscriptions'=>array_map('unpackRow',query('SELECT * FROM billing_subscriptions WHERE owner=?',[$u['id']])->fetchAll()),'identity'=>query('SELECT status FROM identity_checks WHERE id=?',[$u['id']])->fetchColumn()?:'none','plans'=>array_map(fn($p)=>['id'=>$p['id'],'name'=>$p['name']],$cfg['billing_plans']??[]),'pushKey'=>$cfg['vapid_public_key']??'']);
   }
   if(!isAdmin($u))out(['error'=>'forbidden'],403);
-  if($section==='packages'){if(!allowStaff($u,'services'))out(['error'=>'forbidden'],403);requireWorkflows();out(['rows'=>packageCatalogue(true)]);}
+  if($section==='packages'){if(!allowStaff($u,'services'))out(['error'=>'forbidden'],403);requireWorkflows();out(['rows'=>packageCatalogue(true),'recurringRequests'=>array_map('unpackRow',query("SELECT b.*,u.name FROM bookings b JOIN users u ON u.id=b.customer WHERE b.status='quote_pending' AND JSON_EXTRACT(b.data,'$.recurring_requested')=true ORDER BY b.created DESC LIMIT 100")->fetchAll())]);}
   if($section==='services'){if(!allowStaff($u,'services'))out(['error'=>'forbidden'],403);out(['rows'=>catalogue()]);}
   if($section==='roles'){if(!ownerAdmin($u))out(['error'=>'forbidden'],403);out(['rows'=>query('SELECT r.*,u.name,u.email FROM staff_roles r JOIN users u ON u.id=r.id')->fetchAll()]);}
   if($section==='finance'){if(!allowStaff($u,'finance'))out(['error'=>'forbidden'],403);out(['manualBankReady'=>manualBankReady(),'cashDebts'=>query("SELECT provider,SUM(commission) amount FROM cash_ledger WHERE status<>'paid' GROUP BY provider")->fetchAll(),'workflowsReady'=>workflowsReady(),'bankWithdrawalsReady'=>bankWithdrawalsReady(),'bankWithdrawals'=>bankWithdrawalsReady()?bankWithdrawalHistory():[],'withdrawalRequests'=>bankWithdrawalCandidates(),'recurringReview'=>workflowsReady()?query("SELECT c.invoice,c.status,u.name FROM recurring_cycles c JOIN recurring_enrollments e ON e.id=c.enrollment JOIN users u ON u.id=e.owner WHERE c.status='needs_review' ORDER BY c.created DESC LIMIT 200")->fetchAll():[],'rows'=>query('SELECT m.*,u.name FROM money_operations m JOIN bookings b ON b.id=m.booking JOIN users u ON u.id=b.customer ORDER BY m.created DESC LIMIT 200')->fetchAll(),'cash'=>query('SELECT c.*,u.name FROM cash_ledger c JOIN users u ON u.id=c.provider ORDER BY c.created DESC LIMIT 200')->fetchAll(),'records'=>array_map('unpackRow',query('SELECT booking AS id,data,updated FROM financial_records ORDER BY updated DESC LIMIT 200')->fetchAll())]);}
@@ -73,12 +74,24 @@ try {
  if($op==='emailSend'){if(security($u['id'])['email_verified'])out(['ok'=>true]);if(empty($cfg['smtp_host']))out(['error'=>'emailNotConfigured'],503);throttle('verify:'.$u['id'],3,3600);sendAccessLink($u,'verify');out(['ok'=>true]);}
  if($op==='pushSubscribe') {$d=$b['subscription']??[];$endpoint=$d['endpoint']??'';$host=parse_url($endpoint,PHP_URL_HOST);if(parse_url($endpoint,PHP_URL_SCHEME)!=='https'||!in_array($host,['fcm.googleapis.com','updates.push.services.mozilla.com','web.push.apple.com'],true)||!preg_match('/^[A-Za-z0-9_-]{20,200}$/',$d['keys']['p256dh']??'')||!preg_match('/^[A-Za-z0-9_-]{10,100}$/',$d['keys']['auth']??''))out(['error'=>'invalid'],400);query('INSERT INTO push_devices VALUES(?,?,?,?) ON DUPLICATE KEY UPDATE owner=VALUES(owner),data=VALUES(data)',[hash('sha256',$endpoint),$u['id'],json_encode($d),nowms()]);out(['ok'=>true]);}
  if($op==='pushRemove'){query('DELETE FROM push_devices WHERE owner=?',[$u['id']]);out(['ok'=>true]);}
+ if($op==='serviceTasksDelete') {
+  if(!allowStaff($u,'services'))out(['error'=>'forbidden'],403);
+  $id=clean($b['id']??'',40);$db->beginTransaction();
+  $old=query('SELECT * FROM service_catalog WHERE id=? FOR UPDATE',[$id])->fetch();
+  if(!$old||(int)$old['version']!==(int)($b['version']??-1))throw new RuntimeException('conflict');
+  $before=json_decode($old['data'],true);$after=removeServiceTasks($before,$b['taskIds']??null,$id);
+  query('UPDATE service_catalog SET data=?,version=version+1,updated=? WHERE id=?',[json_encode($after),nowms(),$id]);
+  featureAudit($u['id'],'serviceTasksDelete',$id,['taskIds'=>$b['taskIds'],'before'=>$before,'after'=>$after]);
+  $db->commit();out(['ok'=>true]);
+ }
  if($op==='serviceSave') {
   if(!allowStaff($u,'services'))out(['error'=>'forbidden'],403);$id=clean($b['id']??'',40);$d=$b['details']??[];
   if(!preg_match('/^[a-z][a-z0-9_-]{1,39}$/',$id)||!is_numeric($d['rate']??null)||!is_finite((float)$d['rate'])||$d['rate']<0||$d['rate']>10000||($id!=='custom'&&$d['rate']==0))out(['error'=>'invalid'],400);
   $data=['rate'=>$id==='custom'?0:round((float)$d['rate'],2),'unit'=>'hour','names'=>[],'descriptions'=>[],'tax_code'=>clean($d['tax_code']??'',40)];
   foreach(['de','en','fr','it','es'] as $l){$name=clean($d['names'][$l]??'',100);if(!$name)out(['error'=>'translationsRequired'],400);$data['names'][$l]=$name;$data['descriptions'][$l]=clean($d['descriptions'][$l]??'',1000);}
+  if(array_key_exists('task_plan',$d)){try{$data['task_plan']=validateTaskPlan($d['task_plan']);validateUniqueTaskNames($data['task_plan']);}catch(InvalidArgumentException $e){out(['error'=>$e->getMessage()],400);}}
   $db->beginTransaction();$old=query('SELECT * FROM service_catalog WHERE id=? FOR UPDATE',[$id])->fetch();if($old&&(int)$old['version']!==(int)($b['version']??-1))throw new RuntimeException('conflict');if(!$old&&($b['version']??-1)!==-1)throw new RuntimeException('conflict');
+  if(!isset($data['task_plan']))$data['task_plan']=$old?(json_decode($old['data'],true)['task_plan']??defaultTaskPlan($id)):defaultTaskPlan($id);
   query('INSERT INTO service_catalog VALUES(?,?,?,0,?) ON DUPLICATE KEY UPDATE data=VALUES(data),active=VALUES(active),version=version+1,updated=VALUES(updated)',[$id,json_encode($data),(int)!empty($b['active']),nowms()]);featureAudit($u['id'],'serviceSave',$id,['before'=>$old?json_decode($old['data'],true):null,'after'=>$data,'active'=>!empty($b['active'])]);$db->commit();out(['ok'=>true]);
  }
  if($op==='roleSave') {if(!ownerAdmin($u))out(['error'=>'forbidden'],403);$id=clean($b['id']??'',32);$role=$b['role']??'';if(!in_array($role,['support','operations','finance',''],true)||!query('SELECT id FROM users WHERE id=?',[$id])->fetch()||ownerAdmin(['id'=>$id]))out(['error'=>'invalid'],400);$db->beginTransaction();if($role)query('INSERT INTO staff_roles VALUES(?,?,?) ON DUPLICATE KEY UPDATE role=VALUES(role),updated=VALUES(updated)',[$id,$role,nowms()]);else query('DELETE FROM staff_roles WHERE id=?',[$id]);featureAudit($u['id'],'roleSave',$id,['role'=>$role]);$db->commit();out(['ok'=>true]);}
@@ -91,6 +104,8 @@ try {
  if($op==='packageSchedule')schedulePaidCycle($u,$b);
  if($op==='packageSave')packageSave($u,$b);
  if($op==='packageSubscribe')packageSubscribe($u,$b);
+ if($op==='packageCancelRenewal')packageCancelRenewal($u,$b);
+ if($op==='packageResume')packageResumeEnrollment($u,$b);
  handleFinance($op,$b,$u);
  out(['error'=>'invalid'],400);
 }catch(Throwable $e){if($db->inTransaction())$db->rollBack();$key=in_array($e->getMessage(),['verificationIncomplete','manualBankSetup','manualBankMigration','manualBankMissing','manualBankInvalid','embeddedKeyMissing','legacyCheckoutPending','paymentReview','cashOffsetsMigration','cashOffsetReview','authInvalid','documentUnavailable','documentPaymentPending','documentInvoicePending','documentSetupRequired','documentTaxReview','bankWithdrawalsMigration','bankWithdrawalActive','packageRefundReview','packagePriceInvalid','packageDateInvalid','packageAlreadyActive','packageCheckoutExpired','packageInvoiceReview','translationsRequired','commissionMissing','profileFirst','workflowsMigration','approvalRequired','noEligibleEarnings','ineligible','invalid','tokenInvalid','conflict','activeWork','providerUnavailable','paymentUnavailable','codeInvalid','reconciliationRequired'],true)?$e->getMessage():'serverError';error_log('FavoraGo features: '.$key);out(['error'=>$key],$key==='conflict'?409:400);}

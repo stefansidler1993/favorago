@@ -1,3 +1,5 @@
+import taskLabels from './task-i18n.json';
+import {ActionNotice} from './action-notice';
 import feedbackLabels from './feedback-i18n.json';
 import {actionFeedback} from './action-feedback';
 import {downloadPaymentDocument} from './payment-documents';
@@ -8,7 +10,7 @@ import translations from './translations.json';
 import {Features} from './features';
 import extraLabels from './features-i18n.json';
 import labels from './admin-i18n.json';
-@Component({selector:'fg-admin',imports:[FormsModule,Features],templateUrl:'./admin.html',styleUrl:'./admin.css'})
+@Component({selector:'fg-admin',imports:[ActionNotice,FormsModule,Features],templateUrl:'./admin.html',styleUrl:'./admin.css'})
 export class AdminComponent implements OnInit {
  successMessage='';
  documentBusy=signal('');documentSuccess=signal(false);
@@ -22,9 +24,9 @@ export class AdminComponent implements OnInit {
  tab='overview'; tabs=['overview','bookings','users','providers','payments','tickets','settings','audit','services','roles','finance','packages'];
  statuses=['pending','offered','confirmed','onway','active','completion','completed','cancelled','quote_pending','quote_sent'];
  result=signal<any>({}); busy=signal(false); error=signal(''); success=signal(false);detail=signal<any>(null);page=1;q='';filter='';
- edit:any=null; reason='';reply='';provider='';amount:number|null=null;reference='';newDate='';action='';target:any=null;ticketStatus='open';setting:any={rates:{},disabled_services:[]};settingVersion=0;
+ edit:any=null; reason='';reply='';provider='';amount:number|null=null;quoteHours:number|null=null;reference='';newDate='';action='';target:any=null;ticketStatus='open';setting:any={rates:{},disabled_services:[]};settingVersion=0;
  ngOnInit(){if(this.role!=='owner'){const access:any={support:['tickets'],operations:['overview','bookings','users','providers','services','packages'],finance:['overview','payments','finance']};this.tabs=access[this.role]||[];this.tab=this.tabs[0]||'tickets';}this.load();}
- t(k:string):string{if((feedbackLabels as any)[this.lang]?.[k])return (feedbackLabels as any)[this.lang][k];return (extraLabels as any)[this.lang]?.[k]||(labels as any)[this.lang]?.[k]||(translations as any)[this.lang]?.[k]||(labels as any).en[k]||k;}
+ t(k:string):string{if((taskLabels as any)[this.lang]?.[k])return (taskLabels as any)[this.lang][k];if((feedbackLabels as any)[this.lang]?.[k])return (feedbackLabels as any)[this.lang][k];return (extraLabels as any)[this.lang]?.[k]||(labels as any)[this.lang]?.[k]||(translations as any)[this.lang]?.[k]||(labels as any).en[k]||k;}
  money(v:any){return new Intl.NumberFormat(this.lang+'-CH',{style:'currency',currency:'CHF'}).format(Number(v)||0);}
  bookingTime(b:any){return bookingTimeLabel(b,this.lang,k=>this.t(k));}
  date(v:any){return new Intl.DateTimeFormat(this.lang+'-CH',{dateStyle:'medium',timeStyle:'short',timeZone:'Europe/Zurich'}).format(new Date(typeof v==='string'&&/^\d+$/.test(v)?Number(v):v));}
@@ -34,10 +36,11 @@ export class AdminComponent implements OnInit {
  search(){this.page=1;this.load();}move(n:number){this.page+=n;this.load();}
  async openBooking(id:string){this.refundOpen=false;this.refundSent=false;this.busy.set(true);this.error.set('');this.edit=null;try{this.detail.set(await this.request('?section=booking&id='+encodeURIComponent(id)));this.focusPanel('.selection');}catch(e:any){this.error.set(e.message);}finally{this.busy.set(false);}}
  focusPanel(selector:string){setTimeout(()=>document.querySelector('fg-admin '+selector)?.scrollIntoView({behavior:'smooth',block:'start'}),0);}
+ profileDays(days:number[]|undefined){return (days||[]).map(day=>new Intl.DateTimeFormat(this.lang,{weekday:'short',timeZone:'UTC'}).format(new Date(Date.UTC(2024,0,7+day,12)))).join(' · ')||'—';}
  inspect(r:any){this.edit=r;this.action='';this.reason='';this.reply='';this.ticketStatus=r.details?.status||'open';this.focusPanel('.selection');}
- prepare(op:string,r:any){this.action=op;this.target=r;this.reason='';this.provider='';this.amount=null;this.reference='';this.newDate='';this.success.set(false);this.focusPanel('.confirmation');}
+ prepare(op:string,r:any){this.action=op;this.target=r;this.reason='';this.provider='';this.amount=null;this.quoteHours=null;this.reference='';this.newDate='';this.success.set(false);this.focusPanel('.confirmation');}
  async mutate(body:any){if(this.busy())return;this.busy.set(true);this.error.set('');this.success.set(false);try{await this.request('',body);this.action='';this.edit=null;this.successMessage=body.op==='ticket'?'noticeTicketUpdated':actionFeedback(body.op,body);this.success.set(true);const id=this.detail()?.booking?.id;await this.load();if(id)await this.openBooking(id);}catch(e:any){this.success.set(false);this.error.set(e.message||'serverError');}finally{this.busy.set(false);}}
- submit(){const r=this.target;this.mutate({op:this.action,id:r.id,version:Number(r.version),reason:this.reason,provider:this.provider,amount:this.amount,reference:this.reference,date:this.newDate?new Date(this.newDate).toISOString():null,value:this.action==='block'?!Number(r.blocked):!Number(r.approved)});}
+ submit(){const r=this.target;this.mutate({op:this.action,id:r.id,version:Number(r.version),reason:this.reason,provider:this.provider,amount:this.amount,hours:this.quoteHours,reference:this.reference,date:this.newDate?new Date(this.newDate).toISOString():null,value:this.action==='block'?!Number(r.blocked):!Number(r.approved)});}
  saveTicket(){this.mutate({op:'ticket',id:this.edit.id,reply:this.reply,status:this.ticketStatus});}
  saveSettings(){this.mutate({op:'settings',data:this.setting,version:this.settingVersion});}
  rateKeys(){return Object.keys(this.setting.rates||{});}

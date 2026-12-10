@@ -49,7 +49,14 @@
     "rejectedSummaryTitle": "Retiros rechazados",
     "rejectedSummaryGroups": "grupos de servicios",
     "rejectedSummaryView": "Ver detalle",
-    "reason": "Motivo"
+    "reason": "Motivo",
+    "bankMethodChoice": "Método para recibir tus pagos",
+    "bankStripeHelp": "Introduce tu IBAN y completa los datos requeridos por Stripe sin salir de FavoraGo. El administrador podrá enviar tus retiros mediante Stripe Connect.",
+    "bankStripeVerified": "Verificada para pagos por Stripe",
+    "bankStripeManage": "Gestionar cuenta e IBAN",
+    "bankStripeSetup": "Configurar cuenta e IBAN",
+    "bankStripeAuth": "Stripe puede solicitar autenticación y documentos. La cuenta debe estar habilitada y tener saldo disponible para enviar un retiro.",
+    "bankManualSaved": "Datos bancarios registrados · transferencia manual"
   },
   "en": {
     "manualBankTitle": "Manual bank transfer",
@@ -101,7 +108,14 @@
     "rejectedSummaryTitle": "Rejected withdrawals",
     "rejectedSummaryGroups": "service groups",
     "rejectedSummaryView": "View details",
-    "reason": "Reason"
+    "reason": "Reason",
+    "bankMethodChoice": "How to receive your payouts",
+    "bankStripeHelp": "Enter your IBAN and complete Stripe’s requirements within FavoraGo. The administrator can then send your withdrawals through Stripe Connect.",
+    "bankStripeVerified": "Verified for Stripe payouts",
+    "bankStripeManage": "Manage account and IBAN",
+    "bankStripeSetup": "Set up account and IBAN",
+    "bankStripeAuth": "Stripe may request authentication and documents. Payouts require an enabled account and available funds.",
+    "bankManualSaved": "Bank details saved · manual transfer"
   },
   "de": {
     "manualBankTitle": "Manuelle Banküberweisung",
@@ -153,7 +167,14 @@
     "rejectedSummaryTitle": "Abgelehnte Auszahlungen",
     "rejectedSummaryGroups": "Auftragsgruppen",
     "rejectedSummaryView": "Details ansehen",
-    "reason": "Begründung"
+    "reason": "Begründung",
+    "bankMethodChoice": "Auszahlungsmethode",
+    "bankStripeHelp": "Gib deine IBAN ein und vervollständige die von Stripe benötigten Angaben direkt in FavoraGo. Die Administration kann deine Auszahlungen dann über Stripe Connect senden.",
+    "bankStripeVerified": "Für Stripe-Auszahlungen verifiziert",
+    "bankStripeManage": "Konto und IBAN verwalten",
+    "bankStripeSetup": "Konto und IBAN einrichten",
+    "bankStripeAuth": "Stripe kann eine Anmeldung und Dokumente verlangen. Auszahlungen erfordern ein freigeschaltetes Konto und verfügbares Guthaben.",
+    "bankManualSaved": "Bankdaten gespeichert · manuelle Überweisung"
   },
   "fr": {
     "manualBankTitle": "Virement bancaire manuel",
@@ -205,7 +226,14 @@
     "rejectedSummaryTitle": "Retraits refusés",
     "rejectedSummaryGroups": "groupes de services",
     "rejectedSummaryView": "Voir le détail",
-    "reason": "Motif"
+    "reason": "Motif",
+    "bankMethodChoice": "Mode de versement",
+    "bankStripeHelp": "Saisissez votre IBAN et complétez les informations demandées par Stripe dans FavoraGo. L’administration pourra ensuite envoyer vos retraits via Stripe Connect.",
+    "bankStripeVerified": "Vérifié pour les versements Stripe",
+    "bankStripeManage": "Gérer le compte et l’IBAN",
+    "bankStripeSetup": "Configurer le compte et l’IBAN",
+    "bankStripeAuth": "Stripe peut demander une authentification et des documents. Les versements nécessitent un compte activé et des fonds disponibles.",
+    "bankManualSaved": "Coordonnées bancaires enregistrées · virement manuel"
   },
   "it": {
     "manualBankTitle": "Bonifico bancario manuale",
@@ -257,6 +285,13 @@
     "rejectedSummaryTitle": "Prelievi rifiutati",
     "rejectedSummaryGroups": "gruppi di servizi",
     "rejectedSummaryView": "Vedi dettagli",
-    "reason": "Motivo"
+    "reason": "Motivo",
+    "bankMethodChoice": "Metodo di accredito",
+    "bankStripeHelp": "Inserisci il tuo IBAN e completa i dati richiesti da Stripe in FavoraGo. L’amministratore potrà inviare i tuoi prelievi tramite Stripe Connect.",
+    "bankStripeVerified": "Verificato per gli accrediti Stripe",
+    "bankStripeManage": "Gestisci conto e IBAN",
+    "bankStripeSetup": "Configura conto e IBAN",
+    "bankStripeAuth": "Stripe può richiedere autenticazione e documenti. Gli accrediti richiedono un conto abilitato e fondi disponibili.",
+    "bankManualSaved": "Dati bancari registrati · bonifico manuale"
   }
 }

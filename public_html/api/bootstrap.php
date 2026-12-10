@@ -7,6 +7,7 @@ function out(array $data,int $status=200): never {http_response_code($status);ec
 $configPath=getenv('FAVORAGO_CONFIG') ?: dirname(__DIR__,2).'/favorago-private/config.php';
 if(!is_file($configPath)) out(['error'=>'setupRequired'],503);
 $cfg=require $configPath;
+$cfg['rates']=array_replace(['moving'=>49.9,'carwash'=>44.9],$cfg['rates']??[]);
 try{$db=new PDO('mysql:host='.$cfg['db_host'].';port='.($cfg['db_port']??3306).';dbname='.$cfg['db_name'].';charset=utf8mb4',$cfg['db_user'],$cfg['db_password'],[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC,PDO::ATTR_EMULATE_PREPARES=>false]);}catch(Throwable $e){error_log('FavoraGo database unavailable');out(['error'=>'serverError'],503);}
 function query(string $sql,array $args=[]): PDOStatement {global $db;$s=$db->prepare($sql);$s->execute($args);return $s;}
 function uid():string{return bin2hex(random_bytes(16));}
@@ -41,7 +42,8 @@ function providerChecklist(string $id):array {
  $p=query('SELECT data,approved FROM profiles WHERE id=?',[$id])->fetch();$d=$p?json_decode($p['data'],true):[];$s=security($id);
  $identity=query('SELECT status FROM identity_checks WHERE id=?',[$id])->fetchColumn();
  $bank=query('SELECT data FROM provider_accounts WHERE id=?',[$id])->fetchColumn();$bank=$bank?json_decode($bank,true):[];
- return ['phone'=>!empty($s['phone']),'email'=>!empty($s['email_verified']),'photo'=>!empty($d['avatar']),'identity'=>$identity==='verified','approval'=>!empty($p['approved']),'bank'=>!empty($bank['ready'])&&!empty($bank['payoutsEnabled'])];
+ $manualConfigured=false;if(function_exists('providerBank')){try{$manualConfigured=providerBank($id)!==null;}catch(Throwable $e){error_log('FavoraGo bank details unavailable');}}
+ return ['manualBankConfigured'=>$manualConfigured,'phone'=>!empty($s['phone']),'email'=>!empty($s['email_verified']),'photo'=>!empty($d['avatar']),'identity'=>$identity==='verified','approval'=>!empty($p['approved']),'bank'=>!empty($bank['ready'])&&!empty($bank['payoutsEnabled'])];
 }
 
 function providerNet(array $d):?float {

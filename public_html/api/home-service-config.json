@@ -1,0 +1,16 @@
+{
+  "services": [
+    "cleaning",
+    "assembly",
+    "garden",
+    "digital",
+    "admin",
+    "companionship",
+    "custom"
+  ],
+  "textile_tasks": [
+    "clean_sofa_deep",
+    "clean_mattress_deep",
+    "clean_carpet_deep"
+  ]
+}
