@@ -1,0 +1,107 @@
+:host{display:block}.trust-panel{border:1px solid #cfe4df;border-radius:18px;padding:22px;background:linear-gradient(115deg,#f0f8fc,#f5fbf3);color:#19384e}.trust-panel header{display:flex;gap:14px;align-items:center}.trust-shield{display:grid;place-items:center;width:48px;height:48px;flex-shrink:0;border-radius:14px;background:#e0f2e6;color:#148046}.trust-shield svg{width:28px;height:28px}.trust-panel h2{font-size:20px;line-height:1.3;margin:0}.trust-panel p{font-size:13px;line-height:1.6;margin:5px 0;color:#526d80}.trust-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:18px}.trust-items strong{font-size:14px}.trust-verified{display:flex;gap:8px;align-items:center;color:#14773e!important;background:#e4f3e9;padding:10px 12px;border-radius:10px;margin-top:14px!important}.trust-panel details{margin-top:14px;font-size:13px;border-top:1px solid #d3e3df;padding-top:12px}.trust-panel summary{cursor:pointer;font-weight:600;color:#086bb3;min-height:28px}.trust-panel dl{margin:10px 0}.trust-panel dl>div{display:flex;justify-content:space-between;gap:16px;padding:7px 0}.trust-panel dd{margin:0;font-weight:600}.trust-panel a{display:inline-block;padding:10px 0;color:#086bb3}.compact{padding:14px;margin-bottom:18px}.compact h2{font-size:16px}.compact .trust-items{gap:12px;margin-top:12px}.compact .trust-shield{width:38px;height:38px}.compact .trust-items:has(>div:only-child){grid-template-columns:1fr}@media(max-width:600px){.trust-panel{padding:16px}.trust-items{grid-template-columns:1fr;gap:12px}.trust-panel h2{font-size:18px}.trust-panel dl>div{flex-wrap:wrap;gap:4px}.compact h2{font-size:16px}}
+.trust-banner-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,.45fr);gap:30px;align-items:center}.trust-banner-copy h2{font-size:clamp(24px,3vw,36px);letter-spacing:-.7px;max-width:600px;margin:10px 0}.trust-eyebrow{font-size:11px;letter-spacing:1.6px;font-weight:700;color:#167346}.trust-panel .trust-banner-description{max-width:640px;font-size:15px;line-height:1.65}.trust-benefits{display:flex;flex-wrap:wrap;gap:10px 20px;font-size:13px;color:#166c3a;font-weight:600;margin-top:16px}.trust-cover-card{display:flex;flex-direction:column;align-items:flex-start;border:1px solid #d0e3ed;background:#fff;border-radius:16px;padding:20px;box-shadow:0 8px 24px #123c5a06}.trust-insurer-label{font-size:11px;color:#597487}.trust-insurer{font-size:30px;letter-spacing:1px;color:#154c83;line-height:1.2;margin:4px 0 18px}.trust-cover-label{font-size:12px;color:#526d80}.trust-cover-amount{font-size:24px;color:#19384e;margin:6px 0}.trust-cover-card small{font-size:11px;color:#597487}.compact{padding:12px 14px;border-radius:12px;margin-bottom:14px;background:#f4f9fc}.compact .trust-compact-header{gap:10px}.compact h2{font-size:14px}.compact .trust-compact-header p{font-size:12px;margin:3px 0 0}.compact .trust-shield{width:32px;height:32px;border-radius:10px}.compact .trust-shield svg{width:20px;height:20px}.compact details{margin-top:8px;padding-top:8px;font-size:12px}.compact summary{min-height:28px}.compact .trust-verified{font-size:11px;padding:6px 8px;margin-top:8px!important}.compact details p{font-size:12px}@media(max-width:600px){.trust-banner-main{grid-template-columns:1fr;gap:18px}.trust-cover-card{padding:16px;display:grid;grid-template-columns:1fr 1fr;column-gap:12px}.trust-insurer-label,.trust-insurer{grid-column:1}.trust-insurer{margin-bottom:0}.trust-cover-label,.trust-cover-amount,.trust-cover-card small{grid-column:2}.trust-cover-label{grid-row:1}.trust-cover-amount{grid-row:2;font-size:20px;align-self:center}.trust-cover-card small{grid-row:3}.compact h2{font-size:14px}}
+
+.coverage-client-facts{list-style:none;margin:10px 0 5px;padding:0;display:grid;gap:7px;font-size:12px;line-height:1.5;color:#284b62}.coverage-client-facts li{display:flex;gap:8px;align-items:flex-start}.coverage-client-facts li>span{color:#17834b;flex-shrink:0}.trust-panel .coverage-client-note{font-size:11px;margin:5px 0;color:#637b8c}.coverage-incident{margin-top:14px;padding:12px;border:1px solid #d5e4ed;border-radius:10px;background:#fff}.coverage-incident>strong{font-size:13px}.coverage-incident ol{padding-left:18px;margin:8px 0 0;display:grid;gap:8px;line-height:1.6}
+
+.trust-panel:not(.compact){padding:16px 18px;border-radius:14px}.trust-banner-main{grid-template-columns:minmax(0,1fr) 230px;gap:20px}.trust-banner-copy h2{font-size:clamp(21px,2.4vw,28px);margin:6px 0;letter-spacing:-.4px}.trust-panel .trust-banner-description{font-size:13px;line-height:1.5;margin:4px 0;max-width:720px}.trust-benefits{margin-top:10px;font-size:12px;gap:6px 16px}.trust-cover-card{padding:12px 14px;border-radius:12px;display:grid;grid-template-columns:1fr auto;gap:3px 10px;align-items:center}.trust-insurer-label{grid-column:1;grid-row:1}.trust-axa-logo{width:44px;height:44px;object-fit:contain;grid-column:2;grid-row:1/4;display:block}.trust-cover-label{grid-column:1;grid-row:2;font-size:11px}.trust-cover-amount{grid-column:1;grid-row:3;font-size:21px;margin:2px 0}.trust-cover-card small{grid-column:1/-1;grid-row:4;font-size:10px}.trust-insurer{grid-column:2;grid-row:1/4;font-size:23px;margin:0}.trust-panel:not(.compact)>details{margin-top:10px;padding-top:8px;font-size:12px}.trust-panel:not(.compact)>details summary{min-height:28px}@media(max-width:600px){.trust-panel:not(.compact){padding:14px}.trust-banner-main{grid-template-columns:1fr;gap:12px}.trust-cover-card{grid-template-columns:1fr auto;padding:10px 12px}.trust-axa-logo{grid-column:2;grid-row:1/4}.trust-cover-label{grid-column:1;grid-row:2}.trust-cover-amount{grid-column:1;grid-row:3}.trust-cover-card small{grid-column:1/-1;grid-row:4}}
+
+.trust-panel dl>div{align-items:flex-start}.trust-panel dl dt{flex:0 1 42%;line-height:1.5}.trust-panel dl dd{flex:1;text-align:right;line-height:1.5;overflow-wrap:anywhere}@media(max-width:480px){.trust-panel dl>div{display:grid;grid-template-columns:1fr;gap:3px}.trust-panel dl dd{text-align:left;font-size:12px}}
+
+.coverage-types{margin:14px 0;padding:12px;background:#fff;border:1px solid #dbe7ed;border-radius:10px}.coverage-types h3{margin:0 0 10px;font-size:14px}.coverage-types ul{padding:0;margin:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px}.coverage-types li{display:flex;gap:8px;align-items:flex-start}.coverage-type-check{color:#17834b;flex-shrink:0;font-weight:700}.coverage-types strong{font-size:12px}.trust-panel .coverage-types p{font-size:12px;margin:3px 0 0;line-height:1.5}.compact .coverage-types ul{grid-template-columns:1fr;gap:10px}@media(max-width:600px){.coverage-types ul{grid-template-columns:1fr}}
+
+/* Compact insurance: the entire summary opens its details. */
+.compact{padding:0;margin-bottom:12px;overflow:hidden;background:linear-gradient(110deg,#f4f9ff,#f6fbf7)}
+.compact>details{margin:0;padding:0;border:0}
+.compact>details>summary{display:flex;align-items:center;gap:12px;list-style:none;padding:12px;min-height:64px;color:#19384e}
+.compact>details>summary::-webkit-details-marker{display:none}
+.compact>details>summary::marker{content:''}
+.compact>details>summary:focus-visible{outline:2px solid #086bb3;outline-offset:-3px;border-radius:12px}
+.compact>details>summary:hover{background:#eaf3fa}
+.compact .trust-compact-header{flex:1;min-width:0;gap:10px}
+.trust-compact-logo{width:36px;height:36px;object-fit:contain;flex-shrink:0;display:block}
+.compact h2{font-size:14px;letter-spacing:0;line-height:1.4}
+.compact .trust-compact-header p{font-size:12px;font-weight:400;line-height:1.5;margin:2px 0 0}
+.coverage-chevron{width:8px;height:8px;border-right:2px solid #527187;border-bottom:2px solid #527187;transform:rotate(45deg);margin:0 4px 4px;flex-shrink:0;transition:transform .15s}
+.compact details[open]>summary .coverage-chevron{transform:rotate(225deg);margin-top:5px}
+.compact details[open]>summary{border-bottom:1px solid #dbe7ed;margin-bottom:10px}
+.compact>details>:not(summary){margin-left:12px;margin-right:12px}
+.compact>details>dl>div{padding:5px 0}
+.compact>details>a{padding:8px 0 12px}
+.compact .coverage-types{padding:10px;margin-block:10px}
+.compact .coverage-incident{padding:10px;margin-top:10px}
+.compact>.trust-verified{margin:8px 12px!important}
+@media(prefers-reduced-motion:reduce){.coverage-chevron{transition:none}}
+
+/* V95: remove empty-looking rows inside insurance disclosures. */
+.trust-panel .coverage-types,.trust-panel.compact .coverage-types{margin-block:6px;padding:8px 10px}
+.trust-panel .coverage-types h3{margin:0 0 5px;line-height:1.4}
+.trust-panel .coverage-types ul{gap:5px 14px;align-items:start}
+.trust-panel .coverage-types li{margin:0;padding:0;gap:6px;line-height:1.4}
+.trust-panel .coverage-types li>div{min-width:0;line-height:1.4}
+.trust-panel .coverage-types strong{display:inline;line-height:1.4}
+.trust-panel .coverage-types p{display:inline;margin:0;line-height:1.4;white-space:normal}
+.trust-panel .coverage-types strong::after{content:': '}
+.trust-panel .coverage-conditions{margin-block:4px;line-height:1.45;white-space:normal}
+.trust-panel details>p{margin-block:4px;line-height:1.45}
+.trust-panel details>dl{margin-block:5px}
+.trust-panel details>dl>div,.trust-panel.compact details>dl>div{padding-block:3px}
+.trust-panel .coverage-client-facts{margin-block:5px;gap:3px}
+.trust-panel .coverage-incident,.trust-panel.compact .coverage-incident{margin-top:6px;padding:8px 10px}
+.trust-panel .coverage-incident ol{margin:4px 0 0;gap:3px;line-height:1.45}
+.trust-panel.compact details[open]>summary{margin-bottom:6px}
+
+/* V96: visible coverage explanation and no spacing around checks text. */
+.trust-panel details>p.coverage-checks-help{margin:0;padding:0;line-height:1.45}
+.trust-panel.compact>details>:is(p.coverage-checks-help){margin:0 12px;padding:0}
+.trust-panel.compact details[open]>summary{margin-bottom:0}
+.trust-panel.compact>.coverage-client-facts{margin:10px 12px 3px;gap:3px}
+.trust-panel.compact>.coverage-client-note{margin:0 12px 6px;line-height:1.45}
+.trust-panel details>.coverage-checks-help+dl{margin-top:0}
+
+/* V97: the coverage explanation is part of the disclosure hit area. */
+.trust-panel.compact>details>summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+.trust-panel.compact>details>summary>.trust-compact-header{grid-column:1;grid-row:1}
+.trust-panel.compact>details>summary>.coverage-chevron{grid-column:2;grid-row:1}
+.trust-panel.compact>details>summary>.coverage-client-facts{grid-column:1/-1;margin:4px 0 0;font-weight:400;gap:3px}
+.trust-panel.compact>details>summary>.coverage-client-note{grid-column:1/-1;margin:0;font-weight:400;line-height:1.45}
+/* V98: tighter insurance summary without hiding information. */
+.trust-panel.compact>details>summary{padding:8px 10px;gap:2px 8px;min-height:48px}
+.trust-panel.compact .trust-compact-header{gap:8px}
+.trust-panel.compact .trust-compact-logo{width:30px;height:30px}
+.trust-panel.compact .trust-compact-header h2{line-height:1.25}
+.trust-panel.compact .trust-compact-header p{margin:0;line-height:1.35}
+.trust-panel.compact>details>summary>.coverage-client-facts{margin:2px 0 0;gap:1px;line-height:1.35}
+.trust-panel.compact>details>summary>.coverage-client-note{margin:0;line-height:1.35}
+.trust-panel.compact{margin-bottom:8px}
+/* Override the global card paragraph height only inside insurance. */
+.trust-panel.compact p{min-height:0}
+
+/* V100: readable hierarchy and an explicit disclosure affordance. */
+.trust-panel.compact{background:#f5f9ff;border-color:#bfd5e8;box-shadow:0 2px 8px #173b5506}
+.trust-panel.compact>details>summary{padding:10px 12px;gap:4px 10px}
+.trust-panel.compact .trust-compact-logo{width:36px;height:36px}
+.trust-panel.compact .trust-compact-header h2{font-size:15px;font-weight:700;color:#183b56;line-height:1.35}
+.trust-panel.compact .trust-compact-header p{font-size:13px;color:#39576f;line-height:1.4}
+.trust-panel.compact .trust-compact-header p strong{font-size:16px;color:#075ca8;font-weight:750}
+.trust-panel.compact>details>summary>.coverage-client-facts{font-size:13px;line-height:1.45;color:#294960;gap:3px;margin-top:4px}
+.trust-panel.compact .coverage-client-facts li>span{color:#12713f;font-weight:800}
+.trust-panel.compact>details>summary>.coverage-client-note{font-size:12px;color:#455f74;line-height:1.45}
+.trust-panel.compact .coverage-disclosure-label{grid-column:1/-1;font-size:12px;font-weight:650;color:#075ca8;text-decoration:underline;text-underline-offset:3px;line-height:1.5}
+.trust-panel.compact .coverage-chevron{color:#075ca8;border-color:currentColor;width:9px;height:9px;margin-right:5px}
+.trust-panel.compact>details>summary:hover{background:#eaf3ff}
+.trust-panel.compact details>p,.trust-panel.compact .coverage-types p,.trust-panel.compact .coverage-types strong{font-size:13px;color:#36536a;line-height:1.45}
+.trust-panel.compact .coverage-types strong{color:#183b56}
+.trust-panel.compact details>dl{font-size:13px}
+.trust-panel.compact details>dl dt{color:#455f74}
+.trust-panel.compact p{min-height:0}
+
+/* V101: readable policy facts with clear label/value alignment. */
+.trust-panel details>dl.coverage-policy-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;margin-block:8px;border:1px solid #cbddeb;border-radius:10px;background:#fff;padding:4px 12px}
+.trust-panel details>dl.coverage-policy-facts>div{display:grid;grid-template-columns:minmax(120px,.85fr) minmax(0,1.15fr);align-items:baseline;gap:6px 12px;padding:9px 0;border-top:1px solid #e2ebf3;grid-column:1/-1}
+.trust-panel details>dl.coverage-policy-facts>div.coverage-limit{grid-column:auto;grid-template-columns:1fr;gap:2px;border-top:0;padding:8px 0 10px}
+.trust-panel details>dl.coverage-policy-facts dt{font-size:13px;font-weight:500;line-height:1.45;color:#466177;min-width:0}
+.trust-panel details>dl.coverage-policy-facts dd{margin:0;font-size:14px;font-weight:650;line-height:1.45;text-align:left;color:#183b56;min-width:0;overflow-wrap:break-word}
+.trust-panel details>dl.coverage-policy-facts>.coverage-limit dd{font-size:21px;font-weight:750;color:#075ca8;font-variant-numeric:tabular-nums;line-height:1.35}
+@media(max-width:420px){.trust-panel details>dl.coverage-policy-facts{gap:0 10px;padding-inline:10px}.trust-panel details>dl.coverage-policy-facts>div{grid-template-columns:1fr;gap:2px}.trust-panel details>dl.coverage-policy-facts>.coverage-limit dd{font-size:18px}.trust-panel details>dl.coverage-policy-facts dt{font-size:12px}}
+.trust-panel details>dl.coverage-policy-facts>.coverage-limit:first-child dt{font-weight:700}
+.trust-panel .coverage-policy-facts>div:not(:first-child) dt::after{content:':'}

@@ -544,29 +544,29 @@
   },
   "carwash_package_exterior": {
     "es": {
-      "description": "Lavar la carrocería a mano; Limpiar una llanta; Secar la carrocería con microfibra; Limpiar cristales exteriores. Las operaciones indicadas cubren todas las piezas correspondientes de un vehículo: por ejemplo, todas las llantas si están incluidas.",
+      "description": "Lavar a mano la carrocería exterior.\nLimpiar todas las llantas del vehículo.\nSecar la carrocería con microfibra.\nLimpiar los cristales exteriores.",
       "quantity": "Vehículos",
-      "excluded": "No incluye pulido, motor, techo interior, cuero, olores persistentes ni manchas garantizadas. Pelo de animales y cera se reservan aparte. El paquete profundo requiere máquina de extracción y tiempo de secado; los demás no incluyen lavado húmedo de asientos."
+      "excluded": "No incluye limpieza interior, aspirado, asientos, maletero, cera, pulido, lavado de motor ni reparación de arañazos. Los extras se reservan aparte."
     },
     "en": {
-      "description": "Hand-wash car body; Clean one wheel; Dry car body with microfiber; Clean exterior glass. All wheels, mats and seats covered by the selected package.",
+      "description": "Hand-wash the exterior bodywork.\nClean all wheels on the vehicle.\nDry the bodywork with microfiber.\nClean the exterior glass.",
       "quantity": "Vehicles",
-      "excluded": "Excludes polishing, engine, headliner, leather care and guaranteed stain or odour removal. Pet hair and wax are extras. Deep cleaning requires extraction equipment and drying time; other packages exclude wet seat cleaning."
+      "excluded": "Excludes interior cleaning, vacuuming, seats, boot, wax, polishing, engine washing and scratch repairs. Extras must be booked separately."
     },
     "de": {
-      "description": "Karosserie von Hand waschen; Eine Felge reinigen; Karosserie mit Mikrofasertuch trocknen; Scheiben aussen reinigen. Alle im Paket enthaltenen Räder, Matten und Sitzplätze des Fahrzeugs.",
+      "description": "Karosserie von Hand waschen.\nAlle Felgen des Fahrzeugs reinigen.\nKarosserie mit Mikrofasertuch trocknen.\nScheiben von aussen reinigen.",
       "quantity": "Fahrzeuge",
-      "excluded": "Ohne Politur, Motor, Dachhimmel, Lederpflege und Garantie auf Flecken- oder Geruchsentfernung. Tierhaare und Wachs sind Extras. Intensivreinigung benötigt ein Extraktionsgerät und Trocknungszeit; sonst keine Nassreinigung der Sitze."
+      "excluded": "Ohne Innenreinigung, Saugen, Sitze, Kofferraum, Wachs, Polieren, Motorwäsche oder Kratzerreparatur. Extras separat buchen."
     },
     "fr": {
-      "description": "Laver la carrosserie à la main; Nettoyer une jante; Sécher la carrosserie à la microfibre; Nettoyer les vitres extérieures. Toutes les roues, tapis et places prévus par le forfait choisi.",
+      "description": "Laver la carrosserie extérieure à la main.\nNettoyer toutes les jantes du véhicule.\nSécher la carrosserie avec une microfibre.\nNettoyer les vitres extérieures.",
       "quantity": "Véhicules",
-      "excluded": "Sans polissage, moteur, ciel de toit, soin du cuir ni garantie sur les taches ou odeurs. Poils et cire en supplément. Le nettoyage approfondi nécessite un extracteur et un temps de séchage ; les autres forfaits excluent le lavage humide des sièges."
+      "excluded": "Hors nettoyage intérieur, aspiration, sièges, coffre, cire, polissage, lavage moteur et réparation des rayures. Options à réserver séparément."
     },
     "it": {
-      "description": "Lavare la carrozzeria a mano; Pulire un cerchione; Asciugare la carrozzeria con microfibra; Pulire i vetri esterni. Tutte le ruote, i tappetini e i posti previsti dal pacchetto scelto.",
+      "description": "Lavare a mano la carrozzeria esterna.\nPulire tutti i cerchi del veicolo.\nAsciugare la carrozzeria con microfibra.\nPulire i vetri esterni.",
       "quantity": "Veicoli",
-      "excluded": "Esclusi lucidatura, motore, cielo, trattamento pelle e garanzia su macchie o odori. Peli e cera sono extra. La pulizia profonda richiede estrattore e tempo di asciugatura; gli altri pacchetti escludono il lavaggio umido dei sedili."
+      "excluded": "Esclusi pulizia interna, aspirazione, sedili, bagagliaio, cera, lucidatura, lavaggio motore e riparazione dei graffi. Extra da prenotare separatamente."
     }
   },
   "carwash_package_interior": {
@@ -648,6 +648,28 @@
       "description": "Aspirare i pavimenti dell’abitacolo; Pulire un tappetino rimovibile; Pulire cruscotto e console; Pulire i vetri interni; Aspirare un sedile; Aspirare il bagagliaio vuoto; Pulire le battute delle portiere; Pulire le bocchette di ventilazione accessibili; Pulire a fondo un sedile in tessuto. Tutte le ruote, i tappetini e i posti previsti dal pacchetto scelto.",
       "quantity": "Veicoli",
       "excluded": "Esclusi lucidatura, motore, cielo, trattamento pelle e garanzia su macchie o odori. Peli e cera sono extra. La pulizia profonda richiede estrattore e tempo di asciugatura; gli altri pacchetti escludono il lavaggio umido dei sedili."
+    }
+  },
+  "clean_microwave": {
+    "es": {
+      "description": "Limpiar el interior, la puerta y el plato extraíble del microondas.",
+      "excluded": "No incluye desmontaje técnico, reparaciones ni otros electrodomésticos."
+    },
+    "en": {
+      "description": "Clean the microwave interior, door and removable turntable.",
+      "excluded": "Excludes technical disassembly, repairs and other appliances."
+    },
+    "de": {
+      "description": "Innenraum, Tür und herausnehmbaren Drehteller der Mikrowelle reinigen.",
+      "excluded": "Ohne technische Demontage, Reparaturen oder andere Geräte."
+    },
+    "fr": {
+      "description": "Nettoyer l’intérieur, la porte et le plateau amovible du micro-ondes.",
+      "excluded": "Hors démontage technique, réparations et autres appareils."
+    },
+    "it": {
+      "description": "Pulire l’interno, lo sportello e il piatto rimovibile del microonde.",
+      "excluded": "Esclusi smontaggio tecnico, riparazioni e altri elettrodomestici."
     }
   }
 }

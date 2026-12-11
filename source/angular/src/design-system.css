@@ -510,3 +510,38 @@ fg-app dialog.booking-form-dialog .task-selection-actions{display:grid;grid-temp
 .home-choice-row label,.home-equipment-options label{flex-direction:row;justify-content:flex-start}.home-context input[type=radio]{min-width:18px;min-height:18px;max-width:18px;max-height:18px;padding:0;align-self:center;box-shadow:none}.home-context label span{min-width:0;line-height:1.4}.home-choice-row span{white-space:nowrap}
 
 .business-form-intro{color:#526b81;line-height:1.6}.business-contact-grid{border:1px solid #d6e4f0;border-radius:14px;background:#f8fbff;padding:16px;margin:16px 0;display:grid;grid-template-columns:1fr 1fr;gap:14px;min-width:0}.business-contact-grid legend{font-weight:700;padding:0 6px;color:#18394e}.business-contact-grid label{margin:0;min-width:0}.business-contact-grid input{width:100%;min-width:0;margin-bottom:0}.business-company{grid-column:1/-1}.business-contact-grid small{font-weight:400;font-size:12px;color:#526b81;margin-top:6px}@media(max-width:600px){.business-contact-grid{grid-template-columns:1fr;padding:12px;gap:12px}}
+
+/* V94: compact rows in reservation details, with natural mobile wrapping. */
+.booking-detail-dialog .dialog-content>p{white-space:normal}
+.booking-detail-dialog .detail-lines{margin:8px 0}
+.booking-detail-dialog .detail-lines p{margin:5px 0;line-height:1.45;align-items:flex-start}
+.booking-detail-dialog .detail-lines fg-icon{flex-shrink:0;margin-top:2px}
+.booking-detail-dialog .service-facts{gap:7px 16px;margin:12px 0}
+.booking-detail-dialog .service-facts>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 8px;min-width:0}
+.booking-detail-dialog .service-facts dd{margin:0;overflow-wrap:break-word}
+.booking-detail-dialog .service-facts dt{flex-shrink:0}
+.booking-detail-dialog .payment-record-fields{gap:7px!important}
+.booking-detail-dialog .payment-record-fields>div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:3px 12px;padding:9px 12px}
+.booking-detail-dialog .payment-record-fields dd{margin:0;min-width:0;max-width:100%;text-align:right}
+.booking-detail-dialog .service-detail-recurring p{margin:4px 0;line-height:1.45}
+.booking-detail-dialog .service-detail-section-title{margin:14px 0 8px}
+.booking-detail-dialog .arrival-phone>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.booking-detail-dialog .payment-task-facts>div{flex-wrap:wrap;max-width:100%}
+.booking-detail-dialog .payment-task-facts dd{overflow-wrap:break-word;min-width:0}
+@media(max-width:480px){.booking-detail-dialog .service-facts{grid-template-columns:1fr}.booking-detail-dialog .payment-record-fields dd{text-align:left}}
+
+/* V103: clear, reassuring benefits with a compact moving strip. */
+@media screen{
+ fg-app>.topline.announcement-bar{background:linear-gradient(100deg,#123950,#124b52);min-height:46px}
+ .announcement-group>span{gap:9px}
+ .announcement-group>span>fg-icon{width:19px;height:19px;color:#b6ecb0;flex-shrink:0}
+ .announcement-copy{display:inline-flex;align-items:baseline;gap:8px;line-height:1.45}
+ .announcement-copy strong{font-weight:750;color:#fff}
+ .announcement-copy>span{color:#e2edf4;font-weight:400}
+ .announcement-track{animation-duration:90s}
+}
+@media screen and (max-width:600px){.announcement-copy{display:inline-flex;flex-direction:column;gap:0}.announcement-copy strong{font-size:12px}.announcement-copy>span{font-size:11px}.announcement-group{gap:28px;padding-right:28px}}
+@media screen and (prefers-reduced-motion:reduce){.announcement-copy{white-space:normal;flex-wrap:wrap}.announcement-group{gap:8px 24px;padding-right:0}.announcement-track{animation:none}}
+
+/* Preserve the reading speed with the restored original messages. */
+@media screen and (prefers-reduced-motion:no-preference){.announcement-track{animation-duration:150s}}

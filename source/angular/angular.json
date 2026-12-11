@@ -41,7 +41,7 @@
                 {
                   "type": "initial",
                   "maximumWarning": "900kb",
-                  "maximumError": "1460kb"
+                  "maximumError": "1600kb"
                 }
               ]
             }

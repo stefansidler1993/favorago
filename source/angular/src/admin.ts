@@ -1,3 +1,6 @@
+import {Damage} from './damage';
+import {Availability} from './availability';
+import {quoteTotal} from './quote-pricing';
 import taskLabels from './task-i18n.json';
 import {ActionNotice} from './action-notice';
 import feedbackLabels from './feedback-i18n.json';
@@ -10,8 +13,9 @@ import translations from './translations.json';
 import {Features} from './features';
 import extraLabels from './features-i18n.json';
 import labels from './admin-i18n.json';
-@Component({selector:'fg-admin',imports:[ActionNotice,FormsModule,Features],templateUrl:'./admin.html',styleUrl:'./admin.css'})
+@Component({selector:'fg-admin',imports:[Damage,Availability,ActionNotice,FormsModule,Features],templateUrl:'./admin.html',styleUrl:'./admin.css'})
 export class AdminComponent implements OnInit {
+ availabilityLabel=(key:string)=>this.t(key);
  successMessage='';
  documentBusy=signal('');documentSuccess=signal(false);
  async downloadDocument(kind:'receipt'|'invoice',booking='',cycle=''){
@@ -21,32 +25,42 @@ export class AdminComponent implements OnInit {
 
  @Output() printBooking=new EventEmitter<any>();
  @Input() role=''; @Input() lang='es'; @Input() csrf='';
- tab='overview'; tabs=['overview','bookings','users','providers','payments','tickets','settings','audit','services','roles','finance','packages'];
- statuses=['pending','offered','confirmed','onway','active','completion','completed','cancelled','quote_pending','quote_sent'];
+ tab='overview'; tabs=['overview','bookings','users','providers','payments','tickets','damage','settings','audit','services','roles','finance','packages','coupons'];
+ statuses=['pending','offered','confirmed','onway','active','completion','completed','cancelled','quote_pending','quote_sent','subscription_pending'];
  result=signal<any>({}); busy=signal(false); error=signal(''); success=signal(false);detail=signal<any>(null);page=1;q='';filter='';
  edit:any=null; reason='';reply='';provider='';amount:number|null=null;quoteHours:number|null=null;reference='';newDate='';action='';target:any=null;ticketStatus='open';setting:any={rates:{},disabled_services:[]};settingVersion=0;
- ngOnInit(){if(this.role!=='owner'){const access:any={support:['tickets'],operations:['overview','bookings','users','providers','services','packages'],finance:['overview','payments','finance']};this.tabs=access[this.role]||[];this.tab=this.tabs[0]||'tickets';}this.load();}
+ quoteRate:number|null=null;
+ quoteTemplate='quotePresetScope';
+ quoteTemplates=['quotePresetScope','quotePresetTime','quotePresetSpecial','quotePresetCustom'];
+ quoteTotal(){return quoteTotal(this.quoteRate,this.quoteHours);}
+ quoteMessage(){return [this.quoteTemplate==='quotePresetCustom'?'':this.t(this.quoteTemplate+'Text'),this.reason.trim()].filter(Boolean).join('\n\n');}
+ couponForm={code:'',kind:'fixed',value:10,minimum:0,max_uses:100,expires:''};
+ async createCoupon(){
+  if(!this.couponForm.expires)return;
+  await this.mutate({op:'couponCreate',...this.couponForm,expires:new Date(this.couponForm.expires).toISOString()});
+ }
+ ngOnInit(){if(this.role!=='owner'){const access:any={support:['tickets','damage'],operations:['overview','bookings','users','providers','services','packages'],finance:['overview','payments','finance']};this.tabs=access[this.role]||[];this.tab=this.tabs[0]||'tickets';}this.load();}
  t(k:string):string{if((taskLabels as any)[this.lang]?.[k])return (taskLabels as any)[this.lang][k];if((feedbackLabels as any)[this.lang]?.[k])return (feedbackLabels as any)[this.lang][k];return (extraLabels as any)[this.lang]?.[k]||(labels as any)[this.lang]?.[k]||(translations as any)[this.lang]?.[k]||(labels as any).en[k]||k;}
  money(v:any){return new Intl.NumberFormat(this.lang+'-CH',{style:'currency',currency:'CHF'}).format(Number(v)||0);}
  bookingTime(b:any){return bookingTimeLabel(b,this.lang,k=>this.t(k));}
  date(v:any){return new Intl.DateTimeFormat(this.lang+'-CH',{dateStyle:'medium',timeStyle:'short',timeZone:'Europe/Zurich'}).format(new Date(typeof v==='string'&&/^\d+$/.test(v)?Number(v):v));}
  async request(params:string,body?:any){const r=await fetch('/api/admin'+params,body?{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':this.csrf},body:JSON.stringify(body)}:{});const d=await r.json();if(!r.ok)throw Error(d.error||'serverError');return d;}
- async load(){if(['services','roles','finance','packages'].includes(this.tab))return;this.busy.set(true);this.error.set('');try{const d=await this.request('?'+new URLSearchParams({section:this.tab,page:String(this.page),q:this.q,filter:this.filter}));this.result.set(d);if(this.tab==='settings'){this.setting=structuredClone(d.data);this.settingVersion=d.version;}}catch(e:any){this.success.set(false);this.error.set(e.message||'serverError');}finally{this.busy.set(false);}}
+ async load(){if(['services','roles','finance','packages','damage'].includes(this.tab))return;this.busy.set(true);this.error.set('');try{const d=await this.request('?'+new URLSearchParams({section:this.tab,page:String(this.page),q:this.q,filter:this.filter}));this.result.set(d);if(this.tab==='settings'){this.setting=structuredClone(d.data);this.settingVersion=d.version;}}catch(e:any){this.success.set(false);this.error.set(e.message||'serverError');}finally{this.busy.set(false);}}
  select(tab:string){this.refundOpen=false;this.refundSent=false;this.tab=tab;this.page=1;this.q='';this.filter='';this.detail.set(null);this.edit=null;this.success.set(false);this.load();}
  search(){this.page=1;this.load();}move(n:number){this.page+=n;this.load();}
  async openBooking(id:string){this.refundOpen=false;this.refundSent=false;this.busy.set(true);this.error.set('');this.edit=null;try{this.detail.set(await this.request('?section=booking&id='+encodeURIComponent(id)));this.focusPanel('.selection');}catch(e:any){this.error.set(e.message);}finally{this.busy.set(false);}}
  focusPanel(selector:string){setTimeout(()=>document.querySelector('fg-admin '+selector)?.scrollIntoView({behavior:'smooth',block:'start'}),0);}
  profileDays(days:number[]|undefined){return (days||[]).map(day=>new Intl.DateTimeFormat(this.lang,{weekday:'short',timeZone:'UTC'}).format(new Date(Date.UTC(2024,0,7+day,12)))).join(' · ')||'—';}
  inspect(r:any){this.edit=r;this.action='';this.reason='';this.reply='';this.ticketStatus=r.details?.status||'open';this.focusPanel('.selection');}
- prepare(op:string,r:any){this.action=op;this.target=r;this.reason='';this.provider='';this.amount=null;this.quoteHours=null;this.reference='';this.newDate='';this.success.set(false);this.focusPanel('.confirmation');}
+ prepare(op:string,r:any){this.action=op;this.target=r;this.reason='';this.provider='';this.amount=null;this.quoteHours=null;this.quoteRate=null;this.quoteTemplate='quotePresetScope';if(op==='quote'){this.quoteHours=r.details?.quote?.hours||r.details?.hours||1;this.quoteRate=r.details?.quote?.hourly_rate??this.detail()?.quote_rate??null;}this.reference='';this.newDate='';this.success.set(false);this.focusPanel('.confirmation');}
  async mutate(body:any){if(this.busy())return;this.busy.set(true);this.error.set('');this.success.set(false);try{await this.request('',body);this.action='';this.edit=null;this.successMessage=body.op==='ticket'?'noticeTicketUpdated':actionFeedback(body.op,body);this.success.set(true);const id=this.detail()?.booking?.id;await this.load();if(id)await this.openBooking(id);}catch(e:any){this.success.set(false);this.error.set(e.message||'serverError');}finally{this.busy.set(false);}}
- submit(){const r=this.target;this.mutate({op:this.action,id:r.id,version:Number(r.version),reason:this.reason,provider:this.provider,amount:this.amount,hours:this.quoteHours,reference:this.reference,date:this.newDate?new Date(this.newDate).toISOString():null,value:this.action==='block'?!Number(r.blocked):!Number(r.approved)});}
+ submit(){if(this.action==='quote'&&(this.quoteTotal()===null||!this.quoteMessage()||this.quoteMessage().length>1000))return;const r=this.target;this.mutate({op:this.action,id:r.id,version:Number(r.version),reason:this.action==='quote'?this.quoteMessage():this.reason,provider:this.provider,amount:this.action==='quote'?this.quoteTotal():this.amount,quote_rate:this.quoteRate,hours:this.quoteHours,reference:this.reference,date:this.newDate?new Date(this.newDate).toISOString():null,value:this.action==='block'?!Number(r.blocked):!Number(r.approved)});}
  saveTicket(){this.mutate({op:'ticket',id:this.edit.id,reply:this.reply,status:this.ticketStatus});}
  saveSettings(){this.mutate({op:'settings',data:this.setting,version:this.settingVersion});}
  rateKeys(){return Object.keys(this.setting.rates||{});}
  toggleService(k:string){const a=this.setting.disabled_services||[];this.setting.disabled_services=a.includes(k)?a.filter((x:string)=>x!==k):[...a,k];}
  canChange(b:any){return ['pending','offered','confirmed'].includes(b.status);}
- canCancel(b:any){return ['pending','offered','confirmed','quote_pending','quote_sent'].includes(b.status);}
+ canCancel(b:any){return ['pending','offered','confirmed','quote_pending','quote_sent','subscription_pending'].includes(b.status);}
  refundAmount=0;refundReason='';refundOpen=false;refundConfirmed=false;refundSent=false;
  canRefund(){const d=this.detail();return ['owner','finance'].includes(this.role)&&!!d?.payment?.intent_id&&['paid','partially_refunded'].includes(d.payment.status)&&!d.booking.details.recurring_invoice;}
  refundable(){const d=this.detail();return Math.max(0,Number(d?.payment?.amount||0)-Number(d?.refundSummary?.refunded||0)-Number(d?.refundSummary?.pending||0));}

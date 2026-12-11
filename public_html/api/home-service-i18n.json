@@ -18,7 +18,20 @@
     "homeSearchHint": "Ej.: horno, platos, planchado…",
     "homeSearchSelected": "Las tareas seleccionadas permanecen visibles.",
     "homeSearchEmpty": "No encontramos esa tarea. Prueba otra palabra o elige «Otra tarea».",
-    "homeSearchClear": "Borrar búsqueda"
+    "homeSearchClear": "Borrar búsqueda",
+    "homePetType": "¿Qué mascotas habrá?",
+    "homePetChoose": "Selecciona una opción",
+    "homePetTypeRequired": "Selecciona al menos una mascota.",
+    "pet_dog": "Perro",
+    "pet_cat": "Gato",
+    "pet_dog_cat": "Perro y gato",
+    "pet_bird": "Ave",
+    "pet_small": "Conejo, hámster u otro animal pequeño",
+    "pet_fish": "Peces",
+    "pet_reptile": "Reptil",
+    "pet_multiple": "Varias mascotas de diferentes tipos",
+    "pet_other": "Otro animal",
+    "homePetMultipleHelp": "Puedes seleccionar varias opciones."
   },
   "en": {
     "homePetsQuestion": "Will there be animals at the service location?",
@@ -39,7 +52,20 @@
     "homeSearchHint": "E.g. oven, dishes, ironing…",
     "homeSearchSelected": "Selected tasks stay visible.",
     "homeSearchEmpty": "No matching task. Try another word or choose “Other task”.",
-    "homeSearchClear": "Clear search"
+    "homeSearchClear": "Clear search",
+    "homePetType": "Which pets will be there?",
+    "homePetChoose": "Select an option",
+    "homePetTypeRequired": "Select at least one pet.",
+    "pet_dog": "Dog",
+    "pet_cat": "Cat",
+    "pet_dog_cat": "Dog and cat",
+    "pet_bird": "Bird",
+    "pet_small": "Rabbit, hamster or another small animal",
+    "pet_fish": "Fish",
+    "pet_reptile": "Reptile",
+    "pet_multiple": "Several types of pets",
+    "pet_other": "Other animal",
+    "homePetMultipleHelp": "You can select more than one option."
   },
   "de": {
     "homePetsQuestion": "Sind am Einsatzort Tiere anwesend?",
@@ -60,7 +86,20 @@
     "homeSearchHint": "Z. B. Ofen, Geschirr, Bügeln…",
     "homeSearchSelected": "Ausgewählte Aufgaben bleiben sichtbar.",
     "homeSearchEmpty": "Keine passende Aufgabe. Suche anders oder wähle «Andere Aufgabe».",
-    "homeSearchClear": "Suche löschen"
+    "homeSearchClear": "Suche löschen",
+    "homePetType": "Welche Haustiere werden vor Ort sein?",
+    "homePetChoose": "Bitte auswählen",
+    "homePetTypeRequired": "Wähle mindestens ein Haustier aus.",
+    "pet_dog": "Hund",
+    "pet_cat": "Katze",
+    "pet_dog_cat": "Hund und Katze",
+    "pet_bird": "Vogel",
+    "pet_small": "Kaninchen, Hamster oder anderes Kleintier",
+    "pet_fish": "Fische",
+    "pet_reptile": "Reptil",
+    "pet_multiple": "Mehrere Tierarten",
+    "pet_other": "Anderes Tier",
+    "homePetMultipleHelp": "Du kannst mehrere Optionen auswählen."
   },
   "fr": {
     "homePetsQuestion": "Y aura-t-il des animaux sur place ?",
@@ -81,7 +120,20 @@
     "homeSearchHint": "Ex. : four, vaisselle, repassage…",
     "homeSearchSelected": "Les tâches sélectionnées restent visibles.",
     "homeSearchEmpty": "Aucune tâche trouvée. Essayez un autre mot ou « Autre tâche ».",
-    "homeSearchClear": "Effacer la recherche"
+    "homeSearchClear": "Effacer la recherche",
+    "homePetType": "Quels animaux seront présents ?",
+    "homePetChoose": "Sélectionne une option",
+    "homePetTypeRequired": "Sélectionne au moins un animal.",
+    "pet_dog": "Chien",
+    "pet_cat": "Chat",
+    "pet_dog_cat": "Chien et chat",
+    "pet_bird": "Oiseau",
+    "pet_small": "Lapin, hamster ou autre petit animal",
+    "pet_fish": "Poissons",
+    "pet_reptile": "Reptile",
+    "pet_multiple": "Plusieurs types d’animaux",
+    "pet_other": "Autre animal",
+    "homePetMultipleHelp": "Tu peux sélectionner plusieurs options."
   },
   "it": {
     "homePetsQuestion": "Ci saranno animali sul posto?",
@@ -102,6 +154,19 @@
     "homeSearchHint": "Es.: forno, stoviglie, stiro…",
     "homeSearchSelected": "Le attività selezionate restano visibili.",
     "homeSearchEmpty": "Nessuna attività trovata. Prova un’altra parola o scegli «Altra attività».",
-    "homeSearchClear": "Cancella ricerca"
+    "homeSearchClear": "Cancella ricerca",
+    "homePetType": "Quali animali saranno presenti?",
+    "homePetChoose": "Seleziona un’opzione",
+    "homePetTypeRequired": "Seleziona almeno un animale.",
+    "pet_dog": "Cane",
+    "pet_cat": "Gatto",
+    "pet_dog_cat": "Cane e gatto",
+    "pet_bird": "Uccello",
+    "pet_small": "Coniglio, criceto o altro piccolo animale",
+    "pet_fish": "Pesci",
+    "pet_reptile": "Rettile",
+    "pet_multiple": "Diversi tipi di animali",
+    "pet_other": "Altro animale",
+    "homePetMultipleHelp": "Puoi selezionare più opzioni."
   }
 }

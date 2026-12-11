@@ -1,3 +1,5 @@
+import emailCopy from './email-verification-i18n.json';
+import {monthlyProgress} from './monthly-progress';
 import {removedTaskIds} from './service-task-delete';
 import {taskPlan} from './task-estimate';
 import taskLabels from './task-i18n.json';
@@ -19,6 +21,11 @@ import base from './translations.json';
 @Component({selector:'fg-features',imports:[BankModal,ActionNotice,FormsModule,StripeEmbedded],templateUrl:'./features.html',styleUrl:'./features.css'})
 export class Features implements OnInit,OnDestroy {
 providerWithdrawalGroups(){const groups=new Map<string,any>();for(const r of this.data().earnings?.requests||[]){const key=JSON.stringify([r.status,r.reason||'']);let g=groups.get(key);if(!g){g={id:key,status:r.status,reason:r.reason||'',items:[],amount:0,updated:0};groups.set(key,g);}g.items.push(r);g.amount+=Number(r.amount)||0;g.updated=Math.max(g.updated,Number(r.updated||r.created)||0);}return [...groups.values()].sort((a,b)=>b.updated-a.updated);}
+ monthlyCycles(e:any){return (this.data().recurring?.cycles||[]).filter((c:any)=>c.enrollment===e.id).sort((a:any,b:any)=>Number(b.period_start)-Number(a.period_start));}
+ monthlyProgress(c:any,e:any){return monthlyProgress(c,Number(e.details.plan.visits)||0);}
+ monthlyDate(value:any,withTime=false){const d=new Date(typeof value==='number'?value*1000:value);return Number.isNaN(d.getTime())?'—':new Intl.DateTimeFormat(this.lang+'-CH',{dateStyle:'medium',...(withTime?{timeStyle:'short' as const}:{}),timeZone:'Europe/Zurich'}).format(d);}
+ monthlyNext(e:any){return this.monthlyCycles(e).flatMap((c:any)=>c.visits||[]).filter((v:any)=>!['completed','cancelled'].includes(v.status)&&new Date(v.date).getTime()>=Date.now()).sort((a:any,b:any)=>new Date(a.date).getTime()-new Date(b.date).getTime())[0];}
+ availableMonthlyPlans(){const enrolled=new Set((this.data().recurring?.enrollments||[]).filter((e:any)=>!['canceled','expired','incomplete_expired'].includes(e.status)).map((e:any)=>e.package));return (this.data().recurring?.plans||[]).filter((p:any)=>!enrolled.has(p.id));}
  providerRejectedGroups(){return this.providerWithdrawalGroups().filter((g:any)=>g.status==='rejected');}
  withdrawalService(booking:string){return (this.data().earnings?.history||[]).find((r:any)=>r.booking===booking)?.service||'';}
  providerRejectedRequests(){return (this.data().earnings?.requests||[]).filter((r:any)=>r.status==='rejected');}
@@ -30,7 +37,19 @@ providerWithdrawalGroups(){const groups=new Map<string,any>();for(const r of thi
  async finishManualBank(cancel=false){const d=this.manualDetail;if(!d)return;if(await this.act(cancel?'manualBankCancel':'manualBankPaid',{id:d.id,amount:d.amount,reference:this.manualReference,confirmed:cancel?this.manualNotSent:this.manualConfirmed}))this.manualDetail=null;}
  embeddedPayment=signal<any>(null);
  fetchFeatureCheckout=async()=>this.embeddedPayment();
- async paymentUpdated(){await this.load();this.updated.emit();}
+ async paymentUpdated(){this.embeddedPayment.set(null);await this.syncSubscriptions();await this.load();this.updated.emit();}
+ private subscriptionTimer?:ReturnType<typeof setTimeout>;private subscriptionAttempts=0;private subscriptionsDestroyed=false;
+ async syncSubscriptions(){
+  try{const d=await this.request({op:'packageSync'});if(this.subscriptionsDestroyed)return;this.data.update(v=>({...v,recurring:d.recurring}));
+   clearTimeout(this.subscriptionTimer);
+   const pending=d.syncPending||(d.recurring?.enrollments||[]).some((e:any)=>['checkout','incomplete'].includes(e.status)||(e.status==='active'&&!d.recurring.cycles?.some((c:any)=>c.enrollment===e.id)));
+   if(pending&&this.subscriptionAttempts++<6)this.subscriptionTimer=setTimeout(()=>void this.syncSubscriptions(),5000);
+  }catch{ /* Webhooks and the worker continue reconciliation after this screen closes. */ }
+ }
+ monthlyStatusKey(e:any){if(e.details.cancel_at_period_end)return 'subscriptionEnding';return ({active:'subscriptionActive',checkout:'subscriptionConfirming',incomplete:'subscriptionConfirming',past_due:'subscriptionAttention',unpaid:'subscriptionAttention',canceled:'subscriptionEnded',expired:'subscriptionExpired',incomplete_expired:'subscriptionExpired'} as Record<string,string>)[e.status]||e.status;}
+ monthlyHelpKey(e:any){if(e.details.cancel_at_period_end)return 'subscriptionEndingHelp';if(e.status==='active')return 'subscriptionActiveHelp';if(['past_due','unpaid'].includes(e.status))return 'packagePaymentFailed';if(['canceled','expired','incomplete_expired'].includes(e.status))return 'subscriptionEndedHelp';return 'subscriptionConfirmingHelp';}
+ monthlyTaskName(task:any){return task.names?.[this.lang]||task.names?.en||task.label||task.name||this.t('requestedTasks');}
+
  bankSetupMethod:'manual'|'stripe'='manual';
  bankMode=signal<'onboarding'|'management'|null>(null);
  fetchBankSession=()=>this.request({op:'connectSession'});
@@ -47,6 +66,7 @@ providerWithdrawalGroups(){const groups=new Map<string,any>();for(const r of thi
 
  uploadStatus=signal('');uploadedPhotoKB=signal(0);
  @Input() initialTab='security';
+ @Input() viewRole='customer';
  @Input() accountView:'settings'|'earnings'='settings';
  packageConsents:Record<string,boolean>={};withdrawalReasons:Record<string,string>={};packageDates:Record<string,string>={};packageProvider='';packageDraft:any=null;packageLang='de';
  weeklySearch='';weeklyStatus='all';weeklyDay='';
@@ -98,7 +118,8 @@ providerWithdrawalGroups(){const groups=new Map<string,any>();for(const r of thi
  payoutDate(v:number){if(!v)return '—';return new Intl.DateTimeFormat(this.lang+'-CH',{dateStyle:'medium',timeZone:'Europe/Zurich'}).format(new Date(v*1000));}
  newPackage(request?:any){this.packageLang=this.lang;this.packageDraft={active:false,details:{names:{},service:'cleaning',visits:request?({weekly:4,fortnightly:2,monthly:1} as any)[request.details.cleaning_frequency]:4,hours:2,price_id:'',source_booking:request?.id||''}};if(request)for(const l of this.langs)this.packageDraft.details.names[l]=request.name+' · '+request.id.slice(0,8);}
  async savePackage(){for(const l of this.langs)if(!this.packageDraft.details.names[l]?.trim()){this.packageLang=l;this.error.set('translationsRequired');return;}if(await this.act('packageSave',this.packageDraft))this.packageDraft=null;}
- subscribePackage(p:any){const date=new Date(this.packageDates[p.id]);if(isNaN(date.getTime())){this.error.set('packageDateInvalid');return;}this.act('packageSubscribe',{plan:p.id,firstDate:date.toISOString(),provider:this.packageProvider,consent:!!this.packageConsents[p.id]});}
+ packageCoupons:Record<string,string>={};
+ subscribePackage(p:any){const date=new Date(this.packageDates[p.id]);if(isNaN(date.getTime())){this.error.set('packageDateInvalid');return;}this.act('packageSubscribe',{plan:p.id,firstDate:date.toISOString(),provider:this.packageProvider,coupon:this.packageCoupons[p.id]||'',consent:!!this.packageConsents[p.id]});}
  reschedulePackage(c:any){const date=new Date(this.packageDates[c.invoice]);if(isNaN(date.getTime())){this.error.set('packageDateInvalid');return;}this.act('packageSchedule',{invoice:c.invoice,firstDate:date.toISOString()});}
  decideWithdrawal(r:any,decision:string){this.act('withdrawalDecision',{id:r.booking,version:+r.version,decision,reason:this.withdrawalReasons[r.booking]||''});}
  legacyWithdrawals(){return (this.data().withdrawalRequests||[]).filter((i:any)=>Number(i.legacyTransfer));}
@@ -118,19 +139,22 @@ providerWithdrawalGroups(){const groups=new Map<string,any>();for(const r of thi
  }
  async approveBankGroup(){const g=this.withdrawalConfirmation;if(!g)return;if(await this.act('bankWithdrawalApprove',{method:this.manualMode?'manual':'stripe',provider:g.provider,items:g.items.map((i:any)=>({booking:i.booking,version:Number(i.version)}))})){this.withdrawalConfirmation=null;this.financeTab='ready';}}
  @Input() mode='account';@Input() section='';@Input() lang='es';@Input() csrf='';@Input() booking:any=null;@Input() userId='';@Input() profile:any=null;
- @Output() verified=new EventEmitter<string>();@Output() updated=new EventEmitter<void>();
+ @Output() openBooking=new EventEmitter<string>();@Output() verified=new EventEmitter<string>();@Output() updated=new EventEmitter<void>();
  cooldown=signal(0);private cooldownTimer?:ReturnType<typeof setInterval>;
- ngOnDestroy(){clearInterval(this.cooldownTimer);}
+ emailConfirmed=signal(false);emailRequested=signal(false);emailCooldown=signal(0);private emailTimer?:ReturnType<typeof setInterval>;
+ async confirmEmail(){if(!this.token||this.emailConfirmed()||this.busy())return;if(await this.act('verifyEmail',{token:this.token})){this.emailConfirmed.set(true);this.token='';history.replaceState(null,'',location.pathname+location.search+'#security?purpose=verify');}}
+ async resendEmail(){if(this.emailCooldown()>0||this.busy())return;if(await this.act('emailSend')){this.emailRequested.set(true);this.emailCooldown.set(60);clearInterval(this.emailTimer);this.emailTimer=setInterval(()=>{this.emailCooldown.update(v=>Math.max(0,v-1));if(!this.emailCooldown())clearInterval(this.emailTimer);},1000);}}
+ ngOnDestroy(){clearInterval(this.emailTimer);this.subscriptionsDestroyed=true;clearTimeout(this.subscriptionTimer);clearInterval(this.cooldownTimer);}
  editPhone(){this.sent=false;this.phoneOK=false;this.code='';this.verified.emit('');this.error.set('');}
  accountTab='security';serviceLang='es';serviceSearch='';languageNames:Record<string,string>={de:'Deutsch',en:'English',fr:'Français',it:'Italiano',es:'Español'};
  data=signal<any>({});busy=signal(false);error=signal('');success=signal(false);phone='';code='';sent=false;phoneOK=false;email='';password='';confirmation='';token='';purpose='';roleId='';role='support';edit:any=null;langs=['de','en','fr','it','es'];amount=0;reason='';reader='';requestKey=crypto.randomUUID();
- ngOnInit(){this.accountTab=this.initialTab;const p=new URLSearchParams(location.hash.split('?')[1]||'');this.token=p.get('token')||'';this.purpose=p.get('purpose')||'';if(this.mode==='account'&&this.accountView==='settings'&&(p.get('refresh')==='1'||p.get('return')==='1')){location.hash='earnings?'+p.toString();return;}if(this.mode==='account'||this.mode==='admin')this.load();if(this.mode==='account'&&p.get('refresh')==='1')this.error.set('connectRefreshLink');}
+ ngOnInit(){this.accountTab=this.initialTab;const p=new URLSearchParams(location.hash.split('?')[1]||'');this.token=p.get('token')||'';this.purpose=p.get('purpose')||'';if(this.mode==='account'&&this.accountView==='settings'&&(p.get('refresh')==='1'||p.get('return')==='1')){location.hash='earnings?'+p.toString();return;}if(this.mode==='account'||this.mode==='admin')void this.load().then(()=>{if(this.mode==='account'&&this.accountView==='settings'&&this.accountTab==='payments')void this.syncSubscriptions();});if(this.mode==='account'&&p.get('refresh')==='1')this.error.set('connectRefreshLink');}
  identityKey(status:string){return 'identityStatus_'+(['requires_input','processing','verified','canceled'].includes(status)?status:'none');}
- t(k:string):string{if((taskLabels as any)[this.lang]?.[k])return (taskLabels as any)[this.lang][k];if((manualLabels as any)[this.lang]?.[k])return (manualLabels as any)[this.lang][k];if((feedbackLabels as any)[this.lang]?.[k])return (feedbackLabels as any)[this.lang][k];if((embeddedLabels as any)[this.lang]?.[k])return (embeddedLabels as any)[this.lang][k];return (labels as any)[this.lang]?.[k]||(base as any)[this.lang]?.[k]||(labels as any).en[k]||k;}
+ t(k:string):string{if((emailCopy as any)[this.lang]?.[k])return (emailCopy as any)[this.lang][k];if((taskLabels as any)[this.lang]?.[k])return (taskLabels as any)[this.lang][k];if((manualLabels as any)[this.lang]?.[k])return (manualLabels as any)[this.lang][k];if((feedbackLabels as any)[this.lang]?.[k])return (feedbackLabels as any)[this.lang][k];if((embeddedLabels as any)[this.lang]?.[k])return (embeddedLabels as any)[this.lang][k];return (labels as any)[this.lang]?.[k]||(base as any)[this.lang]?.[k]||(labels as any).en[k]||k;}
  money(v:any){return new Intl.NumberFormat(this.lang+'-CH',{style:'currency',currency:'CHF'}).format((Number(v)||0)/100);}
  async request(body?:any,section='account'){const r=await fetch('/api/features'+(body?'':'?section='+section),body?{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':this.csrf},body:JSON.stringify(body)}:{});const d=await r.json();if(!r.ok)throw Error(d.error||'serverError');return d;}
  async load(){this.busy.set(true);try{this.data.set(await this.request(undefined,this.mode==='admin'?this.section:'account'));}catch(e:any){this.error.set(e.message);}finally{this.busy.set(false);}}
- async act(op:string,extra:any={}){if(this.busy())return;this.busy.set(true);this.error.set('');this.success.set(false);this.securityMessage='';try{const d=await this.request({op,...extra});if(d.manualDetail)return d;if(d.clientSecret||d.pending){this.embeddedPayment.set(d);return d;}if(d.url){const u=new URL(d.url);if(u.protocol!=='https:'||!(u.hostname==='stripe.com'||u.hostname.endsWith('.stripe.com')))throw Error('paymentUnavailable');location.assign(u.href);return d;}this.success.set(true);this.securityMessage=({emailSend:'verificationQueued',resetRequest:'resetQueued',resetConfirm:'passwordResetDone',verifyEmail:'emailVerifiedDone'} as Record<string,string>)[op]||(({withdrawalGroupReactivate:'withdrawalReactivated',manualBankSave:'manualBankSaved',manualBankPaid:'manualRecorded',manualBankCancel:'manualCancelled'} as Record<string,string>)[op]||(op==='bankWithdrawalApprove'&&extra.method==='manual'?'manualPrepared':actionFeedback(op,extra)));if(op==='identityStart'||op==='identityRefresh')this.securityMessage=this.identityKey(d.identity);this.updated.emit();if(this.mode==='account'||this.mode==='admin')await this.load();return d;}catch(e:any){this.success.set(false);this.error.set(e.message||'serverError');return null;}finally{this.busy.set(false);}}
+ async act(op:string,extra:any={}){if(this.busy())return;this.busy.set(true);this.error.set('');this.success.set(false);this.securityMessage='';try{const d=await this.request({op,...extra});if(d.manualDetail)return d;if(d.pending&&['packageSubscribe','packageResume'].includes(op)){await this.paymentUpdated();return d;}if(d.clientSecret||d.pending){this.embeddedPayment.set(d);return d;}if(d.url){const u=new URL(d.url);if(u.protocol!=='https:'||!(u.hostname==='stripe.com'||u.hostname.endsWith('.stripe.com')))throw Error('paymentUnavailable');location.assign(u.href);return d;}this.success.set(true);this.securityMessage=({emailSend:'verificationQueued',resetRequest:'resetQueued',resetConfirm:'passwordResetDone',verifyEmail:'emailVerifiedDone'} as Record<string,string>)[op]||(({withdrawalGroupReactivate:'withdrawalReactivated',manualBankSave:'manualBankSaved',manualBankPaid:'manualRecorded',manualBankCancel:'manualCancelled'} as Record<string,string>)[op]||(op==='bankWithdrawalApprove'&&extra.method==='manual'?'manualPrepared':actionFeedback(op,extra)));if(op==='identityStart'||op==='identityRefresh')this.securityMessage=this.identityKey(d.identity);this.updated.emit();if(this.mode==='account'||this.mode==='admin')await this.load();return d;}catch(e:any){this.success.set(false);this.error.set(e.message||'serverError');return null;}finally{this.busy.set(false);}}
  async sendPhone(){if(this.cooldown()>0||this.busy())return;this.phone=this.phone.replace(/[\s().-]/g,'').replace(/^00/,'+');if(await this.act('phoneSend',{phone:this.phone})){this.sent=true;this.phoneOK=false;this.code='';this.verified.emit('');this.cooldown.set(60);clearInterval(this.cooldownTimer);this.cooldownTimer=setInterval(()=>{this.cooldown.update(v=>Math.max(0,v-1));if(!this.cooldown())clearInterval(this.cooldownTimer);},1000);}}
  async checkPhone(){if(!/^\d{4,10}$/.test(this.code.trim())){this.error.set('codeInvalid');return;}this.code=this.code.trim();if(await this.act('phoneCheck',{phone:this.phone,code:this.code})){this.phoneOK=true;this.verified.emit(this.phone);}}
  taskIndicativePrice(task:any){return Number.isFinite(task.minutes)&&task.minutes>0?this.money(this.edit.details.rate*task.minutes/60*100):this.t('quote');}

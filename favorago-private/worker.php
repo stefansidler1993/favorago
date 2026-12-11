@@ -12,7 +12,18 @@ requireFeatures();
 if (is_file(__DIR__ . '/vendor/autoload.php')) require __DIR__ . '/vendor/autoload.php';
 $processed = 0;
 $failed = 0;
-if (workflowsReady()) autoConfirmCompleted(nowms());
+// Recovery runs before email and payout processing. The worker lock protects this cursor.
+require_once dirname(__DIR__).'/public_html/api/pending-payments.php';
+if (!empty($cfg['stripe_secret'])) {
+    $cursorFile=__DIR__.'/pending-payments.cursor';
+    $cursor=is_file($cursorFile)?trim((string)file_get_contents($cursorFile)):'';
+    $recovery=recoverPendingPaymentsBatch($cursor);
+    if(file_put_contents($cursorFile,$recovery['cursor'],LOCK_EX)===false)error_log('FavoraGo could not persist pending payment cursor');
+    $failed+=$recovery['failed'];
+    if($recovery['checked'])echo 'Pending payments: checked='.$recovery['checked'].' recovered='.$recovery['recovered'].' failed='.$recovery['failed'].PHP_EOL;
+}
+
+if (workflowsReady()) { autoConfirmCompleted(nowms()); if (!empty($cfg['billing_enabled']) && !empty($cfg['stripe_secret'])) reconcileRecurringPackages(); }
 foreach (query("SELECT * FROM mail_queue WHERE status='pending' AND attempts<5 ORDER BY created LIMIT 40")->fetchAll() as $m) {
     try {
         $u = query('SELECT id,email,name FROM users WHERE id=?', [$m['owner']])->fetch();
@@ -54,6 +65,7 @@ foreach (query("SELECT * FROM mail_queue WHERE status='pending' AND attempts<5 O
             $mail->CharSet = 'UTF-8';
             $mail->setFrom($cfg['smtp_from'], 'FavoraGo');
             $mail->addAddress($u['email']);
+            $data = refreshBookingMailAmounts($data, $u['id']);
             $rendered = renderTransactionalMail($data, $p, $u, $cfg);
             $mail->isHTML(true);
             $mail->Subject = $rendered['subject'];

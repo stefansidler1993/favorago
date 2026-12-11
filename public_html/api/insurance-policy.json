@@ -1,0 +1,7 @@
+{
+  "active": true,
+  "per_claim_chf": 5000000,
+  "annual_limit_chf": 10000000,
+  "deductible_chf": 200,
+  "insurer": "AXA"
+}

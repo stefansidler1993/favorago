@@ -1,0 +1,67 @@
+{
+  "es": {
+    "evTitle": "Confirma tu correo electrónico",
+    "evIntro": "Solo falta confirmar que este correo te pertenece. Pulsa el botón para completar la verificación.",
+    "evChecking": "Verificando…",
+    "evSuccess": "¡Correo verificado!",
+    "evSuccessHelp": "Tu correo se ha confirmado correctamente. Ya puedes continuar en FavoraGo.",
+    "evContinue": "Continuar a mi cuenta",
+    "evNewLink": "Solicitar un nuevo enlace",
+    "evNewLinkHelp": "Entra en Seguridad y ajustes e inicia sesión si es necesario para solicitar otro correo.",
+    "evResend": "Reenviar correo",
+    "evMissing": "¿No recibes el correo?",
+    "evMissingHelp": "Revisa spam y promociones y comprueba el correo de tu cuenta. El envío puede tardar unos minutos. Si sigue sin llegar, contacta con Ayuda."
+  },
+  "en": {
+    "evTitle": "Confirm your email",
+    "evIntro": "Confirm that this email belongs to you. Press the button to complete verification.",
+    "evChecking": "Verifying…",
+    "evSuccess": "Email verified!",
+    "evSuccessHelp": "Your email has been confirmed. You can continue using FavoraGo.",
+    "evContinue": "Continue to my account",
+    "evNewLink": "Request a new link",
+    "evNewLinkHelp": "Open Security and settings and sign in if needed to request another email.",
+    "evResend": "Resend email",
+    "evMissing": "Email not arriving?",
+    "evMissingHelp": "Check spam and promotions and confirm your account email address. Delivery may take a few minutes. If it still does not arrive, contact Help."
+  },
+  "de": {
+    "evTitle": "E-Mail-Adresse bestätigen",
+    "evIntro": "Bestätige, dass diese E-Mail-Adresse dir gehört. Klicke auf den Button, um die Verifizierung abzuschliessen.",
+    "evChecking": "Wird bestätigt…",
+    "evSuccess": "E-Mail bestätigt!",
+    "evSuccessHelp": "Deine E-Mail-Adresse wurde bestätigt. Du kannst FavoraGo weiter nutzen.",
+    "evContinue": "Weiter zu meinem Konto",
+    "evNewLink": "Neuen Link anfordern",
+    "evNewLinkHelp": "Öffne Sicherheit und Einstellungen und melde dich bei Bedarf an, um eine neue E-Mail anzufordern.",
+    "evResend": "E-Mail erneut senden",
+    "evMissing": "Keine E-Mail erhalten?",
+    "evMissingHelp": "Prüfe den Spam-Ordner und deine E-Mail-Adresse im Konto. Der Versand kann einige Minuten dauern. Kontaktiere bei weiteren Problemen die Hilfe."
+  },
+  "fr": {
+    "evTitle": "Confirmez votre adresse e-mail",
+    "evIntro": "Confirmez que cette adresse vous appartient. Appuyez sur le bouton pour terminer la vérification.",
+    "evChecking": "Vérification…",
+    "evSuccess": "Adresse e-mail vérifiée !",
+    "evSuccessHelp": "Votre adresse a été confirmée. Vous pouvez continuer sur FavoraGo.",
+    "evContinue": "Continuer vers mon compte",
+    "evNewLink": "Demander un nouveau lien",
+    "evNewLinkHelp": "Ouvrez Sécurité et paramètres et connectez-vous si nécessaire pour demander un nouvel e-mail.",
+    "evResend": "Renvoyer l’e-mail",
+    "evMissing": "Vous ne recevez pas l’e-mail ?",
+    "evMissingHelp": "Vérifiez les spams, les promotions et votre adresse dans votre compte. L’envoi peut prendre quelques minutes. Si nécessaire, contactez l’aide."
+  },
+  "it": {
+    "evTitle": "Conferma la tua email",
+    "evIntro": "Conferma che questo indirizzo ti appartiene. Premi il pulsante per completare la verifica.",
+    "evChecking": "Verifica in corso…",
+    "evSuccess": "Email verificata!",
+    "evSuccessHelp": "La tua email è stata confermata. Puoi continuare su FavoraGo.",
+    "evContinue": "Continua al mio account",
+    "evNewLink": "Richiedi un nuovo link",
+    "evNewLinkHelp": "Apri Sicurezza e impostazioni e accedi se necessario per richiedere una nuova email.",
+    "evResend": "Invia di nuovo",
+    "evMissing": "Non ricevi l’email?",
+    "evMissingHelp": "Controlla spam, promozioni e il tuo indirizzo email nell’account. L’invio può richiedere alcuni minuti. Se non arriva, contatta l’assistenza."
+  }
+}

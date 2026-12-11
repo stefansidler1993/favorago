@@ -36,19 +36,33 @@ function enqueueEventMail(string $owner,string $booking,string $kind,?string $ac
  $b=$booking?query('SELECT * FROM bookings WHERE id=?',[$booking])->fetch():false;
  $payload=['template'=>2,'event'=>$kind,'language'=>$language,'name'=>$p['name']??'','body'=>'','auth'=>in_array($kind,['reset','verify'],true),'booking'=>[],'provider'=>false];
  if($b){$catalog=query('SELECT data FROM service_catalog WHERE id=?',[$b['service']])->fetchColumn();$payload['booking']=mailBookingSnapshot($b,$owner,$language,$catalog?json_decode($catalog,true):[]);$payload['provider']=$b['customer']!==$owner;}
- if($b&&!empty($payload['booking'])){
-  $details=json_decode($b['data'],true)?:[];
-  if($kind==='paid'&&!$payload['provider']){
-   $payment=query('SELECT amount,status FROM payments WHERE booking=?',[$booking])->fetch();
-   if($payment&&$payment['status']==='paid')$payload['booking']['paidAmount']='CHF '.number_format((int)$payment['amount']/100,2,'.',"'");
-  }elseif(in_array($kind,['offered','confirmed','pending','quote_sent'],true)){
-   $amount=$payload['provider']?providerNet($details):($kind==='quote_sent'?($details['quote']['amount']??null):($details['estimate']??null));
-   if(is_numeric($amount)&&$amount>0)$payload['booking'][$payload['provider']?'netAmount':'amount']='CHF '.number_format((float)$amount,2,'.',"'");
-  }
- }
+ if($b)$payload=refreshBookingMailAmounts($payload,$owner,$b);
  if($accessUrl!==null){$payload['access_url']=$accessUrl;$payload['expires_at']=time()+1800;}
  $t=mailCopy($language);$payload['subject']='FavoraGo · '.($t[$kind.'Title']??$t['updateTitle']);
  query('INSERT INTO mail_queue(id,owner,payload,created) VALUES(?,?,?,?)',[uid(),$owner,json_encode($payload,JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR),nowms()]);
+}
+// Revalidate queued amounts against the recipient and raw booking before delivery.
+function refreshBookingMailAmounts(array $payload,string $owner,?array $booking=null):array {
+ $reference=$payload['booking']['reference']??null;
+ if(($payload['template']??0)!==2||!$reference)return $payload;
+ $b=$booking??query('SELECT * FROM bookings WHERE id=?',[$reference])->fetch();
+ unset($payload['booking']['amount'],$payload['booking']['netAmount'],$payload['booking']['paidAmount']);
+ if(!$b)return $payload;
+ $customer=($b['customer']??null)===$owner;
+ $provider=!$customer&&in_array($owner,[$b['provider']??null,$b['offered']??null],true);
+ $payload['provider']=!$customer;
+ if(!$customer&&!$provider){$payload['booking']=[];return $payload;}
+ $d=json_decode($b['data'],true)?:[];$kind=$payload['event']??'';
+ if(!in_array($kind,['paid','offered','confirmed','pending','quote_sent'],true))return $payload;
+ if($provider){$amount=providerNet($d);$field='netAmount';}
+ else {
+  $payment=query('SELECT amount,status FROM payments WHERE booking=?',[$reference])->fetch();
+  if($payment&&$payment['status']==='paid'){$amount=(int)$payment['amount']/100;$field='paidAmount';}
+  elseif($kind==='paid')return $payload;
+  else {$amount=$kind==='quote_sent'?($d['quote']['amount']??null):($d['estimate']??null);$field='amount';}
+ }
+ if(is_numeric($amount)&&$amount>0)$payload['booking'][$field]='CHF '.number_format((float)$amount,2,'.',"'");
+ return $payload;
 }
 function isLegacyGenericMail(array $payload):bool {
  if(($payload['template']??0)===2||!empty($payload['auth']))return false;
@@ -75,6 +89,7 @@ function renderTransactionalMail(array $payload,array $profile,array $user,array
  if($auth){$candidate=$payload['access_url']??'';if(!str_starts_with($candidate,$origin.'/#security?')||preg_match('/[\r\n]/',$candidate))throw new InvalidArgumentException('Invalid access link');$url=$candidate;$action=$t[$event.'Title']??$t['open'];}
  $name=$payload['name']??$user['name']??'';$hello=$t['hello'].($name!==''?' '.$name:'').',';
  $rows=[];$b=$payload['booking']??[];
+ if($provider){unset($b['amount'],$b['paidAmount']);}else{unset($b['netAmount']);}
  foreach(['reference'=>'reference','service'=>'service','date'=>'date','postcode'=>'area','hours'=>'duration','deadline'=>'deadline','amount'=>'amount','netAmount'=>'netAmount','paidAmount'=>'paidAmount'] as $field=>$label){if(isset($b[$field])&&$b[$field]!=='')$rows[]=[$t[$label],(string)$b[$field].($field==='date'?' · '.$t[!empty($b['window'])?'window':'exact']:'')];}
  $plain=$hello."\n\n".$title."\n\n".$intro."\n\n";
  $table='';foreach($rows as [$label,$value]){$plain.=$label.': '.$value."\n";$table.='<tr><td style="padding:12px 16px;border-bottom:1px solid #e4ebf1;color:#526579;font-size:13px;vertical-align:top;width:38%">'.mailEscape($label).'</td><td style="padding:12px 16px;border-bottom:1px solid #e4ebf1;color:#16334c;font-size:14px;word-break:break-word">'.mailEscape($value).'</td></tr>';}

@@ -1,7 +1,8 @@
 <?php
+require_once __DIR__.'/monthly-period.php';
 function recurringSource(string $id,string $owner='',bool $lock=false):array {
  $r=query('SELECT * FROM bookings WHERE id=?'.($lock?' FOR UPDATE':''),[$id])->fetch();$d=$r?json_decode($r['data'],true):[];
- if(!$r||($owner&&$r['customer']!==$owner)||$r['service']!=='cleaning'||$r['status']!=='quote_pending'||empty($d['recurring_requested'])||!in_array($d['cleaning_frequency']??'', ['weekly','fortnightly','monthly'],true)||query('SELECT id FROM payments WHERE booking=?',[$id])->fetch())throw new RuntimeException('conflict');
+ if(!$r||($owner&&$r['customer']!==$owner)||$r['service']!=='cleaning'||!in_array($r['status'],['quote_pending','subscription_pending'],true)||empty($d['recurring_requested'])||!in_array($d['cleaning_frequency']??'', ['weekly','fortnightly','monthly'],true)||query('SELECT id FROM payments WHERE booking=?',[$id])->fetch())throw new RuntimeException('conflict');
  return $r;
 }
 function recurringOfferSource(mixed $id,string $service,int $visits):array {
@@ -30,18 +31,37 @@ function packageResumeEnrollment(array $u,array $b):void {
  requireWorkflows();$e=query('SELECT * FROM recurring_enrollments WHERE id=? AND owner=?',[clean($b['id']??'',32),$u['id']])->fetch();if(!$e||$e['status']!=='checkout')throw new RuntimeException('invalid');resumePackageCheckout($e,$u);
 }
 
+// Reconcile saved IDs only. This function never creates a Checkout Session or charges a card.
+function reconcilePackageEnrollment(array $e):void {
+ if(!$e['subscription']&&$e['session_id']){
+  $session=stripeApi('v1/checkout/sessions/'.$e['session_id'],[],'GET');
+  $customer=query('SELECT stripe_id FROM billing_customers WHERE id=?',[$e['owner']])->fetchColumn();
+  if(($session['customer']??'')!==$customer||($session['client_reference_id']??'')!==$e['id'])throw new RuntimeException('conflict');
+  if(($session['status']??'')==='expired'){query("UPDATE recurring_enrollments SET status='expired',updated=? WHERE id=? AND status='checkout'",[nowms(),$e['id']]);return;}
+  if(($session['status']??'')==='complete'){
+   query("UPDATE recurring_enrollments SET data=JSON_SET(data,'$.checkout_complete',true) WHERE id=?",[$e['id']]);
+  }
+  if(!empty($session['subscription'])){$linked=findEnrollment($session['subscription']);if(!$linked||$linked['id']!==$e['id'])throw new RuntimeException('conflict');$e['subscription']=$session['subscription'];}
+ }
+ if($e['subscription']){
+  recurringWebhook('customer.subscription.updated',['id'=>$e['subscription']]);
+  $invoices=stripeApi('v1/invoices',['subscription'=>$e['subscription'],'status'=>'paid','limit'=>10],'GET');
+  foreach($invoices['data']??[] as $inv)recurringWebhook('invoice.paid',['id'=>$inv['id']]);
+ }
+ query('UPDATE recurring_enrollments SET updated=? WHERE id=?',[nowms(),$e['id']]);
+}
+function syncMyPackages(array $u):void {
+ global $db;requireWorkflows();$failed=false;
+ foreach(query("SELECT * FROM recurring_enrollments WHERE owner=? AND status NOT IN ('expired','incomplete_expired','canceled') ORDER BY created DESC LIMIT 5",[$u['id']])->fetchAll() as $e){
+  try{reconcilePackageEnrollment($e);}catch(Throwable $error){if($db->inTransaction())$db->rollBack();$failed=true;error_log('FavoraGo subscription sync deferred');}
+ }
+ out(['ok'=>true,'syncPending'=>$failed,'recurring'=>recurringAccount($u['id'])]);
+}
 function reconcileRecurringPackages():void {
  if(!workflowsReady())return;
- foreach(query("SELECT * FROM recurring_enrollments WHERE status IN ('checkout','active','trialing','past_due','unpaid') AND updated<? ORDER BY updated LIMIT 5",[nowms()-300000])->fetchAll() as $e){
-  try{
-   if(!$e['subscription']&&$e['session_id']){$session=stripeApi('v1/checkout/sessions/'.$e['session_id'],[],'GET');if(($session['status']??'')==='expired'){query("UPDATE recurring_enrollments SET status='expired',updated=? WHERE id=?",[nowms(),$e['id']]);continue;}if(!empty($session['subscription'])){findEnrollment($session['subscription']);$e['subscription']=$session['subscription'];}}
-   if($e['subscription']){
-    recurringWebhook('customer.subscription.updated',['id'=>$e['subscription']]);
-    $invoices=stripeApi('v1/invoices',['subscription'=>$e['subscription'],'status'=>'paid','limit'=>10],'GET');
-    foreach($invoices['data']??[] as $inv)recurringWebhook('invoice.paid',['id'=>$inv['id']]);
-   }
-   query('UPDATE recurring_enrollments SET updated=? WHERE id=?',[nowms(),$e['id']]);
-  }catch(Throwable $error){global $db;if($db->inTransaction())$db->rollBack();error_log('FavoraGo recurring reconciliation failed');}
+ recoverPaidScheduleCycles();
+ foreach(query("SELECT * FROM recurring_enrollments WHERE status IN ('checkout','active','trialing','past_due','unpaid','incomplete') AND updated<? ORDER BY updated LIMIT 5",[nowms()-300000])->fetchAll() as $e){
+  try{reconcilePackageEnrollment($e);}catch(Throwable $error){global $db;if($db->inTransaction())$db->rollBack();error_log('FavoraGo recurring reconciliation failed');}
  }
 }
 

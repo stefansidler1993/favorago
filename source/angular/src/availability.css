@@ -1,0 +1,56 @@
+
+:host{display:block;margin:18px 0;min-width:0}
+*{box-sizing:border-box}
+.availability{border:1px solid #d7e4ee;border-radius:18px;background:#fff;color:#19384e;overflow:hidden;box-shadow:0 4px 18px #17374d05}
+.availability>summary{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;cursor:pointer;list-style:none;min-height:76px;gap:16px;background:linear-gradient(110deg,#f2f8fd,#fff)}
+.availability>summary::-webkit-details-marker{display:none}
+.availability>summary strong{font-size:18px;line-height:1.4}
+.availability>summary small{display:block;color:#597287;margin-top:4px;font-size:13px;line-height:1.5}
+.availability-chevron{display:grid;place-items:center;flex:0 0 32px;height:32px;border:1px solid #d0e1ed;border-radius:50%;background:#fff;color:#086bb3;font-size:20px}
+.availability-body{padding:0 22px 20px}
+.availability-help{font-size:13px;line-height:1.65;color:#597287;margin:16px 0}
+.availability-toolbar{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;padding:14px;background:#f6f9fc;border:1px solid #e2ebf2;border-radius:12px;margin:16px 0 22px}
+.week-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.week-navigation{align-items:flex-end;flex-wrap:nowrap}
+.availability-search{display:flex;gap:8px;align-items:flex-end;flex:1 1 240px;margin:0}
+.availability-search label{flex:1;min-width:0}
+label{display:grid;gap:6px;font-size:12px;font-weight:600;color:#536e82;margin:0}
+button,input{font:inherit;font-size:13px;border:1px solid #c6d9e9;border-radius:9px;padding:10px 12px;height:44px;min-height:44px;background:#fff;color:#075eab;margin:0;min-width:0}
+input{width:100%;color:#19384e}
+button{cursor:pointer;flex-shrink:0;font-weight:600;white-space:nowrap}
+.week-navigation>button:first-child,.week-navigation>button:nth-child(3){width:44px;padding:0;font-size:24px}
+.week-navigation input{min-width:145px}
+button:hover:not(:disabled){background:#eaf4fc;border-color:#8cb9db}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #1685d4;outline-offset:2px}
+.availability-person{margin:0 0 24px}
+.availability-person>header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 12px;padding:0 2px}
+.availability-person h3{font-size:16px;line-height:1.4;margin:0;overflow-wrap:anywhere}
+.availability-person>header>span{font-size:12px;color:#536e82;background:#f0f5fa;border-radius:20px;padding:6px 10px;flex-shrink:0}
+.availability-days{display:grid;grid-template-columns:repeat(7,minmax(132px,1fr));gap:8px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}
+.availability-day{border:1px solid #e0e8ee;border-radius:12px;background:#fafbfd;min-width:0;overflow:hidden}
+.availability-day-heading{padding:12px 10px;min-height:90px;border-bottom:1px solid #e3ebf1;background:#f3f6f9}
+.availability-day h4{font-size:13px;line-height:1.4;margin:0 0 8px;text-transform:capitalize}
+.availability-state{display:block;font-size:11px;line-height:1.4;color:#637586}
+.availability-day[data-state=available] .availability-day-heading{background:#edf8f1}
+.availability-day[data-state=available] .availability-state{color:#18733a}
+.availability-day[data-state=blocked] .availability-state{color:#9b3737}
+.availability-day[data-state=approval] .availability-state{color:#8a611b}
+.availability-events{padding:8px;display:grid;align-content:start;gap:8px;min-height:104px}
+.availability-event{display:grid;gap:5px;padding:10px 8px;border:1px solid #dbe7f1;border-left:3px solid #0878ce;border-radius:8px;background:#fff;font-size:12px;line-height:1.45;overflow-wrap:anywhere}
+.availability-event>strong{font-size:12px;color:#075eab;font-variant-numeric:tabular-nums;white-space:nowrap}
+.availability-event.proposed{border-left-color:#b98018}
+.availability-event small,.no-bookings{font-size:11px;color:#597287;line-height:1.5}
+.no-bookings{display:block;text-align:center;padding:20px 4px}
+.availability-body>a{display:inline-block;padding:10px 0;color:#075eab;font-size:13px}
+@media(max-width:700px){
+ .availability-body{padding:0 12px 14px}.availability>summary{padding:14px 12px}.availability-toolbar{padding:10px;gap:12px}
+ .week-navigation{width:100%;display:grid;grid-template-columns:44px minmax(120px,1fr) 44px auto;gap:6px}.week-navigation input{min-width:0}
+ .availability-search{flex-basis:100%}.availability-refresh{margin-left:auto}
+ .availability-days{grid-template-columns:1fr;overflow:visible;gap:10px}
+ .availability-day{display:grid;grid-template-columns:minmax(100px,30%) 1fr}
+ .availability-day-heading{min-height:0;border-bottom:0;border-right:1px solid #e3ebf1;padding:12px}
+ .availability-events{min-height:76px}.no-bookings{text-align:left;padding:16px 4px}
+ .availability-person>header{align-items:flex-start}.availability-person>header>span{font-size:11px;padding:5px 8px}
+}
+@media(max-width:370px){.week-navigation{grid-template-columns:40px minmax(110px,1fr) 40px}.week-navigation>button:last-child{grid-column:1/-1}.week-navigation>button:first-child,.week-navigation>button:nth-child(3){width:40px}}

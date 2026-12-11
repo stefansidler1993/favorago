@@ -1,10 +1,10 @@
-import {duplicateTaskSelection} from './task-overlap';
+import {duplicateTaskSelection,uniqueCatalogueTasks} from './task-overlap';
 import pricing from './booking-pricing.json';
 import propertyCleaning from './property-cleaning.json';
 import visualKinds from './task-visuals.json';
 import visualAssets from './visual-assets.json';
 import defaults from './task-defaults.json';
-export function taskPlan(service:string,details:any){return details?.task_plan||structuredClone((defaults as any)[service]||{preparation:0,tasks:[{id:'other',names:{es:'Otra tarea',en:'Other task',de:'Andere Aufgabe',fr:'Autre tâche',it:'Altra attività'},unit:'each',minutes:null,complex_minutes:null}]});}
+export function taskPlan(service:string,details:any){const plan=details?.task_plan||structuredClone((defaults as any)[service]||{preparation:0,tasks:[{id:'other',names:{es:'Otra tarea',en:'Other task',de:'Andere Aufgabe',fr:'Autre tâche',it:'Altra attività'},unit:'each',minutes:null,complex_minutes:null}]});return {...plan,tasks:uniqueCatalogueTasks(plan.tasks)};}
 export function legacyEstimateTasks(plan:any,picks:any[],service=''){
  if(!Array.isArray(picks)||!picks.length||picks.length>50)return {valid:false,quote:true,minutes:0,hours:1};
  if(service==='cleaning'){const whole=picks.filter(p=>propertyCleaning.whole.includes(p?.id));if(whole.length>1||(whole.length&&picks.some(p=>propertyCleaning.included.includes(p?.id))))return {valid:false,quote:true,minutes:0,hours:1};for(const p of picks){if(propertyCleaning.whole.includes(p?.id)){if(!p.property_counts||typeof p.property_counts!=='object'||Array.isArray(p.property_counts)||Object.keys(p.property_counts).length!==3||!['rooms','bathrooms','kitchens'].every(k=>Number.isInteger(p.property_counts[k])&&p.property_counts[k]>=0&&p.property_counts[k]<=50)||p.quantity!==1||!Number.isInteger(p.property_levels)||p.property_levels<0||p.property_levels>propertyCleaning.max_levels||!['small','medium','large','xl','unknown'].includes(p.size_hint))return {valid:false,quote:true,minutes:0,hours:1};}else if(p?.property_levels!==undefined||p?.property_counts!==undefined)return {valid:false,quote:true,minutes:0,hours:1};}}

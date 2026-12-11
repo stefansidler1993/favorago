@@ -1,0 +1,19 @@
+<details class="availability" (toggle)="opened=$any($event.target).open">
+ <summary><span><strong>{{t(admin?'allTitle':'myTitle')}}</strong><small>{{t('subtitle')}}</small></span><span class="availability-chevron" aria-hidden="true">{{opened?'−':'+'}}</span></summary>
+ <div class="availability-body">
+ <p class="availability-help">{{t('help')}}</p>
+ <div class="availability-toolbar">
+  <div class="week-controls week-navigation"><button type="button" [disabled]="busy()" (click)="move(-7)" [attr.aria-label]="t('previous')">‹</button><label>{{t('from')}}<input type="date" [(ngModel)]="date" (change)="search()" [disabled]="busy()"></label><button type="button" [disabled]="busy()" (click)="move(7)" [attr.aria-label]="t('next')">›</button><button type="button" [disabled]="busy()" (click)="today()">{{t('today')}}</button></div>
+  @if(admin){<form class="availability-search" (ngSubmit)="search()"><label>{{t('name')}}<input type="search" [(ngModel)]="q" name="provider" maxlength="100"></label><button [disabled]="busy()">{{t('search')}}</button></form>}
+  <button type="button" class="availability-refresh" [disabled]="busy()" (click)="load()">{{t('refresh')}}</button>
+ </div>
+ @if(busy()){<p role="status">{{t('loading')}}</p>}@else if(error()){<p role="alert">{{t('error')}}</p>}@else{
+ @for(p of data().rows;track p.id){<article class="availability-person"><header><h3>{{p.name}}</h3><span>{{p.events.length}} {{t('bookings')}}</span></header>
+ <div class="availability-days">@for(d of data().days;track d.date){<section class="availability-day" [attr.data-state]="state(p,d)"><header class="availability-day-heading"><h4>{{dayLabel(d)}}</h4><span class="availability-state">{{t(state(p,d))}}</span></header><div class="availability-events">
+ @for(e of events(p,d);track e.id){<div class="availability-event" [class.proposed]="e.status==='offered'"><small>{{timingLabel(e)}}</small><strong>{{range(e,d)}}</strong><span>{{label(e.service)}}</span><small>{{label(e.status)}}</small><small>{{t('travel')}} · {{t('freeAfter')}} {{freeAfter(e)}}</small></div>}@empty{<small class="no-bookings">{{t('noBookings')}}</small>}
+ </div></section>}</div></article>}@empty{<p>{{t('empty')}}</p>}
+ @if(admin&&data().pages>1){<nav class="week-controls" [attr.aria-label]="t('pages')"><button type="button" [disabled]="page<=1" (click)="changePage(-1)">‹</button><span>{{page}} / {{data().pages}}</span><button type="button" [disabled]="page>=data().pages" (click)="changePage(1)">›</button></nav>}
+ }
+ @if(!admin){<a href="#account">{{t('edit')}}</a>}
+ </div>
+</details>

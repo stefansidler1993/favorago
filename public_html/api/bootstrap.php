@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/provider-schedule.php';
 ini_set('display_errors','0');
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
@@ -49,13 +50,14 @@ function providerChecklist(string $id):array {
 function providerNet(array $d):?float {
  if(!isset($d['commission_percent']))return null;
  $gross=(int)round(($d['estimate']??0)*100);
+ if(!empty($d['promotion'])&&empty($d['promotion']['monthly']))$gross+=(int)$d['promotion']['discount_cents'];
  return round($gross*(100-(float)$d['commission_percent'])/100)/100;
 }
 function providerBookingView(array $b):array {
  $d=$b['details'];$gross=$d['estimate']??0;$net=providerNet($d);
  $d['estimate']=$net;$d['provider_earnings']=$net;
  if(isset($d['extra']['amount']))$d['extra']['amount']=providerNet(['estimate'=>$d['extra']['amount'],'commission_percent'=>$d['commission_percent']??null]);
- unset($d['commission_percent'],$d['quote']);
+ unset($d['commission_percent'],$d['quote'],$d['promotion']);
  if(($d['payment_policy']??'')==='cash'||in_array($d['payment']??'', ['cash_pending','cash_paid'],true)){
   $d['cash_total']=$gross;$d['cash_due']=$net===null?null:round($gross-$net,2);
  }
@@ -75,6 +77,7 @@ function availableJobVisible(array $profile,array $booking):bool {
   &&eligible($profile,$booking);
 }
 function canReadTaskPhoto(array $user,array $file):bool {
+ if(query("SELECT id FROM tickets WHERE JSON_UNQUOTE(JSON_EXTRACT(data,'$.kind'))='damage' AND JSON_CONTAINS(data,?,'$.photos') LIMIT 1",[json_encode($file['id'])])->fetch())return $file['owner']===$user['id']||allowStaff($user,'tickets');
  if($file['owner']===$user['id']||isAdmin($user))return true;
  $profile=query('SELECT * FROM profiles WHERE id=?',[$user['id']])->fetch();
  foreach(query("SELECT * FROM bookings WHERE JSON_CONTAINS(data,?,'$.photos')",[json_encode($file['id'])])->fetchAll() as $booking){

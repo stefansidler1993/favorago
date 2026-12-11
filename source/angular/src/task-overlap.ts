@@ -19,3 +19,10 @@ export function picksBeforePackage(plan:any,picks:any[],task:any):any[]{
  if(!(packages as any)[task?.id])return picks;
  return picks.filter(p=>!selectionOverlap(task,plan.tasks.find((t:any)=>t.id===p.id)));
 }
+
+// Collapse duplicate catalogue entries without changing saved booking snapshots.
+export function uniqueCatalogueTasks(tasks:any[]):any[]{
+ const unique:any[]=[];
+ for(const task of tasks||[]){const index=unique.findIndex(existing=>tasksEquivalent(existing,task));if(index<0)unique.push(task);else if(task.id==='clean_microwave')unique[index]=task;}
+ return unique;
+}

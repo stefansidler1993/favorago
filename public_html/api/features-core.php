@@ -21,7 +21,7 @@ function cashEligible(string $id,?string $customer=null):bool {
  return (int)query("SELECT COUNT(*) FROM bookings WHERE provider=? AND customer=? AND status='completed'",[$id,$customer])->fetchColumn()>=5;
 }
 function cashBookingSelectable(array $r,array $d):bool {
- return $r['status']==='confirmed'&&!empty($r['provider'])&&empty($d['recurring_invoice'])&&($d['payment_policy']??'')!=='cash'&&in_array($d['payment']??'', ['unpaid','unconfigured'],true)&&($d['estimate']??0)>0&&isset($d['commission_percent'])&&is_numeric($d['commission_percent'])&&$d['commission_percent']>=0&&$d['commission_percent']<=100&&($d['extra']['status']??'')!=='pending'&&!bookingPaymentLocked($r['id'])&&cashEligible($r['provider'],$r['customer']);
+ return empty($d['promotion'])&&$r['status']==='confirmed'&&!empty($r['provider'])&&empty($d['recurring_invoice'])&&($d['payment_policy']??'')!=='cash'&&in_array($d['payment']??'', ['unpaid','unconfigured'],true)&&($d['estimate']??0)>0&&isset($d['commission_percent'])&&is_numeric($d['commission_percent'])&&$d['commission_percent']>=0&&$d['commission_percent']<=100&&($d['extra']['status']??'')!=='pending'&&!bookingPaymentLocked($r['id'])&&cashEligible($r['provider'],$r['customer']);
 }
 function cashBookingAuthorized(array $r,array $d):bool {
  $c=$d['cash_agreement']??[];

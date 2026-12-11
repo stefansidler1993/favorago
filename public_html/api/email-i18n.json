@@ -84,7 +84,9 @@
     "legacyUpdateBody": "In deinem Konto gibt es eine neue Mitteilung. Im Mitteilungsverlauf findest du den Anlass und die betroffene Buchung. Öffne sie, um Termin, Details und mögliche nächste Schritte zu prüfen.",
     "viewNotifications": "Mitteilungen ansehen",
     "service_moving": "Umzugshilfe",
-    "service_carwash": "Autoreinigung"
+    "service_carwash": "Autoreinigung",
+    "subscription_pendingTitle": "Monatliche Zahlung ausstehend",
+    "subscription_pendingBody": "Dein Reinigungsplan ist bereit. Prüfe die Termine und den monatlichen Betrag und bestätige die Zahlung, um dein Abonnement zu aktivieren."
   },
   "en": {
     "hello": "Hello",
@@ -171,7 +173,9 @@
     "legacyUpdateBody": "There is a new notification in your account. Your notification history identifies the update and the related booking. Open it to review the schedule, details and any next steps.",
     "viewNotifications": "View notifications",
     "service_moving": "Moving help",
-    "service_carwash": "Car cleaning"
+    "service_carwash": "Car cleaning",
+    "subscription_pendingTitle": "Monthly payment pending",
+    "subscription_pendingBody": "Your cleaning plan is ready. Review the visits and monthly amount, then confirm payment to activate your subscription."
   },
   "es": {
     "hello": "Hola",
@@ -258,7 +262,9 @@
     "legacyUpdateBody": "Hay una nueva notificación en tu cuenta. En el historial encontrarás qué ha cambiado y a qué reserva corresponde. Ábrela para consultar la fecha, los detalles y los próximos pasos.",
     "viewNotifications": "Ver notificaciones",
     "service_moving": "Ayuda para mudanzas",
-    "service_carwash": "Lavado de coches"
+    "service_carwash": "Lavado de coches",
+    "subscription_pendingTitle": "Pendiente de pago mensual",
+    "subscription_pendingBody": "Tu plan de limpieza está listo. Revisa las visitas y el importe mensual y confirma el pago para activar la suscripción."
   },
   "fr": {
     "hello": "Bonjour",
@@ -345,7 +351,9 @@
     "legacyUpdateBody": "Une nouvelle notification est disponible dans ton compte. L’historique indique la mise à jour et la réservation concernée. Ouvre-la pour consulter le rendez-vous, les détails et les prochaines étapes.",
     "viewNotifications": "Voir les notifications",
     "service_moving": "Aide au déménagement",
-    "service_carwash": "Nettoyage automobile"
+    "service_carwash": "Nettoyage automobile",
+    "subscription_pendingTitle": "Paiement mensuel en attente",
+    "subscription_pendingBody": "Votre programme de nettoyage est prêt. Vérifiez les visites et le montant mensuel, puis confirmez le paiement pour activer votre abonnement."
   },
   "it": {
     "hello": "Ciao",
@@ -432,6 +440,8 @@
     "legacyUpdateBody": "C’è una nuova notifica nel tuo account. La cronologia indica l’aggiornamento e la prenotazione interessata. Aprila per consultare orario, dettagli e prossimi passi.",
     "viewNotifications": "Vedi notifiche",
     "service_moving": "Aiuto traslochi",
-    "service_carwash": "Pulizia auto"
+    "service_carwash": "Pulizia auto",
+    "subscription_pendingTitle": "Pagamento mensile in attesa",
+    "subscription_pendingBody": "Il tuo piano di pulizia è pronto. Controlla le visite e l’importo mensile, poi conferma il pagamento per attivare l’abbonamento."
   }
 }
