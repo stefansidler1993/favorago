@@ -1,0 +1,8 @@
+<div class="slider" role="region" [attr.aria-label]="copy.gallery" (mouseenter)="hover=true" (mouseleave)="hover=false" (focusin)="focused=true" (focusout)="focusOut($event)">
+ <div class="stage" (touchstart)="touchStart($event)" (touchend)="touchEnd($event)">
+ @for(id of scenes;track id;let i=$index){<div class="scene" [class.active]="index()===i" [attr.aria-hidden]="index()!==i" [attr.data-scene]="id"><span class="photo-ai" role="img" [attr.aria-label]="copy[id]"></span></div>}
+ <button type="button" class="advance-photo" (click)="advance()" [attr.aria-label]="copy.next"></button>
+ <div class="scene-caption"><div><small>{{copy.eyebrow}}</small><strong>{{copy[scene]}}</strong><p>{{copy[scene+'Sub']}}</p></div><button class="explore" type="button" (click)="choose.emit(scene)" [attr.aria-label]="copy.explore+': '+copy[scene]">↗</button></div>
+ </div>
+ @if(review;as r){<article class="feedback" [class.review-expanded]="expanded()"><div class="feedback-heading"><span class="quote" aria-hidden="true">“</span><div><small>{{copy.feedback}}</small><span class="stars" [attr.aria-label]="r.rating+' / 5'">@for(n of [1,2,3,4,5];track n){<span [class.filled]="n<=r.rating" aria-hidden="true">★</span>}</span></div>@if(items.length>1){<button type="button" (click)="nextReview()" [attr.aria-label]="copy.nextReview">→</button>}</div><blockquote>{{r.text}}</blockquote><button type="button" class="read-review" [attr.aria-expanded]="expanded()" (click)="expanded.set(!expanded())">{{expanded()?copy.less:copy.more}}</button><div class="review-author"><strong [title]="r.authorName||copy.customer">{{r.authorName||copy.customer}}</strong><span>{{reviewIndex()%items.length+1}} / {{items.length}}</span></div></article>}
+</div>

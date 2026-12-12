@@ -9,6 +9,7 @@ if(!$valid||abs(time()-$ts)>300)out(['error'=>'signature'],400);
 try {
  requireFeatures();$event=json_decode($payload,true,64,JSON_THROW_ON_ERROR);$type=$event['type']??'';$o=$event['data']['object']??[];$eventId=$event['id']??'';if(!$eventId)out(['error'=>'invalid'],400);
  if(query('SELECT id FROM stripe_events WHERE id=?',[$eventId])->fetch())out(['received'=>true]);
+ if(giftWebhook($type,$o)){query('INSERT IGNORE INTO stripe_events VALUES(?,?)',[$eventId,nowms()]);out(['received'=>true]);}
  recurringWebhook($type,$o);
  // Retrieve current external state for mutable objects to tolerate out-of-order events.
  if(str_starts_with($type,'v2.core.account')||$type==='account.updated'){

@@ -1,3 +1,4 @@
+@if(compact){<div class="legal-compact"><p class="legal-compact-date">{{copy.updated}}</p>@for(section of sections;track $index;let i=$index){<section><h3>{{i+1}}. {{section[0]}}</h3><p>{{section[1]}}</p></section>}<p><a href="mailto:support@favorago.ch">support@favorago.ch</a></p></div>}@else{
 <section class="section page services-catalog legal-page">
  <header class="catalog-intro">
   <div class="catalog-intro-copy"><span class="eyebrow">FavoraGo · {{copy.updated}}</span><h1>{{kind==='terms'?copy.termsTitle:copy.privacyTitle}}</h1><p>{{kind==='terms'?copy.termsIntro:copy.privacyIntro}}</p></div>
@@ -12,3 +13,5 @@
  <div class="legal-sections">@for(section of sections;track $index;let i=$index){<section class="legal-article" [attr.aria-labelledby]="sectionId(i)"><h2 [id]="sectionId(i)" tabindex="-1"><span aria-hidden="true">{{i+1}}.</span> {{section[0]}}</h2><p>{{section[1]}}</p></section>}</div></div>
  <footer class="legal-bottom"><a class="button outline" [href]="kind==='terms'?'#privacy':'#terms'">{{kind==='terms'?copy.privacyLink:copy.termsLink}}</a><a class="button primary" [href]="kind==='privacy'?'mailto:datenschutz@favorago.ch':'mailto:support@favorago.ch'">{{kind==='privacy'?copy.contact:copy.bookingContact}} <span aria-hidden="true">↗</span></a></footer>
 </section>
+
+}

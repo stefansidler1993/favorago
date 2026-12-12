@@ -88,6 +88,7 @@ function bookingFundsReady(array $row):bool {
  if(($d['payment_policy']??'')==='cash')return cashBookingAuthorized($row,$d)&&!bookingPaymentLocked($row['id'])&&(in_array($row['status'],['onway','active','completion','completed'],true)||cashEligible($row['provider'],$row['customer']));
  if(!requiresPrepayment($d))return true; // Preserve existing contracts, including agreed cash bookings.
  $p=query('SELECT * FROM payments WHERE booking=?',[$row['id']])->fetch();$f=financial($row['id']);
+ if(($p['method']??'')==='gift'){return $p['status']==='paid'&&(int)$p['amount']===(int)round(($d['estimate']??0)*100)&&($d['payment']??'')==='paid'&&!empty($f['paid'])&&empty($f['risk_hold'])&&empty($f['refunded'])&&empty($f['disputed']);}
  return $p&&$p['status']==='paid'&&!empty($p['intent_id'])&&(int)$p['amount']===(int)round(($d['estimate']??0)*100)&&($d['payment']??'')==='paid'&&empty($f['risk_hold'])&&empty($f['disputed'])&&empty($f['refunded'])&&!intentRiskHeld($p['intent_id']);
 }
 function bookingPaymentLocked(string $id):bool {return (bool)query('SELECT id FROM payments WHERE booking=?',[$id])->fetchColumn();}

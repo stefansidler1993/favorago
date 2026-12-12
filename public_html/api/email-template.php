@@ -59,7 +59,7 @@ function refreshBookingMailAmounts(array $payload,string $owner,?array $booking=
   $payment=query('SELECT amount,status FROM payments WHERE booking=?',[$reference])->fetch();
   if($payment&&$payment['status']==='paid'){$amount=(int)$payment['amount']/100;$field='paidAmount';}
   elseif($kind==='paid')return $payload;
-  else {$amount=$kind==='quote_sent'?($d['quote']['amount']??null):($d['estimate']??null);$field='amount';}
+  else {$amount=$kind==='quote_sent'?($d['quote']['amount']??null):($d['estimate']??null);if($kind==='quote_sent'&&is_numeric($amount)){require_once __DIR__.'/subscription-discount.php';$quoted=applyOneOffDiscount(array_replace($d,['estimate'=>$amount]));$amount=$quoted['estimate'];}$field='amount';}
  }
  if(is_numeric($amount)&&$amount>0)$payload['booking'][$field]='CHF '.number_format((float)$amount,2,'.',"'");
  return $payload;

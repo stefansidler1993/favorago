@@ -25,7 +25,7 @@ function embeddedAccountParams(string $account):array {
 function embeddedMethodPolicy():array {
  global $cfg;
  // Wallet controls keep the other Dashboard-managed payment methods available.
- $policy=['wallet_options'=>['link'=>['display'=>'never']]];
+ $policy=['managed_payments'=>['enabled'=>'false'],'wallet_options'=>['link'=>['display'=>'never']]];
  if(empty($cfg['twint_enabled']))$policy['excluded_payment_method_types']=['twint'];
  return $policy;
 }

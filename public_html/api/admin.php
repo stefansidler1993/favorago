@@ -2,6 +2,7 @@
 require __DIR__.'/bootstrap.php';
 require_once __DIR__.'/finance-core.php';
 require_once __DIR__.'/coupons-core.php';
+require_once __DIR__.'/discount-campaigns.php';
 require_once __DIR__.'/quote-pricing.php';
 require_once __DIR__.'/cancellation-policy.php';
 startSession();$u=user();
@@ -15,25 +16,28 @@ try{
  if(!adminTablesReady())out(['error'=>'migrationRequired'],503);
  if($_SERVER['REQUEST_METHOD']==='GET'){
   $section=clean($_GET['section']??'overview',30);$area=$section==='booking'?'bookings':$section;if(!allowStaff($u,$area)&&!($section==='booking'&&allowStaff($u,'finance')))failAdmin('forbidden',403);$page=max(1,(int)($_GET['page']??1));$limit=25;$offset=($page-1)*$limit;$term=clean($_GET['q']??'',100);$filter=clean($_GET['filter']??'',40);
+  if($section==='discounts'){$s=adminSetting();out(['rows'=>discountCampaignList(),'discountSettings'=>['subscription_discount'=>subscriptionDiscountSettings(),'oneoff_discount'=>oneOffDiscountSettings()],'version'=>$s['version']]);}
   if($section==='coupons'){out(['rows'=>couponAdminList()]);}
   if($section==='overview'){
    $counts=[];foreach(['users','bookings','tickets'] as $table)$counts[$table]=(int)query("SELECT COUNT(*) FROM $table")->fetchColumn();
-   $counts['pending']=(int)query("SELECT COUNT(*) FROM bookings WHERE status IN ('pending','offered','quote_pending','quote_sent','subscription_pending')")->fetchColumn();
+   $counts['bookings']=(int)query("SELECT COUNT(*) FROM bookings WHERE COALESCE(JSON_UNQUOTE(JSON_EXTRACT(data,'$.submission_draft')),'false')<>'true'")->fetchColumn();
+   $counts['pending']=(int)query("SELECT COUNT(*) FROM bookings WHERE COALESCE(JSON_UNQUOTE(JSON_EXTRACT(data,'$.submission_draft')),'false')<>'true' AND status IN ('pending','offered','quote_pending','quote_sent','subscription_pending')")->fetchColumn();
    $counts['pendingWithdrawals']=pendingWithdrawalProviders();
    $counts['providers']=(int)query("SELECT COUNT(*) FROM profiles WHERE JSON_EXTRACT(data,'$.provider')=true")->fetchColumn();
    $counts['approval']=(int)query("SELECT COUNT(*) FROM profiles WHERE JSON_EXTRACT(data,'$.provider')=true AND approved=0")->fetchColumn();
    $counts['openTickets']=(int)query("SELECT COUNT(*) FROM tickets WHERE JSON_UNQUOTE(JSON_EXTRACT(data,'$.status'))='open'")->fetchColumn();
    $counts['paid']=(int)query("SELECT COALESCE(SUM(amount),0) FROM payments WHERE status='paid'")->fetchColumn();
    $counts['settled']=(int)query('SELECT COALESCE(SUM(amount),0) FROM manual_settlements')->fetchColumn();
-   out(['counts'=>$counts,'statuses'=>query('SELECT status,COUNT(*) AS total FROM bookings GROUP BY status')->fetchAll(),'activity'=>query('SELECT a.*,u.name actor_name FROM admin_audit a JOIN users u ON u.id=a.actor ORDER BY a.created DESC LIMIT 12')->fetchAll()]);
+   out(['counts'=>$counts,'statuses'=>query("SELECT status,COUNT(*) AS total FROM bookings WHERE COALESCE(JSON_UNQUOTE(JSON_EXTRACT(data,'$.submission_draft')),'false')<>'true' GROUP BY status")->fetchAll(),'activity'=>query('SELECT a.*,u.name actor_name FROM admin_audit a JOIN users u ON u.id=a.actor ORDER BY a.created DESC LIMIT 12')->fetchAll()]);
   }
   if($section==='settings'){
-   $s=adminSetting();$s['data']['rates']=$cfg['rates'];$s['data']['rates_approved']=$cfg['rates_approved'];$s['data']['disabled_services']=$cfg['disabled_services']??[];$s['data']['commission_percent']=$cfg['commission_percent']??null;$s['data']['cash_enabled']=!empty($cfg['cash_enabled']);
+   $s=adminSetting();$s['data']['rates']=$cfg['rates'];$s['data']['rates_approved']=$cfg['rates_approved'];$s['data']['disabled_services']=$cfg['disabled_services']??[];$s['data']['commission_percent']=$cfg['commission_percent']??null;$s['data']['cash_enabled']=!empty($cfg['cash_enabled']);$s['data']['subscription_discount']=subscriptionDiscountSettings();$s['data']['oneoff_discount']=oneOffDiscountSettings();
    out($s+['health'=>['payments'=>(bool)($cfg['payments_enabled']&&$cfg['rates_approved']&&!empty($cfg['stripe_secret'])&&!empty($cfg['stripe_webhook_secret'])),'twint'=>(bool)$cfg['twint_enabled'],'test'=>str_contains($cfg['stripe_secret']??'','_test_'),'stripeKey'=>!empty($cfg['stripe_secret']),'webhook'=>!empty($cfg['stripe_webhook_secret']),'php'=>PHP_VERSION,'connect'=>!empty($cfg['connect_enabled'])&& !empty($cfg['connect_responsibilities_accepted'])]]);
   }
   if($section==='booking'){
-   $b=query('SELECT b.*,c.name customer_name,c.email customer_email,p.name provider_name FROM bookings b JOIN users c ON c.id=b.customer LEFT JOIN users p ON p.id=b.provider WHERE b.id=?',[clean($_GET['id']??'',32)])->fetch();if(!$b)failAdmin('notFound',404);$b=unpackRow($b);
+   $b=query('SELECT b.*,c.name customer_name,c.email customer_email,p.name provider_name FROM bookings b JOIN users c ON c.id=b.customer LEFT JOIN users p ON p.id=b.provider WHERE b.id=?',[clean($_GET['id']??'',32)])->fetch();if(!$b)failAdmin('notFound',404);$b=unpackRow($b);$b['dispatchReady']=bookingDispatchAllowed($b);
    $providers=[];foreach(query("SELECT p.*,u.name FROM profiles p JOIN users u ON u.id=p.id ORDER BY u.name")->fetchAll() as $p){if($p['id']===$b['customer']||!eligible($p,$b)||isBlocked($p['id']))continue;$conflict=providerScheduleConflicts($p['id'],(int)$b['start_at'],(int)$b['end_at']+PROVIDER_TRAVEL_SECONDS,$b['id']);if(!$conflict)$providers[]=['id'=>$p['id'],'name'=>$p['name']];}
+   if(hasCancellationPolicy($b['details']))$b['cancellationPreview']=cancellationQuote($b,query('SELECT * FROM payments WHERE booking=?',[$b['id']])->fetch()?:null,financial($b['id']),time());
    out(['refundSummary'=>['refunded'=>(int)(financial($b['id'])['refunded']??0),'pending'=>(int)query("SELECT COALESCE(SUM(amount),0) FROM money_operations WHERE booking=? AND kind='refund' AND status IN ('pending','requires_action')",[$b['id']])->fetchColumn()],'stripeTest'=>str_contains($cfg['stripe_secret']??'','_test_'),'booking'=>$b,'quote_rate'=>(float)($cfg['rates'][$b['service']]??0),'providers'=>$providers,'messages'=>query('SELECT m.*,u.name FROM messages m JOIN users u ON u.id=m.author WHERE booking=? ORDER BY created',[$b['id']])->fetchAll(),'payment'=>query('SELECT id,amount,status,method,intent_id,session_id FROM payments WHERE booking=?',[$b['id']])->fetch()?:null,'settlement'=>query('SELECT * FROM manual_settlements WHERE booking=?',[$b['id']])->fetch()?:null]);
   }
   $args=[];$where='1=1';$from='';$select='';$order='';
@@ -42,7 +46,7 @@ try{
    if($section==='providers')$where="JSON_EXTRACT(p.data,'$.provider')=true";
    if($term){$where.=' AND (u.name LIKE ? OR u.email LIKE ?)';$args=["%$term%","%$term%"];}if($filter==='blocked')$where.=' AND c.blocked=1';if($filter==='unapproved')$where.=' AND p.approved=0';
   }elseif($section==='bookings'){
-   $from='bookings b JOIN users u ON u.id=b.customer LEFT JOIN users p ON p.id=b.provider';$select='b.*,u.name customer_name,p.name provider_name';$order='b.created DESC';
+   $from='bookings b JOIN users u ON u.id=b.customer LEFT JOIN users p ON p.id=b.provider';$select='b.*,u.name customer_name,p.name provider_name';$order='b.created DESC';$where="COALESCE(JSON_UNQUOTE(JSON_EXTRACT(b.data,'$.submission_draft')),'false')<>'true'";
    if($term){$where.=' AND (b.id LIKE ? OR u.name LIKE ? OR b.postcode LIKE ?)';$args=["%$term%","%$term%","%$term%"];}if($filter){$where.=' AND b.status=?';$args[]=$filter;}
   }elseif($section==='tickets'){
    $where="COALESCE(JSON_UNQUOTE(JSON_EXTRACT(t.data,'$.kind')),'')<>'damage'";$from='tickets t JOIN users u ON u.id=t.owner';$select='t.*,u.name,u.email';$order='t.created DESC';if($term){$where.=' AND (u.name LIKE ? OR t.data LIKE ?)';$args=["%$term%","%$term%"];}if($filter){$where.=" AND JSON_UNQUOTE(JSON_EXTRACT(t.data,'$.status'))=?";$args[]=$filter;}
@@ -56,13 +60,23 @@ try{
   if(in_array($section,['users','providers'],true)){foreach($rows as &$r){$role=staffRole(['id'=>$r['id']]);$r['account_types']=[];if($role)$r['account_types'][]=$role==='owner'?'administrator':'accountStaff';if(!empty($r['details']['provider']))$r['account_types'][]='provider';elseif(!$role)$r['account_types'][]='customer';}unset($r);}
   out(['rows'=>$rows,'total'=>$total,'page'=>$page,'pages'=>(int)ceil($total/$limit)]);
  }
- if($_SERVER['REQUEST_METHOD']!=='POST')failAdmin('invalid',405);mutationGuard();$b=json_decode(file_get_contents('php://input'),true,64,JSON_THROW_ON_ERROR);$op=$b['op']??'';$area=match($op){'ticket'=>'tickets','approve'=>'providers','block'=>'users','assign','release','cancel','rescheduleAdmin','quote','confirmCompletion'=>'bookings','settlement'=>'payments',default=>'settings'};if(!allowStaff($u,$area))failAdmin('forbidden',403);$id=clean($b['id']??'',32);
+ if($_SERVER['REQUEST_METHOD']!=='POST')failAdmin('invalid',405);mutationGuard();$b=json_decode(file_get_contents('php://input'),true,64,JSON_THROW_ON_ERROR);$op=$b['op']??'';$area=match($op){'ticket'=>'tickets','approve'=>'providers','block'=>'users','assign','release','cancel','rescheduleAdmin','quote','confirmCompletion'=>'bookings','cancelWaive'=>'finance','settlement'=>'payments',default=>'settings'};if(!allowStaff($u,$area))failAdmin('forbidden',403);$id=clean($b['id']??'',32);
+ if($op==='discountCampaign'){if(staffRole($u)!=='owner')failAdmin('forbidden',403);saveDiscountCampaign($b);out(['ok'=>true]);}
  if(in_array($op,['couponCreate','couponToggle'],true)){if(staffRole($u)!=='owner')failAdmin('forbidden',403);couponAdminMutation($b,$u['id']);out(['ok'=>true]);}
+ if($op==='discountSettings'){
+  if(staffRole($u)!=='owner')failAdmin('forbidden',403);
+  $d=$b['data']??[];$discount=subscriptionDiscountDefinition($d['subscription_discount']??[]);$oneoff=subscriptionDiscountDefinition(array_replace($d['oneoff_discount']??[],['mode'=>'once']));
+  $db->beginTransaction();$s=query('SELECT * FROM admin_settings WHERE id=1 FOR UPDATE')->fetch();if((int)$s['version']!==($b['version']??-1))failAdmin('conflict',409);
+  $before=json_decode($s['data'],true);$data=array_replace($before,['subscription_discount'=>$discount,'oneoff_discount'=>$oneoff]);
+  query('UPDATE admin_settings SET data=?,version=version+1 WHERE id=1',[json_encode($data)]);audit('discountSettings','1',['before'=>array_intersect_key($before,['subscription_discount'=>true,'oneoff_discount'=>true]),'after'=>['subscription_discount'=>$discount,'oneoff_discount'=>$oneoff]]);$db->commit();out(['ok'=>true]);
+ }
  if($op==='settings'){
   $d=$b['data']??[];$rates=$d['rates']??[];if(array_diff(array_keys($cfg['rates']),array_keys($rates))||array_diff(array_keys($rates),array_keys($cfg['rates'])))failAdmin('invalid');foreach($rates as $k=>$r){if(!is_numeric($r)||!is_finite((float)$r)||$r<0||$r>10000||($k!=='custom'&&$r==0))failAdmin('invalid');$rates[$k]=round((float)$r,2);} $rates['custom']=0;
   $commission=$d['commission_percent']??null;if($commission!==null&&$commission!==''&&(!is_numeric($commission)||!is_finite((float)$commission)||$commission<0||$commission>100))failAdmin('invalid');
-  $data=['cash_enabled'=>!empty($d['cash_enabled']),'rates'=>$rates,'rates_approved'=>!empty($d['rates_approved']),'disabled_services'=>array_values(array_intersect(array_keys($rates),$d['disabled_services']??[])),'commission_percent'=>($commission===null||$commission==='')?null:round((float)$commission,2)];
-  $db->beginTransaction();$s=query('SELECT * FROM admin_settings WHERE id=1 FOR UPDATE')->fetch();if((int)$s['version']!==($b['version']??-1))failAdmin('conflict',409);query('UPDATE admin_settings SET data=?,version=version+1 WHERE id=1',[json_encode($data)]);if(featuresReady())foreach($rates as $key=>$rate){$row=query('SELECT data FROM service_catalog WHERE id=? FOR UPDATE',[$key])->fetchColumn();if($row){$sd=json_decode($row,true);$sd['rate']=$rate;query('UPDATE service_catalog SET data=?,active=?,version=version+1,updated=? WHERE id=?',[json_encode($sd),in_array($key,$data['disabled_services'],true)?0:1,nowms(),$key]);}}audit('settings','1',['before'=>json_decode($s['data'],true),'after'=>$data]);$db->commit();out(['ok'=>true]);
+  $discount=subscriptionDiscountDefinition($d['subscription_discount']??subscriptionDiscountSettings());
+  $oneoff=subscriptionDiscountDefinition($d['oneoff_discount']??oneOffDiscountSettings());
+  $data=['oneoff_discount'=>$oneoff,'subscription_discount'=>$discount,'cash_enabled'=>!empty($d['cash_enabled']),'rates'=>$rates,'rates_approved'=>!empty($d['rates_approved']),'disabled_services'=>array_values(array_intersect(array_keys($rates),$d['disabled_services']??[])),'commission_percent'=>($commission===null||$commission==='')?null:round((float)$commission,2)];
+  $db->beginTransaction();$s=query('SELECT * FROM admin_settings WHERE id=1 FOR UPDATE')->fetch();if((int)$s['version']!==($b['version']??-1))failAdmin('conflict',409);$data=array_replace(json_decode($s['data'],true),$data);query('UPDATE admin_settings SET data=?,version=version+1 WHERE id=1',[json_encode($data)]);if(featuresReady())foreach($rates as $key=>$rate){$row=query('SELECT data FROM service_catalog WHERE id=? FOR UPDATE',[$key])->fetchColumn();if($row){$sd=json_decode($row,true);$sd['rate']=$rate;query('UPDATE service_catalog SET data=?,active=?,version=version+1,updated=? WHERE id=?',[json_encode($sd),in_array($key,$data['disabled_services'],true)?0:1,nowms(),$key]);}}audit('settings','1',['before'=>json_decode($s['data'],true),'after'=>$data]);$db->commit();out(['ok'=>true]);
  }
  if(in_array($op,['block','approve'],true)){
   $reason=safeReason($b);$db->beginTransaction();$target=query('SELECT id FROM users WHERE id=? FOR UPDATE',[$id])->fetch();if(!$target)failAdmin('notFound',404);
@@ -79,10 +93,10 @@ try{
   $before=query('SELECT * FROM bookings WHERE id=?',[$id])->fetch();if(!$before)failAdmin('notFound',404);
   if((int)$before['version']!==($b['version']??-1))failAdmin('conflict',409);
   $beforeDetails=json_decode($before['data'],true);if(!empty($beforeDetails['recurring_requested'])&&recurringSourceLocked($id))failAdmin('recurringOfferRequired',409);
-  if(!in_array($before['status'],['pending','offered','confirmed','quote_pending','quote_sent','subscription_pending'],true))failAdmin('conflict',409);
-  if(!empty($beforeDetails['recurring_invoice']))failAdmin('packageRefundReview',409);
+  if(!in_array($before['status'],hasCancellationPolicy($beforeDetails)?cancellationStates():['pending','offered','confirmed','quote_pending','quote_sent','subscription_pending'],true))failAdmin('conflict',409);
+  if(!empty($beforeDetails['recurring_invoice'])&&!hasCancellationPolicy($beforeDetails))failAdmin('packageRefundReview',409);
   $payment=query('SELECT * FROM payments WHERE booking=?',[$id])->fetch();
-  if($payment){
+  if($payment&&!hasCancellationPolicy($beforeDetails)){
    $synced=syncBookingPayment($id,(int)$b['version']);
    if(!isset($synced['_booking_version']))failAdmin('paymentReview',409);
    $b['version']=$synced['_booking_version'];
@@ -93,6 +107,7 @@ try{
  if($op==='assign'){$provider=clean($b['provider']??'',32);$p=query('SELECT * FROM profiles WHERE id=? FOR UPDATE',[$provider])->fetch();if(!$p||isBlocked($provider))failAdmin('ineligible',409);}
  $r=query('SELECT * FROM bookings WHERE id=? FOR UPDATE',[$id])->fetch();if(!$r)failAdmin('notFound',404);if((int)$r['version']!==($b['version']??-1))failAdmin('conflict',409);$d=json_decode($r['data'],true);
  if($op==='assign'){
+  if(!bookingDispatchAllowed($r))failAdmin('prepaymentRequired',409);
   if(!empty(financial($id)['risk_hold']))failAdmin('paymentReview',409);if(!in_array($r['status'],['pending','offered','confirmed'],true)||$r['start_at']<=time()||$r['customer']===$provider||!eligible($p,$r))failAdmin('ineligible',409);
   if(providerScheduleConflicts($provider,(int)$r['start_at'],(int)$r['end_at']+PROVIDER_TRAVEL_SECONDS,$id))failAdmin('conflict',409);
   query("UPDATE bookings SET provider=NULL,offered=?,expires=?,status='offered',version=version+1 WHERE id=?",[$provider,nowms()+900000,$id]);notice($provider,$id,'offered');if($r['provider'])notice($r['provider'],$id,'pending');notice($r['customer'],$id,'offered');
@@ -100,8 +115,23 @@ try{
   if($r['status']!=='completion'||bookingHasOpenIssue($id)||!bookingFundsReady($r)||($d['extra']['status']??'')==='pending')failAdmin('paymentReview',409);$d['completion_hold']=false;$d['confirmed_by_admin']=$u['id'];$d['confirmed_at']=nowms();query("UPDATE bookings SET status='completed',data=?,version=version+1 WHERE id=?",[json_encode($d),$id]);notice($r['customer'],$id,'completed');if($r['provider'])notice($r['provider'],$id,'completed');
  }elseif($op==='release'){
   if(!in_array($r['status'],['offered','confirmed'],true))failAdmin('conflict',409);query("UPDATE bookings SET data=JSON_REMOVE(data,'$.substitute_consent'),provider=NULL,offered=NULL,expires=NULL,status='pending',version=version+1 WHERE id=?",[$id]);notice($r['customer'],$id,'pending');if($r['provider'])notice($r['provider'],$id,'pending');
- }elseif($op==='cancel'){if(!empty($d['recurring_requested'])&&recurringSourceLocked($id))failAdmin('recurringOfferRequired',409);
-  if(!in_array($r['status'],['pending','offered','confirmed','quote_pending','quote_sent','subscription_pending'],true))failAdmin('conflict',409);$payment=query('SELECT * FROM payments WHERE booking=? FOR UPDATE',[$id])->fetch();if(!cancellationPaymentCleared($payment?:null,financial($id),$d))failAdmin('paymentReview',409);query("UPDATE bookings SET status='cancelled',offered=NULL,expires=NULL,version=version+1 WHERE id=?",[$id]);notice($r['customer'],$id,'cancelled');if($r['provider'])notice($r['provider'],$id,'cancelled');
+ }elseif($op==='cancelWaive'){
+  if(!hasCancellationPolicy($d)||empty($d['cancellation'])||$r['status']!=='cancelled')failAdmin('conflict',409);
+  $d['cancellation']['fee_cents']=0;$d['cancellation']['waived']=true;$d['cancellation']['reason']=$reason;$d['cancellation']['waived_by']=$u['id'];$d['cancellation']['waived_at']=nowms();
+  query('UPDATE bookings SET data=?,version=version+1 WHERE id=?',[json_encode($d),$id]);notice($r['customer'],$id,'cancelled');
+ }elseif($op==='cancel'){
+  if(!empty($d['recurring_requested'])&&recurringSourceLocked($id))failAdmin('recurringOfferRequired',409);
+  $payment=query('SELECT * FROM payments WHERE booking=? FOR UPDATE',[$id])->fetch()?:null;
+  if(hasCancellationPolicy($d)){
+   if(!in_array($r['status'],cancellationStates(),true))failAdmin('conflict',409);
+   $quote=cancellationQuote($r,$payment,financial($id),time());
+   if(($b['expectedFee']??-1)!==$quote['fee_cents'])failAdmin('cancelChanged',409);
+   $waive=($b['waive']??false)===true;if($waive&&!allowStaff($u,'finance'))failAdmin('forbidden',403);
+   $d=recordCancellation($r,$quote,$u['id'],$reason,nowms(),$waive);
+  }else{
+   if(!in_array($r['status'],['pending','offered','confirmed','quote_pending','quote_sent','subscription_pending'],true)||!cancellationPaymentCleared($payment,financial($id),$d))failAdmin('paymentReview',409);
+  }
+  query("UPDATE bookings SET status='cancelled',data=?,offered=NULL,expires=NULL,version=version+1 WHERE id=?",[json_encode($d),$id]);notice($r['customer'],$id,'cancelled');if($r['provider'])notice($r['provider'],$id,'cancelled');if($r['offered']&&$r['offered']!==$r['provider'])notice($r['offered'],$id,'cancelled');
  }elseif($op==='rescheduleAdmin'){if(!empty($d['recurring_requested'])&&recurringSourceLocked($id))failAdmin('recurringOfferRequired',409);
   $date=clean($b['date']??'',32);$start=strtotime($date);if(!in_array($r['status'],['pending','offered','confirmed'],true)||!$start||$start<=time())failAdmin('invalid');if(query('SELECT id FROM payments WHERE booking=?',[$id])->fetch())failAdmin('paymentReview',409);
   query("UPDATE bookings SET data=JSON_REMOVE(data,'$.substitute_consent','$.time_window'),date=?,start_at=?,end_at=?,provider=NULL,offered=NULL,expires=NULL,status='pending',version=version+1 WHERE id=?",[$date,$start,$start+(int)$d['hours']*3600,$id]);notice($r['customer'],$id,'pending');if($r['provider'])notice($r['provider'],$id,'pending');

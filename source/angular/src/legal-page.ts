@@ -5,6 +5,7 @@ type LegalLanguage='de'|'en'|'es'|'fr'|'it';
 @Component({selector:'fg-legal-page',standalone:true,imports:[Icon],templateUrl:'./legal-page.html',styleUrl:'./legal-page.css'})
 export class LegalPage {
  @Input() lang:LegalLanguage='de';
+ @Input() compact=false;
  @Input() kind:'terms'|'privacy'='terms';
  get copy(){return content[this.lang]||content.de;}
  get sections(){return this.copy[this.kind];}

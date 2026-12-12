@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__.'/provider-schedule.php';
+require_once __DIR__.'/subscription-discount.php';
 ini_set('display_errors','0');
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
@@ -25,7 +26,7 @@ function stripe(string $path,array $params=[],?string $key=null):array {global $
 
 function adminTablesReady():bool{static $ready=null;if($ready!==null)return $ready;try{query('SELECT id FROM admin_settings LIMIT 1');query('SELECT id FROM user_controls LIMIT 1');query('SELECT id FROM admin_audit LIMIT 1');query('SELECT id FROM manual_settlements LIMIT 1');return $ready=true;}catch(Throwable $e){return $ready=false;}}
 function isBlocked(string $id):bool{return adminTablesReady()&&(bool)query('SELECT blocked FROM user_controls WHERE id=?',[$id])->fetchColumn();}
-if(adminTablesReady()){$settings=query('SELECT data FROM admin_settings WHERE id=1')->fetchColumn();$settings=$settings?json_decode($settings,true):[];foreach(['rates','rates_approved','disabled_services','commission_percent','cash_enabled'] as $key)if(array_key_exists($key,$settings))$cfg[$key]=$settings[$key];}
+if(adminTablesReady()){$settings=query('SELECT data FROM admin_settings WHERE id=1')->fetchColumn();$settings=$settings?json_decode($settings,true):[];foreach(['rates','rates_approved','disabled_services','commission_percent','cash_enabled','subscription_discount','oneoff_discount'] as $key)if(array_key_exists($key,$settings))$cfg[$key]=$settings[$key];}
 
 if(!array_key_exists('commission_percent',$cfg))$cfg['commission_percent']=30;
 
@@ -57,7 +58,8 @@ function providerBookingView(array $b):array {
  $d=$b['details'];$gross=$d['estimate']??0;$net=providerNet($d);
  $d['estimate']=$net;$d['provider_earnings']=$net;
  if(isset($d['extra']['amount']))$d['extra']['amount']=providerNet(['estimate'=>$d['extra']['amount'],'commission_percent'=>$d['commission_percent']??null]);
- unset($d['commission_percent'],$d['quote'],$d['promotion']);
+ unset($d['oneoff_discount'],$d['subscription_discount'],$d['commission_percent'],$d['quote'],$d['promotion'],$d['cancellation'],$d['cancellation_policy']);
+ unset($b['cancellationPreview']);
  if(($d['payment_policy']??'')==='cash'||in_array($d['payment']??'', ['cash_pending','cash_paid'],true)){
   $d['cash_total']=$gross;$d['cash_due']=$net===null?null:round($gross-$net,2);
  }
@@ -70,13 +72,18 @@ require_once __DIR__.'/workflows-core.php';
 
 require_once __DIR__.'/recurring-core.php';
 
+require_once __DIR__.'/paid-dispatch.php';
+
 // Same visibility rule for available jobs and their attached task photos.
 function availableJobVisible(array $profile,array $booking):bool {
  return $booking['customer']!==$profile['id']&&(int)$booking['start_at']>time()
   &&($booking['status']==='pending'||($booking['status']==='offered'&&($booking['offered']??null)===$profile['id']&&(int)($booking['expires']??0)>nowms()))
-  &&eligible($profile,$booking);
+  &&bookingDispatchAllowed($booking)&&eligible($profile,$booking);
 }
 function canReadTaskPhoto(array $user,array $file):bool {
+ $proofs=query("SELECT customer,provider FROM bookings WHERE JSON_CONTAINS(data,?,'$.completion_photos')",[json_encode(['id'=>$file['id']])])->fetchAll();
+ if($proofs){foreach($proofs as $proof)if(in_array($user['id'],[$proof['customer'],$proof['provider']],true)||allowStaff($user,'bookings')||allowStaff($user,'tickets'))return true;return false;}
+
  if(query("SELECT id FROM tickets WHERE JSON_UNQUOTE(JSON_EXTRACT(data,'$.kind'))='damage' AND JSON_CONTAINS(data,?,'$.photos') LIMIT 1",[json_encode($file['id'])])->fetch())return $file['owner']===$user['id']||allowStaff($user,'tickets');
  if($file['owner']===$user['id']||isAdmin($user))return true;
  $profile=query('SELECT * FROM profiles WHERE id=?',[$user['id']])->fetch();

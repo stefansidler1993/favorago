@@ -2,6 +2,7 @@ Options -Indexes
 DirectoryIndex index.html
 <IfModule mod_rewrite.c>
 RewriteEngine On
+RewriteRule ^api/gifts$ api/gifts.php [L,QSA]
 RewriteRule ^api/locations$ api/locations.php [L,QSA]
 RewriteRule ^api/features$ api/features.php [L,QSA]
 RewriteRule ^api/admin$ api/admin.php [L,QSA]

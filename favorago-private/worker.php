@@ -10,6 +10,7 @@ require dirname(__DIR__) . '/public_html/api/bootstrap.php';
 require dirname(__DIR__) . '/public_html/api/finance-core.php';
 requireFeatures();
 if (is_file(__DIR__ . '/vendor/autoload.php')) require __DIR__ . '/vendor/autoload.php';
+try{giftWorker();}catch(Throwable $e){if($db->inTransaction())$db->rollBack();error_log('FavoraGo gifts: '.$e->getMessage());}
 $processed = 0;
 $failed = 0;
 // Recovery runs before email and payout processing. The worker lock protects this cursor.
@@ -22,6 +23,8 @@ if (!empty($cfg['stripe_secret'])) {
     $failed+=$recovery['failed'];
     if($recovery['checked'])echo 'Pending payments: checked='.$recovery['checked'].' recovered='.$recovery['recovered'].' failed='.$recovery['failed'].PHP_EOL;
 }
+
+recoverPaidDispatches();
 
 if (workflowsReady()) { autoConfirmCompleted(nowms()); if (!empty($cfg['billing_enabled']) && !empty($cfg['stripe_secret'])) reconcileRecurringPackages(); }
 foreach (query("SELECT * FROM mail_queue WHERE status='pending' AND attempts<5 ORDER BY created LIMIT 40")->fetchAll() as $m) {
@@ -108,6 +111,7 @@ foreach (query("SELECT booking FROM financial_records WHERE (JSON_EXTRACT(data,'
         $failed++;
     }
 }
+try{processSubscriptionDiscountDrafts();}catch(Throwable $e){if($db->inTransaction())$db->rollBack();error_log('FavoraGo subscription discount worker: '.$e->getMessage());}
 query('DELETE FROM access_tokens WHERE expires<?', [time() - 86400]);
 query('DELETE FROM auth_attempts WHERE expires<?', [time() - 86400]);
 echo 'Processed: ' . $processed . '; failed: ' . $failed . PHP_EOL;

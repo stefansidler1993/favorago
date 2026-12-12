@@ -48,7 +48,7 @@ function reserveWelcomeCoupon(string $code,string $customer,string $reference,in
  $prior=query('SELECT * FROM coupon_uses WHERE customer=? FOR UPDATE',[$customer])->fetch();
  if($prior)throw new RuntimeException('couponFirstOrder');
  // An older order, even cancelled/refunded, is still a previous order.
- if(query('SELECT id FROM bookings WHERE customer=? AND id<>? LIMIT 1',[$customer,$source])->fetch())throw new RuntimeException('couponFirstOrder');
+ if(query("SELECT id FROM bookings WHERE customer=? AND id<>? AND (COALESCE(JSON_UNQUOTE(JSON_EXTRACT(data,'$.submission_draft')),'false')<>'true' OR EXISTS(SELECT 1 FROM payments p WHERE p.booking=bookings.id AND p.status IN ('paid','partially_refunded','refunded','disputed'))) LIMIT 1",[$customer,$source])->fetch())throw new RuntimeException('couponFirstOrder');
  if(function_exists('workflowsReady')&&workflowsReady()&&query('SELECT id FROM recurring_enrollments WHERE owner=? LIMIT 1',[$customer])->fetch())throw new RuntimeException('couponFirstOrder');
  $c=query('SELECT * FROM promotion_coupons WHERE code=? FOR UPDATE',[$code])->fetch();
  if(!$c||!(int)$c['active']||(int)$c['expires']<=time()||count(query('SELECT booking FROM coupon_uses WHERE coupon=? FOR UPDATE',[$c['id']])->fetchAll())>=(int)$c['max_uses'])throw new RuntimeException('couponUnavailable');
@@ -67,7 +67,7 @@ function applyBookingCoupon(array $u,array $body):void {
  if(!in_array($r['status'],['pending','offered','confirmed','subscription_pending'],true)||($d['payment_policy']??'')==='cash'||!empty($d['recurring_invoice'])||query('SELECT id FROM payments WHERE booking=?',[$id])->fetch()||!empty($d['price_review_required'])||($d['extra']['status']??'')==='pending')throw new RuntimeException('couponLocked');
  if(!empty($d['recurring_requested'])&&recurringSourceLocked($id))throw new RuntimeException('couponLocked');
  if(($body['op']??'')==='couponRemove'){
-  if(empty($d['promotion']))throw new RuntimeException('couponLocked');
+  if(empty($d['promotion'])||in_array($d['promotion']['kind']??'',['oneoff','subscription'],true))throw new RuntimeException('couponLocked');
   $promo=$d['promotion'];query('SELECT id FROM promotion_coupons WHERE id=? FOR UPDATE',[$promo['coupon']])->fetch();
   $use=query('SELECT * FROM coupon_uses WHERE booking=? AND customer=? FOR UPDATE',[$id,$u['id']])->fetch();
   if(!$use||!empty($use['enrollment']))throw new RuntimeException('couponLocked');
@@ -76,6 +76,7 @@ function applyBookingCoupon(array $u,array $body):void {
   query('UPDATE bookings SET data=?,version=version+1 WHERE id=?',[json_encode($d),$id]);$db->commit();out(['ok'=>true]);
  }
  if(!empty($d['promotion']))throw new RuntimeException('couponLocked');
+ if(!empty($d['recurring_requested'])&&!empty($d['subscription_discount']['enabled']))throw new RuntimeException('couponLocked');
  $gross=(int)round(($d['estimate']??0)*100);
  $visits=!empty($d['recurring_requested'])?(['weekly'=>4,'fortnightly'=>2,'monthly'=>1][$d['cleaning_frequency']??'']??0):1;
  if($visits<1)throw new RuntimeException('couponLocked');
@@ -85,10 +86,11 @@ function applyBookingCoupon(array $u,array $body):void {
  query('UPDATE bookings SET data=?,version=version+1 WHERE id=?',[json_encode($d),$id]);$db->commit();out(['ok'=>true]);
 }
 function couponInvoiceDiscount(array $snap,array $invoice):int {
+ if(function_exists('invoiceDiscountProposal'))return (int)(invoiceDiscountProposal($snap,$invoice)['discount_cents']??0);
  return ($invoice['billing_reason']??'')==='subscription_create'?(int)($snap['promotion']['discount_cents']??0):0;
 }
 function welcomeCouponParams(array $promo,string $reference):array {
- return ['id'=>'fg_welcome_'.$reference,'name'=>'FavoraGo · '.$promo['code'],'amount_off'=>(int)$promo['discount_cents'],'currency'=>'chf','duration'=>'once','max_redemptions'=>1];
+ return ['id'=>'fg_welcome_'.$reference,'name'=>($promo['kind']??'')==='oneoff'?'FavoraGo · '.$promo['percent'].'% discount':(($promo['kind']??'')==='subscription'?'FavoraGo · '.$promo['percent'].'% subscription discount':'FavoraGo · '.$promo['code']),'amount_off'=>(int)$promo['discount_cents'],'currency'=>'chf','duration'=>'once','max_redemptions'=>1];
 }
 function bindWelcomeEnrollment(array $promo,string $customer,string $reference,string $enrollment):void {
  $use=query('SELECT * FROM coupon_uses WHERE booking=? AND customer=? FOR UPDATE',[$reference,$customer])->fetch();

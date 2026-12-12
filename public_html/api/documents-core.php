@@ -19,11 +19,11 @@ function documentService(array $b,string $lang):string {
  return $catalog['names'][$lang]??$catalog['names']['de']??$t['service_'.$b['service']]??$t['service'];
 }
 function documentBookingContext(array $b,string $lang,array $company):array {
- $d=json_decode($b['data'],true);$snapshot=mailBookingSnapshot($b,$b['customer'],$lang);$customer=query('SELECT name FROM users WHERE id=?',[$b['customer']])->fetch();$provider=!empty($b['provider'])?query('SELECT name FROM users WHERE id=?',[$b['provider']])->fetchColumn():null;
- return ['company'=>$company,'customer'=>['name'=>$customer['name']??'','address'=>trim(($d['address']??'')."\n".($b['postcode']??'').' '.($d['city']??''))],'booking'=>$b['id'],'appointment'=>$snapshot['date']??'','service'=>documentService($b,$lang),'quantity'=>$d['hours']??1,'duration'=>!empty($d['duration_pending'])?null:($d['hours']??null),'booked_at'=>isset($b['created'])?(int)($b['created']/1000):null,'provider_name'=>$provider?:null,'service_scope'=>$d['text']??'','tasks'=>$d['task_selection']??[],'service_address'=>trim(($d['address']??'')."\n".($b['postcode']??'').' '.($d['city']??''))];
+ $d=json_decode($b['data'],true);$cancelFee=$b['status']==='cancelled'&&($d['cancellation']['fee_cents']??0)>0;$cancelLabels=['es'=>'Cargo por cancelación','en'=>'Cancellation charge','de'=>'Stornierungsgebühr','fr'=>'Frais d’annulation','it'=>'Costo di cancellazione'];$snapshot=mailBookingSnapshot($b,$b['customer'],$lang);$customer=query('SELECT name FROM users WHERE id=?',[$b['customer']])->fetch();$provider=!empty($b['provider'])?query('SELECT name FROM users WHERE id=?',[$b['provider']])->fetchColumn():null;
+ return ['company'=>$company,'customer'=>['name'=>$customer['name']??'','address'=>trim(($d['address']??'')."\n".($b['postcode']??'').' '.($d['city']??''))],'booking'=>$b['id'],'appointment'=>$snapshot['date']??'','service'=>($cancelFee?($cancelLabels[$lang]??$cancelLabels['en']).' · ':'').documentService($b,$lang),'quantity'=>$cancelFee?1:($d['hours']??1),'duration'=>!empty($d['duration_pending'])?null:($d['hours']??null),'booked_at'=>isset($b['created'])?(int)($b['created']/1000):null,'provider_name'=>$provider?:null,'service_scope'=>$d['text']??'','tasks'=>$d['task_selection']??[],'service_address'=>trim(($d['address']??'')."\n".($b['postcode']??'').' '.($d['city']??''))];
 }
 function documentMethod(array $summary,array $t):string {
- if(($summary['method']??'')==='cash')return $t['docCash'];if(($summary['method']??'')==='twint')return 'TWINT';
+ if(($summary['method']??'')==='gift')return 'FavoraGo Gutschein'.(!empty($summary['card_amount'])?' + Card / TWINT':'');if(($summary['method']??'')==='cash')return $t['docCash'];if(($summary['method']??'')==='twint')return 'TWINT';
  $brands=['visa'=>'Visa','mastercard'=>'Mastercard','amex'=>'American Express','diners'=>'Diners Club','discover'=>'Discover','jcb'=>'JCB','unionpay'=>'UnionPay'];
  if(in_array($summary['method']??'',['card','card_present'],true))return ($brands[$summary['brand']??'']??'Card').(preg_match('/^\d{4}$/',$summary['last4']??'')?' ···· '.$summary['last4']:'');
  return $t['docOther'];
@@ -161,7 +161,7 @@ function handleDocumentRequest(array $user,array $request):never {global $cfg,$d
  if($invoiceId){$context['package']=($payment['method']??'')==='package';$original=loadOriginalDocument($invoiceId,$context,$b['customer']);$original['refunded']=(int)($f['refunded']??0);outputDocument(documentPaymentDetails($original,$payment,$f),$lang);}
  // A package must retain one original invoice for its full cycle. Never invoice each visit again.
  // For legacy non-invoiced payments and cash, persist one immutable invoice snapshot.
- if(($payment['method']??'')!=='cash'&&json_decode($b['data'],true)['payment']!=='cash_paid'&&!empty($cfg['invoicing_enabled'])&&empty($payment['session_id']))throw new RuntimeException('documentInvoicePending');
+ if(!in_array($payment['method']??'',['cash','gift'],true)&&json_decode($b['data'],true)['payment']!=='cash_paid'&&!empty($cfg['invoicing_enabled'])&&empty($payment['session_id']))throw new RuntimeException('documentInvoicePending');
  $doc=localInvoiceDocument($b,$payment,$f,$context,$test);
  $db->beginTransaction();$locked=query('SELECT * FROM bookings WHERE id=? FOR UPDATE',[$id])->fetch();$currentPayment=query('SELECT * FROM payments WHERE booking=?',[$id])->fetch()?:null;$current=financial($id);
  if(empty($current['local_invoice_document'])){$doc=localInvoiceDocument($locked,$currentPayment,$current,$context,$test);$current['local_invoice_document']=$doc;saveFinancial($id,$current);}else $doc=$current['local_invoice_document'];

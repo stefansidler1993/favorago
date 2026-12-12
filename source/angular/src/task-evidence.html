@@ -1,0 +1,8 @@
+@if(editable||photo){<section class="task-photo" [attr.aria-label]="copy.title+': '+taskName" [attr.aria-busy]="busy()"><header><strong>{{copy.title}}</strong><span>{{copy.optional}}</span></header>
+@if(photo){<a class="task-photo-preview" [href]="'/api/platform?file='+photo.id" target="_blank" rel="noopener" [attr.aria-label]="copy.enlarge+': '+taskName"><img [src]="'/api/platform?file='+photo.id" [alt]="taskName+' · '+copy.title" loading="lazy"><span>{{copy.enlarge}} ↗</span></a>}
+@if(editable){<input #camera type="file" accept="image/jpeg,image/png,image/webp" capture="environment" hidden (change)="upload($event)"><input #gallery type="file" accept="image/jpeg,image/png,image/webp" hidden (change)="upload($event)">
+<div class="task-photo-actions"><button type="button" [disabled]="busy()||blocked" (click)="camera.click()">{{copy.camera}}</button><button type="button" [disabled]="busy()||blocked" (click)="gallery.click()">{{photo?copy.replace:copy.add}}</button>@if(photo){<button type="button" class="remove" [disabled]="busy()||blocked" (click)="remove()">{{copy.remove}}</button>}</div>
+@if(!photo){<small>{{copy.help}}</small>}}
+@if(busy()){<p class="task-photo-feedback" role="status"><span class="task-photo-spinner" aria-hidden="true"></span>{{copy[phase()]}}</p>}@else if(success()){<p class="task-photo-feedback success" role="status">{{copy.saved}}</p>}
+@if(error()){<p class="task-photo-feedback error" role="alert">{{copy[error()]}}</p>}
+</section>}

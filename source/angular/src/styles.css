@@ -227,3 +227,7 @@ fg-app .coupon-entry summary::after{content:'⌄';margin-left:auto}fg-app .coupo
 #available-jobs-results{scroll-margin-top:110px}#available-jobs-results[hidden]{display:none}#available-jobs-results:focus-visible{outline:2px solid #1685d4;outline-offset:6px;border-radius:12px}
 
 .home-trust-panel{box-sizing:border-box;width:100%;padding:8px var(--page-gutter,6%);max-width:none;margin:0}
+
+.subscription-frequency-badge{display:inline-flex;align-self:center;margin:0;white-space:nowrap;padding:4px 8px;border-radius:12px;background:#def5e7;color:#11603e;font-size:11px;font-weight:750;line-height:1.4}.frequency-copy{min-width:0}.subscription-offer-settings input[type=number]{max-width:160px}
+
+.home-gift-banner{display:flex;align-items:center;gap:20px;padding:24px clamp(20px,3vw,40px);margin:20px 0;border:1px solid #cce4df;border-radius:24px;background:linear-gradient(110deg,#f0f9f4,#f1f7ff);color:#153b58}.home-gift-symbol{display:grid;place-items:center;width:60px;height:60px;flex:0 0 60px;border-radius:18px;background:#fff;color:#167c55;font-size:40px}.home-gift-banner>div{flex:1;min-width:0}.home-gift-banner h2{margin:0;font-size:clamp(20px,2vw,27px)}.home-gift-banner p{margin:6px 0 0;min-height:0;color:#577185}.home-gift-banner a{white-space:nowrap}@media(max-width:700px){.home-gift-banner{flex-wrap:wrap;padding:20px;gap:14px}.home-gift-banner a{width:100%;justify-content:center}.home-gift-symbol{width:44px;height:44px;flex-basis:44px}}

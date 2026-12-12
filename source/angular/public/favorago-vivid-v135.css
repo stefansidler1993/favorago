@@ -1,0 +1,69 @@
+/* Screen-only brand finish. Versioned independently for predictable browser caching. */
+@media screen {
+html{--fg-canvas:#f2f7fb;--fg-border:#d2e3ee;--fg-shadow:0 6px 22px #174e7010;--fg-blue:#0868b4;--fg-green:#187b46}
+body{background:#fbfdff}
+html body fg-app>header{background:#ffffffed;border-bottom:1px solid #cee3ee;box-shadow:0 4px 22px #174e7010;backdrop-filter:blur(12px)}
+html body fg-app>header nav a{position:relative;transition:color .18s}
+html body fg-app>header nav a.active{color:#0669b5}
+html body fg-app>header nav a.active::after{content:'';position:absolute;height:3px;left:0;right:0;bottom:-10px;border-radius:4px;background:linear-gradient(90deg,#0878c9,#43a62b)}
+html body fg-app>header .avatar{background:linear-gradient(140deg,#e2f2ff,#e9f7df);border-color:#bfdaea;color:#0769ae;box-shadow:0 3px 9px #126ba312}
+html body fg-app .button.primary{background:linear-gradient(120deg,#086bb7,#087cad);border-color:#086bb7;color:#fff;box-shadow:0 4px 12px #076bb322;transition:background .18s,box-shadow .18s}
+html body fg-app .button.primary:hover:not(:disabled){background:#075a9b;box-shadow:0 6px 16px #076bb32a}
+html body fg-app .button.outline{border-color:#bed8e9;background:#fff;color:#0966a8}
+html body fg-app .button.outline:hover:not(:disabled){background:#edf7ff;border-color:#79b7db}
+html body fg-app .button:focus-visible{outline:3px solid #168bd0;outline-offset:3px}
+html body fg-app .button:disabled{box-shadow:none}
+html body fg-app main>.hero{background:radial-gradient(ellipse at 85% 25%,#dff4d899,transparent 50%),radial-gradient(ellipse at 10% 30%,#dfedff99,transparent 55%),#fbfdff}
+html body fg-app .hero-label{background:#e6f4ff;color:#0863a0;border:1px solid #bcddf0;border-radius:30px;box-shadow:0 3px 12px #18688e08}
+html body fg-app .hero-value-title em{color:#148446}
+html body fg-app .hero .image-frame{box-shadow:0 20px 45px #1149661f;border:5px solid #fff}
+html body fg-app .floating-card,html body fg-app .floating-chip{border:1px solid #d1e6ee;box-shadow:0 10px 25px #1749671a}
+html body fg-app .hero .search-bar{border:1px solid #bcd9ea;box-shadow:0 10px 28px #135f9012;background:#fff}
+html body fg-app .hero-proof{color:#37667b}
+html body fg-app .hero-proof fg-icon{color:#17864b}
+html body fg-app .benefits{background:linear-gradient(100deg,#eef8ff,#f1faed);border-block:1px solid #d8e9e8}
+html body fg-app .benefits fg-icon{color:#17834e}
+html body fg-app main>.how-section{background:linear-gradient(120deg,#eef7ff,#f8fcff 65%,#eff9e9)}
+html body fg-app .steps article{background:#ffffffc9;border:1px solid #d4e6ef;border-radius:18px;padding:18px;box-shadow:0 5px 18px #14547a08}
+html body fg-app .icon-tile{background:linear-gradient(145deg,#e5f3ff,#f0f9ff);color:#086cb1;border:1px solid #cbe3f3;border-radius:14px}
+html body fg-app .partner-section{background:linear-gradient(115deg,#edf8ee,#eff7ff);border-block:1px solid #d3e7df}
+html body fg-app .partner-preview{border:1px solid #c6e0db;box-shadow:0 14px 32px #155d4914}
+html body fg-app .home-reviews{background:radial-gradient(ellipse at 0 100%,#e7f6e9,transparent 50%),#fafcfe}
+html body fg-app .testimonial-card{border:1px solid #d6e5ed;box-shadow:0 7px 24px #174a6b0c;border-radius:20px;background:#fff}
+html body fg-app .testimonial-avatar{background:linear-gradient(135deg,#dceeff,#e9f6dc);color:#106c96}
+html body fg-app main.workspace{background:radial-gradient(ellipse at 100% 0,#e7f3ff70,transparent 50%),#f3f7fb}
+html body fg-app main.workspace>aside{background:linear-gradient(180deg,#fff,#f7fbff);border-right:1px solid #d3e3ee}
+html body fg-app main.workspace>aside>a.active{background:linear-gradient(100deg,#dceeff,#edf8ff);color:#075c9e;border-left-color:#0879c2;box-shadow:0 3px 12px #12608a09}
+html body fg-app .aside-note{background:linear-gradient(135deg,#eef8ff,#e9f7e5);border:1px solid #cfe5d5}
+html body fg-app .dashboard>.section-head{border-bottom:1px solid #d4e4ee;padding-bottom:18px;margin-bottom:22px}
+html body fg-app .stats article,html body fg-app .finance-overview article{border:1px solid #d0e3ee;border-top:3px solid #1682c5;border-radius:17px;background:linear-gradient(145deg,#fff,#f0f8ff);box-shadow:0 5px 16px #1751710b}
+html body fg-app .stats article:nth-child(even),html body fg-app .finance-overview article:nth-child(even){border-top-color:#32965c;background:linear-gradient(145deg,#fff,#f0faef)}
+html body fg-app .panel,html body fg-app .job-card{border-color:#d3e3ed;box-shadow:0 5px 18px #16476a0a;border-radius:18px}
+html body fg-app .tabs{gap:8px}
+html body fg-app .tabs button{border-radius:10px}
+html body fg-app .tabs button.selected:not(.payment-pending-tab){background:#096bb4;color:#fff;border-color:#096bb4;box-shadow:0 3px 9px #0868ae20}
+html body fg-app .tabs .payment-pending-tab.has-unpaid:not(.selected){background:#fff1d4;color:#854700;border-color:#e9c17b}
+html body fg-app .journey-card{border:1px solid #d0e4ee;border-top:3px solid #0876bf;box-shadow:0 6px 22px #1551740d;background:linear-gradient(160deg,#fff,#f2f9ff)}
+html body fg-app .journey-card:nth-child(2){border-top-color:#25834e;background:linear-gradient(160deg,#fff,#f1faed)}
+html body fg-app .journey-card:nth-child(3){border-top-color:#5585ba}
+html body fg-app .journey-next{background:linear-gradient(115deg,#e9f6ff,#eaf8e3);border-color:#c8e2dc}
+html body fg-app :is(input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([type=hidden]),textarea,select):focus-visible{outline:2px solid #1687c6;outline-offset:2px}
+html body fg-app dialog{border-color:#ccdfeb;box-shadow:0 24px 80px #0d365447}
+html body fg-app dialog::backdrop{background:#102d4899;backdrop-filter:blur(4px)}
+html body fg-app .dialog-content{background:linear-gradient(180deg,#f5faff 0,#fff 130px)}
+html body fg-app .booking-navigation{border-top-color:#c9dfea;background:#f5faff}
+html body fg-app .close-dialog{background:#edf7ff;color:#0768ae;border:1px solid #c5dfef}
+html body fg-app .secure-payment-panel{border-color:#c8e1e9;background:linear-gradient(155deg,#f4fbff,#fff 55%)}
+html body fg-app .payment-shield{color:#187b46;background:#e5f6e9}
+html body fg-app .arrival-card{background:#f5faff;border-color:#cfe2ef}
+html body fg-app>footer.site-footer{position:relative;background:radial-gradient(ellipse at 100% 0,#15596a66,transparent 55%),linear-gradient(120deg,#102d48,#123d55);color:#e9f3fb;border-top:4px solid #278c77}
+html body fg-app>footer.site-footer h3,html body fg-app>footer.site-footer h4{color:#fff}
+html body fg-app>footer.site-footer p,html body fg-app>footer.site-footer small{color:#c6dbe9}
+html body fg-app>footer.site-footer a{color:#d7e8f3}
+html body fg-app>footer.site-footer a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+html body fg-app>footer.site-footer .footer-bottom{border-color:#ffffff24}
+html body fg-app>footer.site-footer .footer-payment{background:#ffffff0a;border-color:#ffffff24;border-radius:14px}
+@media(hover:hover){html body fg-app .job-card:hover{border-color:#7fb7d7;box-shadow:0 10px 22px #174e7017}}
+@media(max-width:600px){html body fg-app .steps article{padding:14px}html body fg-app .dashboard>.section-head{padding-bottom:14px;margin-bottom:18px}html body fg-app .hero .image-frame{border-width:3px}}
+@media(prefers-reduced-motion:reduce){html body fg-app .button,html body fg-app>header nav a{transition:none}}
+}

@@ -1,0 +1,21 @@
+/* Home catalogue and real reviews */
+html body fg-app .home-catalog .catalog-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+html body fg-app .home-load-more{display:flex;flex-direction:column;align-items:center;gap:12px;padding:28px 0 6px}
+html body fg-app .home-load-more .button{min-width:245px;min-height:52px;gap:24px;box-shadow:0 9px 24px #0070bd25}
+html body fg-app .home-load-more>span{font-size:13px;color:#61768a}
+html body fg-app #home-reviews{scroll-margin-top:110px;border:1px solid #dce9f2;border-radius:28px;background:linear-gradient(120deg,#eff8ff,#f5fcf8);padding:32px;margin-top:28px;margin-bottom:36px}
+html body fg-app #home-reviews .testimonial-card{background:#fff;border:1px solid #d9e6ef;box-shadow:0 8px 24px #183d5a08;border-radius:20px}
+html body fg-app #home-reviews .reviews-score{border-left:4px solid #1b9a66;padding-left:14px}
+
+@media(max-width:1100px){html body fg-app .home-catalog .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){html body fg-app #home-reviews{padding:20px;border-radius:20px}}
+@media(max-width:540px){html body fg-app .home-catalog .catalog-grid{grid-template-columns:minmax(0,1fr)}}
+/* V137: restored previous hero; compact vertical spacing at every breakpoint. */
+html body fg-app main .hero{padding-top:28px;padding-bottom:28px;min-height:0}
+@media(max-width:700px){html body fg-app main .hero{padding-top:20px;padding-bottom:24px}}
+
+/* V149: V146 carousel inside the original V137 hero composition. */
+html body fg-app main .hero-visual.hero-slider-wrap{display:block;width:100%;min-width:0;max-width:none;margin:0;padding:0;align-self:center}
+html body fg-app main .hero-visual.hero-slider-wrap>fg-hero-slider{display:block;width:100%}
+html body fg-app .hero-slider-placeholder{aspect-ratio:3/2;border-radius:26px;background:url('/images/hero-favorago-ai-v154.png') 0 0/200% 200%;overflow:hidden}
+@media(max-width:600px){html body fg-app .hero-slider-placeholder{border-radius:19px}}

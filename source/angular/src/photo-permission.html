@@ -1,0 +1,15 @@
+<details class="photo-permission" [class.is-compact]="compact" [attr.data-state]="state">
+ <summary>
+  <span class="permission-icon" aria-hidden="true"><fg-icon [name]="state==='allowed'?'shield':state==='denied'?'close':'help'"/></span>
+  <span class="permission-copy"><span class="permission-eyebrow">{{copy.title}}</span><strong>{{copy[state]}}</strong>@if(!compact){<span class="permission-hint">{{copy[state+'Hint']}}</span>}</span>
+  <span class="permission-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 10 5 5 5-5"/></svg></span>
+ </summary>
+ <div class="permission-details">@if(compact){<p>{{copy[state+'Hint']}}</p>}
+  @if(recorded){<div class="permission-meta"><span>{{copy.recorded}}</span><time>{{recorded}}</time></div>}
+  @if(state==='allowed'){<p>{{copy.allowedDetail}}</p>}@else{<p>{{copy.deniedDetail}}</p>}
+  <p>{{copy.privacy}}</p>
+  @if(count>0){<span class="permission-evidence"><fg-icon name="check" aria-hidden="true"/>{{count}} · {{copy.photos}}</span>}
+  @if(needsPhoto){<span class="permission-pending"><fg-icon name="upload" aria-hidden="true"/>{{copy.pending}}</span>}
+  @if(state!=='allowed'&&count>0){<p class="permission-existing">{{copy.existing}}</p>}
+ </div>
+</details>

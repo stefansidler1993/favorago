@@ -1,6 +1,6 @@
 {
   "es": {
-    "updated": "Actualizado: 8 de diciembre de 2026",
+    "updated": "Actualizado: 11 de diciembre de 2026",
     "contact": "Contacto de privacidad",
     "contents": "En esta página",
     "termsIntro": "Información sobre el uso de FavoraGo, las reservas y los pagos.",
@@ -29,6 +29,18 @@
       [
         "Servicios recurrentes, reseñas y soporte",
         "Los paquetes mensuales deben indicar precio, visitas incluidas y condiciones antes de contratarse. Las reseñas deben reflejar experiencias reales; su publicación se gestiona según la autorización que otorgues. Para incidencias, cambios o dudas sobre reembolsos, contacta con soporte indicando la referencia de la reserva. Las normas legales imperativas siguen siendo aplicables."
+      ],
+      [
+        "Fotos como comprobante del trabajo",
+        "Puedes añadir una foto opcional del resultado por tarea mientras el servicio está en curso y el cliente lo autorice. Puedes finalizar el servicio sin subir fotos. Fotografía solo el resultado, sin personas, documentos ni pertenencias ajenas a la tarea. Acceso limitado al cliente, colaborador asignado y equipo autorizado de FavoraGo."
+      ],
+      [
+        "Límites del uso y consultas sobre fotos",
+        "El colaborador debe limitar las imágenes al resultado de la tarea, sin fotografiar personas, documentos personales ni elementos ajenos al trabajo. No puede publicarlas, compartirlas fuera de los canales autorizados ni utilizarlas para publicidad. Las fotos documentan el resultado, pero no sustituyen la revisión del cliente ni eliminan su derecho a comunicar una incidencia. Para retirar el permiso o solicitar la eliminación: datenschutz@favorago.ch, indicando la reserva. El acceso, la conservación y las posibles limitaciones a la eliminación se explican en la política de privacidad."
+      ],
+      [
+        "Cancelación · detalle económico",
+        "Acepto las condiciones y la política de cancelación: sin cargo hasta 24 horas antes del inicio; después, 100 % del precio de la reserva confirmada. Las solicitudes sin colaborador asignado y los presupuestos no aceptados se cancelan sin cargo. En suscripciones se aplica a cada visita, sin cancelar la renovación. Las incidencias justificadas pueden revisarse. Se cancela únicamente esta visita, no la renovación mensual. El reembolso de visitas de un paquete requiere revisión del cobro compartido por administración. Los reembolsos se tramitan desde administración después de verificar el pago. Un importe pendiente no significa que ya se haya devuelto. Contacta con soporte indicando tu reserva."
       ]
     ],
     "privacy": [
@@ -59,6 +71,18 @@
       [
         "Tus derechos",
         "Puedes solicitar información sobre tus datos, su corrección y, cuando proceda, eliminación o entrega, así como oponerte a determinados tratamientos o retirar un consentimiento. Podemos verificar tu identidad antes de responder. Las obligaciones de conservación y otros límites legales pueden impedir la eliminación inmediata. También puedes dirigirte al Encargado Federal de Protección de Datos y Transparencia."
+      ],
+      [
+        "Fotografías del resultado y autorización",
+        "El colaborador asignado puede añadir una foto opcional del resultado por tarea para documentar el trabajo y ayudar a revisar incidencias. La autorización se solicita mediante una casilla independiente, opcional y sin marcar. Registramos tu decisión, tu identificador de cliente, la fecha y la versión del texto. No autorizar no impide reservar ni finalizar el servicio. En una suscripción, la decisión se aplica a las visitas incluidas; una nueva reserva requiere una nueva elección."
+      ],
+      [
+        "Contenido, acceso y uso de las fotografías",
+        "Solo deben fotografiarse los trabajos realizados, evitando personas, menores, documentos, pantallas y pertenencias ajenas a la tarea. Las fotos quedan vinculadas a la reserva y su acceso en FavoraGo está restringido al cliente, al colaborador asignado y al personal autorizado para gestionar reservas o incidencias. Se alojan mediante la infraestructura descrita en esta política. No se publican ni se utilizan para publicidad o redes sociales con esta autorización. Una finalidad publicitaria exigiría una autorización separada."
+      ],
+      [
+        "Conservación de fotos y retirada del permiso",
+        "La conservación debe limitarse al tiempo necesario para documentar el servicio y resolver incidencias o reclamaciones relacionadas. Cuando ya no sean necesarias, procede su eliminación; una reclamación pendiente o una obligación legal puede justificar conservar las imágenes pertinentes durante más tiempo. No se aplica automáticamente a estas fotos el plazo de conservación de documentos contables. La revisión y la gestión de solicitudes son manuales; actualmente no hay un plazo fijo de borrado automático. Puedes retirar el permiso para nuevas fotos o solicitar acceso o eliminación escribiendo a datenschutz@favorago.ch con la referencia de la reserva. FavoraGo revisará la solicitud y te informará si existe un motivo justificado para conservar alguna imagen. Retirar el permiso no elimina por sí solo las fotos ya almacenadas. En suscripciones, indica si la solicitud afecta también a las visitas futuras."
       ]
     ],
     "termsTitle": "Condiciones de uso",
@@ -75,7 +99,7 @@
     "privacyLink": "Ver privacidad"
   },
   "en": {
-    "updated": "Updated: 8 December 2026",
+    "updated": "Updated: 11 December 2026",
     "contact": "Privacy contact",
     "contents": "On this page",
     "termsIntro": "Information about using FavoraGo, bookings and payments.",
@@ -104,6 +128,18 @@
       [
         "Recurring services, reviews and support",
         "Monthly packages must specify the price, included visits and terms before purchase. Reviews must reflect real experiences; publication depends on your authorisation. Contact support with the booking reference for issues, changes or refund questions. Mandatory legal rules continue to apply."
+      ],
+      [
+        "Photos as evidence of work",
+        "You may add one optional result photo per task while the service is in progress and the customer permits it. You can complete the service without uploading photos. Photograph only the result, without people, documents or unrelated belongings. Access is limited to the customer, assigned provider and authorised FavoraGo staff."
+      ],
+      [
+        "Limits on photo use and enquiries",
+        "Providers must limit images to the task result, without photographing people, personal documents or unrelated items. They must not publish them, share them outside authorised channels or use them for advertising. Photos document the result but do not replace the customer’s review or remove the right to report an issue. To withdraw permission or request deletion, email datenschutz@favorago.ch with the booking reference. Access, retention and possible limits on deletion are explained in the privacy policy."
+      ],
+      [
+        "Cancellation · financial details",
+        "I accept the terms and cancellation policy: no charge until 24 hours before the start; afterwards, 100% of the confirmed booking price. Requests without an assigned provider and unaccepted quotes can be cancelled free of charge. For subscriptions this applies per visit, without cancelling renewal. Justified exceptions may be reviewed. Only this visit is cancelled, not monthly renewal. Refunds for package visits require administrative review of the shared payment. Refunds are processed by administration after checking payment. A pending amount has not yet been refunded. Contact support with your booking reference."
       ]
     ],
     "privacy": [
@@ -134,6 +170,18 @@
       [
         "Your rights",
         "You may request information, correction and, where applicable, deletion or delivery of your data, object to certain processing or withdraw consent. We may verify your identity before responding. Retention duties and other legal limits may prevent immediate erasure. You may also contact the Federal Data Protection and Information Commissioner."
+      ],
+      [
+        "Result photographs and permission",
+        "The assigned provider may add one optional result photo per task to document the work and help review issues. Permission is requested through a separate, optional, unchecked box. We record your choice, customer identifier, date and text version. Declining does not prevent booking or completing the service. For subscriptions, the choice applies to the included visits; a new booking requires a new choice."
+      ],
+      [
+        "Photo content, access and use",
+        "Photographs must show only the work performed, avoiding people, children, documents, screens and belongings unrelated to the task. Photos are linked to the booking, and access within FavoraGo is restricted to the customer, assigned provider and staff authorised to manage bookings or issues. They are hosted through the infrastructure described in this policy. This permission does not allow publication, advertising or social media use. Advertising use would require separate permission."
+      ],
+      [
+        "Photo retention and withdrawal of permission",
+        "Retention must be limited to the time needed to document the service and resolve related issues or claims. Photos should be deleted when no longer necessary; a pending claim or legal obligation may justify retaining relevant images for longer. The retention period for accounting documents does not automatically apply to these photos. Reviews and requests are handled manually; there is currently no fixed automatic deletion schedule. You may withdraw permission for new photos or request access or deletion by emailing datenschutz@favorago.ch with the booking reference. FavoraGo will review the request and explain any justified reason for retaining an image. Withdrawing permission does not itself delete stored photos. For subscriptions, specify whether the request also covers future visits."
       ]
     ],
     "termsTitle": "Terms of use",
@@ -150,7 +198,7 @@
     "privacyLink": "Read privacy notice"
   },
   "de": {
-    "updated": "Aktualisiert: 8. Dezember 2026",
+    "updated": "Aktualisiert: 11. Dezember 2026",
     "contact": "Datenschutzkontakt",
     "contents": "Auf dieser Seite",
     "termsIntro": "Informationen zur Nutzung von FavoraGo, zu Buchungen und Zahlungen.",
@@ -179,6 +227,18 @@
       [
         "Regelmässige Leistungen, Bewertungen und Support",
         "Monatspakete müssen vor dem Kauf Preis, enthaltene Einsätze und Bedingungen nennen. Bewertungen müssen tatsächliche Erfahrungen wiedergeben; ihre Veröffentlichung richtet sich nach deiner Einwilligung. Bei Problemen, Änderungen oder Rückerstattungsfragen kontaktiere den Support mit der Buchungsreferenz. Zwingende gesetzliche Bestimmungen bleiben anwendbar."
+      ],
+      [
+        "Fotos als Leistungsnachweis",
+        "Während des laufenden Einsatzes kannst du mit Einwilligung des Kunden ein optionales Ergebnisfoto pro Aufgabe hinzufügen. Du kannst den Service auch ohne Fotos abschliessen. Nur das Ergebnis fotografieren, ohne Personen, Dokumente oder aufgabenfremde Gegenstände. Zugriff haben nur Kunde, zugewiesener Partner und befugtes FavoraGo-Personal."
+      ],
+      [
+        "Nutzungsgrenzen und Anfragen zu Fotos",
+        "Partner müssen Bilder auf das Arbeitsergebnis beschränken und dürfen keine Personen, persönlichen Dokumente oder aufgabenfremden Gegenstände fotografieren. Sie dürfen die Fotos weder veröffentlichen noch ausserhalb autorisierter Kanäle weitergeben oder für Werbung verwenden. Fotos dokumentieren das Ergebnis, ersetzen aber weder die Prüfung durch den Kunden noch dessen Recht, Beanstandungen zu melden. Widerrufs- und Löschanfragen sind mit Buchungsreferenz an datenschutz@favorago.ch zu richten. Zugriff, Aufbewahrung und mögliche Grenzen der Löschung sind in der Datenschutzerklärung erläutert."
+      ],
+      [
+        "Stornierung · Zahlungsübersicht",
+        "Ich akzeptiere die Bedingungen und Stornierungsregeln: kostenfrei bis 24 Stunden vor Beginn, danach 100 % des Preises der bestätigten Buchung. Anfragen ohne zugewiesenen Partner und nicht angenommene Angebote können kostenfrei storniert werden. Bei Abonnements gilt dies pro Termin, ohne die Verlängerung zu kündigen. Begründete Ausnahmen können geprüft werden. Nur dieser Termin wird storniert, nicht die monatliche Verlängerung. Erstattungen für Pakettermine erfordern eine Prüfung der gemeinsamen Zahlung durch die Administration. Rückerstattungen werden nach Zahlungsprüfung durch die Administration bearbeitet. Ein ausstehender Betrag wurde noch nicht erstattet. Kontaktiere den Support mit deiner Buchungsreferenz."
       ]
     ],
     "privacy": [
@@ -209,6 +269,18 @@
       [
         "Deine Rechte",
         "Du kannst Auskunft, Berichtigung und gegebenenfalls Löschung oder Herausgabe deiner Daten verlangen, bestimmten Bearbeitungen widersprechen oder eine Einwilligung widerrufen. Vor der Antwort können wir deine Identität prüfen. Aufbewahrungspflichten und andere gesetzliche Grenzen können eine sofortige Löschung verhindern. Du kannst dich auch an den Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten wenden."
+      ],
+      [
+        "Ergebnisfotos und Einwilligung",
+        "Der zugewiesene Partner darf mit Einwilligung des Kunden ein optionales Ergebnisfoto pro Aufgabe hochladen, um die Arbeit zu dokumentieren und Vorfälle zu prüfen. Die Einwilligung wird über ein separates, freiwilliges und nicht vorausgewähltes Kästchen eingeholt. Wir speichern deine Entscheidung, deine Kundenkennung, den Zeitpunkt und die Textversion. Eine Ablehnung verhindert weder die Buchung noch den Abschluss der Leistung. Bei Abonnements gilt die Entscheidung für die enthaltenen Termine; bei einer neuen Buchung ist eine neue Auswahl erforderlich."
+      ],
+      [
+        "Bildinhalt, Zugriff und Verwendung",
+        "Fotos dürfen nur die ausgeführten Arbeiten zeigen. Personen, Kinder, Dokumente, Bildschirme und nicht zur Aufgabe gehörende Gegenstände sind zu vermeiden. Die Fotos sind mit der Buchung verknüpft. Zugriff in FavoraGo haben nur der Kunde, der zugewiesene Partner und Mitarbeitende, die Buchungen oder Beanstandungen bearbeiten dürfen. Die Speicherung erfolgt über die in dieser Erklärung beschriebene Infrastruktur. Diese Einwilligung erlaubt keine Veröffentlichung, Werbung oder Nutzung in sozialen Medien. Eine Werbenutzung würde eine separate Einwilligung erfordern."
+      ],
+      [
+        "Aufbewahrung und Widerruf",
+        "Die Aufbewahrung ist auf die Zeit zu beschränken, die zur Dokumentation der Leistung und zur Klärung damit verbundener Beanstandungen oder Ansprüche erforderlich ist. Nicht mehr benötigte Fotos sind zu löschen; offene Ansprüche oder gesetzliche Pflichten können eine längere Aufbewahrung der betreffenden Bilder rechtfertigen. Die Aufbewahrungsfrist für Buchhaltungsunterlagen gilt nicht automatisch für diese Fotos. Prüfungen und Anfragen werden manuell bearbeitet; derzeit besteht keine feste automatische Löschfrist. Du kannst die Erlaubnis für neue Fotos widerrufen oder Auskunft beziehungsweise Löschung unter datenschutz@favorago.ch mit Angabe der Buchungsreferenz verlangen. FavoraGo prüft die Anfrage und erläutert gegebenenfalls einen berechtigten Grund für die weitere Aufbewahrung. Ein Widerruf löscht gespeicherte Fotos nicht von selbst. Gib bei Abonnements an, ob auch künftige Termine betroffen sind."
       ]
     ],
     "termsTitle": "Nutzungsbedingungen",
@@ -225,7 +297,7 @@
     "privacyLink": "Datenschutz lesen"
   },
   "fr": {
-    "updated": "Mise à jour : 8 décembre 2026",
+    "updated": "Mis à jour : 11 décembre 2026",
     "contact": "Contact protection des données",
     "contents": "Sur cette page",
     "termsIntro": "Informations sur l’utilisation de FavoraGo, les réservations et les paiements.",
@@ -254,6 +326,18 @@
       [
         "Services récurrents, avis et support",
         "Les forfaits mensuels doivent préciser le prix, les visites incluses et les conditions avant la commande. Les avis doivent refléter des expériences réelles ; leur publication dépend de votre autorisation. Pour un incident, une modification ou un remboursement, contactez le support avec la référence de réservation. Les règles légales impératives demeurent applicables."
+      ],
+      [
+        "Photos comme preuve du travail",
+        "Tu peux ajouter une photo facultative du résultat par tâche pendant le service si le client l’autorise. Tu peux terminer le service sans photos. Photographiez uniquement le résultat, sans personnes, documents ni objets sans rapport avec la tâche. Accès réservé au client, prestataire attribué et personnel autorisé de FavoraGo."
+      ],
+      [
+        "Limites d’utilisation et demandes relatives aux photos",
+        "Le prestataire doit limiter les images au résultat de la tâche, sans photographier des personnes, documents personnels ou éléments sans rapport avec le travail. Il ne peut ni les publier, ni les partager hors des canaux autorisés, ni les utiliser à des fins publicitaires. Les photos documentent le résultat mais ne remplacent pas la vérification du client et ne suppriment pas son droit de signaler un incident. Pour retirer l’autorisation ou demander la suppression : datenschutz@favorago.ch, avec la référence de réservation. L’accès, la conservation et les éventuelles limites à la suppression sont décrits dans la politique de confidentialité."
+      ],
+      [
+        "Annulation · détail financier",
+        "J’accepte les conditions et la politique d’annulation : sans frais jusqu’à 24 heures avant le début, puis 100 % du prix de la réservation confirmée. Les demandes sans prestataire attribué et les devis non acceptés peuvent être annulés sans frais. Pour les abonnements, cela s’applique par visite sans annuler le renouvellement. Des exceptions justifiées peuvent être examinées. Seule cette visite est annulée, pas le renouvellement mensuel. Le remboursement d’une visite d’un forfait nécessite une vérification administrative du paiement commun. Les remboursements sont traités par l’administration après vérification du paiement. Un montant en attente n’a pas encore été remboursé. Contactez l’assistance avec votre référence de réservation."
       ]
     ],
     "privacy": [
@@ -284,6 +368,18 @@
       [
         "Vos droits",
         "Vous pouvez demander des informations, une correction et, lorsque cela s’applique, la suppression ou la remise de vos données, vous opposer à certains traitements ou retirer un consentement. Nous pouvons vérifier votre identité avant de répondre. Des obligations de conservation ou d’autres limites légales peuvent empêcher une suppression immédiate. Vous pouvez aussi vous adresser au Préposé fédéral à la protection des données et à la transparence."
+      ],
+      [
+        "Photos du résultat et autorisation",
+        "Le prestataire attribué peut ajouter une photo facultative du résultat par tâche pour documenter le travail et faciliter l’examen d’incidents. L’autorisation est demandée par une case distincte, facultative et non cochée. Nous enregistrons votre choix, votre identifiant client, la date et la version du texte. Refuser n’empêche ni la réservation ni la clôture du service. Pour un abonnement, ce choix s’applique aux visites incluses ; une nouvelle réservation demande un nouveau choix."
+      ],
+      [
+        "Contenu, accès et utilisation des photos",
+        "Les photos doivent montrer uniquement le travail réalisé, en évitant les personnes, enfants, documents, écrans et objets sans rapport avec la tâche. Elles sont liées à la réservation. Leur accès dans FavoraGo est réservé au client, au prestataire attribué et au personnel autorisé à gérer les réservations ou incidents. Elles sont hébergées via l’infrastructure décrite dans cette politique. Cette autorisation ne permet aucune publication ni utilisation publicitaire ou sur les réseaux sociaux. Une utilisation publicitaire nécessiterait une autorisation distincte."
+      ],
+      [
+        "Conservation et retrait de l’autorisation",
+        "La conservation doit se limiter au temps nécessaire pour documenter le service et traiter les incidents ou réclamations associés. Les photos devenues inutiles doivent être supprimées ; une réclamation en cours ou une obligation légale peut justifier une conservation plus longue des images concernées. La durée applicable aux pièces comptables ne s’applique pas automatiquement à ces photos. L’examen et le traitement des demandes sont manuels ; aucun délai fixe de suppression automatique n’est actuellement prévu. Vous pouvez retirer l’autorisation pour de nouvelles photos ou demander l’accès ou la suppression à datenschutz@favorago.ch, en indiquant la référence de réservation. FavoraGo examinera la demande et expliquera tout motif justifiant la conservation d’une image. Le retrait ne supprime pas à lui seul les photos déjà stockées. Pour un abonnement, précisez si la demande concerne aussi les visites futures."
       ]
     ],
     "termsTitle": "Conditions d’utilisation",
@@ -300,7 +396,7 @@
     "privacyLink": "Lire la confidentialité"
   },
   "it": {
-    "updated": "Aggiornato: 8 dicembre 2026",
+    "updated": "Aggiornato: 11 dicembre 2026",
     "contact": "Contatto privacy",
     "contents": "In questa pagina",
     "termsIntro": "Informazioni sull’uso di FavoraGo, sulle prenotazioni e sui pagamenti.",
@@ -329,6 +425,18 @@
       [
         "Servizi ricorrenti, recensioni e assistenza",
         "I pacchetti mensili devono indicare prezzo, visite incluse e condizioni prima dell’acquisto. Le recensioni devono riflettere esperienze reali; la pubblicazione dipende dalla tua autorizzazione. Per problemi, modifiche o rimborsi contatta l’assistenza indicando il riferimento della prenotazione. Restano applicabili le norme inderogabili."
+      ],
+      [
+        "Foto come prova del lavoro",
+        "Puoi aggiungere una foto facoltativa del risultato per attività durante il servizio, con il consenso del cliente. Puoi terminare il servizio senza foto. Fotografa solo il risultato, senza persone, documenti o oggetti estranei al compito. Accesso riservato al cliente, collaboratore assegnato e personale autorizzato di FavoraGo."
+      ],
+      [
+        "Limiti d’uso e richieste sulle foto",
+        "Il collaboratore deve limitare le immagini al risultato del compito, senza fotografare persone, documenti personali o elementi estranei al lavoro. Non può pubblicarle, condividerle fuori dai canali autorizzati o usarle per pubblicità. Le foto documentano il risultato ma non sostituiscono la verifica del cliente né eliminano il diritto di segnalare problemi. Per revocare il permesso o chiedere la cancellazione: datenschutz@favorago.ch, indicando la prenotazione. Accesso, conservazione ed eventuali limiti alla cancellazione sono descritti nell’informativa sulla privacy."
+      ],
+      [
+        "Cancellazione · dettaglio economico",
+        "Accetto le condizioni e la politica di cancellazione: gratuita fino a 24 ore prima dell’inizio, poi 100% del prezzo della prenotazione confermata. Richieste senza collaboratore assegnato e preventivi non accettati possono essere annullati gratuitamente. Negli abbonamenti vale per ogni visita, senza annullare il rinnovo. Le eccezioni giustificate possono essere valutate. Si annulla solo questa visita, non il rinnovo mensile. I rimborsi delle visite di un pacchetto richiedono una verifica amministrativa del pagamento condiviso. I rimborsi sono gestiti dall’amministrazione dopo la verifica del pagamento. Un importo in sospeso non è ancora stato rimborsato. Contatta l’assistenza indicando la prenotazione."
       ]
     ],
     "privacy": [
@@ -359,6 +467,18 @@
       [
         "I tuoi diritti",
         "Puoi richiedere informazioni, rettifica e, ove applicabile, cancellazione o consegna dei dati, opporti a determinati trattamenti o revocare il consenso. Possiamo verificare la tua identità prima di rispondere. Obblighi di conservazione e altri limiti legali possono impedire la cancellazione immediata. Puoi anche rivolgerti all’Incaricato federale della protezione dei dati e della trasparenza."
+      ],
+      [
+        "Foto del risultato e autorizzazione",
+        "Il collaboratore assegnato può aggiungere una foto facoltativa del risultato per attività per documentare il lavoro e aiutare a valutare eventuali problemi. L’autorizzazione viene richiesta con una casella separata, facoltativa e non preselezionata. Registriamo la scelta, l’identificativo del cliente, la data e la versione del testo. Il rifiuto non impedisce di prenotare o concludere il servizio. Negli abbonamenti la scelta vale per le visite incluse; una nuova prenotazione richiede una nuova scelta."
+      ],
+      [
+        "Contenuto, accesso e uso delle foto",
+        "Le foto devono mostrare solo il lavoro svolto, evitando persone, bambini, documenti, schermi e oggetti estranei al compito. Sono collegate alla prenotazione. L’accesso in FavoraGo è riservato al cliente, al collaboratore assegnato e al personale autorizzato a gestire prenotazioni o problemi. Sono ospitate tramite l’infrastruttura descritta in questa informativa. L’autorizzazione non permette pubblicazione, pubblicità o uso sui social media. L’uso pubblicitario richiederebbe un’autorizzazione separata."
+      ],
+      [
+        "Conservazione e revoca del permesso",
+        "La conservazione deve limitarsi al tempo necessario per documentare il servizio e risolvere problemi o reclami collegati. Le foto non più necessarie devono essere eliminate; un reclamo pendente o un obbligo legale può giustificare una conservazione più lunga delle immagini pertinenti. Il termine previsto per i documenti contabili non si applica automaticamente a queste foto. Le verifiche e le richieste sono gestite manualmente; attualmente non è previsto un termine fisso di cancellazione automatica. Puoi revocare il permesso per nuove foto o chiedere accesso o cancellazione scrivendo a datenschutz@favorago.ch con il riferimento della prenotazione. FavoraGo valuterà la richiesta e spiegherà eventuali motivi giustificati per conservare un’immagine. La revoca non elimina automaticamente le foto già archiviate. Per gli abbonamenti, specifica se la richiesta riguarda anche le visite future."
       ]
     ],
     "termsTitle": "Condizioni d’uso",

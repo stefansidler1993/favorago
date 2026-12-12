@@ -1,3 +1,5 @@
+import {SubscriptionDiscount} from './subscription-discount';
+import {subscriptionSaving} from './subscription-discount-math';
 import emailCopy from './email-verification-i18n.json';
 import {monthlyProgress} from './monthly-progress';
 import {removedTaskIds} from './service-task-delete';
@@ -18,7 +20,7 @@ import {swissToday,addDays,monday,periodRows,earnedTotal,weekDays} from './earni
 import {preparePhoto} from './image-upload';
 import labels from './features-i18n.json';
 import base from './translations.json';
-@Component({selector:'fg-features',imports:[BankModal,ActionNotice,FormsModule,StripeEmbedded],templateUrl:'./features.html',styleUrl:'./features.css'})
+@Component({selector:'fg-features',imports:[SubscriptionDiscount,BankModal,ActionNotice,FormsModule,StripeEmbedded],templateUrl:'./features.html',styleUrl:'./features.css'})
 export class Features implements OnInit,OnDestroy {
 providerWithdrawalGroups(){const groups=new Map<string,any>();for(const r of this.data().earnings?.requests||[]){const key=JSON.stringify([r.status,r.reason||'']);let g=groups.get(key);if(!g){g={id:key,status:r.status,reason:r.reason||'',items:[],amount:0,updated:0};groups.set(key,g);}g.items.push(r);g.amount+=Number(r.amount)||0;g.updated=Math.max(g.updated,Number(r.updated||r.created)||0);}return [...groups.values()].sort((a,b)=>b.updated-a.updated);}
  monthlyCycles(e:any){return (this.data().recurring?.cycles||[]).filter((c:any)=>c.enrollment===e.id).sort((a:any,b:any)=>Number(b.period_start)-Number(a.period_start));}
@@ -119,7 +121,7 @@ providerWithdrawalGroups(){const groups=new Map<string,any>();for(const r of thi
  newPackage(request?:any){this.packageLang=this.lang;this.packageDraft={active:false,details:{names:{},service:'cleaning',visits:request?({weekly:4,fortnightly:2,monthly:1} as any)[request.details.cleaning_frequency]:4,hours:2,price_id:'',source_booking:request?.id||''}};if(request)for(const l of this.langs)this.packageDraft.details.names[l]=request.name+' · '+request.id.slice(0,8);}
  async savePackage(){for(const l of this.langs)if(!this.packageDraft.details.names[l]?.trim()){this.packageLang=l;this.error.set('translationsRequired');return;}if(await this.act('packageSave',this.packageDraft))this.packageDraft=null;}
  packageCoupons:Record<string,string>={};
- subscribePackage(p:any){const date=new Date(this.packageDates[p.id]);if(isNaN(date.getTime())){this.error.set('packageDateInvalid');return;}this.act('packageSubscribe',{plan:p.id,firstDate:date.toISOString(),provider:this.packageProvider,coupon:this.packageCoupons[p.id]||'',consent:!!this.packageConsents[p.id]});}
+ subscribePackage(p:any){const date=new Date(this.packageDates[p.id]);if(isNaN(date.getTime())){this.error.set('packageDateInvalid');return;}this.act('packageSubscribe',{plan:p.id,firstDate:date.toISOString(),provider:this.packageProvider,coupon:this.packageCoupons[p.id]||'',expectedFirstAmount:p.details.first_amount,consent:!!this.packageConsents[p.id]});}
  reschedulePackage(c:any){const date=new Date(this.packageDates[c.invoice]);if(isNaN(date.getTime())){this.error.set('packageDateInvalid');return;}this.act('packageSchedule',{invoice:c.invoice,firstDate:date.toISOString()});}
  decideWithdrawal(r:any,decision:string){this.act('withdrawalDecision',{id:r.booking,version:+r.version,decision,reason:this.withdrawalReasons[r.booking]||''});}
  legacyWithdrawals(){return (this.data().withdrawalRequests||[]).filter((i:any)=>Number(i.legacyTransfer));}

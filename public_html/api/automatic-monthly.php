@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__.'/monthly-period.php';
+require_once __DIR__.'/subscription-discount.php';
 // A monthly package is priced from the server-side booking snapshot, never browser prices.
 function automaticMonthlyTerms(array $row):array {
  $d=json_decode($row['data'],true);$visits=['weekly'=>4,'fortnightly'=>2,'monthly'=>1][$d['cleaning_frequency']??'']??0;
@@ -15,6 +16,8 @@ function automaticMonthlySubscribe(array $u,array $b):void {
  if(empty($cfg['rates_approved'])||empty($cfg['stripe_webhook_secret']))throw new RuntimeException('paymentUnavailable');
  if(($b['consent']??false)!==true)throw new RuntimeException('invalid');
  $source=recurringSource(clean($b['booking']??'',32),$u['id']);$sd=json_decode($source['data'],true);$terms=automaticMonthlyTerms($source);
+ $offer=$sd['subscription_discount']??[];$discount=!empty($sd['promotion'])?(int)$sd['promotion']['discount_cents']:subscriptionDiscountAmount($terms['monthly_amount'],$offer);
+ if(!is_int($b['expectedFirstAmount']??null)||$b['expectedFirstAmount']!==$terms['monthly_amount']-$discount)throw new RuntimeException('conflict');
  if(!is_int($b['expectedAmount']??null)||$b['expectedAmount']!==$terms['monthly_amount'])throw new RuntimeException('conflict');
  $first=strtotime($source['date']);if(!$first||$first<time()+3600||$first>time()+7*86400)throw new RuntimeException('packageDateInvalid');
  // Validate that every visit fits the first monthly billing cycle before requesting payment.
@@ -30,5 +33,5 @@ function automaticMonthlySubscribe(array $u,array $b):void {
   if(!fixedPackagePrice($price))throw new RuntimeException('packagePriceInvalid');
   $stored['price_id']=$price['id'];query('UPDATE recurring_packages SET data=?,active=1,updated=? WHERE id=?',[json_encode($stored),nowms(),$id]);
  }
- packageSubscribe($u,['plan'=>$id,'consent'=>true,'firstDate'=>$source['date'],'provider'=>$sd['preferred_provider']??'']);
+ packageSubscribe($u,['plan'=>$id,'consent'=>true,'firstDate'=>$source['date'],'provider'=>$sd['preferred_provider']??'','expectedFirstAmount'=>$b['expectedFirstAmount']]);
 }

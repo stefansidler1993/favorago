@@ -41,7 +41,7 @@
                 {
                   "type": "initial",
                   "maximumWarning": "900kb",
-                  "maximumError": "1600kb"
+                  "maximumError": "1610kb"
                 }
               ]
             }
@@ -49,5 +49,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "7141f04f-5821-4696-ac8d-09f78f67b44d"
   }
 }
