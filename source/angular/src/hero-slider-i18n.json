@@ -27,7 +27,9 @@
     "carwashSub": "Un coche limpio, por dentro y por fuera.",
     "stock": "Fotografías ilustrativas · Personas no vinculadas a FavoraGo",
     "more": "Ver reseña completa",
-    "less": "Ver menos"
+    "less": "Ver menos",
+    "companionship": "Acompañamiento",
+    "companionshipSub": "Compañía y apoyo para tu día a día."
   },
   "en": {
     "eyebrow": "Help for everyday life",
@@ -57,7 +59,9 @@
     "carwashSub": "A clean car, inside and out.",
     "stock": "Illustrative stock photos · People not affiliated with FavoraGo",
     "more": "Read full review",
-    "less": "Show less"
+    "less": "Show less",
+    "companionship": "Everyday companionship",
+    "companionshipSub": "Company and support for everyday life."
   },
   "de": {
     "eyebrow": "Hilfe für deinen Alltag",
@@ -87,7 +91,9 @@
     "carwashSub": "Ein sauberes Auto, innen und aussen.",
     "stock": "Symbolbilder · Abgebildete Personen gehören nicht zu FavoraGo",
     "more": "Ganze Bewertung lesen",
-    "less": "Weniger anzeigen"
+    "less": "Weniger anzeigen",
+    "companionship": "Begleitung im Alltag",
+    "companionshipSub": "Gesellschaft und Unterstützung im Alltag."
   },
   "fr": {
     "eyebrow": "De l’aide au quotidien",
@@ -117,7 +123,9 @@
     "carwashSub": "Une voiture propre, à l’intérieur et à l’extérieur.",
     "stock": "Photos d’illustration · Personnes sans affiliation à FavoraGo",
     "more": "Lire l’avis complet",
-    "less": "Voir moins"
+    "less": "Voir moins",
+    "companionship": "Accompagnement",
+    "companionshipSub": "De la compagnie et du soutien au quotidien."
   },
   "it": {
     "eyebrow": "Un aiuto nella vita quotidiana",
@@ -147,6 +155,8 @@
     "carwashSub": "Un’auto pulita, dentro e fuori.",
     "stock": "Foto illustrative · Persone non affiliate a FavoraGo",
     "more": "Leggi la recensione completa",
-    "less": "Mostra meno"
+    "less": "Mostra meno",
+    "companionship": "Accompagnamento",
+    "companionshipSub": "Compagnia e sostegno nella vita quotidiana."
   }
 }

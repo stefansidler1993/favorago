@@ -8,7 +8,7 @@ function invoiceDiscountProposal(array $snap,array $invoice):?array {
  if(($invoice['billing_reason']??'')!=='subscription_cycle')return null;
  $rule=$snap['discount_campaign']??($snap['subscription_rule']??null);if(!$rule||empty($rule['enabled']))return null;
  $campaign=$rule['id']??'default';$at=(int)($invoice['created']??0);if(!$at||$at<(int)($rule['created']??0))return null;
- $count=$campaign==='default'&&!empty($snap['promotion'])&&($snap['promotion']['kind']??'')==='subscription'?1:0;
+ $count=$campaign==='default'&&!empty($snap['promotion'])&&in_array($snap['promotion']['kind']??'',['subscription','referral'],true)?1:0;
  foreach($snap['invoice_discounts']??[] as $entry)if(($entry['campaign']??'')===$campaign&&($entry['state']??'')!=='void')$count++;
  $limit=($rule['mode']??'once')==='once'?1:(($rule['mode']??'')==='cycles'?(int)$rule['cycles']:PHP_INT_MAX);
  if($count>=$limit)return null;
@@ -50,6 +50,7 @@ function saveDiscountCampaign(array $body):void {
  $rule=subscriptionDiscountDefinition($body['rule']??[]);$request=$body['request_id']??'';if(!is_string($request)||!preg_match('/^[a-f0-9-]{36}$/',$request))throw new RuntimeException('invalid');
  $rule+=['id'=>$request,'created'=>time()];sort($ids);$db->beginTransaction();
  foreach($ids as $id){$r=query('SELECT * FROM recurring_enrollments WHERE id=? FOR UPDATE',[$id])->fetch();if(!$r||!in_array($r['status'],['active','past_due'],true))throw new RuntimeException('conflict');$d=json_decode($r['data'],true);if(($d['discount_campaign']['id']??'')===$request){$existing=$d['discount_campaign'];unset($existing['id'],$existing['created']);$incoming=$rule;unset($incoming['id'],$incoming['created']);if($existing!=$incoming)throw new RuntimeException('conflict');continue;}
+ if(function_exists('retentionRemaining')&&retentionRemaining($d)>0)throw new RuntimeException('conflict');
  $before=$d['discount_campaign']??null;$d['discount_campaign']=$rule;query('UPDATE recurring_enrollments SET data=?,updated=? WHERE id=?',[json_encode($d),nowms(),$id]);audit('discountCampaign',$id,['before'=>$before,'after'=>$rule]);}
  $db->commit();
 }

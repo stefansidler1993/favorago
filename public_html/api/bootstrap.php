@@ -9,6 +9,8 @@ function out(array $data,int $status=200): never {http_response_code($status);ec
 $configPath=getenv('FAVORAGO_CONFIG') ?: dirname(__DIR__,2).'/favorago-private/config.php';
 if(!is_file($configPath)) out(['error'=>'setupRequired'],503);
 $cfg=require $configPath;
+require_once __DIR__.'/runtime-config.php';
+$cfg=runtimeApply($cfg,$configPath);
 $cfg['rates']=array_replace(['moving'=>49.9,'carwash'=>44.9],$cfg['rates']??[]);
 try{$db=new PDO('mysql:host='.$cfg['db_host'].';port='.($cfg['db_port']??3306).';dbname='.$cfg['db_name'].';charset=utf8mb4',$cfg['db_user'],$cfg['db_password'],[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC,PDO::ATTR_EMULATE_PREPARES=>false]);}catch(Throwable $e){error_log('FavoraGo database unavailable');out(['error'=>'serverError'],503);}
 function query(string $sql,array $args=[]): PDOStatement {global $db;$s=$db->prepare($sql);$s->execute($args);return $s;}
@@ -26,12 +28,12 @@ function stripe(string $path,array $params=[],?string $key=null):array {global $
 
 function adminTablesReady():bool{static $ready=null;if($ready!==null)return $ready;try{query('SELECT id FROM admin_settings LIMIT 1');query('SELECT id FROM user_controls LIMIT 1');query('SELECT id FROM admin_audit LIMIT 1');query('SELECT id FROM manual_settlements LIMIT 1');return $ready=true;}catch(Throwable $e){return $ready=false;}}
 function isBlocked(string $id):bool{return adminTablesReady()&&(bool)query('SELECT blocked FROM user_controls WHERE id=?',[$id])->fetchColumn();}
-if(adminTablesReady()){$settings=query('SELECT data FROM admin_settings WHERE id=1')->fetchColumn();$settings=$settings?json_decode($settings,true):[];foreach(['rates','rates_approved','disabled_services','commission_percent','cash_enabled','subscription_discount','oneoff_discount'] as $key)if(array_key_exists($key,$settings))$cfg[$key]=$settings[$key];}
+if(adminTablesReady()){$settings=query('SELECT data FROM admin_settings WHERE id=1')->fetchColumn();$settings=$settings?json_decode($settings,true):[];foreach(['rates','rates_approved','disabled_services','commission_percent','cash_enabled','subscription_discount','oneoff_discount','recurring_frequencies'] as $key)if(array_key_exists($key,$settings))$cfg[$key]=$settings[$key];}
 
 if(!array_key_exists('commission_percent',$cfg))$cfg['commission_percent']=30;
 
 require_once __DIR__.'/features-core.php';
-if(featuresReady()){seedCatalogue();foreach(catalogue() as $s){$cfg['rates'][$s['id']]=$s['details']['rate'];$cfg['disabled_services']=array_values(array_diff($cfg['disabled_services']??[],[$s['id']]));if(!$s['active'])$cfg['disabled_services'][]=$s['id'];}}
+if(featuresReady()){seedCatalogue();foreach(catalogue() as $s){$cfg['rates'][$s['id']]=$s['details']['rate'];$cfg['service_frequency_settings'][$s['id']]=$s['details']['frequency_settings'];$cfg['service_names'][$s['id']]=$s['details']['names']??[];$cfg['disabled_services']=array_values(array_diff($cfg['disabled_services']??[],[$s['id']]));if(!$s['active'])$cfg['disabled_services'][]=$s['id'];}}
 
 // Consent applies to the named replacement and this specific appointment only.
 function preferredAllows(string $provider,array $booking):bool {

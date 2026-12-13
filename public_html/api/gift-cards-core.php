@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__.'/referrals-core.php';
 function giftsReady():bool {try{query('SELECT id FROM gift_cards LIMIT 1');query('SELECT id FROM gift_redemptions LIMIT 1');query('SELECT id FROM gift_refunds LIMIT 1');query('SELECT card FROM gift_deliveries LIMIT 1');query('SELECT card FROM gift_buyer_deliveries LIMIT 1');return true;}catch(Throwable $e){return false;}}
 function giftSettings():array {$row=query('SELECT data FROM admin_settings WHERE id=1')->fetchColumn();$d=$row?json_decode($row,true):[];return ['enabled'=>!empty($d['gift_cards_enabled']),'amounts'=>[5000,10000,15000,20000]];}
 function giftCodeNormal(string $code):string {return strtoupper(preg_replace('/[^a-zA-Z0-9]/','',$code));}
@@ -73,6 +74,7 @@ function giftApply(array $u,array $b):array {global $db;
  $old=query('SELECT * FROM gift_redemptions WHERE booking=?',[$id])->fetch();if($old){if($old['card']!==$card['id'])throw new RuntimeException('conflict');$db->commit();return $old;}
  $d=json_decode($booking['data'],true);if(!in_array($booking['status'],['pending','offered','confirmed'],true)||(int)$booking['start_at']<=time()||!empty($d['recurring_requested'])||!empty($d['recurring_invoice'])||!empty($d['cancellation'])||($d['payment_policy']??'')==='cash'||query('SELECT id FROM payments WHERE booking=?',[$id])->fetch()||!empty($d['extra']['status']))throw new RuntimeException('giftBookingUnavailable');
  $card=query('SELECT * FROM gift_cards WHERE id=? FOR UPDATE',[$card['id']])->fetch();if($card['status']!=='active'||($card['claimed_by']&&$card['claimed_by']!==$u['id']))throw new RuntimeException('giftUnavailable');
+ assertReferralReservation($d['promotion']??[],$u['id'],$id);
  $amount=(int)round(($d['estimate']??0)*100);$plan=giftPlan($amount,(int)$card['balance']);$rid=uid();$lang=in_array($b['lang']??'', ['de','en','es','fr','it'],true)?$b['lang']:'de';
  query('UPDATE gift_cards SET balance=balance-?,claimed_by=?,updated=? WHERE id=?',[$plan['credit'],$u['id'],nowms(),$card['id']]);
  query('INSERT INTO gift_redemptions(id,card,booking,owner,amount,credit,cash,data,created,updated) VALUES(?,?,?,?,?,?,?,?,?,?)',[$rid,$card['id'],$id,$u['id'],$amount,$plan['credit'],$plan['cash'],json_encode(['lang'=>$lang]),nowms(),nowms()]);

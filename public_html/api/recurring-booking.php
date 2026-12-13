@@ -1,14 +1,15 @@
 <?php
 require_once __DIR__.'/monthly-period.php';
+require_once __DIR__.'/recurring-services.php';
 function recurringSource(string $id,string $owner='',bool $lock=false):array {
  $r=query('SELECT * FROM bookings WHERE id=?'.($lock?' FOR UPDATE':''),[$id])->fetch();$d=$r?json_decode($r['data'],true):[];
- if(!$r||($owner&&$r['customer']!==$owner)||$r['service']!=='cleaning'||!in_array($r['status'],['quote_pending','subscription_pending'],true)||empty($d['recurring_requested'])||!in_array($d['cleaning_frequency']??'', ['weekly','fortnightly','monthly'],true)||query('SELECT id FROM payments WHERE booking=?',[$id])->fetch())throw new RuntimeException('conflict');
+ if(!$r||($owner&&$r['customer']!==$owner)||!supportsRecurringService($r['service'])||!in_array($r['status'],['quote_pending','subscription_pending'],true)||empty($d['recurring_requested'])||!in_array($d['cleaning_frequency']??'', ['weekly','fortnightly','monthly'],true)||query('SELECT id FROM payments WHERE booking=?',[$id])->fetch())throw new RuntimeException('conflict');
  return $r;
 }
 function recurringOfferSource(mixed $id,string $service,int $visits):array {
  if(!$id)return [];if(!is_string($id)||!preg_match('/^[a-f0-9]{32}$/',$id))throw new RuntimeException('invalid');
  $r=recurringSource($id);$d=json_decode($r['data'],true);$expected=['weekly'=>4,'fortnightly'=>2,'monthly'=>1][$d['cleaning_frequency']];
- if($service!=='cleaning'||$visits!==$expected)throw new RuntimeException('invalid');
+ if($service!==$r['service']||$visits!==$expected)throw new RuntimeException('invalid');
  return ['owner'=>$r['customer'],'source_booking'=>$id,'source_version'=>(int)$r['version'],'source_details'=>$d,'frequency'=>$d['cleaning_frequency']];
 }
 function recurringPackageDates(array $snap,int $start,int $end,int $now):array {
@@ -21,12 +22,7 @@ function recurringPackageDates(array $snap,int $start,int $end,int $now):array {
  $dates=[];$gap=$frequency==='fortnightly'?14:7;
  for($i=0;$i<(int)$snap['plan']['visits'];$i++){$n=$first->modify('+'.($i*$gap).' days');if($n->getTimestamp()+$snap['plan']['hours']*3600>$end)return [];$dates[]=$n->getTimestamp();}return $dates;
 }
-function packageCancelRenewal(array $u,array $b):void {
- global $db;requireWorkflows();$e=query('SELECT * FROM recurring_enrollments WHERE id=? AND owner=?',[clean($b['id']??'',32),$u['id']])->fetch();
- if(!$e||empty($e['subscription']))throw new RuntimeException('invalid');
- $s=stripeApi('v1/subscriptions/'.$e['subscription'],['cancel_at_period_end'=>'true'],'POST','cancel-renewal-'.$e['id']);
- $db->beginTransaction();$fresh=query('SELECT data FROM recurring_enrollments WHERE id=? FOR UPDATE',[$e['id']])->fetchColumn();$d=json_decode($fresh,true);$d['cancel_at_period_end']=!empty($s['cancel_at_period_end']);query('UPDATE recurring_enrollments SET status=?,data=?,updated=? WHERE id=?',[$s['status'],json_encode($d),nowms(),$e['id']]);$db->commit();out(['ok'=>true]);
-}
+function packageCancelRenewal(array $u,array $b):void {out(cancelSubscriptionRenewal($u,$b));}
 function packageResumeEnrollment(array $u,array $b):void {
  requireWorkflows();$e=query('SELECT * FROM recurring_enrollments WHERE id=? AND owner=?',[clean($b['id']??'',32),$u['id']])->fetch();if(!$e||$e['status']!=='checkout')throw new RuntimeException('invalid');resumePackageCheckout($e,$u);
 }

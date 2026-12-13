@@ -1,5 +1,6 @@
 <?php
 require __DIR__.'/bootstrap.php';
+require_once __DIR__.'/review-moderation.php';
 require_once __DIR__.'/finance-core.php';
 require_once __DIR__.'/coupons-core.php';
 require_once __DIR__.'/discount-campaigns.php';
@@ -48,6 +49,11 @@ try{
   }elseif($section==='bookings'){
    $from='bookings b JOIN users u ON u.id=b.customer LEFT JOIN users p ON p.id=b.provider';$select='b.*,u.name customer_name,p.name provider_name';$order='b.created DESC';$where="COALESCE(JSON_UNQUOTE(JSON_EXTRACT(b.data,'$.submission_draft')),'false')<>'true'";
    if($term){$where.=' AND (b.id LIKE ? OR u.name LIKE ? OR b.postcode LIKE ?)';$args=["%$term%","%$term%","%$term%"];}if($filter){$where.=' AND b.status=?';$args[]=$filter;}
+   }elseif($section==='reviews'){
+   $from='bookings b JOIN users u ON u.id=b.customer LEFT JOIN users p ON p.id=b.provider';$select='b.id,b.service,b.version,b.data,u.name customer_name,p.name provider_name';$order="CAST(COALESCE(JSON_UNQUOTE(JSON_EXTRACT(b.data,'$.review.created')),0) AS UNSIGNED) DESC,b.id DESC";
+   $where="JSON_EXTRACT(b.data,'$.review.rating') IS NOT NULL";
+   if($term){$where.=" AND (u.name LIKE ? OR b.id LIKE ? OR JSON_UNQUOTE(JSON_EXTRACT(b.data,'$.review.text')) LIKE ?)";$args=["%$term%","%$term%","%$term%"] ;}
+   if(in_array($filter,['pending','approved','rejected'],true)){$where.=" AND COALESCE(JSON_UNQUOTE(JSON_EXTRACT(b.data,'$.review.moderation.status')),'pending')=?";$args[]=$filter;}
   }elseif($section==='tickets'){
    $where="COALESCE(JSON_UNQUOTE(JSON_EXTRACT(t.data,'$.kind')),'')<>'damage'";$from='tickets t JOIN users u ON u.id=t.owner';$select='t.*,u.name,u.email';$order='t.created DESC';if($term){$where.=' AND (u.name LIKE ? OR t.data LIKE ?)';$args=["%$term%","%$term%"];}if($filter){$where.=" AND JSON_UNQUOTE(JSON_EXTRACT(t.data,'$.status'))=?";$args[]=$filter;}
   }elseif($section==='payments'){
@@ -58,9 +64,19 @@ try{
   $total=(int)query("SELECT COUNT(*) FROM $from WHERE $where",$args)->fetchColumn();$rows=query("SELECT $select FROM $from WHERE $where ORDER BY $order LIMIT $limit OFFSET $offset",$args)->fetchAll();foreach($rows as &$r)if(isset($r['data'])){$r['details']=json_decode($r['data'],true);unset($r['data']);if($section==='providers')$r['verification']=providerChecklist($r['id']);}
   unset($r);
   if(in_array($section,['users','providers'],true)){foreach($rows as &$r){$role=staffRole(['id'=>$r['id']]);$r['account_types']=[];if($role)$r['account_types'][]=$role==='owner'?'administrator':'accountStaff';if(!empty($r['details']['provider']))$r['account_types'][]='provider';elseif(!$role)$r['account_types'][]='customer';}unset($r);}
-  out(['rows'=>$rows,'total'=>$total,'page'=>$page,'pages'=>(int)ceil($total/$limit)]);
+  $extra=[];if($section==='reviews'){$counts=['pending'=>0,'approved'=>0,'rejected'=>0,'all'=>0];foreach(query("SELECT COALESCE(JSON_UNQUOTE(JSON_EXTRACT(data,'$.review.moderation.status')),'pending') state,COUNT(*) total FROM bookings WHERE JSON_EXTRACT(data,'$.review.rating') IS NOT NULL GROUP BY state")->fetchAll() as $count){$state=$count['state'];if(isset($counts[$state]))$counts[$state]+=(int)$count['total'];$counts['all']+=(int)$count['total'];}$extra['reviewCounts']=$counts;}
+  out(['rows'=>$rows,'total'=>$total,'page'=>$page,'pages'=>(int)ceil($total/$limit)]+$extra);
  }
- if($_SERVER['REQUEST_METHOD']!=='POST')failAdmin('invalid',405);mutationGuard();$b=json_decode(file_get_contents('php://input'),true,64,JSON_THROW_ON_ERROR);$op=$b['op']??'';$area=match($op){'ticket'=>'tickets','approve'=>'providers','block'=>'users','assign','release','cancel','rescheduleAdmin','quote','confirmCompletion'=>'bookings','cancelWaive'=>'finance','settlement'=>'payments',default=>'settings'};if(!allowStaff($u,$area))failAdmin('forbidden',403);$id=clean($b['id']??'',32);
+ if($_SERVER['REQUEST_METHOD']!=='POST')failAdmin('invalid',405);mutationGuard();$b=json_decode(file_get_contents('php://input'),true,64,JSON_THROW_ON_ERROR);$op=$b['op']??'';$area=match($op){'reviewModerate'=>'reviews','ticket'=>'tickets','approve'=>'providers','block'=>'users','assign','release','cancel','rescheduleAdmin','quote','confirmCompletion'=>'bookings','cancelWaive'=>'finance','settlement'=>'payments',default=>'settings'};if(!allowStaff($u,$area))failAdmin('forbidden',403);$id=clean($b['id']??'',32);
+ if($op==='reviewModerate'){
+  $state=clean($b['state']??'',20);$reason=clean($b['reason']??'',1000);
+  $db->beginTransaction();$row=query('SELECT * FROM bookings WHERE id=? FOR UPDATE',[$id])->fetch();
+  if(!$row)failAdmin('notFound',404);
+  if(!isset($b['version'])||(int)$b['version']!==(int)$row['version'])failAdmin('conflict',409);
+  $data=moderateReviewData(json_decode($row['data'],true),$state,$reason,$u['id'],nowms());
+  query('UPDATE bookings SET data=?,version=version+1 WHERE id=?',[json_encode($data),$id]);
+  audit('reviewModerate',$id,['state'=>$state,'reason'=>$reason]);$db->commit();out(['ok'=>true]);
+ }
  if($op==='discountCampaign'){if(staffRole($u)!=='owner')failAdmin('forbidden',403);saveDiscountCampaign($b);out(['ok'=>true]);}
  if(in_array($op,['couponCreate','couponToggle'],true)){if(staffRole($u)!=='owner')failAdmin('forbidden',403);couponAdminMutation($b,$u['id']);out(['ok'=>true]);}
  if($op==='discountSettings'){
@@ -148,4 +164,4 @@ try{
   query('INSERT INTO manual_settlements VALUES(?,?,?,?,?,?,?)',[uid(),$id,$r['provider'],$amount,$ref,nowms(),$u['id']]);$b['recorded_amount']=$amount;
  }else failAdmin('invalid');
  audit($op,$id,['reason'=>$reason,'provider'=>$b['provider']??null,'amount'=>$b['amount']??$b['recorded_amount']??null,'reference'=>$b['reference']??null]);$db->commit();out(['ok'=>true]);
-}catch(Throwable $e){if($db->inTransaction())$db->rollBack();error_log('FavoraGo admin: '.$e->getMessage());$key=$e->getMessage();out(['error'=>in_array($key,['conflict','paymentUnavailable','paymentReview','couponInvalid','couponExists','couponMigration'],true)?$key:'serverError'],in_array($key,['conflict','paymentReview'],true)?409:500);}
+}catch(Throwable $e){if($db->inTransaction())$db->rollBack();error_log('FavoraGo admin: '.$e->getMessage());$key=$e->getMessage();out(['error'=>in_array($key,['frequencyOptionsRequired','forbidden','conflict','paymentUnavailable','paymentReview','couponInvalid','couponExists','couponMigration','invalid','reasonRequired'],true)?$key:'serverError'],in_array($key,['conflict','paymentReview'],true)?409:($key==='forbidden'?403:(in_array($key,['frequencyOptionsRequired','invalid','reasonRequired'],true)?400:500)));}

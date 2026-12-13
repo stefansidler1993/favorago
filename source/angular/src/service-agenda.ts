@@ -4,6 +4,7 @@ import {agendaDay,agendaRows,agendaCells} from './service-agenda-dates';
 @Component({selector:'fg-service-agenda',templateUrl:'./service-agenda.html',styleUrl:'./service-agenda.css'})
 export class ServiceAgenda {
  @Input() bookings:any[]=[];@Input() lang='de';@Input() provider=false;@Input() label:(key:string)=>string=k=>k;@Output() selectBooking=new EventEmitter<string>();
+ @Input() canReview:(booking:any)=>boolean=()=>false;@Output() review=new EventEmitter<string>();
  selected=agendaDay(new Date());month=this.selected.slice(0,7);
  rows(){return agendaRows(this.bookings);}
  days(){return agendaCells(this.month);}

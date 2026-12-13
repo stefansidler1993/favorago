@@ -1,6 +1,6 @@
 import propertySizePresets from './property-size-presets.json';
 import {Component,Input,Output,EventEmitter} from '@angular/core';
-import labels from './task-i18n.json';
+import labels from './task-i18n.localized';
 import assets from './visual-assets.json';
 import sizeLabels from './task-size-labels.json';
 @Component({selector:'fg-size-picker',template:`

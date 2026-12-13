@@ -1,6 +1,6 @@
 import {Component,Input,Output,EventEmitter,OnDestroy,OnChanges,SimpleChanges,signal} from '@angular/core';
 import {FormsModule} from '@angular/forms';
-import labels from './features-i18n.json';
+import labels from './features-i18n.localized';
 type Place={label:string,address:string,postcode:string,city:string};
 let counter=0;
 @Component({selector:'fg-address',imports:[FormsModule],templateUrl:'./address.html',styleUrl:'./address.css'})

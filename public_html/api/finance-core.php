@@ -14,6 +14,8 @@ function checkoutParams(array $row,array $p,array $u):array {global $cfg;$d=json
  $params=['mode'=>'payment','integration_identifier'=>'favorago_prepaid_ysdkqvma','customer'=>stripeCustomer($u),'client_reference_id'=>$row['id'],'metadata'=>['booking_id'=>$row['id'],'payment_id'=>$p['id']],'payment_intent_data'=>['metadata'=>['booking_id'=>$row['id']],'transfer_group'=>'FG_'.$row['id'],'receipt_email'=>$u['email']],'line_items'=>[['price_data'=>['currency'=>'chf','unit_amount'=>(int)$p['amount'],'tax_behavior'=>'inclusive','product_data'=>$product],'quantity'=>1]],'locale'=>$p['language'],'ui_mode'=>'embedded_page','redirect_on_completion'=>'if_required','return_url'=>$cfg['origin'].'/#bookings?payment_return=1'];
  if(!empty($d['promotion'])&&empty($d['promotion']['monthly'])){$params['line_items'][0]['price_data']['unit_amount']+=(int)$d['promotion']['discount_cents'];$params['discounts']=[['coupon'=>'fg_welcome_'.$p['id']]];}
  $params=array_replace($params,embeddedMethodPolicy());
+ // Optional Stripe consent checkbox; only newly created checkout snapshots change.
+ $params['saved_payment_method_options']=['payment_method_save'=>'enabled'];
  if(!empty($cfg['invoicing_enabled']))$params['invoice_creation']=['enabled'=>'true'];if(!empty($cfg['tax_enabled'])){$params['automatic_tax']=['enabled'=>'true'];$params['billing_address_collection']='required';$params['customer_update']=['address'=>'auto','name'=>'auto'];}return $params;
 }
 // Never send a customer back to a completed Checkout, even while its webhook is delayed.

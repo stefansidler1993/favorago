@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/referrals-core.php';
 // Money is stored as integer cents; percentage values use basis points.
 function couponDefinition(array $input):array {
  $code=strtoupper(trim((string)($input['code']??'')));
@@ -67,7 +68,7 @@ function applyBookingCoupon(array $u,array $body):void {
  if(!in_array($r['status'],['pending','offered','confirmed','subscription_pending'],true)||($d['payment_policy']??'')==='cash'||!empty($d['recurring_invoice'])||query('SELECT id FROM payments WHERE booking=?',[$id])->fetch()||!empty($d['price_review_required'])||($d['extra']['status']??'')==='pending')throw new RuntimeException('couponLocked');
  if(!empty($d['recurring_requested'])&&recurringSourceLocked($id))throw new RuntimeException('couponLocked');
  if(($body['op']??'')==='couponRemove'){
-  if(empty($d['promotion'])||in_array($d['promotion']['kind']??'',['oneoff','subscription'],true))throw new RuntimeException('couponLocked');
+  if(empty($d['promotion'])||in_array($d['promotion']['kind']??'',['oneoff','subscription','referral'],true))throw new RuntimeException('couponLocked');
   $promo=$d['promotion'];query('SELECT id FROM promotion_coupons WHERE id=? FOR UPDATE',[$promo['coupon']])->fetch();
   $use=query('SELECT * FROM coupon_uses WHERE booking=? AND customer=? FOR UPDATE',[$id,$u['id']])->fetch();
   if(!$use||!empty($use['enrollment']))throw new RuntimeException('couponLocked');
@@ -93,6 +94,7 @@ function welcomeCouponParams(array $promo,string $reference):array {
  return ['id'=>'fg_welcome_'.$reference,'name'=>($promo['kind']??'')==='oneoff'?'FavoraGo · '.$promo['percent'].'% discount':(($promo['kind']??'')==='subscription'?'FavoraGo · '.$promo['percent'].'% subscription discount':'FavoraGo · '.$promo['code']),'amount_off'=>(int)$promo['discount_cents'],'currency'=>'chf','duration'=>'once','max_redemptions'=>1];
 }
 function bindWelcomeEnrollment(array $promo,string $customer,string $reference,string $enrollment):void {
+ if(($promo['kind']??'')==='referral'){bindReferralEnrollment($promo,$customer,$reference,$enrollment);return;}
  $use=query('SELECT * FROM coupon_uses WHERE booking=? AND customer=? FOR UPDATE',[$reference,$customer])->fetch();
  if(!$use||$use['coupon']!==$promo['coupon']||(int)$use['discount']!==(int)$promo['discount_cents']||!empty($use['enrollment']))throw new RuntimeException('couponFirstOrder');
  query('UPDATE coupon_uses SET enrollment=? WHERE booking=?',[$enrollment,$reference]);

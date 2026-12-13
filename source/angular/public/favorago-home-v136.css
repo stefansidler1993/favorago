@@ -17,5 +17,5 @@ html body fg-app main .hero{padding-top:28px;padding-bottom:28px;min-height:0}
 /* V149: V146 carousel inside the original V137 hero composition. */
 html body fg-app main .hero-visual.hero-slider-wrap{display:block;width:100%;min-width:0;max-width:none;margin:0;padding:0;align-self:center}
 html body fg-app main .hero-visual.hero-slider-wrap>fg-hero-slider{display:block;width:100%}
-html body fg-app .hero-slider-placeholder{aspect-ratio:3/2;border-radius:26px;background:url('/images/hero-favorago-ai-v154.png') 0 0/200% 200%;overflow:hidden}
+html body fg-app .hero-slider-placeholder{aspect-ratio:3/2;border-radius:26px;background:url('/images/favorago-slider-cleaning-v182.webp') center top/cover no-repeat;overflow:hidden}
 @media(max-width:600px){html body fg-app .hero-slider-placeholder{border-radius:19px}}

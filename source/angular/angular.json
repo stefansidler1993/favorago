@@ -17,7 +17,8 @@
               "src/experience.css",
               "src/layout.css",
               "src/design-system.css",
-              "src/typography.css"
+              "src/typography.css",
+              "src/access-state.css"
             ],
             "assets": [
               {
@@ -49,8 +50,5 @@
         }
       }
     }
-  },
-  "cli": {
-    "analytics": "7141f04f-5821-4696-ac8d-09f78f67b44d"
   }
 }

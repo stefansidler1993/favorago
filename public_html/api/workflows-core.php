@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__.'/completion-policy.php';
 require_once __DIR__.'/earnings-history.php';
 require_once __DIR__.'/cash-offsets.php';
 require_once __DIR__.'/bank-withdrawals.php';
@@ -96,10 +97,10 @@ function bookingPaymentLocked(string $id):bool {return (bool)query('SELECT id FR
 function bookingHasOpenIssue(string $id):bool {return (bool)query("SELECT id FROM tickets WHERE JSON_UNQUOTE(JSON_EXTRACT(data,'$.booking'))=? AND JSON_UNQUOTE(JSON_EXTRACT(data,'$.status'))='open' LIMIT 1",[$id])->fetchColumn();}
 function autoConfirmCompleted(int $now):int {
  global $db;$count=0;
- $rows=query("SELECT id FROM bookings WHERE status='completion' AND JSON_EXTRACT(data,'$.auto_confirm_at') IS NOT NULL AND CAST(JSON_UNQUOTE(JSON_EXTRACT(data,'$.auto_confirm_at')) AS UNSIGNED)<=? ORDER BY created LIMIT 100",[$now])->fetchAll();
+ $rows=query("SELECT id FROM bookings WHERE status='completion' AND COALESCE(NULLIF(CAST(JSON_UNQUOTE(JSON_EXTRACT(data,'$.completed_reported_at')) AS UNSIGNED),0)+86400000,CAST(JSON_UNQUOTE(JSON_EXTRACT(data,'$.auto_confirm_at')) AS UNSIGNED))<=? AND COALESCE(JSON_EXTRACT(data,'$.completion_hold'),false)<>true AND COALESCE(JSON_UNQUOTE(JSON_EXTRACT(data,'$.extra.status')),'')<>'pending' AND NOT EXISTS (SELECT 1 FROM tickets t WHERE JSON_UNQUOTE(JSON_EXTRACT(t.data,'$.booking'))=bookings.id AND JSON_UNQUOTE(JSON_EXTRACT(t.data,'$.status'))='open') ORDER BY created LIMIT 100",[$now])->fetchAll();
  foreach($rows as $entry){try{$db->beginTransaction();$row=query('SELECT * FROM bookings WHERE id=? FOR UPDATE',[$entry['id']])->fetch();$d=json_decode($row['data'],true);
- if($row['status']!=='completion'||($d['auto_confirm_hours']??0)!==24||empty($d['auto_confirm_at'])||$d['auto_confirm_at']>$now||!empty($d['completion_hold'])||bookingHasOpenIssue($row['id'])||!bookingFundsReady($row)||($d['extra']['status']??'')==='pending'){$db->commit();continue;}
- $d['confirmed_at']=$now;$d['confirmation_method']='automatic_24h';query("UPDATE bookings SET status='completed',data=?,version=version+1 WHERE id=?",[json_encode($d),$row['id']]);featureAudit('system','autoConfirmCompletion',$row['id'],['reported_at'=>$d['completed_reported_at']??null,'deadline'=>$d['auto_confirm_at']]);notice($row['customer'],$row['id'],'completed');if($row['provider'])notice($row['provider'],$row['id'],'completed');$db->commit();$count++;
+ if(!completionCanAutoConfirm($row,$now,bookingHasOpenIssue($row['id']),bookingFundsReady($row))){$db->commit();continue;}
+ $d['auto_confirm_at']=completionDeadline($d);$d['confirmed_at']=$now;$d['confirmation_method']='automatic_24h';query("UPDATE bookings SET status='completed',data=?,version=version+1 WHERE id=?",[json_encode($d),$row['id']]);featureAudit('system','autoConfirmCompletion',$row['id'],['reported_at'=>$d['completed_reported_at']??null,'deadline'=>$d['auto_confirm_at']]);notice($row['customer'],$row['id'],'completed');if($row['provider'])notice($row['provider'],$row['id'],'completed');$db->commit();$count++;
  }catch(Throwable $e){if($db->inTransaction())$db->rollBack();error_log('FavoraGo automatic completion: '.$e->getMessage());}}
  return $count;
 }

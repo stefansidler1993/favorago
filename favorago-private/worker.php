@@ -27,6 +27,7 @@ if (!empty($cfg['stripe_secret'])) {
 recoverPaidDispatches();
 
 if (workflowsReady()) { autoConfirmCompleted(nowms()); if (!empty($cfg['billing_enabled']) && !empty($cfg['stripe_secret'])) reconcileRecurringPackages(); }
+try{refreshReferralRewards();}catch(Throwable $e){if($db->inTransaction())$db->rollBack();error_log('FavoraGo referrals: '.$e->getMessage());}
 foreach (query("SELECT * FROM mail_queue WHERE status='pending' AND attempts<5 ORDER BY created LIMIT 40")->fetchAll() as $m) {
     try {
         $u = query('SELECT id,email,name FROM users WHERE id=?', [$m['owner']])->fetch();

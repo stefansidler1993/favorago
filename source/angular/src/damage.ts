@@ -1,7 +1,7 @@
 import {Component,Input,OnInit,signal} from '@angular/core';
 import {FormsModule} from '@angular/forms';
 import labels from './damage-i18n.json';
-import services from './translations.json';
+import services from './translations.localized';
 import {preparePhoto} from './image-upload';
 @Component({selector:'fg-damage',imports:[FormsModule],templateUrl:'./damage.html',styleUrl:'./damage.css'})
 export class Damage implements OnInit {

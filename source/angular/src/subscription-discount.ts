@@ -1,5 +1,6 @@
+import {discountDuration} from './discount-duration';
 import {Component,Input} from '@angular/core';
-import labels from './task-i18n.json';
+import labels from './task-i18n.localized';
 import oneOffLabels from './oneoff-i18n.json';
 import {subscriptionSaving} from './subscription-discount-math';
 @Component({selector:'fg-subscription-discount',standalone:true,template:`
@@ -17,7 +18,7 @@ export class SubscriptionDiscount {
  @Input() oneOff=false;@Input() lang='de';@Input() amount=0;@Input() offer:any;
  t(key:string){return (oneOffLabels as any)[this.lang]?.[key]||(labels as any)[this.lang]?.[key]||({month:{es:'mes',de:'Monat',en:'month',fr:'mois',it:'mese'} as any}.month[this.lang])||key;}
  totalLabel(){return ({es:'Total a pagar',en:'Total to pay',de:'Zu zahlen',fr:'Total à payer',it:'Totale da pagare'} as any)[this.lang]||'Total';}
- offerBadge(){return this.t(({forever:'discountForever',cycles:'discountCycles',window:'discountWindow'} as any)[this.offer?.mode]||'subOfferBadge');}
+ offerBadge(){if(this.offer?.mode==='cycles')return discountDuration(this.offer.cycles,this.t('discountCycles'));return this.t(({forever:'discountForever',cycles:'discountCycles',window:'discountWindow'} as any)[this.offer?.mode]||'subOfferBadge');}
  date(v:string){return new Intl.DateTimeFormat(this.lang,{timeZone:'Europe/Zurich',dateStyle:'medium',timeStyle:'short'}).format(new Date(v));}
  saving(){return subscriptionSaving(this.amount,this.offer);}
  money(cents:number){return new Intl.NumberFormat(this.lang,{style:'currency',currency:'CHF'}).format(cents/100);}

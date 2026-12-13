@@ -182,3 +182,23 @@
 
 .monthly-header .status[data-status=active]{background:#e7f7ee;color:#146840;border-color:#b7ddc7}.monthly-visit-actions{flex-wrap:wrap}.monthly-visit-actions .status{word-break:normal;overflow-wrap:normal;white-space:normal}.monthly-cycle summary>span:first-child{min-width:0}.monthly-cycle summary>strong{white-space:nowrap}
 @media(max-width:600px){.recurring-packages{padding:16px!important}.monthly-membership{padding:12px}.monthly-cycle summary{flex-wrap:wrap;gap:10px}.monthly-cycle summary>span:first-child{flex:1 1 100%}.monthly-visit{grid-template-columns:28px minmax(0,1fr)}.monthly-visit-actions{grid-column:2;display:flex;flex-direction:column;align-items:flex-start;gap:8px}.monthly-visit-actions .status{max-width:100%;padding:7px 12px}.monthly-visit-actions .button{width:100%}}
+
+.retention-panel{padding:20px;margin:16px 0;border:1px solid #cfdeea;border-radius:18px;background:#f8fbfd;max-width:720px;box-sizing:border-box}.retention-panel h4{margin:0 0 12px;font-size:18px;color:#173d58}.retention-panel label{display:block;font-weight:600;margin:12px 0 8px;font-size:14px}.retention-panel select,.retention-panel textarea{box-sizing:border-box;width:100%;border:1px solid #b8cedd;border-radius:10px;padding:12px;font:inherit;color:#173d58;background:#fff}.retention-offer{position:relative;margin-top:16px;padding:18px;border:1px solid #c5e2d1;background:#eff8f2;border-radius:14px}.retention-badge{display:inline-flex;padding:5px 10px;border-radius:8px;background:#16734e;color:white;font-weight:750;margin-bottom:12px}.retention-offer dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.retention-offer dt{font-size:12px;color:#4c6e62;line-height:1.5}.retention-offer dd{margin:4px 0 0;font-size:22px;font-weight:750;color:#175c44}.retention-offer p,.retention-cancel-help{font-size:13px;line-height:1.6;margin:12px 0}.retention-actions{display:flex;flex-wrap:wrap;gap:10px}.retention-confirmed{padding:12px 16px;background:#eef8f1;border-radius:12px;color:#186541;font-size:14px;line-height:1.6}.retention-confirmed span{display:block;font-size:12px}.retention-panel :focus-visible{outline:3px solid #0878bd;outline-offset:3px}@media(max-width:600px){.retention-panel{padding:14px}.retention-offer{padding:14px}.retention-actions{flex-direction:column}.retention-actions button,.retention-offer button{width:100%}.retention-offer dd{font-size:19px}}
+
+.retention-check,.retention-explanation{padding:14px 16px;border:1px solid #d5e3ed;border-radius:12px;background:#fff;color:#37596e;font-size:14px;line-height:1.65;margin:16px 0}
+.retention-offer dl{grid-template-columns:repeat(2,minmax(0,1fr))}.retention-offer dd{overflow-wrap:anywhere}.retention-offer dl>div{min-width:0}@media(max-width:480px){.retention-offer dl{grid-template-columns:1fr}.retention-offer dd{font-size:22px}}
+
+.service-frequencies{border-top:1px solid #d8e5e5;margin-top:1.5rem;padding-top:1.2rem}
+.service-frequency-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1rem 0}
+.service-frequency-card{min-width:0;border:1px solid #cfdfdf;border-radius:14px;padding:1rem;margin:0;background:#f8fbfa}
+.service-frequency-card legend{font-weight:700;padding:0 .35rem}
+.service-frequency-switch{display:flex!important;flex-direction:row!important;align-items:center;gap:.6rem;margin-bottom:1rem}
+.service-frequency-switch input{width:1.15rem!important;height:1.15rem;margin:0;accent-color:#176b5b}
+.service-frequency-card textarea{width:100%;box-sizing:border-box;resize:vertical;min-height:5rem}
+.service-frequency-card small{display:block;text-align:right;font-size:.75rem;color:#506666;margin-top:.3rem}
+@media(max-width:650px){.service-frequency-grid{grid-template-columns:1fr}}
+
+.service-frequency-summary{display:flex;flex-wrap:wrap;gap:.3rem;max-width:260px}.service-frequency-summary span{font-size:.75rem;padding:.25rem .45rem;background:#edf5f3;border-radius:6px;white-space:nowrap}
+
+.earnings-tips-panel{min-width:0}.earnings-tips-panel fg-tips{display:block;min-width:0}
+@media(max-width:700px){:host .feature-shell .earnings-tabs{flex-wrap:wrap;overflow:visible}:host .feature-shell .earnings-tabs button{flex:1 1 calc(50% - 4px);white-space:normal}}

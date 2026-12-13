@@ -1,7 +1,7 @@
 import {AfterViewInit,Component,ElementRef,EventEmitter,Input,OnDestroy,Output,ViewChild,signal} from '@angular/core';
-import labels from './embedded-i18n.json';
+import labels from './embedded-i18n.localized';
 const scripts=new Map<string,Promise<void>>();
-function loadScript(src:string,ready:()=>boolean):Promise<void>{
+export function loadScript(src:string,ready:()=>boolean):Promise<void>{
  if(ready())return Promise.resolve();
  const prior=scripts.get(src);if(prior)return prior;
  const promise=new Promise<void>((resolve,reject)=>{

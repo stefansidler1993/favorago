@@ -94,7 +94,10 @@
     "docHours": "Stunden",
     "docServiceAddress": "Einsatzadresse",
     "docPaymentNotCompletion": "Eine bestätigte Zahlung bedeutet nicht, dass die Dienstleistung bereits erbracht wurde. Den Buchungsstatus findest du in deinem Konto.",
-    "docTimezone": "Datum und Uhrzeit entsprechen der Schweizer Zeitzone (Europe/Zurich)."
+    "docTimezone": "Datum und Uhrzeit entsprechen der Schweizer Zeitzone (Europe/Zurich).",
+    "docTipReceipt": "Trinkgeldbeleg",
+    "docTipDescription": "Trinkgeld",
+    "docTipReceiptNote": "Dieser Beleg gilt nur für das Trinkgeld zum angegebenen Service. Er ist keine Rechnung für den Service."
   },
   "en": {
     "documentsTitle": "Your payment documents",
@@ -191,7 +194,10 @@
     "docHours": "hours",
     "docServiceAddress": "Service address",
     "docPaymentNotCompletion": "Confirmed payment does not mean the service has been completed. Check the booking status in your account.",
-    "docTimezone": "Dates and times use the Swiss time zone (Europe/Zurich)."
+    "docTimezone": "Dates and times use the Swiss time zone (Europe/Zurich).",
+    "docTipReceipt": "Tip receipt",
+    "docTipDescription": "Tip",
+    "docTipReceiptNote": "This receipt covers only the tip for the service shown. It is not an invoice for the service."
   },
   "es": {
     "documentsTitle": "Tus documentos de pago",
@@ -288,7 +294,10 @@
     "docHours": "horas",
     "docServiceAddress": "Dirección del servicio",
     "docPaymentNotCompletion": "El pago confirmado no significa que el servicio ya se haya realizado. Consulta el estado de la reserva en tu cuenta.",
-    "docTimezone": "Fechas y horas en la zona horaria de Suiza (Europe/Zurich)."
+    "docTimezone": "Fechas y horas en la zona horaria de Suiza (Europe/Zurich).",
+    "docTipReceipt": "Recibo de propina",
+    "docTipDescription": "Propina",
+    "docTipReceiptNote": "Este comprobante corresponde únicamente a la propina del servicio indicado. No es una factura del servicio."
   },
   "fr": {
     "documentsTitle": "Tes documents de paiement",
@@ -385,7 +394,10 @@
     "docHours": "heures",
     "docServiceAddress": "Adresse du service",
     "docPaymentNotCompletion": "Un paiement confirmé ne signifie pas que le service a été effectué. Consulte le statut de la réservation dans ton compte.",
-    "docTimezone": "Dates et heures dans le fuseau horaire suisse (Europe/Zurich)."
+    "docTimezone": "Dates et heures dans le fuseau horaire suisse (Europe/Zurich).",
+    "docTipReceipt": "Reçu de pourboire",
+    "docTipDescription": "Pourboire",
+    "docTipReceiptNote": "Ce reçu concerne uniquement le pourboire du service indiqué. Ce n’est pas une facture du service."
   },
   "it": {
     "documentsTitle": "I tuoi documenti di pagamento",
@@ -482,6 +494,9 @@
     "docHours": "ore",
     "docServiceAddress": "Indirizzo del servizio",
     "docPaymentNotCompletion": "Il pagamento confermato non significa che il servizio sia stato completato. Consulta lo stato della prenotazione nel tuo account.",
-    "docTimezone": "Date e orari nel fuso orario svizzero (Europe/Zurich)."
+    "docTimezone": "Date e orari nel fuso orario svizzero (Europe/Zurich).",
+    "docTipReceipt": "Ricevuta della mancia",
+    "docTipDescription": "Mancia",
+    "docTipReceiptNote": "Questa ricevuta riguarda solo la mancia per il servizio indicato. Non è una fattura del servizio."
   }
 }

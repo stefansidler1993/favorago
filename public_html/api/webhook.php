@@ -1,6 +1,7 @@
 <?php
 require __DIR__.'/bootstrap.php';
 require_once __DIR__.'/finance-core.php';
+require_once __DIR__.'/tips-core.php';
 if($_SERVER['REQUEST_METHOD']!=='POST')out(['error'=>'invalid'],405);
 $payload=file_get_contents('php://input');$ts=0;$signatures=[];
 foreach(explode(',',$_SERVER['HTTP_STRIPE_SIGNATURE']??'') as $part){$v=explode('=',$part,2);if(count($v)!==2)continue;if($v[0]==='t')$ts=(int)$v[1];if($v[0]==='v1')$signatures[]=$v[1];}
@@ -9,6 +10,7 @@ if(!$valid||abs(time()-$ts)>300)out(['error'=>'signature'],400);
 try {
  requireFeatures();$event=json_decode($payload,true,64,JSON_THROW_ON_ERROR);$type=$event['type']??'';$o=$event['data']['object']??[];$eventId=$event['id']??'';if(!$eventId)out(['error'=>'invalid'],400);
  if(query('SELECT id FROM stripe_events WHERE id=?',[$eventId])->fetch())out(['received'=>true]);
+ if(tipWebhook($type,$o)){query('INSERT IGNORE INTO stripe_events VALUES(?,?)',[$eventId,nowms()]);out(['received'=>true]);}
  if(giftWebhook($type,$o)){query('INSERT IGNORE INTO stripe_events VALUES(?,?)',[$eventId,nowms()]);out(['received'=>true]);}
  recurringWebhook($type,$o);
  // Retrieve current external state for mutable objects to tolerate out-of-order events.

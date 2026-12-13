@@ -1,3 +1,4 @@
+// Featured whole-property services and carwash packages first; remaining tasks by duration.
 // Keep the catalogue order stable while quantities and selected sizes change.
 export function tasksByDuration(tasks:any[]):any[]{
  const featured=['clean_house','clean_apartment','clean_office','carwash_package_complete','carwash_package_exterior','carwash_package_interior','carwash_package_deep'];

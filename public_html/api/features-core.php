@@ -3,6 +3,7 @@
 require_once __DIR__.'/email-template.php';
 require_once __DIR__.'/checkout-compat.php';
 require_once __DIR__.'/task-estimate.php';
+require_once __DIR__.'/recurring-services.php';
 function featuresReady():bool {static $r=null;if($r!==null)return $r;try{query('SELECT id FROM account_security LIMIT 1');query('SELECT id FROM service_catalog LIMIT 1');return $r=true;}catch(Throwable $e){return $r=false;}}
 function requireFeatures():void {if(!featuresReady())out(['error'=>'migrationRequired'],503);}
 function security(string $id):array {return featuresReady()?(query('SELECT * FROM account_security WHERE id=?',[$id])->fetch()?:['phone'=>null,'email_verified'=>0,'session_version'=>0,'closed'=>0]):['phone'=>null,'email_verified'=>0,'session_version'=>0,'closed'=>0];}
@@ -29,7 +30,7 @@ function cashBookingAuthorized(array $r,array $d):bool {
  return ($d['payment_policy']??'')==='cash'&&empty($d['recurring_invoice'])&&!empty($r['provider'])&&($c['provider']??'')===$r['provider']&&($c['customer']??'')===$r['customer']&&!empty($c['selected_at']);
 }
 
-function catalogue():array {if(!featuresReady())return [];return array_map(fn($r)=>['id'=>$r['id'],'active'=>(bool)$r['active'],'version'=>(int)$r['version'],'details'=>array_replace(['task_plan'=>defaultTaskPlan($r['id'])],json_decode($r['data'],true))],query('SELECT * FROM service_catalog ORDER BY id')->fetchAll());}
+function catalogue():array {if(!featuresReady())return [];return array_map(function($r){$d=json_decode($r['data'],true);$d=array_replace(['task_plan'=>defaultTaskPlan($r['id'])],$d);$d['frequency_settings']=serviceFrequencySettings($r['id'],$d);return ['id'=>$r['id'],'active'=>(bool)$r['active'],'version'=>(int)$r['version'],'details'=>$d];},query('SELECT * FROM service_catalog ORDER BY id')->fetchAll());}
 function seedCatalogue():void {global $cfg;foreach($cfg['rates'] as $id=>$rate)query('INSERT IGNORE INTO service_catalog VALUES(?,?,?,0,?)',[$id,json_encode(['rate'=>$rate,'names'=>[],'descriptions'=>[],'unit'=>'hour','tax_code'=>'','image'=>'']),in_array($id,$cfg['disabled_services']??[],true)?0:1,nowms()]);}
 function httpJson(string $url,string $method,array $params,array $headers=[],?array $basic=null,bool $json=false):array {$ch=curl_init();if($method==='GET'&&$params)$url.='?'.http_build_query($params);$headers[]=$json?'Content-Type: application/json':'Content-Type: application/x-www-form-urlencoded';curl_setopt_array($ch,[CURLOPT_URL=>$url,CURLOPT_RETURNTRANSFER=>true,CURLOPT_TIMEOUT=>25,CURLOPT_CONNECTTIMEOUT=>8,CURLOPT_HTTPHEADER=>$headers,CURLOPT_CUSTOMREQUEST=>$method,CURLOPT_PROTOCOLS=>CURLPROTO_HTTPS]);if($method!=='GET')curl_setopt($ch,CURLOPT_POSTFIELDS,$json?json_encode($params):http_build_query($params));if($basic)curl_setopt($ch,CURLOPT_USERPWD,implode(':',$basic));$raw=curl_exec($ch);$status=curl_getinfo($ch,CURLINFO_HTTP_CODE);curl_close($ch);$d=json_decode($raw?:'{}',true);if(!$raw||$status<200||$status>=300){error_log('FavoraGo external request status '.$status.' code '.($d['error']['code']??$d['code']??'unknown'));if(is_array($d)&&isCheckoutManagedPaymentsRejection($url,$status,$d))throw new CheckoutManagedPaymentsRejected('providerUnavailable');throw new RuntimeException('providerUnavailable');}return $d;}
 function stripeApi(string $path,array $params=[],string $method='POST',?string $key=null,?string $account=null):array {

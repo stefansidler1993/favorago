@@ -5,7 +5,7 @@ export class HeroSlider implements OnInit,OnDestroy {
  @Input() lang='de';@Input() reviews:any;@Output() choose=new EventEmitter<string>();
  expanded=signal(false);private touchX=0;private touchY=0;private lastSwipe=0;
  index=signal(0);reviewIndex=signal(0);paused=signal(false);hover=false;focused=false;
- readonly scenes=['cleaning','assembly','garden','carwash'];private timer?:ReturnType<typeof setInterval>;private motion?:MediaQueryList;
+ readonly scenes=['cleaning','assembly','garden','carwash','companionship'];private timer?:ReturnType<typeof setInterval>;private motion?:MediaQueryList;
  get copy():any{return (labels as any)[this.lang]||labels.de;}
  get scene(){return this.scenes[this.index()];}
  get items():any[]{return this.reviews?.available?(this.reviews.items||[]).filter((r:any)=>r.text?.trim()):[];}
