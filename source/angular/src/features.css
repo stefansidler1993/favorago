@@ -191,6 +191,36 @@
 .service-frequencies{border-top:1px solid #d8e5e5;margin-top:1.5rem;padding-top:1.2rem}
 .service-frequency-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1rem 0}
 .service-frequency-card{min-width:0;border:1px solid #cfdfdf;border-radius:14px;padding:1rem;margin:0;background:#f8fbfa}
+.supply-settings{container-type:inline-size}
+.supply-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.supply-heading h3{margin:0}
+.supply-heading .supply-off{margin:0;font-size:14px;white-space:normal;min-height:42px}
+.supply-settings .supply-note{font-size:14px;line-height:1.45;padding:10px 12px;margin:.75rem 0 0;border-radius:9px;background:#fff3d9;color:#704100}
+.supply-cards{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;align-items:start;margin-top:1rem}
+@container(min-width:600px){.supply-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container(min-width:870px){.supply-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.supply-cards .service-frequency-card{padding:.5rem .9rem 1rem;background:#f5f7fa;border-color:#d8e1e8}
+.supply-cards .service-frequency-card.is-on{background:#f6fafd;border-color:#bdd6e8}
+.supply-cards legend{max-width:100%;line-height:1.35;color:#174669}
+.supply-flags{display:flex;flex-wrap:wrap;align-items:center;gap:0 1rem}
+.supply-cards label.service-frequency-switch{min-height:42px;cursor:pointer;margin:0;line-height:1.35}
+.supply-cards .service-frequency-switch:has(:disabled){cursor:default;opacity:.7}
+.supply-cards .service-frequency-switch input{flex:none;accent-color:#0575a5}
+.supply-options{background:white;border:1px solid #dce6ed;padding:0 .75rem;border-radius:12px;margin-top:.25rem}
+.supply-options>*+*{border-top:1px solid #e6edf2}
+.supply-options .service-frequency-switch small{margin:0 0 0 auto;font-size:.75rem;color:#476477;line-height:1.35;font-weight:500}
+.supply-cards :is(.supply-copy,.supply-fee){display:grid;gap:6px;margin:.9rem 0 0;line-height:1.4}
+.supply-cards label.supply-fee{margin:0 0 .75rem;font-size:.78rem;font-weight:500}
+.supply-cards :is(.supply-copy textarea,.supply-fee input){margin:0;width:100%;background:#fff}
+.supply-private{border-top:1px solid #d4e1ea;margin-top:1rem}
+.supply-cards .supply-private small{line-height:1.45;text-align:left;color:#486175}
+.supply-settings .supply-fee-error{scroll-margin-top:115px}
+.package-editor>fg-supplier-quote{grid-column:1/-1;min-width:0}
+.service-editor .supply-fee-help{padding:.75rem 1rem;background:#edf5fc;border-radius:.7rem;color:#244d6d;font-size:.9rem;line-height:1.55}
+.service-editor .supply-fee input{max-width:100%;min-width:0;font-variant-numeric:tabular-nums;font-size:1rem}
+.service-editor .supply-fee input:disabled{background:#edf1f2;color:#526374}
+.service-editor .supply-fee input[aria-invalid=true]{border-color:#b53332}
+.service-editor p.supply-fee-error{color:#a72523;font-size:.85rem;line-height:1.45;margin:.3rem 0 .8rem}
 .service-frequency-card legend{font-weight:700;padding:0 .35rem}
 .service-frequency-switch{display:flex!important;flex-direction:row!important;align-items:center;gap:.6rem;margin-bottom:1rem}
 .service-frequency-switch input{width:1.15rem!important;height:1.15rem;margin:0;accent-color:#176b5b}
@@ -202,3 +232,106 @@
 
 .earnings-tips-panel{min-width:0}.earnings-tips-panel fg-tips{display:block;min-width:0}
 @media(max-width:700px){:host .feature-shell .earnings-tabs{flex-wrap:wrap;overflow:visible}:host .feature-shell .earnings-tabs button{flex:1 1 calc(50% - 4px);white-space:normal}}
+
+:host .panel-load-state {
+ display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:16px;
+ margin:20px auto; padding:clamp(20px,4vw,40px); border:1px solid #d5e4ec;
+ border-radius:16px; background:#fff; color:#31536b; text-align:center;
+}
+:host .panel-load-state p {margin:0; line-height:1.55; overflow-wrap:anywhere}
+:host .panel-load-state [role=alert] {color:#8b372b}
+:host .panel-load-state .button {min-height:44px; margin:0; white-space:normal}
+
+:host .feature-shell .section-empty {
+ padding:18px; margin:14px 0 22px; border:1px dashed #bed3df; border-radius:14px;
+ background:#f5f9fb; color:#34536a; line-height:1.55; overflow-wrap:anywhere;
+}
+:host .feature-shell :is(.service-editor-heading,.service-language-tabs,.service-editor h3,.service-editor input,.package-editor,.package-editor input,#payout-setup) {scroll-margin-top:96px}
+:host .feature-shell .editor-jumps {display:flex; flex-wrap:wrap; gap:6px; margin:16px 0 24px; padding:6px; background:#eef5f8; border:1px solid #d7e5ec; border-radius:14px}
+:host .feature-shell .editor-jumps button {
+ flex:1 1 auto; min-width:0; min-height:44px; margin:0; padding:10px 13px; color:#075782;
+ font:inherit; font-size:14px; line-height:1.35; font-weight:650; overflow-wrap:anywhere;
+ background:#fff; border:1px solid #d3e2eb; border-radius:10px; cursor:pointer;
+}
+:host .feature-shell .editor-jumps button:hover {border-color:#88b7ce; background:#f6fbff}
+:host .admin-feature-page .feature-actions > div:first-child {flex:1 1 340px; min-width:0}
+:host .admin-feature-page .feature-actions .button {white-space:normal; min-height:44px}
+:host .feature-shell .earnings-ready small {display:block; line-height:1.5; color:#38576c; margin-block:8px; font-size:14px}
+:host .feature-shell :is(.service-editor,.package-editor,.monthly-membership,.package-card,.account-sections,.earnings-ready,.earnings-tab-panel) {min-width:0; overflow-wrap:anywhere}
+:host .feature-shell :is(.service-editor,.package-editor) :is(fieldset,select,input:not([type=checkbox]),textarea) {box-sizing:border-box; min-width:0; max-width:100%}
+:host .feature-shell :is(.service-editor,.package-editor) .service-language-tabs button {min-height:44px}
+:host .feature-shell .service-editor-actions {flex-wrap:wrap; gap:12px}
+:host .feature-shell .service-editor-actions .button {min-height:48px; white-space:normal}
+:host .feature-shell .monthly-offers summary {min-height:44px; box-sizing:border-box; line-height:1.5; color:#075782; cursor:pointer}
+@media(max-width:650px) {
+ :host .feature-shell .feature-actions {gap:10px; flex-wrap:wrap}
+ :host .feature-shell .feature-actions > :is(h2,div) {flex-basis:100%}
+ :host .feature-shell .feature-actions .button {flex:1 1 116px; margin:0; min-width:0; white-space:normal; padding-inline:10px}
+ :host .feature-shell .account-sections {display:flex; flex-wrap:wrap; gap:6px}
+ :host .feature-shell .account-sections button {flex:1 1 auto; max-width:100%; line-height:1.4; white-space:normal; min-height:44px}
+ :host .feature-shell .editor-jumps button {flex:1 1 calc(50% - 6px); padding-inline:6px}
+ :host .feature-shell .service-editor-actions .button {flex:1 1 100%}
+ :host .feature-shell .earnings-hero {gap:16px; padding:16px}
+ :host .feature-shell .earnings-ready .button {width:100%; white-space:normal; margin:6px 0 0}
+ :host .feature-shell :is(.service-editor,.package-editor,.monthly-membership,.package-card) {padding:14px}
+ :host .feature-shell :is(.service-editor,.package-editor,.monthly-membership,.package-card,.service-language-panel) :is(input,select,textarea) {font-size:16px}
+ :host .feature-shell :is(.package-card,.monthly-membership) .button {width:100%; min-height:44px; white-space:normal; height:auto; line-height:1.4}
+}
+
+/* Each row retains its column headers for assistive technology on small screens. */
+:host .service-records th {white-space:normal; line-height:1.35}
+:host .service-records td {line-height:1.5; word-break:normal; overflow-wrap:anywhere}
+:host .service-records td small {color:#4d697e}
+:host .service-records td :is(.link-button,summary,.button) {min-height:44px; white-space:normal}
+:host .service-records td :is(.pill,.status) {max-width:100%; box-sizing:border-box; white-space:normal}
+@media (max-width:850px) {
+ :host .service-records {overflow:visible; background:none; border:0; border-radius:0; box-shadow:none}
+ :host .service-records table {display:block; position:relative; min-width:0; width:100%; background:none}
+ :host .service-records thead {position:absolute; height:1px; width:1px; overflow:hidden; clip-path:inset(50%)}
+ :host .service-records tbody {display:grid; grid-template-columns:minmax(0,1fr); gap:14px}
+ :host .service-records tbody tr {
+  display:block; background:#fff; min-width:0; padding:8px 16px 10px; border-radius:16px;
+  border:1px solid #d5e3eb; box-shadow:0 3px 10px #17334a06;
+ }
+ :host .service-records tbody tr td {
+  display:block; padding:10px 0; border:0; min-width:0; width:auto; max-width:none;
+  font-size:14px; color:#183b52; white-space:normal; text-align:start;
+ }
+ :host .service-records tbody tr td+td {border-top:1px solid #e6eef3}
+ :host .service-records td[data-label]::before {
+  content:attr(data-label); display:block; color:#486579; margin-bottom:4px; font-size:12px; font-weight:650;
+ }
+ :host .service-records td:last-child:has(>button)::before {display:none}
+ :host .service-records td:last-child>button {
+  width:100%; margin:0; min-height:44px; display:flex; justify-content:center; align-items:center;
+  padding:9px 12px; border:1px solid #b6d3e4; border-radius:10px; font-weight:650; background:#f3f9fc; color:#075782;
+ }
+ :host .service-records td:last-child>button:hover {background:#e6f3f9}
+}
+@media (min-width:630px) and (max-width:850px) {
+ :host .service-records tbody {grid-template-columns:repeat(2,minmax(0,1fr))}
+ :host .service-records tbody tr:only-child {grid-column:1/-1}
+}
+.plot-day-short{display:none}
+@media screen and (max-width:650px){
+ :host .feature-shell .earnings-plot .earnings-chart{gap:2px}
+ :host .feature-shell .earnings-plot .plot-day-name{display:none}
+ :host .feature-shell .earnings-plot .plot-day-short{display:block;font-size:11px;font-weight:700;margin-top:12px;color:#375772}
+ :host .feature-shell .earnings-plot .plot-day-number{width:100%;max-width:26px;min-width:0;color:#34516c}
+ :host .feature-shell .earnings-plot .plot-body{grid-template-columns:30px minmax(0,1fr);gap:4px}
+ :host .feature-shell .earnings-plot .earnings-day{padding:0;min-width:0;max-width:none;border:0;overflow-wrap:normal}
+}
+@media screen and (max-width:385px){
+ :host .feature-shell .earnings-overview{padding-inline:10px}
+ :host .feature-shell .earnings-plot{padding-inline:7px}
+ :host .feature-shell .earnings-plot .plot-day-number{font-size:10px;height:20px}
+}
+
+:host .feature-shell .plot-selection{flex-wrap:wrap}
+:host .feature-shell .plot-selection>strong{overflow-wrap:normal;white-space:nowrap;font-size:clamp(16px,4.4vw,22px)}
+@media (max-width:600px){
+ :host .feature-shell .account-sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ :host .feature-shell .account-sections button:last-child:nth-child(odd){grid-column:1/-1}
+ :host .feature-shell .account-sections button{min-width:0;hyphens:auto}
+ :host .feature-shell .plot-selection>div{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+}

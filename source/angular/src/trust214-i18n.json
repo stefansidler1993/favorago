@@ -1,0 +1,47 @@
+{
+  "es": {
+    "detail": "Busca el distintivo junto al nombre de tu colaborador en la reserva. Indica que FavoraGo ha revisado y aprobado su perfil.",
+    "checks": [
+      "Verificamos su identidad con un documento oficial",
+      "Puedes escribirle por chat antes del servicio",
+      "Tú decides si aceptas los gastos extra",
+      "Puedes pedir ayuda desde tu reserva"
+    ]
+  },
+  "de": {
+    "detail": "Das Prüfzeichen neben dem Namen in deiner Buchung zeigt dir, dass FavoraGo das Profil geprüft und freigegeben hat.",
+    "checks": [
+      "Wir prüfen die Identität anhand eines amtlichen Ausweises",
+      "Du kannst schon vor dem Termin chatten",
+      "Du entscheidest, ob du Zusatzkosten akzeptierst",
+      "Du kannst über deine Buchung Hilfe anfordern"
+    ]
+  },
+  "en": {
+    "detail": "Look for the badge next to your provider’s name in your booking. It means FavoraGo has reviewed and approved their profile.",
+    "checks": [
+      "We verify their identity with a government-issued ID",
+      "You can chat with them before the service",
+      "You decide whether to accept extra charges",
+      "You can get help directly from your booking"
+    ]
+  },
+  "fr": {
+    "detail": "Dans votre réservation, repérez le badge à côté du nom de votre prestataire. Il indique que FavoraGo a examiné et approuvé son profil.",
+    "checks": [
+      "Nous contrôlons sa pièce d’identité",
+      "Vous pouvez échanger par chat avant la prestation",
+      "Vous pouvez refuser les frais supplémentaires",
+      "Vous pouvez demander de l’aide depuis votre réservation"
+    ]
+  },
+  "it": {
+    "detail": "Nella tua prenotazione, cerca il simbolo di verifica accanto al nome del collaboratore. Indica che FavoraGo ha esaminato e approvato il suo profilo.",
+    "checks": [
+      "Verifichiamo la sua identità con un documento ufficiale",
+      "Puoi scrivergli in chat prima del servizio",
+      "Decidi tu se accettare i costi extra",
+      "Puoi chiedere aiuto dalla tua prenotazione"
+    ]
+  }
+}

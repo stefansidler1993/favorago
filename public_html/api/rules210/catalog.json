@@ -1,0 +1,176 @@
+{
+  "starts": {
+    "type": "date",
+    "label": "Inicio de temporada",
+    "default": "",
+    "service": true,
+    "help": "Las fechas limitan el día de la primera visita. Déjalas en blanco para aceptar reservas todo el año."
+  },
+  "ends": {
+    "type": "date",
+    "label": "Fin de temporada",
+    "default": "",
+    "service": true
+  },
+  "cards": {
+    "type": "rows",
+    "label": "Tarjetas de tareas",
+    "default": [],
+    "help": "Personaliza solo las tareas que quieras cambiar. El tamaño y la cantidad se proponen cuando la tarea lo permite. El cliente puede ajustarlos.",
+    "columns": {
+      "task": {
+        "type": "task",
+        "label": "Tarea",
+        "default": ""
+      },
+      "image": {
+        "type": "image",
+        "label": "Imagen",
+        "default": ""
+      },
+      "popular": {
+        "type": "bool",
+        "label": "Destacar como popular",
+        "default": false
+      },
+      "order": {
+        "type": "number",
+        "label": "Orden",
+        "default": 50,
+        "min": 1,
+        "max": 999,
+        "step": 1
+      },
+      "size": {
+        "type": "select",
+        "label": "Tamaño sugerido",
+        "default": "medium",
+        "options": {
+          "small": "Pequeño",
+          "medium": "Mediano",
+          "large": "Grande",
+          "xl": "Muy grande"
+        }
+      },
+      "quantity": {
+        "type": "number",
+        "label": "Cantidad sugerida",
+        "default": 1,
+        "min": 1,
+        "max": 50,
+        "step": 1
+      },
+      "description": {
+        "type": "localized",
+        "label": "Qué incluye",
+        "default": {},
+        "max": 600
+      },
+      "excluded": {
+        "type": "localized",
+        "label": "Qué queda fuera",
+        "default": {},
+        "max": 600
+      }
+    },
+    "max": 50,
+    "service": true
+  },
+  "groups": {
+    "type": "rows",
+    "label": "Categorías",
+    "default": [],
+    "help": "Asigna cada tarea individual a una sola categoría. Los paquetes de lavado y las viviendas mantienen su propia sección.",
+    "columns": {
+      "title": {
+        "type": "localized",
+        "label": "Nombre de la categoría",
+        "default": {},
+        "max": 80
+      },
+      "order": {
+        "type": "number",
+        "label": "Orden",
+        "default": 50,
+        "min": 1,
+        "max": 999,
+        "step": 1
+      },
+      "tasks": {
+        "type": "tasks",
+        "label": "Tareas",
+        "default": []
+      }
+    },
+    "max": 20,
+    "service": true
+  },
+  "bundles": {
+    "type": "rows",
+    "label": "Paquetes de tareas",
+    "default": [],
+    "help": "Elige al menos dos tareas compatibles. Se añaden juntas y se calculan con sus tarifas habituales.",
+    "columns": {
+      "title": {
+        "type": "localized",
+        "label": "Nombre del paquete",
+        "default": {},
+        "max": 80
+      },
+      "image": {
+        "type": "image",
+        "label": "Imagen",
+        "default": ""
+      },
+      "tasks": {
+        "type": "tasks",
+        "label": "Tareas incluidas",
+        "default": []
+      }
+    },
+    "max": 15,
+    "service": true
+  },
+  "incompatible": {
+    "type": "rows",
+    "label": "Tareas incompatibles",
+    "default": [],
+    "help": "El cliente solo podrá elegir una de las tareas de cada grupo.",
+    "columns": {
+      "tasks": {
+        "type": "tasks",
+        "label": "Tareas que no se pueden combinar",
+        "default": []
+      }
+    },
+    "max": 50,
+    "service": true
+  },
+  "questions": {
+    "type": "rows",
+    "label": "Preguntas al reservar",
+    "default": [],
+    "help": "Deja la tarea en blanco para preguntar en todas las reservas de este servicio. Evita pedir datos sensibles.",
+    "columns": {
+      "task": {
+        "type": "task",
+        "label": "Tarea opcional",
+        "default": "",
+        "optional": true
+      },
+      "title": {
+        "type": "localized",
+        "label": "Pregunta",
+        "default": {},
+        "max": 180
+      },
+      "required": {
+        "type": "bool",
+        "label": "Respuesta obligatoria",
+        "default": true
+      }
+    },
+    "max": 12,
+    "service": true
+  }
+}

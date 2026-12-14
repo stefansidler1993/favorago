@@ -1,0 +1,117 @@
+/* Shared public navigation. Also loaded when arriving directly on an interior page. */
+html body fg-app>header.hp-header{--hp-pad:clamp(24px,4.5vw,68px);--hp-ink:#102b49;--hp-blue:#0769ce;--hp-green:#087856;--hp-border:#dbe7ef;--hp-title:'Plus Jakarta Sans Variable','Inter Variable',sans-serif}
+html body fg-app>header.hp-header{padding:0 max(var(--hp-pad),(100% - 1200px)/2);height:76px;color:var(--hp-ink);border-bottom:1px solid #dfebf3;gap:clamp(20px,3.3vw,50px)}
+html body fg-app>header.hp-header .brand img{max-width:181px;height:auto}
+html body fg-app>header.hp-header .login{background:var(--hp-blue);border:0;border-radius:12px;color:#fff;padding:0 19px;min-height:44px;font-weight:650}
+html body fg-app>header.hp-header .login:hover{background:#0058b8}
+html body fg-app>header.hp-header nav:not(.open)>a{color:#243f58;font-size:14px;font-weight:600}
+html body fg-app>header.hp-header nav:not(.open)>a:hover{color:var(--hp-blue)}
+html body fg-app>header.hp-header .language{color:var(--hp-ink)}
+html body fg-app>header.hp-header nav.open{top:100%}
+html body fg-app>.site-footer .footer-grid.no-payments213{grid-template-columns:1fr 1fr}
+@media(max-width:1120px){
+ html body fg-app>header.hp-header{gap:18px}
+ html body fg-app>header.hp-header .brand img{max-width:154px}
+ html body fg-app>header.hp-header nav:not(.open)>a{font-size:13px}
+ html body fg-app>header.hp-header .login{padding-inline:13px}
+}
+@media(max-width:950px){
+ html body fg-app>header.hp-header{height:70px;gap:12px}
+ html body fg-app>header.hp-header .brand img{max-width:145px}
+}
+@media(max-width:760px){
+ html body fg-app>header.hp-header{--hp-pad:clamp(14px,4.3vw,28px)}
+ html body fg-app>header.hp-header{height:64px}
+ html body fg-app>header.hp-header .brand img{max-width:140px}
+ html body fg-app>header.hp-header .login{min-height:40px;font-size:13px;padding-inline:12px}
+ html body fg-app>.site-footer .footer-grid.no-payments213{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+ html body fg-app>header.hp-header .brand img{max-width:min(34vw,138px)}
+ html body fg-app>header.hp-header .header-actions{gap:5px}
+ html body fg-app>header.hp-header .language select{width:79px;height:40px;padding:0 19px 0 3px;background-position:right 3px center}
+ html body fg-app>header.hp-header{gap:8px}
+ html body fg-app>header.hp-header .login{height:39px;width:39px;min-height:39px;min-width:39px;padding:0}
+ html body fg-app>header.hp-header .login span{display:none}
+ html body fg-app>header.hp-header .icon-button{min-width:38px;width:38px;padding:0}
+}
+
+/* Catalog location autocomplete is rendered by fg-address. */
+fg-public219 .pv fg-icon svg,.pv-help :is(.support-actions219,.support-head219) fg-icon svg{width:22px;height:22px;display:block;flex:none}
+fg-public219 .pv .pv-popular fg-icon svg{width:18px;height:18px}
+fg-public219 .pv .pv-mark fg-icon svg{width:26px;height:26px}
+fg-public219 .pv-search .address-assist{position:static;display:block;margin:0;padding:0}
+html body fg-app main#content fg-public219 .pv-search label{display:block;margin:0;font:650 14px/1.45 'Inter Variable',sans-serif;letter-spacing:-.01em;color:#102b49}
+html body fg-app main#content fg-public219 .pv-search input{display:block;background:transparent;outline:0;box-shadow:none;border:none;padding:0;margin:0;border-radius:0;height:29px;min-height:0;width:100%;min-width:0;text-overflow:ellipsis;color:#102b49;font:450 16px/1.4 'Inter Variable',sans-serif}
+html body fg-app main#content fg-public219 .pv-search input::placeholder{color:#5c748a;opacity:1}
+fg-public219 .pv-search .address-assist .place-results{position:absolute;top:100%;width:100%;left:0;margin:3px 0 0;z-index:6;box-shadow:0 10px 25px #16385b24}
+fg-public219 .pv-search .address-assist .lookup-status{font-size:13px;color:#285778;margin:2px 0 0}
+@media(max-width:760px){
+ fg-public219 .pv-search .address-assist .place-results{width:min(78vw,400px)}
+ html body fg-app main#content fg-public219 .pv-search label{font-size:13px}
+}
+/* Help and customer support */
+html body fg-app main .pv-help{--pg-pad:clamp(22px,4.5vw,68px);--pg-font:'Plus Jakarta Sans Variable','Inter Variable',sans-serif;--pg-width:min(1200px,100% - 2 * var(--pg-pad));background:white;color:#102b49;padding:0 0 22px;overflow-wrap:anywhere}
+.pv-help *{min-width:0}
+.pv-help .support-head219{position:relative;padding:48px var(--pg-pad) 0;isolation:isolate}
+.pv-help .support-head219:before{content:"";inset:0 0 44px;position:absolute;background:radial-gradient(circle at 95% 84%,#d5f6e9 0%,transparent 35%),linear-gradient(110deg,#e2f1ff,#f1f8ff 50%,#e3f4ff);z-index:-2;border-bottom:1px solid #dfecf3}
+.pv-help .support-main219{margin:auto;text-align:center;max-width:770px}
+.pv-help .support-label219{display:inline-flex;align-items:center;gap:8px;color:#0763bc;font-weight:700;font-size:15px}
+.pv-help .support-main219 h1{font:790 clamp(35px,4vw,57px)/1.16 var(--pg-font);letter-spacing:-.046em;color:#102b49;margin:9px auto 13px;text-wrap:balance}
+.pv-help .support-main219 p{margin:0;color:#3d5e7e;font-size:clamp(16px,1.3vw,18px);line-height:1.5;text-wrap:pretty}
+html body fg-app main#content .pv-help .support-search219{display:flex;flex-flow:row nowrap;text-align:left;gap:14px;align-items:center;background:white;box-shadow:0 8px 26px #153c6212;border-radius:17px;padding:5px 19px;max-width:680px;margin:25px auto 30px;border:1px solid #bcd6e9;color:#0769ce}
+.pv-help .support-search219:focus-within{outline:3px solid #1875d0;outline-offset:2px}
+html body fg-app main#content .pv-help .support-search219 input{display:block;text-align:left;min-width:0;font:500 16px/1.4 'Inter Variable',sans-serif;color:#102b49;flex:1;background:none;border:0;height:52px;padding:0;border-radius:0;outline:none;box-shadow:none;margin:0}
+.pv-help .support-search219 input::-webkit-search-cancel-button{display:none}
+.pv-help .support-search219 button{display:grid;place-items:center;border-radius:50%;background:#eff6fc;border:0;cursor:pointer;width:36px;height:36px;flex:none;color:#21517c}
+.pv-help .support-actions219{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:1010px;gap:18px;margin:auto}
+.pv-help .support-actions219 :is(button,a){display:flex;gap:15px;align-items:center;min-height:90px;font:710 16px/1.4 var(--pg-font);color:#173557;letter-spacing:-.02em;text-align:left;border-radius:18px;padding:16px 19px;background:white;border:1px solid #dae7f0;box-shadow:0 8px 22px #174c7610;text-decoration:none;cursor:pointer;white-space:normal}
+.pv-help .support-actions219 :is(button,a):hover{border-color:#67a3da;color:#0067c8}
+.pv-help .support-actions219 span,.pv-help .help-contact .icon-tile{display:grid;place-items:center;width:45px;height:45px;flex:none;border-radius:14px;color:#0769ce;background:#e5f2ff}
+.pv-help .support-actions219 button:nth-child(2) span{color:#087856;background:#e2f7f0}
+.pv-help .support-actions219 a span{color:#9d580c;background:#fff1da}
+.pv-help .support-actions219 i{font:500 22px/1 'Inter Variable',sans-serif;color:#0862bb;margin-left:auto}
+.pv-help .help-content,.pv-help .help-requests{max-width:none;width:var(--pg-width);margin:0 auto;padding:50px 0;scroll-margin-top:96px}
+.pv-help .help-content{grid-template-columns:minmax(0,1fr) minmax(280px,29%);gap:clamp(25px,4vw,60px)}
+.pv-help .help-topics{gap:8px;margin-bottom:25px}
+.pv-help .help-topics button{border-radius:40px;padding:10px 11px;font-size:13px;line-height:1.3;font-weight:600;min-height:42px;background:#fff;border:1px solid #d1e1ed;color:#284564}
+.pv-help .help-topics button.selected{background:#0769ce;color:white;border-color:#0769ce}
+.pv-help .help-topics button:hover{border-color:#0769ce}
+.pv-help :is(.help-section-heading,.help-contact) h2{font:760 clamp(22px,2.15vw,30px)/1.25 var(--pg-font);letter-spacing:-.035em;color:#102b49;margin:0}
+.pv-help .help-section-heading{gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.pv-help .help-section-heading>span{color:#4c6680;font-size:14px}
+.pv-help .help-faq-list{gap:0;border-top:1px solid #dbe8f1}
+.pv-help details.help-faq{border:0;border-bottom:1px solid #dbe8f1;box-shadow:none;border-radius:0;margin:0}
+.pv-help details.help-faq summary{padding:19px 4px;line-height:1.45;font-weight:620;color:#153556;font-size:16px}
+.pv-help details.help-faq summary:focus-visible{outline-offset:-3px}
+.pv-help .help-faq-toggle{display:grid;place-items:center;border-radius:50%;width:29px;height:29px;flex:none;background:#edf6ff;font-weight:500;font-size:20px}
+.pv-help details.help-faq[open] summary{color:#0562b5}
+.pv-help details.help-faq p{padding:0 35px 20px 4px;margin:0;color:#435e74;font-size:15.5px;line-height:1.7}
+.pv-help .help-contact{background:linear-gradient(160deg,#f0f7ff,#f4fafd);box-shadow:none;border:1px solid #dce9f4;border-radius:22px;padding:clamp(21px,2.3vw,32px)}
+.pv-help .help-contact h2{font-size:23px;margin:17px 0 10px}
+.pv-help .help-contact p{color:#405d79;line-height:1.6}
+.pv-help .help-contact .icon-tile{background:white;border:1px solid #d9e7f2}
+.pv-help .help-contact .button,.pv-help .help-login .primary{background:#0769ce;border-color:#0769ce;border-radius:12px;min-height:48px;white-space:normal;line-height:1.4}
+.pv-help .help-contact .button:hover,.pv-help .help-login .primary:hover{background:#0454a8}
+@media(max-width:960px){
+ .pv-help .support-actions219{gap:12px}
+ .pv-help .support-actions219 :is(button,a){font-size:15px;gap:10px;padding:13px}
+ .pv-help .help-content{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:760px){
+ html body fg-app main .pv-help{--pg-pad:clamp(15px,4.3vw,28px)}
+ .pv-help .support-head219{padding-top:28px}
+ .pv-help .support-main219 h1{font-size:clamp(29px,7.3vw,39px)}
+ html body fg-app main#content .pv-help .support-search219{padding:1px 14px;gap:10px;margin:19px auto}
+ .pv-help .support-actions219{gap:7px}
+ .pv-help .support-actions219 :is(button,a){flex-direction:column;text-align:center;font-size:13px;border-radius:14px;line-height:1.3;gap:8px;padding:12px 7px}
+ .pv-help .support-actions219 i{display:none}
+ .pv-help .support-actions219 span{width:38px;height:38px;border-radius:12px}
+ .pv-help .help-content,.pv-help .help-requests{padding-block:32px}
+ .pv-help .help-topics{gap:6px;margin-bottom:20px}
+ .pv-help .help-topics button{font-size:13px;padding:8px 11px;min-height:38px}
+ .pv-help details.help-faq summary{font-size:15px;padding-block:16px}
+ .pv-help details.help-faq p{padding-right:10px}
+}
+@media(forced-colors:active){fg-public219 .pv-search :is(.pv-field,.pv-location):focus-within{outline:2px solid Highlight}}
+

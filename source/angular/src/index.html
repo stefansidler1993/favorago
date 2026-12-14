@@ -1,9 +1,366 @@
-<!doctype html><html lang="de"><head><meta charset="utf-8"><title>FavoraGo — Hilfe im Alltag</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0056b8"><meta name="description" content="FavoraGo: everyday help from independent collaborators in Switzerland."><base href="/">
+<!doctype html><html lang="de"><head><meta charset="utf-8"><title>FavoraGo — Hilfe im Alltag</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0056b8"><meta name="description" content="FavoraGo vermittelt dir selbstständige Partner für alltägliche Aufgaben in der Schweiz."><base href="/">
 <link rel="icon" href="/favicon-v182.ico" type="image/x-icon" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/favicon-32x32-v182.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/favicon-16x16-v182.png" type="image/png" sizes="16x16">
 <link rel="apple-touch-icon" href="/apple-touch-icon-v182.png" sizes="180x180">
-<link rel="preload" href="/images/favorago-slider-cleaning-v182.webp" as="image" fetchpriority="high">
+<link rel="preload" href="/favorago-logo-final-v143.png" as="image" fetchpriority="high">
+<script>
+if(!location.hash || /^#home(?:[?]|$)/.test(location.hash)){
+ const hero=document.createElement('link');
+ hero.rel='preload';hero.as='image';hero.fetchPriority='high';
+ hero.href='/images/favorago-slider-cleaning-v182.webp';
+ document.head.append(hero);
+}
+</script>
 <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/favorago-catalog-v134.css?v=161" data-beasties-skip>
 <link rel="stylesheet" href="/favorago-vivid-v135.css" media="screen" data-beasties-skip><link rel="stylesheet" href="/favorago-home-v136.css?v=182" media="screen" data-beasties-skip>
-</head><body><fg-app><div role="status" aria-label="FavoraGo" style="min-height:40vh;display:grid;place-items:center;font:600 20px system-ui;color:#0866b1">FavoraGo…</div></fg-app></body></html>
+<!-- Render without waiting for Angular or its language pack. -->
+<style data-beasties-skip>
+body:has(> #fg-startup){margin:0;overflow:hidden}
+#fg-startup~fg-app{visibility:hidden}
+#fg-startup{
+ position:fixed;inset:0;z-index:2147483646;display:flex;overflow:auto;overscroll-behavior:contain;
+ padding:clamp(16px,4vw,48px);box-sizing:border-box;text-align:center;color:#0d3056;
+ background:radial-gradient(ellipse at 90% 95%,#e1f7eb,transparent 55%),radial-gradient(ellipse at 7% 4%,#deefff,transparent 60%),#f6faff;
+ font:500 16px/1.55 'Inter Variable',system-ui,sans-serif
+}
+#fg-startup *{box-sizing:border-box}
+#fg-startup [hidden]{display:none!important}
+#fg-startup .fg-welcome{
+ width:min(100%,474px);margin:auto;padding:30px 32px 38px;border:1px solid #fff;
+ background:white;border-radius:32px;box-shadow:0 26px 72px -23px #0c426929,0 3px 8px #17467306;
+ overflow-wrap:anywhere
+}
+#fg-startup img{display:block;width:min(178px,65%);height:auto;margin:0 auto;aspect-ratio:1983/793;object-fit:contain}
+#fg-startup .fg-scene{display:block;width:100%;height:auto;max-width:386px;margin:8px auto 20px;overflow:visible}
+#fg-startup strong{display:block;font:800 clamp(21px,4.2vw,26px)/1.28 'Plus Jakarta Sans Variable',system-ui,sans-serif;letter-spacing:-.037em;text-wrap:balance;color:#0b2f55}
+#fg-startup p{max-width:37ch;font:inherit;font-size:15px;color:#45617b;margin:11px auto 0;text-wrap:balance}
+#fg-startup p:empty{display:none}
+.fg-wait-track{display:block;position:relative;width:min(184px,72%);height:5px;border-radius:10px;background:#e3eff9;overflow:hidden;margin:26px auto 0}
+.fg-wait-track::after{content:"";display:block;height:100%;width:50%;border-radius:inherit;background:linear-gradient(90deg,#0070d8,#0095ba 52%,#1caa68);transform:translateX(50%)}
+#fg-startup button{display:block;margin:22px auto 0;padding:12px 23px;min-height:46px;max-width:100%;border:0;border-radius:14px;background:#0566c3;color:white;font:650 15px/1.4 'Inter Variable',system-ui,sans-serif;cursor:pointer}
+#fg-startup button:hover{background:#0055ab}
+#fg-startup button:focus-visible{outline:3px solid #129571;outline-offset:4px}
+@keyframes fg-travel{from{transform:translateX(-105%)}to{transform:translateX(205%)}}
+@keyframes fg-float{from{transform:translateY(-3px)}to{transform:translateY(3px)}}
+@media(prefers-reduced-motion:no-preference){
+ .fg-wait-track::after{animation:fg-travel 1.65s cubic-bezier(.45,.05,.55,.95) infinite}
+ #fg-startup:not([data-stopped]) .fg-floating{animation:fg-float 1.9s ease-in-out infinite alternate}
+}
+@media(max-width:520px){
+ #fg-startup .fg-welcome{padding:24px 18px 32px;border-radius:26px}
+ #fg-startup .fg-scene{margin:12px auto 20px}
+ #fg-startup img{width:min(156px,68%)}
+ #fg-startup p{font-size:14px}
+}
+@media(max-height:570px){
+ #fg-startup{padding:10px}
+ #fg-startup .fg-welcome{padding:12px 20px 20px}
+ #fg-startup img{width:130px}
+ #fg-startup .fg-scene{width:200px;margin:0 auto 8px}
+ #fg-startup :is(button,.fg-wait-track){margin-top:14px}
+}
+@media(max-height:385px){#fg-startup .fg-scene{display:none}}
+/* Standard startup. The payment return keeps its card and status indicator. */
+#fg-startup[data-mode=default]{
+ background:radial-gradient(ellipse at 50% 47%,#fff 0%,#ffffff9e 30%,transparent 62%),
+  radial-gradient(ellipse at 93% 100%,#dff9ee,transparent 58%),
+  radial-gradient(ellipse at 0 0,#deefff,transparent 58%),#f5faff
+}
+#fg-startup[data-mode=default] .fg-welcome{
+ width:min(100%,560px);padding:0;border:0;background:none;box-shadow:none
+}
+#fg-startup[data-mode=payment] .fg-orbit,
+#fg-startup[data-mode=default] :is(.fg-scene,.fg-wait-track){display:none}
+#fg-startup[data-mode=default] .fg-brand{
+ position:relative;isolation:isolate;display:grid;place-items:center;
+ width:min(94%,392px,52vh);aspect-ratio:1;margin:0 auto clamp(24px,4.7vh,42px)
+}
+#fg-startup[data-mode=default] .fg-brand img{width:41%;z-index:1;position:relative}
+#fg-startup[data-mode=default] strong{font-size:clamp(20px,4.5vw,24px);font-weight:750;letter-spacing:-.03em}
+#fg-startup .fg-orbit{position:absolute;inset:0;--lap:14s;pointer-events:none;overflow:clip;overflow-clip-margin:12px}
+.fg-orbit::before,.fg-orbit::after,.fg-sweep,.fg-wheel,.fg-wheel::before{
+ position:absolute;border-radius:50%;content:""
+}
+.fg-orbit::before{
+ inset:18%;background:linear-gradient(140deg,#e3f1ffa8,#edfbf1a8);
+ box-shadow:0 0 48px #289dd615
+}
+.fg-sweep{
+ inset:22%;background:conic-gradient(from 60deg,#e0edf9 12%,#a5d9ff 36%,#0c82ed 61%,#008ece 74%,#10af81 90%,#6dc532 100%)
+}
+.fg-sweep::before{
+ content:"";position:absolute;left:92.5%;top:25.5%;width:1.8%;aspect-ratio:1;
+ border-radius:50%;background:#6dc532;transform:translate(-50%,-50%)
+}
+.fg-orbit::after{
+ inset:23.05%;background:#fff;border:4px solid #f6fbff;
+ box-shadow:inset 0 0 0 1px #eef5fc,0 8px 22px #10598e0f
+}
+.fg-wheel{inset:0}
+.fg-wheel::before{inset:9%;border:1.5px solid #cfe3f3}
+.fg-wheel [data-service]{
+ position:absolute;left:var(--x);top:var(--y);width:17.5%;aspect-ratio:1;margin:-8.75%;
+ display:grid;place-items:center;border-radius:50%;color:var(--ink228);
+ background:linear-gradient(160deg,#fff 25%,var(--ice228));border:2px solid white;
+ box-shadow:0 7px 18px -5px #0c4f8830,0 2px 4px #0954920a,0 0 0 1px #0c4f8808
+}
+.fg-wheel svg{display:block;width:54%;height:auto;overflow:visible;stroke:currentColor;stroke-width:1.85;stroke-linejoin:round;stroke-linecap:round;fill:none}
+.fg-wheel .tint{fill:var(--tint228)}
+.fg-wheel .solid{fill:currentColor;stroke:none}
+@keyframes fg-revolve{from{transform:rotate(0)}to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:no-preference){
+ /* Equal, opposite rotations keep the pictograms upright throughout the orbit. */
+ #fg-startup:not([data-stopped]) :is(.fg-wheel,.fg-wheel [data-service],.fg-sweep){
+  animation:fg-revolve var(--lap) linear infinite
+ }
+ #fg-startup:not([data-stopped]) .fg-wheel [data-service]{animation-direction:reverse}
+ .fg-sweep{--lap:1.75s}
+}
+@media(max-height:570px){
+ #fg-startup[data-mode=default] .fg-brand{margin-bottom:16px}
+ #fg-startup[data-mode=default] strong{font-size:19px}
+}
+@media(max-height:440px) and (min-width:480px){
+ #fg-startup[data-mode=default] .fg-welcome:has(button:not([hidden])){
+  display:grid;grid-template-columns:42% 1fr;column-gap:18px;align-items:center
+ }
+ #fg-startup[data-mode=default] .fg-welcome:has(button:not([hidden])) .fg-brand{grid-row:1/3;margin:0 auto}
+ #fg-startup[data-mode=default] .fg-welcome:has(button:not([hidden])) [role=status]{align-self:end}
+ #fg-startup[data-mode=default] button{align-self:start}
+}
+</style>
+</head><body>
+<div id="fg-startup" data-mode="default">
+ <div class="fg-welcome">
+  <div class="fg-brand">
+   <img src="/favorago-logo-final-v143.png" width="1983" height="793" alt="FavoraGo" fetchpriority="high">
+   <div class="fg-orbit" aria-hidden="true">
+    <span class="fg-sweep"></span>
+    <div class="fg-wheel">
+     <span data-service="cleaning" style="--x:50%;--y:9%;--ink228:#0766ca;--ice228:#e4f3ff;--tint228:#a6dcff">
+      <svg viewBox="0 0 32 32" focusable="false">
+       <path class="tint" d="M9 12h7l1 4 3 4v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-6l3-4Z"/>
+       <path d="M10 12V8L7 7V4h12l3 2-1 2h-5l-1 4m2-4 3 4M9 17h8"/>
+       <path fill="white" d="M5 21h9v4H5z"/>
+       <path class="solid" d="m25 12 1.6 4.4L31 18l-4.4 1.6L25 24l-1.6-4.4L19 18l4.4-1.6Z"/>
+       <path d="M26 5h2m-3 4 2 1"/>
+      </svg>
+     </span>
+     <span data-service="garden" style="--x:78.99%;--y:21.01%;--ink228:#16834c;--ice228:#e6faeb;--tint228:#b9edaa">
+      <svg viewBox="0 0 32 32" focusable="false">
+       <path class="tint" d="M16 15C13 8 20 4 29 3c0 7-3 15-13 12ZM15 17C6 19 3 13 3 8c7-.2 12 2 12 9Z"/>
+       <path d="M16 23c0-8 1-10 7-14M9 13l7 5"/>
+       <path class="tint" d="M7 22h18l-2 5a2 2 0 0 1-2 1H11a2 2 0 0 1-2-1Z"/>
+       <rect x="5.5" y="19" width="21" height="4" rx="1.7" fill="white"/>
+      </svg>
+     </span>
+     <span data-service="carwash" style="--x:91%;--y:50%;--ink228:#1469cb;--ice228:#e4f3ff;--tint228:#9dd9ff">
+      <svg viewBox="0 0 32 32" focusable="false">
+       <path d="m5 16 3-7a2 2 0 0 1 2-1.3h10M4 14H2m26 0h2M5 24v3h4v-3m14 0v3h4v-3M23 10l3 6"/>
+       <path class="tint" d="M8 15h16a5 5 0 0 1 5 5v3c0 .8-.6 1.5-1.5 1.5h-23C3.6 24.5 3 24 3 23v-3a5 5 0 0 1 5-5Z"/>
+       <path d="m7 19 3 1m15-1-3 1m-8 1h4"/>
+       <path class="solid" d="m25 1 1.6 4.3L31 7l-4.4 1.6L25 13l-1.6-4.4L19 7l4.4-1.7Z"/>
+      </svg>
+     </span>
+     <span data-service="pets" style="--x:78.99%;--y:78.99%;--ink228:#be620c;--ice228:#fff2da;--tint228:#ffd687">
+      <svg viewBox="0 0 32 32" focusable="false">
+       <g class="tint">
+        <ellipse cx="11.5" cy="7.5" rx="2.8" ry="4" transform="rotate(-12 11.5 7.5)"/>
+        <ellipse cx="20.5" cy="7.5" rx="2.8" ry="4" transform="rotate(12 20.5 7.5)"/>
+        <ellipse cx="5.5" cy="15" rx="2.6" ry="3.6" transform="rotate(-27 5.5 15)"/>
+        <ellipse cx="26.5" cy="15" rx="2.6" ry="3.6" transform="rotate(27 26.5 15)"/>
+        <path d="M16 14c-4 0-5 3-8 7-3 4-1 8 4 7l4-1 4 1c5 1 7-3 4-7-3-4-4-7-8-7Z"/>
+       </g>
+      </svg>
+     </span>
+     <span data-service="moving" style="--x:50%;--y:91%;--ink228:#007b86;--ice228:#def8f5;--tint228:#8be3df">
+      <svg viewBox="0 0 32 32" focusable="false">
+       <path class="tint" d="M3 13V7a1 1 0 0 1 1-1h14v17H3v-3M18 11h6l5 7v5H18Z"/>
+       <path fill="white" d="M22 11v7h7l-5-7Z"/>
+       <path d="M1.5 13h7m-7 4h4"/>
+       <circle cx="9" cy="23.5" r="3.2" fill="white"/><circle cx="24" cy="23.5" r="3.2" fill="white"/>
+      </svg>
+     </span>
+     <span data-service="assembly" style="--x:21.01%;--y:78.99%;--ink228:#7450bb;--ice228:#f2edff;--tint228:#cebaff">
+      <svg viewBox="0 0 32 32" focusable="false">
+       <path class="tint" d="M7 15V9a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v6l-3 6H10Z"/>
+       <path fill="white" d="M10 20v-4a3.5 3.5 0 0 0-7 0v5a4 4 0 0 0 4 4h18a4 4 0 0 0 4-4v-5a3.5 3.5 0 0 0-7 0v4Z"/>
+       <path d="M8 25v3m16-3v3M13 10v1m6-1v1"/>
+      </svg>
+     </span>
+     <span data-service="shopping" style="--x:9%;--y:50%;--ink228:#0b8767;--ice228:#e2faf1;--tint228:#a1ebcb">
+      <svg viewBox="0 0 32 32" focusable="false">
+       <path class="tint" d="M4 14h24l-3 12a2 2 0 0 1-2 1.5H9A2 2 0 0 1 7 26Z"/>
+       <rect x="2" y="11" width="28" height="4.5" rx="2" fill="white"/>
+       <path d="m8 11 5-7m11 7-5-7m-8 15 .7 5M16 19v5m5-5-.7 5"/>
+      </svg>
+     </span>
+     <span data-service="digital" style="--x:21.01%;--y:21.01%;--ink228:#4459ca;--ice228:#eaefff;--tint228:#b7c8ff">
+      <svg viewBox="0 0 32 32" focusable="false">
+       <path class="tint" d="M5 22V7a2 2 0 0 1 2-2h18a2 2 0 0 1 2 2v15Z"/>
+       <path fill="white" d="M2 22h28l-2 4H4Z"/>
+       <path d="M10 12q6-6 12 0m-9 3q3-3 6 0"/>
+       <circle class="solid" cx="16" cy="18" r="1.3"/>
+      </svg>
+     </span>
+    </div>
+   </div>
+  </div>
+  <svg class="fg-scene" viewBox="0 0 380 166" fill="none" aria-hidden="true" focusable="false">
+   <defs>
+    <linearGradient id="fg-sky" x2="0" y2="1"><stop stop-color="#e4f5ff"/><stop offset="1" stop-color="#f9fcff"/></linearGradient>
+    <linearGradient id="fg-blue" x1="0" x2="1" y2="1"><stop stop-color="#109eff"/><stop offset="1" stop-color="#004bb3"/></linearGradient>
+    <linearGradient id="fg-meadow" x2="1" y2=".3"><stop stop-color="#c4ecba"/><stop offset="1" stop-color="#5ec8a3"/></linearGradient>
+    <path id="fg-pine" d="M0 0l-7 17h4l-7 14h8v5h4v-5h8L3 17h4Z"/>
+    <g id="fg-house"><path fill="#fff" d="M0 9 11 0l11 9v15H0Z"/><path fill="#c4daeb" d="M22 9h15v15H22Z"/><path fill="#1565a3" d="m-3 10 14-12h17l12 12H22L11 2 1 11Z"/><path fill="#327ea6" d="M8 14h6v10H8zm19-1h5v5h-5z"/><path fill="#a9d8ef" d="M9 7h4v4H9z"/></g>
+   </defs>
+   <path fill="url(#fg-sky)" d="M19 132C10 103 38 83 67 84c6-37 50-52 78-42C177-14 276 4 291 60c40-14 76 22 69 72Z"/>
+   <circle cx="279" cy="57" r="20" fill="#ffda81"/>
+   <path d="M57 66h52c-1-8-8-12-15-10-6-18-27-16-29 2-4-1-8 3-8 8Zm242 20h50a12 12 0 0 0-12-8c-4-16-25-15-27 1-5-2-10 2-11 7Z" fill="#d7eafa"/>
+   <path d="m16 135 81-54 18 9 38-32 55 52 40-24 18 10 31-20 71 60Z" fill="#c0e3f5"/>
+   <path d="m85 137 62-46 22 13 66-70 95 103Z" fill="#82bdeb"/>
+   <path d="m235 34-13 60 15-13 24 28-4-18 43 46h30Z" fill="#529ddb"/>
+   <path d="m201 70 34-36 37 40-22-9-2 9-15-17-11 15-3-8Z" fill="#fff"/>
+   <path d="m99 137 69-54 39 49 56-42 58 47Z" fill="#9bd5e5"/>
+   <path d="M11 132q57-40 152-9c52 16 124-52 205 8Z" fill="#a3e0d0"/>
+   <use href="#fg-pine" transform="translate(311 92) scale(.95)" fill="#248b8c"/>
+   <use href="#fg-pine" transform="translate(327 104) scale(.7)" fill="#63b89c"/>
+   <use href="#fg-house" transform="translate(96 101) scale(1.14)"/>
+   <use href="#fg-house" transform="translate(69 111) scale(.8)"/>
+   <use href="#fg-house" transform="translate(273 110) scale(.75)"/>
+   <path d="M4 134c41-12 99-13 179-3 78 11 119-22 191 0-85 26-274 27-370 3Z" fill="url(#fg-meadow)"/>
+   <use href="#fg-pine" transform="translate(48 98) scale(1.14)" fill="#1c8b86"/>
+   <use href="#fg-pine" transform="translate(33 112) scale(.8)" fill="#37ad8b"/>
+   <path d="M50 144c105-8 145 1 190-7 42-8 78-5 105 3-74 23-233 21-295 4Z" fill="#85d6b3"/>
+   <path d="M186 124c11 11 71 12 34 20-13 3-31 8-33 14h-33c13-16 67-15 64-19-2-3-34-6-36-14Z" fill="white"/>
+   <ellipse cx="187" cy="121" rx="23" ry="4" fill="#145e92" opacity=".16"/>
+   <g class="fg-floating">
+    <g class="fg-bank">
+     <g transform="rotate(-9 183 64)">
+      <rect x="133" y="29" width="101" height="68" rx="12" fill="url(#fg-blue)" stroke="#fff" stroke-width="4"/>
+      <path d="M135 46h97v11h-97z" fill="#07489b"/>
+      <rect x="148" y="68" width="15" height="11" rx="2.5" fill="#ffda81"/>
+      <path d="M174 77h18m7 0h6" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>
+     </g>
+     <circle cx="222" cy="90" r="24" fill="#fff"/>
+     <circle cx="222" cy="90" r="19" fill="#e2faf0" stroke="#058261" stroke-width="3.5"/>
+     <path d="M222 79v11l8 4" stroke="#058261" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+   </g>
+   <path d="M122 40v13m-6.5-6.5h13M260 22v8m-4-4h8" stroke="#38ae94" stroke-width="3" stroke-linecap="round"/>
+   <circle cx="95" cy="25" r="3" fill="#67b2ed"/>
+  </svg>
+  <div role="status" aria-atomic="true">
+   <strong>Seite wird geladen</strong>
+   <p></p>
+  </div>
+  <span class="fg-wait-track" aria-hidden="true"></span>
+  <button type="button" hidden></button>
+ </div>
+</div>
+<fg-app inert></fg-app>
+<script>
+/* This text must be available even if the app or a translation request fails. */
+(() => {
+ const copy = {
+  es: {
+   loading:'Cargando la página', payment:'Comprobando tu pago',
+   wait:'Espera un momento. No necesitas repetir el pago.',
+   waitFail:'Vuelve a cargar la página para consultar el estado. No repitas el pago.',
+   slow:'Está tardando un poco más de lo habitual.',
+   pending:'Seguimos comprobando tu pago', later:'Puedes consultar el estado en Mis reservas. Evita volver a pagar mientras esté pendiente.',
+   unknown:'Revisa el estado de tu pago', check:'Abre tu reserva y comprueba el estado antes de volver a pagar.',
+   bookings:'Ver mis reservas', error:'No pudimos cargar la página', retry:'Volver a cargar'
+  },
+  de: {
+   loading:'Seite wird geladen', payment:'Wir prüfen deine Zahlung',
+   wait:'Einen Moment bitte. Du musst nicht erneut bezahlen.',
+   waitFail:'Lade die Seite neu, um den Status zu prüfen. Bitte bezahle nicht erneut.',
+   slow:'Es dauert etwas länger als üblich.',
+   pending:'Wir prüfen deine Zahlung weiterhin', later:'Unter «Meine Buchungen» siehst du den aktuellen Stand. Bitte zahle nicht erneut, solange die Bestätigung aussteht.',
+   unknown:'Prüfe deinen Zahlungsstatus', check:'Öffne deine Buchung und prüfe den Zahlungsstatus, bevor du erneut bezahlst.',
+   bookings:'Meine Buchungen', error:'Die Seite konnte nicht geladen werden', retry:'Erneut laden'
+  },
+  en: {
+   loading:'Loading your page', payment:'Checking your payment',
+   wait:'One moment, please. You don’t need to pay again.',
+   waitFail:'Reload to check the status. Please don’t pay again.',
+   slow:'This is taking a little longer than usual.',
+   pending:'Still checking your payment', later:'You can check the status in My bookings. Please don’t pay again while it’s pending.',
+   unknown:'Check your payment status', check:'Open your booking and check the payment status before paying again.',
+   bookings:'View my bookings', error:'We couldn’t load the page', retry:'Reload page'
+  },
+  fr: {
+   loading:'Chargement de la page', payment:'Vérification du paiement',
+   wait:'Un instant, s’il vous plaît. Vous n’avez pas besoin de payer à nouveau.',
+   waitFail:'Rechargez la page pour vérifier le statut. Ne payez pas à nouveau.',
+   slow:'Le chargement prend un peu plus de temps que prévu.',
+   pending:'Vérification toujours en cours', later:'Consultez le statut dans « Mes réservations ». Ne payez pas à nouveau pendant la vérification.',
+   unknown:'Vérifiez le statut du paiement', check:'Ouvrez votre réservation et vérifiez le statut du paiement avant de payer à nouveau.',
+   bookings:'Voir mes réservations', error:'Impossible de charger la page', retry:'Recharger la page'
+  },
+  it: {
+   loading:'Caricamento della pagina', payment:'Verifica del pagamento',
+   wait:'Attendi un momento. Non occorre pagare di nuovo.',
+   waitFail:'Ricarica la pagina per verificare lo stato. Non pagare di nuovo.',
+   slow:'Il caricamento richiede più tempo del solito.',
+   pending:'Stiamo ancora verificando il pagamento', later:'Puoi controllare lo stato in «Le mie prenotazioni». Non pagare di nuovo mentre la verifica è in corso.',
+   unknown:'Controlla lo stato del pagamento', check:'Apri la prenotazione e controlla lo stato del pagamento prima di pagare di nuovo.',
+   bookings:'Le mie prenotazioni', error:'Impossibile caricare la pagina', retry:'Ricarica la pagina'
+  }
+ };
+ const panel=document.getElementById('fg-startup'), app=document.querySelector('fg-app');
+ const action=panel.querySelector('button'), bar=panel.querySelector('.fg-wait-track');
+ let saved;
+ try{saved=localStorage.getItem('favorago-language')}catch{}
+ const supported=l=>Object.hasOwn(copy,l);
+ const lang=[saved,...(navigator.languages||[navigator.language]).map(code=>code.split('-')[0].toLowerCase())].find(supported)||'de';
+ document.documentElement.lang=lang;
+ const [route,query]=location.hash.split('?');
+ const payment=route==='#bookings'&&new URLSearchParams(query).get('payment_return')==='1';
+ panel.dataset.mode=payment?'payment':'default';
+ let timer;
+ function show(title,detail,button,handler,stopped=false){
+  clearTimeout(timer);
+  const t=copy[document.documentElement.lang]||copy[lang];
+  panel.querySelector('strong').textContent=t[title];
+  panel.querySelector('p').textContent=t[detail]||'';
+  panel.toggleAttribute('data-stopped',stopped);
+  bar.hidden=stopped;
+  action.textContent=t[button]||'';
+  action.hidden=!button;
+  action.onclick=handler||null;
+ }
+ function done(){
+  clearTimeout(timer);
+  const focused=panel.contains(document.activeElement);
+  window.removeEventListener('error',entryFailed,true);
+  panel.remove();
+  app.removeAttribute('inert');
+  if(focused)document.getElementById('content')?.focus({preventScroll:true});
+ }
+ function bookings(){
+  if(location.hash.split('?')[0]==='#bookings')history.replaceState(history.state,'',location.pathname+location.search+'#bookings');
+  done();
+ }
+ const reload=()=>location.reload();
+ panel.addEventListener('fg:ready',done);
+ function failed(){show('error',payment?'waitFail':'','retry',reload,true)}
+ // A failed entry module never reaches the Angular error handler.
+ function entryFailed(event){
+  if(event.target instanceof HTMLScriptElement&&event.target.type==='module')failed();
+ }
+ window.addEventListener('error',entryFailed,true);
+ panel.addEventListener('fg:failed',failed);
+ panel.addEventListener('fg:unknown',()=>show('unknown','check','bookings',bookings,true));
+ panel.addEventListener('fg:checking',()=>{
+  show('payment','wait');
+  timer=setTimeout(()=>show('pending','later','bookings',bookings),6500);
+ });
+ show(payment?'payment':'loading',payment?'wait':'');
+ timer=setTimeout(()=>show(payment?'payment':'loading','slow','retry',reload),15000);
+})();
+</script>
+<noscript><style>#fg-startup{display:none}</style>Bitte aktiviere JavaScript, um FavoraGo zu nutzen.</noscript>
+</body></html>

@@ -1,0 +1,29 @@
+<div class="announcement-bar ribbon214" role="region" [attr.aria-label]="copy().region">
+ <div class="ribbon-inner">
+  <button type="button" (click)="move(-1)" [attr.aria-label]="copy().previous">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>
+  </button>
+  <div class="ribbon-message" [class.reverse]="backwards()" [class.sliding]="departing()!==null" [attr.aria-live]="paused()?'polite':'off'" aria-atomic="true">
+   @for(line of messages();track line.icon){
+    <div class="ribbon-line" [class.is-active]="line===current()" [class.is-leaving]="line.icon===departing()"
+         [attr.aria-hidden]="line===current()?null:'true'"
+         (animationend)="line===current() && departing.set(null)">
+     <fg-icon [name]="line.icon" aria-hidden="true"/>
+     <span><strong>{{line.lead}}</strong> <span>{{line.body}}</span></span>
+    </div>
+   }
+  </div>
+  <button type="button" (click)="move(1)" [attr.aria-label]="copy().next">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg>
+  </button>
+  <button type="button" class="ribbon-play" (click)="toggle()" [attr.aria-label]="app.t(paused()?'announcementResume':'announcementPause')">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="paused()?'M7 4 20 12 7 20Z':'M8 6v12M16 6v12'"/></svg>
+  </button>
+ </div>
+
+ @if(!paused()){
+  @for(id of [cycle()];track id){
+   <span aria-hidden="true" class="ribbon-progress" [style.animation-duration.ms]="duration"></span>
+  }
+ }
+</div>

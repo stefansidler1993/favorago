@@ -1,0 +1,23 @@
+@if(booking){
+ <section class="aftercare-invite">
+  <header>
+   <span class="aftercare-mark" aria-hidden="true">★</span>
+   <div><h3>{{label('reviewQuestion')}}</h3><p>{{label(booking.details?.confirmation_method?.startsWith('automatic_')?'aftercareAutoReview':'aftercareReviewHelp').replace('24',''+(booking.details?.routing?.confirm_hours||24))}}</p></div>
+  </header>
+  <button type="button" class="button primary" (click)="select.emit(booking.id)">{{label('aftercareReviewAction')}}</button>
+ </section>
+}@else if(latest();as b){
+ <section class="aftercare-pending" aria-labelledby="aftercare-pending-title">
+  <header><span class="aftercare-mark" aria-hidden="true">★</span><div><h2 id="aftercare-pending-title">{{label('aftercarePendingTitle')}}</h2><p>{{label('aftercarePendingHelp')}}</p></div></header>
+  <div class="aftercare-list">
+   <article>
+    <div>
+     <strong>{{label(b.service)}}</strong>
+     <span>@if(b.counterpart?.name){ {{b.counterpart.name}} · }{{timeLabel(b)}}</span>
+     @if(b.details?.confirmation_method?.startsWith('automatic_')){<small>{{label('aftercareAutoClosed').replace('24',''+(b.details?.routing?.confirm_hours||24))}}</small>}
+    </div>
+    <button type="button" class="button outline" (click)="select.emit(b.id)" [attr.aria-label]="label('aftercareReviewAction')+' · '+label(b.service)+' · '+timeLabel(b)">@if(shortLabel){<span class="rate-short212">{{shortLabel}}</span>}<span class="rate-long212">{{label('aftercareReviewAction')}}</span></button>
+   </article>
+  </div>
+ </section>
+}

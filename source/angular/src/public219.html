@@ -1,0 +1,181 @@
+@let route=app.route();
+@if(route==='services'){
+ @let intro=title('catalogHeadline');
+ @let popular=app.popularServices();
+ @let results=app.filteredServices();
+ <section class="pv pv-services" aria-labelledby="catalog-title219">
+  <div class="pv-band">
+   <div class="pv-wrap">
+    <div class="pv-lead">
+     <div class="pv-intro">
+      <span class="pv-label"><fg-icon name="home"/>{{t('services')}}</span>
+      <h1 id="catalog-title219">{{intro[0]}} <em>{{intro[1]}}</em></h1>
+      <p>{{t('catalogIntro')}}</p>
+     </div>
+     <div class="pv-gallery" aria-hidden="true">
+      @for(s of ['garden','cleaning','assembly'];track s){
+       <div><img [src]="'/images/favorago-slider-'+s+'-v182.webp'" alt=""><span><fg-icon [name]="s"/></span></div>
+      }
+     </div>
+    </div>
+    <form class="pv-search" role="search" (ngSubmit)="showResults()">
+     <div class="pv-field">
+      <fg-icon name="search"/>
+      <div>
+       <label for="catalog-service-search">{{t('need')}}</label>
+       <input #catalogSearchInput id="catalog-service-search" name="service" autocomplete="off" maxlength="160" enterkeyhint="search"
+         [(ngModel)]="app.search" [placeholder]="app.searchFocused?'':app.searchExampleText()||t('catalogPlaceholder')"
+         (focus)="app.searchFocused=true" (blur)="app.searchFocused=false" aria-describedby="catalog-search-hint">
+      </div>
+      @if(app.search){<button type="button" class="catalog-clear pv-clear" (click)="app.search='';catalogSearchInput.focus()" [attr.aria-label]="t('catalogClear')"><fg-icon name="close"/></button>}
+     </div>
+     <div class="pv-location">
+      <fg-icon name="pin"/>
+      <fg-address mode="place" [postcode]="app.postcode" [city]="app.searchCity" [lang]="app.lang()" (changeAddress)="app.setSearchPlace($event)"/>
+     </div>
+     <button class="pv-btn" type="submit">{{copy('search')}} <span aria-hidden="true">→</span></button>
+    </form>
+    <small id="catalog-search-hint" class="pv-hint">{{t('serviceSearchExamples')}}</small>
+    @if(popular.length){
+     <div class="pv-popular" role="group" [attr.aria-label]="copy('popularNav')">
+      @for(s of popular;track s.id){<button type="button" (click)="open(s.id)"><fg-icon [name]="s.id"/>{{t(s.id)}}</button>}
+     </div>
+    }
+   </div>
+  </div>
+  <div class="pv-wrap pv-results">
+   <div class="pv-section-head">
+    <div><h2 id="service-results219" tabindex="-1">{{t('catalogBrowse')}}</h2>
+     <p role="status">{{results.length}} {{t('catalogResults')}}</p></div>
+    <a href="#how">{{t('how')}} <span aria-hidden="true">→</span></a>
+   </div>
+   <div class="pv-grid">
+    @for(s of results;track s.id){
+     @let tasks=app.taskExamples(s.id);
+     @let name=t(s.id);
+     <article class="pv-card catalog-card" [attr.data-service]="s.id">
+      <button type="button" class="pv-art" [attr.aria-label]="t('catalogChoose')+' · '+name" (click)="open(s.id)">
+       <span class="pv-picture" aria-hidden="true"></span>
+       @if(['cleaning','assembly','garden','carwash'].includes(s.id)){<span class="pv-pop"><span aria-hidden="true">★</span>{{copy('badge')}}</span>}
+      </button>
+      <div class="pv-copy">
+       <h3>{{name}}</h3><p>{{app.categoryPitch(s.id)}}</p>
+       <div class="pv-cost">
+        @if(app.rate(s.id)>0){<span>{{copy('from')}} <strong>{{app.money(app.rate(s.id))}}</strong> / {{t('hour')}}</span>}
+        @else{<strong>{{copy('quote')}}</strong>}
+        <button class="catalog-choose pv-choose" type="button" [attr.aria-label]="t('catalogChoose')+' · '+name" (click)="open(s.id)">
+         {{t('catalogChoose')}} <span aria-hidden="true">→</span>
+        </button>
+       </div>
+      </div>
+      @if(tasks.length){
+       <details class="pv-tasks" #list (toggle)="app.loadTaskPictures(list)">
+        <summary><span>{{copy('tasks')}}</span> <b>{{tasks.length}}</b><i aria-hidden="true"></i></summary>
+        <ul tabindex="0" [attr.aria-label]="copy('taskHeading')">
+         @for(task of tasks;track task.id){
+          <li><span class="task-example-thumb" aria-hidden="true" [style]="app.openedTaskLists.has(list)?task.thumbnail():null"></span>{{task.name}}</li>
+         }
+        </ul>
+        <p>{{t('categoryTasksScope')}}</p>
+       </details>
+      }
+     </article>
+    }@empty{
+     <div class="pv-empty"><fg-icon name="search"/><h3>{{t('noResults')}}</h3><p>{{t('catalogEmptyHelp')}}</p>
+      <button type="button" class="pv-btn" (click)="app.search='';catalogSearchInput.focus()">{{t('all')}}</button>
+     </div>
+    }
+   </div>
+   <div class="pv-steps-note">
+    <a href="#how">{{t('how')}} <span aria-hidden="true">→</span></a>
+    @for(key of ['catalogStepOne','catalogStepTwo','catalogStepThree'];track key;let i=$index){
+     <div><b>{{i+1}}</b>{{t(key)}}</div>
+    }
+   </div>
+   <div class="pv-notes">
+    <span><fg-icon name="calendar"/>{{t('chooseTime')}}</span>
+    <span><fg-icon name="message"/>{{t('directContact')}}</span>
+    <span><fg-icon name="card"/>{{t('paymentNote')}}</span>
+   </div>
+  </div>
+ </section>
+}@else{
+ @let p=story();
+ @let company=route==='about'||route==='business';
+ @let headline=title(p.title);
+ @let active=focusStep();
+ <section class="pv pv-story" [attr.data-view]="route" aria-labelledby="story-title219">
+  <div class="pv-band">
+   <div class="pv-wrap pv-story-head">
+    <div class="pv-intro">
+     <span class="pv-label"><fg-icon [name]="route==='business'?'briefcase':route==='partner'?'user':route==='about'?'pin':'calendar'"/>{{t(route)}}</span>
+     <h1 id="story-title219">{{headline[0]}} <em>{{headline[1]}}</em></h1>
+     <p>{{t(p.intro)}}</p>
+     <div class="pv-actions">
+      <button type="button" class="pv-btn" (click)="action()">{{t(p.action)}} <span aria-hidden="true">→</span></button>
+      <a [href]="'#'+p.second">{{t(p.second)}} <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+     </div>
+    </div>
+    <div class="pv-scenes">
+     <div class="pv-frame">
+      <img [src]="'/images/favorago-slider-'+p.images[company?0:active]+'-v182.webp'" alt="" fetchpriority="high">
+     </div>
+     @if(company){
+      <div class="pv-stamp"><span><fg-icon [name]="route==='about'?'pin':'calendar'"/></span>{{route==='about'?'Lenzburg, Aargau':t('chooseTime')}}</div>
+     }@else{
+      <div class="pv-slide" role="group" [attr.aria-label]="t('journeyAtAGlance')">
+       <div class="pv-slide-title" aria-live="polite" aria-atomic="true">
+        <span><fg-icon [name]="p.icons[active]"/></span>
+        <div><small>{{t('journeyAtAGlance')}} · {{active+1}} / 3</small><strong>{{t(p.prefix+(active+1))}}</strong></div>
+       </div>
+       <div class="pv-switch">
+        @for(n of steps;track n){
+         <button type="button" [attr.aria-label]="n+' · '+t(p.prefix+n)" [attr.aria-pressed]="active===n-1" (click)="selected.set({route,index:n-1})">{{n}}</button>
+        }
+       </div>
+      </div>
+     }
+    </div>
+   </div>
+  </div>
+  <div class="pv-wrap pv-body">
+   @if(company){
+    <div class="pv-highlights">
+     @for(n of steps;track n){<div><fg-icon [name]="(route==='about'?['user','home','globe']:['pin','calendar','check'])[n-1]"/>{{t(route+'Guide'+n)}}</div>}
+    </div>
+   }
+   <div class="pv-story-caption"><span>{{company?'FavoraGo':t('journeyStepByStep')}}</span><h2>{{t(p.section)}}</h2></div>
+   <div class="pv-list" [class.pv-offers]="route==='business'">
+    @for(n of steps;track n){
+     <article class="pv-feature">
+      @if(route==='business'){<div class="pv-banner" [attr.data-service]="p.icons[n-1]"><span class="pv-picture" aria-hidden="true"></span></div>}
+      <div class="pv-feature-text">
+       <div class="pv-mark"><span><fg-icon [name]="p.icons[n-1]"/></span>@if(!company){<b aria-hidden="true">0{{n}}</b>}</div>
+       <h3>{{t(p.prefix+n)}}</h3><p>{{t(p.prefix+n+(company?'Text':'Desc'))}}</p>
+      </div>
+     </article>
+    }
+   </div>
+   @if(company){
+    <div class="pv-details">
+     <div class="pv-detail-text"><fg-icon [name]="route==='business'?'briefcase':'pin'"/>
+      <h2>{{t(route+'DetailTitle')}}</h2><p>{{t(route+'DetailText')}}</p>
+     </div>
+     <div class="pv-questions">
+      <h2>{{t('companyFaq')}}</h2>
+      @for(slug of [route];track slug){
+      @for(n of steps;track n){
+       <details><summary>{{t('companyFaq'+n)}}<i aria-hidden="true"></i></summary><p>{{t('companyFaq'+n+'Text')}}</p></details>
+      }
+      }
+      <a href="#help">{{t('help')}} <span aria-hidden="true">→</span></a>
+     </div>
+    </div>
+   }
+   <div class="pv-cta">
+    <div><h2>{{t(p.next)}}</h2><p>{{t(p.body)}}</p></div>
+    <button type="button" class="pv-btn" (click)="action()">{{t(p.action)}} <span aria-hidden="true">→</span></button>
+   </div>
+  </div>
+ </section>
+}

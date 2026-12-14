@@ -1,4 +1,20 @@
-@if(!booking&&!admin){<nav class="gift-view-tabs" [attr.aria-label]="t('gifts')"><button type="button" [class.selected]="!wallet()" (click)="wallet.set(false)">{{t('buy')}}</button><button type="button" [class.selected]="wallet()" (click)="wallet.set(true)">{{t('wallet')}}</button></nav>}
+@if(!booking&&!admin){
+ <div class="gift-top">
+  <span class="gift-badge">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="5" rx="1.5"/><path d="M5 13v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M12 8v13M12 8C11 1 5 1 5 5.4 5 8.3 8.1 8 12 8Zm0 0c1-7 7-7 7-2.6 0 2.9-3.1 2.6-7 2.6Z"/></svg>
+   {{t('gifts')}}
+  </span>
+  <nav class="gift-view-tabs" [attr.aria-label]="t('gifts')">
+   <button type="button" [class.selected]="!wallet()" [attr.aria-pressed]="!wallet()" (click)="wallet.set(false)">{{t('buy')}}</button>
+   <button type="button" [class.selected]="wallet()" [attr.aria-pressed]="wallet()" (click)="wallet.set(true)">{{t('wallet')}}</button>
+  </nav>
+ </div>
+}
+@if(loadFailed()){
+ <div class="gift-alert connection-status" role="alert"><span>{{text('uxGiftLoad')}}</span>
+  <button type="button" class="button outline" (click)="load()" [disabled]="giftLoading()||busy()">{{text(giftLoading()?'loading':'uxRetry')}}</button>
+ </div>
+}@else{
 @if(error()){<p class="gift-alert" role="alert">{{t(error())}}</p>}
 @if(success()){<p class="gift-success" role="status">{{t(success())}}</p>}
 @if(booking){
@@ -12,6 +28,36 @@
  <div class="gift-admin-metrics"><article><span>{{t('cardsCount')}}</span><strong>{{metric('total')}}</strong></article><article><span>{{t('activeCount')}}</span><strong>{{metric('active')}}</strong></article><article><span>{{t('balanceTotal')}}</span><strong>{{money(metric('balance'))}}</strong></article><article [class.attention]="metric('mail')>0"><span>{{t('mailAttention')}}</span><strong>{{metric('mail')}}</strong></article></div>
  <div class="gift-admin-control"><label class="gift-check"><input type="checkbox" [checked]="state().settings.enabled" [disabled]="busy()||!state().ready" (change)="action({op:'configure',enabled:$any($event.target).checked})"><span>{{t('enabled')}}</span></label><span class="gift-status" [attr.data-status]="mailReady()?'active':'failed'">{{t(mailReady()?'mailReady':'mailNotReady')}}</span><span class="gift-worker-status" [class.warning]="!workerRecent()">{{t(workerRecent()?'workerRecent':'workerMissing')}}@if(state().mail?.worker_at){<small>{{t('workerLabel')}}: {{whenTime(state().mail.worker_at)}}</small>}</span></div>
  @if(state().ready===false){<p class="gift-alert">{{t('giftMigration')}}</p>}@if(state().mail&&!mailReady()){<p class="gift-alert">{{t('mailSetup')}}</p>}
+ @if(state().ready&&state().admin){
+  <form class="gift-amount-editor" (ngSubmit)="saveAmounts()" aria-labelledby="gift-value-title">
+   <h3 id="gift-value-title">{{t('giftAmountsTitle')}}</h3>
+   <p id="gift-value-guide">{{t('giftAmountsGuide')}}</p>
+   <div class="gift-value-grid">
+    @for(value of amountDraft;track $index;let i=$index){
+     <div class="gift-value">
+      <span>CHF</span>
+      <input type="number" min="1" max="1000" step="1" required inputmode="numeric"
+       [name]="'giftValue'+i" [ngModel]="value" (ngModelChange)="amountDraft[i]=$event; amountFeedback.set('')"
+       [disabled]="busy()||giftLoading()" [attr.aria-label]="t('giftAmountLabel')+' '+(i+1)+' (CHF)'" aria-describedby="gift-value-guide">
+      <button type="button" class="gift-value-remove" (click)="removeAmount(i)"
+       [disabled]="busy()||giftLoading()||amountDraft.length===1" [attr.aria-label]="t('giftAmountRemove')+' '+(i+1)">×</button>
+     </div>
+    }
+   </div>
+   @if(amountsProblem();as problem){<p class="gift-alert" role="alert">{{t(problem)}}</p>}
+   @if(amountFeedback();as feedback){
+    @if(feedback==='giftAmountsSaved'){<p class="gift-success" role="status">{{t(feedback)}}</p>}
+    @else{<p class="gift-alert" role="alert">{{t(feedback)}}</p>}
+   }
+   <div class="gift-amount-actions">
+    <button type="button" class="button outline" (click)="addAmount()" [disabled]="busy()||giftLoading()||amountDraft.length>=8">+ {{t('giftAmountAdd')}}</button>
+    @if(amountsEdited()){
+     <button type="button" class="button outline" (click)="resetAmounts()" [disabled]="busy()||giftLoading()">{{t('giftAmountsCancel')}}</button>
+    }
+    <button type="submit" class="button primary" [disabled]="busy()||giftLoading()||!amountsEdited()||!!amountsProblem()">{{t('giftAmountsSave')}}</button>
+   </div>
+  </form>
+ }
  <div class="gift-admin-toolbar"><label class="gift-admin-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input [(ngModel)]="adminQuery" (ngModelChange)="adminPage=1" [placeholder]="t('searchCards')" [attr.aria-label]="t('searchCards')"></label><select [(ngModel)]="adminFilter" (ngModelChange)="adminPage=1" [attr.aria-label]="t('allStates')"><option value="all">{{t('allStates')}}</option><option value="active">{{t('active')}}</option><option value="pending">{{t('pending')}}</option><option value="review">{{t('review')}}</option><option value="expired">{{t('expired')}}</option><option value="mail">{{t('mailAttention')}}</option></select></div>
  <p class="gift-admin-caption">{{t('recentScope')}}</p>
  <div class="gift-admin-list">@for(row of adminRows();track row.id){<details class="gift-admin-record"><summary><span class="gift-admin-value"><strong>{{money(row.amount)}}</strong><small>{{when(row.created)}}</small></span><span class="gift-admin-person"><strong>{{row.recipient}}</strong><small>{{row.email}}</small></span><span class="gift-status" [attr.data-status]="row.status">{{t(row.status)}}</span><span class="gift-status" [attr.data-status]="row.status!=='active'?'expired':needsDelivery(row)?'pending':'sent'">{{t(row.status==='active'?(needsDelivery(row)?'mailAttention':'sentSmtp'):'notQueued')}}</span><span class="gift-admin-chevron" aria-hidden="true">⌄</span></summary>
@@ -21,10 +67,126 @@
  <nav class="gift-admin-pagination"><button type="button" class="button outline" [disabled]="adminPage<=1" (click)="adminPage=adminPage-1">{{t('back')}}</button><span>{{adminPage}} / {{adminPages()}}</span><button type="button" class="button outline" [disabled]="adminPage*20>=adminMatches().length" (click)="adminPage=adminPage+1">{{t('next')}}</button></nav>
  </section>
 }@else if(!wallet()){
- <section class="gift-hero"><div class="gift-hero-copy"><span class="gift-eyebrow">FAVORAGO · {{t('gifts')}}</span><p class="gift-flow">{{t('purchaseFlow')}}</p><h1>{{t('hero')}}</h1><p>{{t('intro')}}</p><div class="gift-benefits"><span>✓ {{t('noExpiry')}}</span><span>✓ {{t('split')}}</span></div><p class="gift-delivery">{{t('delivery')}}</p><p class="gift-delivery">{{t('guestHelp')}}</p></div>
- <div class="gift-preview-wrap"><span class="gift-preview-label">{{t('preview')}}</span><article class="gift-preview"><div class="gift-ribbon" aria-hidden="true"></div><img src="/favorago-logo-horizontal.png" alt="FavoraGo"><p>{{t('gifts')}}</p><strong>{{money(form.amount)}}</strong><span class="gift-card-tagline">{{t('allServices')}}</span><div class="gift-preview-person"><span>{{t('for')}} <b>{{form.recipient||'…'}}</b></span><span>{{t('from')}} <b>{{form.sender||'…'}}</b></span></div>@if(form.message){<p class="gift-preview-message">{{messageBody(form.message)}}</p>}<div class="gift-preview-signature"><strong>{{t('brandTagline')}}</strong></div><small>{{t('noExpiry')}}</small></article></div></section>
  @if(!checkout()&&!purchaseResult()){
- <form class="gift-purchase" (ngSubmit)="buy()" ngNativeValidate><div class="gift-form-heading"><span>01</span><h2>{{t('choose')}}</h2></div><div class="gift-amounts" role="group" [attr.aria-label]="t('choose')">@for(amount of state().settings.amounts;track amount){<button type="button" [class.chosen]="form.amount===amount" [attr.aria-pressed]="form.amount===amount" (click)="form.amount=amount">{{money(amount)}}</button>}</div><div class="gift-form-heading"><span>02</span><h2>{{t('personalise')}}</h2></div><div class="gift-fields"><label>{{t('recipient')}}<input name="recipient" [(ngModel)]="form.recipient" required maxlength="100" autocomplete="off"></label><label>{{t('email')}}<input name="recipientEmail" [(ngModel)]="form.email" required type="email" maxlength="254" autocomplete="off"></label><label>{{t('sender')}}<input name="sender" [(ngModel)]="form.sender" required maxlength="100" autocomplete="name"></label>@if(!user){<label>{{t('buyerEmail')}}<input name="buyerEmail" [(ngModel)]="form.buyerEmail" required type="email" maxlength="254" autocomplete="email"><small>{{t('buyerHelp')}}</small></label>}<label class="gift-message-field">{{t('message')}}<textarea name="message" [(ngModel)]="form.message" maxlength="500" rows="3" [placeholder]="t('messageHint')"></textarea><span class="gift-fixed-signature">{{t('brandTagline')}}</span><small>{{form.message.length}} / 500</small></label><section class="gift-suggestions"><h3>{{t('suggestions')}}</h3><p>{{t('suggestionsHelp')}}</p><div class="gift-suggestion-options">@for(i of suggestionIds;track i){<button type="button" [class.selected]="suggestion()===i" [attr.aria-pressed]="suggestion()===i" (click)="suggestion.set(suggestion()===i?null:i)">{{t('suggestionTitle'+i)}}</button>}</div>@if(suggestion()!==null){<div class="gift-suggestion-preview"><p>{{t('suggestionText'+suggestion())}}</p><p class="gift-fixed-signature">{{t('brandTagline')}}</p>@if(form.message.trim()){<small>{{t('replaceText')}}</small>}<button type="button" class="button outline" (click)="useSuggestion()">{{t('useText')}}</button></div>}</section></div><details class="gift-terms"><summary>{{t('termsLink')}}</summary><p>{{t('termsText')}}</p></details><label class="gift-check"><input type="checkbox" name="giftTerms" [(ngModel)]="form.terms" required><span>{{t('terms')}}</span></label><div class="gift-purchase-footer"><div><strong>{{money(form.amount)}}</strong><small>{{t('checkRecipient')}}</small></div><button class="button primary" [disabled]="busy()||!state().settings.enabled">{{t(busy()?'preparePay':'buy')}} <span aria-hidden="true">→</span></button></div>@if(!state().settings.enabled){<p class="gift-unavailable">{{t('giftDisabled')}}</p>}</form>
+  <ng-template #giftDesign>
+   <article class="gift-preview" [attr.aria-label]="t('preview')">
+    <div class="gift-card-face">
+     <div class="gift-ribbon" aria-hidden="true">
+      <svg viewBox="0 0 220 180" focusable="false">
+       <path fill="#05634e" d="M103 54c-19 47-46 26-78 67l27-8 3 26c13-34 55-27 62-76z"/>
+       <path fill="#14a87e" d="M104 56c-6 28-53 22-79 65l27-8c10-22 48-21 60-50z"/>
+       <path fill="#078567" d="M119 56c30 64 68 27 93 68l-33-9-2 32c-29-48-68-36-71-85Z"/>
+       <path fill="#19b68e" d="M121 55c17 46 63 21 91 69l-33-9c-13-18-56-15-67-53Z"/>
+       <path fill="#01685a" d="M107 60c-30 27-96 29-95-10C13 7 49-26 107 60Z"/>
+       <path fill="#10ae86" d="M108 54C95 19 52-17 26 15 4 43 10 63 22 72 4 39 88 70 108 62Z"/>
+       <path fill="#56dbb5" d="M108 60C86 37 42 18 24 36 36 7 87 32 108 60Z"/>
+       <path fill="#076550" d="M111 58c30 23 94 35 96-2 3-41-35-79-96 2Z"/>
+       <path fill="#19bf91" d="M109 56c27-48 71-75 92-29 9 18 9 38-4 45 2-25-61-6-88-9Z"/>
+       <path fill="#64e4ba" d="M112 60c26-16 70-37 83-21-10-25-56-6-83 21Z"/>
+       <path fill="#057156" d="M90 53q15-16 36-5l-2 26q-12 11-32-1Z"/>
+       <path fill="#39d2a2" d="M94 49q16-10 30 0l-2 20q-13 7-26 1Z"/>
+       <path fill="#b1ffe2" d="M98 50q10-7 23-1l-1 4q-14-3-22 2Z"/>
+      </svg>
+     </div>
+     <img src="/favorago-logo-horizontal.png" width="150" height="60" alt="FavoraGo">
+     <p>{{t('gifts')}}</p>
+     <strong aria-live="polite" aria-atomic="true">{{money(form.amount)}}</strong>
+     <span class="gift-card-tagline">{{t('allServices')}}</span>
+    </div>
+    <div class="gift-card-note">
+     <div class="gift-preview-person">
+      <span>{{t('for')}} <b>{{form.recipient.trim()||'…'}}</b></span>
+      <span>{{t('from')}} <b>{{form.sender.trim()||'…'}}</b></span>
+     </div>
+     @if(messageBody(form.message);as body){<p class="gift-preview-message">{{body}}</p>}
+     <div class="gift-preview-signature"><strong>{{t('brandTagline')}}</strong></div>
+     <small>{{t('noExpiry')}}</small>
+    </div>
+   </article>
+  </ng-template>
+
+  <div class="gift-hero">
+   <section class="gift-hero-copy">
+    @let heading=headline;
+    <h1>{{heading[0]}} <em>{{heading[1]}}</em></h1>
+    <p>{{t('intro')}}</p>
+    <div class="gift-benefits">
+     @for(key of ['noExpiry','split'];track key){
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12 3.2 3.2 5.7-6.3"/></svg>{{t(key)}}</span>
+     }
+    </div>
+   </section>
+
+   <div class="gift-pick">
+    <div class="gift-form-heading"><span>01</span><h2 id="gift-choose">{{t('choose')}}</h2></div>
+    <div class="gift-amounts" role="group" aria-labelledby="gift-choose">
+     @for(amount of state().settings.amounts;track amount){
+      <button type="button" [disabled]="busy()" [class.chosen]="form.amount===amount" [attr.aria-pressed]="form.amount===amount" (click)="form.amount=amount">
+       <span>{{money(amount)}}</span>
+       @if(form.amount===amount){<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="m5.7 10 2.8 2.8 5.8-6"/></svg>}
+      </button>
+     }
+    </div>
+    @if(!giftLoading()&&(!state().settings.enabled||!state().settings.amounts.length)){<p class="gift-unavailable" role="status">{{t('giftDisabled')}}</p>}
+   </div>
+
+   <aside class="gift-preview-wrap">
+    <div class="gift-preview-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12-3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="3.5"/></svg>{{t('preview')}}</div>
+    <div class="gift-scene"><ng-container [ngTemplateOutlet]="giftDesign"/></div>
+    <div class="gift-notes">
+     <p><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg>{{t('delivery')}}</p>
+     <p><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a6 6 0 0 1 6-6h2q3 0 4 2m1 3 2 2 5-6"/></svg>{{t('guestHelp')}}</p>
+    </div>
+   </aside>
+
+   <form class="gift-purchase" (ngSubmit)="buy()" ngNativeValidate>
+    <div class="gift-form-heading"><span>02</span><h2>{{t('personalise')}}</h2></div>
+    <div class="gift-fields">
+     <label>{{t('recipient')}}<input name="recipient" [(ngModel)]="form.recipient" required maxlength="100" autocomplete="off"></label>
+     <label>{{t('email')}}<input name="recipientEmail" [(ngModel)]="form.email" required type="email" maxlength="254" autocomplete="off"></label>
+     <label>{{t('sender')}}<input name="sender" [(ngModel)]="form.sender" required maxlength="100" autocomplete="name"></label>
+     @if(!user){
+      <label>{{t('buyerEmail')}}<input name="buyerEmail" [(ngModel)]="form.buyerEmail" required type="email" maxlength="254" autocomplete="email" aria-describedby="gift-buyer-hint"></label>
+      <small class="gift-buyer-hint" id="gift-buyer-hint">{{t('buyerHelp')}}</small>
+     }
+     <label class="gift-message-field">
+      <span>{{t('message')}} <small>{{form.message.length}} / 500</small></span>
+      <textarea name="message" [(ngModel)]="form.message" maxlength="500" rows="4" [placeholder]="t('messageHint')"></textarea>
+      <span class="gift-fixed-signature">{{t('brandTagline')}}</span>
+     </label>
+     <section class="gift-suggestions">
+      <h3>{{t('suggestions')}}</h3><p>{{t('suggestionsHelp')}}</p>
+      <div class="gift-suggestion-options">
+       @for(i of suggestionIds;track i){<button type="button" [class.selected]="suggestion()===i" [attr.aria-pressed]="suggestion()===i" (click)="suggestion.set(suggestion()===i?null:i)">{{t('suggestionTitle'+i)}}</button>}
+      </div>
+      @if(suggestion()!==null){
+       <div class="gift-suggestion-preview">
+        <p>{{t('suggestionText'+suggestion())}}</p>
+        <p class="gift-fixed-signature">{{t('brandTagline')}}</p>
+        @if(form.message.trim()){<small>{{t('replaceText')}}</small>}
+        <button type="button" class="button outline" (click)="useSuggestion()">{{t('useText')}}</button>
+       </div>
+      }
+     </section>
+    </div>
+    <details class="gift-mobile-preview">
+     <summary>{{t('preview')}}</summary>
+     <ng-container [ngTemplateOutlet]="giftDesign"/>
+    </details>
+    <details class="gift-terms"><summary>{{t('termsLink')}}</summary><p>{{t('termsText')}}</p></details>
+    <label class="gift-check"><input type="checkbox" name="giftTerms" [(ngModel)]="form.terms" required><span>{{t('terms')}}</span></label>
+    <div class="gift-purchase-footer">
+     <div><strong>{{money(form.amount)}}</strong><small>{{t('checkRecipient')}}</small></div>
+     <button class="button primary" [disabled]="busy()||giftLoading()||!state().settings.enabled||!state().settings.amounts.length">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></svg>
+      {{t(busy()?'preparePay':'buy')}}
+     </button>
+    </div>
+    <p class="gift-flow">{{t('purchaseFlow')}}</p>
+   </form>
+  </div>
+ }@else{
+  <h1 class="gift-payment-title">{{t('gifts')}}</h1>
  }
 }
 @if(!admin&&!booking&&wallet()){
@@ -40,3 +202,4 @@
 }
 @if(checkout()&&!booking) {<fg-stripe-embedded class="gift-payment-form" [lang]="lang" [fetchSession]="fetchSession" (updated)="paid()" (closed)="checkout.set('')"/>}
 @if(!booking&&!admin&&visibleRows().length){<section class="gift-history"><h2>{{t(admin?'gifts':wallet()?'wallet':'purchases')}}</h2><div class="gift-history-grid">@for(row of visibleRows();track row.id){<article class="gift-history-card"><header><span>{{t(row.status)}}</span><strong>{{money(row.amount)}}</strong></header><h3>{{t('for')}} {{row.recipient}}</h3>@if(row.email){<p>{{row.email}}</p>}@if(row.balance!==undefined){<div class="gift-balance"><span>{{t('remaining')}}</span><b>{{money(row.balance)}}</b></div>@if(row.reserved){<div class="gift-balance"><span>{{t('reserved')}}</span><b>{{money(row.reserved)}}</b></div>}}<small>{{t('delivery')}} · {{t(row.delivery)}}</small><div class="gift-actions">@if(row.status==='active'&&(admin||!row.redeemer)){<button class="button primary" [disabled]="busy()" (click)="download(row.id)">{{t('pdf')}}</button><button class="button outline" [disabled]="busy()" (click)="action({op:'resend',id:row.id})">{{t('resend')}}</button>}@else if(row.status==='pending'){<button class="button outline" [disabled]="busy()" (click)="refreshCard(row.id)">{{t('sync')}}</button>@if(!admin){<button class="button primary" (click)="checkout.set(row.id)">{{t('buy')}}</button>}}</div>@if(row.redeemer){<details class="gift-usage"><summary>{{t('usage')}}</summary>@for(item of row.history;track item.id){<div class="gift-usage-row"><div><strong>#{{(item.booking||item.id).slice(0,8)}}</strong><small>{{when(item.created)}} · {{t(item.status)}}</small></div><div><strong>{{money(+item.credit)}}</strong>@if(+item.credit_refunded){<small>{{t('released')}}: {{money(+item.credit_refunded)}}</small>}</div></div>}@empty{<p>{{t('noUsage')}}</p>}</details>}</article>}</div></section>}
+}

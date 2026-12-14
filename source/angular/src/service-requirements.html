@@ -1,0 +1,197 @@
+@if(!feesOnly&&visibleFields().length){
+ <section class="service-checks preparation">
+  <header class="check-heading">
+   <h3>{{t('title')}}</h3>
+   @if(!readonly){
+    @let progressState=progress();
+    @if(progressState.total){
+     <span class="check-count" [class.complete]="progressState.count===progressState.total">
+      <span class="check-sr">{{t('requiredProgress')}}</span>{{progressState.count}} / {{progressState.total}}
+     </span>
+    }
+   }
+  </header>
+  @if(!readonly){<p class="check-hint">{{t('help')}}</p>}
+  @let visible=visibleFields();
+  @for(field of visible;track field.key;let i=$index){
+   @if(isSupply(field)&&(!i||!isSupply(visible[i-1]))){
+    <h4 class="supply-section">{{t('supply_title')}}</h4>
+    @if(!readonly){<p class="check-hint">{{t('supply_costHelp')}}</p>}
+   }
+   @if(readonly){
+    <dl [attr.data-answer]="field.key" [class.check-agreed]="field.type==='check'">
+     <dt>{{fieldLabel(field.key)}}</dt>
+     @if(description(field)){<dd class="check-hint">{{description(field)}}</dd>}
+     <dd>{{display(field)}}</dd>
+    </dl>
+    @if(field.key==='transport'&&offsiteWash()){
+     <dl data-answer="washTransfer">
+      <dt>{{t('washTransfer')}}</dt>
+      <dd>{{washTransferLabel()}}</dd>
+      @let savedFare=washFareCents(model.transport);
+      @if(savedFare!==null){
+       <dd><span class="wash-fare" [class.free]="savedFare===0" [attr.data-cents]="savedFare">{{savedFare>0&&baseCents!==null&&!pendingPrice?t('washFeeIncluded').replace('{amount}',money(savedFare)):washFareLabel(savedFare)}}</span></dd>
+      }
+     </dl>
+    }
+   }@else if(field.key==='motor_use'){
+    @if(motorMode==='optional'){
+     <fieldset class="motor-question" [attr.aria-describedby]="motorGroup+'-help'">
+      <legend>{{t('motorQuestion')}}</legend>
+      <p class="check-hint" [id]="motorGroup+'-help'">{{t('motorHelp')}}</p>
+      <div class="motor-options">
+       @for(value of field.options;track value){
+        <label [class.chosen]="model.motor_use===value">
+         <input type="radio" [name]="motorGroup" [value]="value" [checked]="model.motor_use===value" (change)="update(field.key,value)" required>
+         <span>{{t(value)}}</span>
+        </label>
+       }
+      </div>
+     </fieldset>
+    }
+    @if(model.motor_use==='yes'){
+     <div class="motor-required" role="status">
+      <strong>{{t('motorRequired')}}</strong>
+      <span>{{t('motorNotice')}}</span>
+     </div>
+    }
+   }@else if(field.key==='motor_gearbox'){
+    <label>
+     <span>{{t(field.key)}}</span>
+     <select class="motor-gearbox" [ngModel]="model.motor_gearbox" (ngModelChange)="update(field.key,$event)" [ngModelOptions]="{standalone:true}" required>
+      @for(option of field.options;track option){
+       <option [value]="option">{{optionLabel(field,option)}}</option>
+      }
+     </select>
+    </label>
+   }@else if(field.key==='transport'&&service==='carwash'){
+    @let places=washChoices();
+    <fieldset class="wash-question wash-group">
+     <legend>{{t(places.length===1?'transport':'washQuestion')}}</legend>
+     <div class="wash-options">
+      @for(place of places;track place.key){
+       @let checked=selectedWash()===place.key;
+       <label class="wash-choice wash-card" [class.chosen]="checked">
+        <span class="wash-symbol" aria-hidden="true">
+         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          @switch(place.key){
+           @case('center'){
+            <path d="M2 20V4h20v16M8 1v1m8-1v1M7 7v1m5-1v1m5-1v1M5 19v-4l2-4h10l2 4v4H5Zm0-4h14M7 19v2m10-2v2"/>
+            <path d="M8 17h.2m7.6 0h.2"/>
+           }
+           @case('authorized'){
+            <path d="M20 10c0 5-5 9-8 12-3-3-8-7-8-12a8 8 0 1 1 16 0Z"/>
+            <path d="m8.7 10 2.3 2.3 4.6-5"/>
+           }
+           @case('onsite'){
+            <path d="m2 11 10-9 10 9M5 10v11h14V10M10 21v-7h4v7"/>
+           }
+          }
+         </svg>
+        </span>
+        <span class="wash-copy"><strong>{{t(place.title)}}</strong><small>{{t(place.help)}}</small></span>
+        <input type="radio" [name]="washGroup" [value]="place.key" [checked]="checked" (change)="chooseWash(place.key)" required>
+       </label>
+      }
+     </div>
+    </fieldset>
+    @if(offsiteWash()){
+     @let rides=washRides();
+     <fieldset class="wash-transfer wash-group" [attr.aria-describedby]="washGroup+'-guide'">
+      <legend>{{t(rides.length===1?'washTransfer':'washTransferQuestion')}}</legend>
+      <div class="wash-options">
+       @for(ride of rides;track ride.key){
+        @let checked=model.transport===ride.key;
+        <label class="wash-ride wash-card" [class.chosen]="checked">
+         <span class="wash-symbol" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+           @if(ride.key==='pickup'){
+            <path d="M3 8h18l-4-4M21 16H3l4 4"/>
+           }@else{
+            <circle cx="12" cy="12" r="9"/>
+            <circle cx="12" cy="12" r="2.2"/>
+            <path d="M3 11h6.8m4.4 0H21m-9 3.2V21"/>
+           }
+          </svg>
+         </span>
+         <span class="wash-copy">
+          <strong>{{t(ride.title)}}</strong>
+          @let fare=washFareCents(ride.key);
+          @if(fare!==null){
+           <span class="wash-fare" [class.free]="fare===0" [attr.data-cents]="fare">{{washFareLabel(fare)}}</span>
+          }
+          <small>{{t(ride.help)}}</small>
+         </span>
+         <input type="radio" [name]="washGroup+'-ride'" [value]="ride.key" [checked]="checked" (change)="update('transport',ride.key)" required>
+        </label>
+       }
+      </div>
+     </fieldset>
+    }
+   }@else if(field.type==='check'){
+    <label class="check-option">
+     <input type="checkbox" [attr.data-wash]="service==='carwash'?field.key:null" [ngModel]="model[field.key]===true" (ngModelChange)="update(field.key,$event)" [ngModelOptions]="{standalone:true}" [required]="field.required!==false">
+     <span>{{fieldLabel(field.key)}}</span>
+    </label>
+   }@else if(isNotes(field)){
+    <details class="supply-notes">
+     <summary>{{t(field.key)}} <small>{{t('supply_optional')}}</small></summary>
+     <textarea [attr.aria-label]="t(field.key)" [ngModel]="model[field.key]||''" (ngModelChange)="update(field.key,$event)" [ngModelOptions]="{standalone:true}" maxlength="1000" rows="2"></textarea>
+    </details>
+   }@else{
+    <label [class.supply-select]="isSupply(field)">
+     <span>{{t(field.key)}} @if(field.required===false){<small>{{t('supply_optional')}}</small>}</span>
+     @if(description(field)){<small>{{description(field)}}</small>}
+     @if(field.type==='select'){
+      <select [attr.data-wash]="field.key==='gearbox'?field.key:null" [ngModel]="model[field.key]||''" (ngModelChange)="update(field.key,$event)" [ngModelOptions]="{standalone:true}" [required]="field.required!==false">
+       <option value="">{{t('choose')}}</option>
+       @for(option of field.options;track option){
+        <option [value]="option">{{optionLabel(field,option)}}</option>
+       }
+      </select>
+     }@else if(field.key==='plate'){
+      @let invalidPlate=!!model.plate&&!validPlate(model.plate);
+      <input type="text" data-wash="plate" autocapitalize="characters" spellcheck="false" autocomplete="off" maxlength="32" required
+       [ngModel]="model.plate||''" (ngModelChange)="update(field.key,$event)" [ngModelOptions]="{standalone:true}"
+       [attr.aria-invalid]="invalidPlate||null" [attr.aria-describedby]="invalidPlate?washGroup+'-plate-error':null">
+      @if(invalidPlate){<small class="check-error" [id]="washGroup+'-plate-error'" role="alert">{{t('washPlateError')}}</small>}
+     }@else if(field.key==='budget'){
+      <input type="text" [fgChf]="lang" [ngModel]="model[field.key]" (ngModelChange)="update(field.key,$event)" [ngModelOptions]="{standalone:true}" [min]="field.min" [max]="field.max" step="0.01" [required]="field.required!==false">
+     }@else if(field.type==='number'){
+      <input type="number" inputmode="decimal" [ngModel]="model[field.key]" (ngModelChange)="update(field.key,$event)" [ngModelOptions]="{standalone:true}" [min]="field.min" [max]="field.max" step="0.01" [required]="field.required!==false">
+     }@else{
+      <textarea [ngModel]="model[field.key]||''" (ngModelChange)="update(field.key,$event)" [ngModelOptions]="{standalone:true}" maxlength="1000" [rows]="field.key==='vehicle'?1:2" [required]="field.required!==false"></textarea>
+     }
+    </label>
+   }
+   @if(field.key==='transport'&&offsiteWash()&&!snapshot){
+    <div class="wash-guidance" role="status" [id]="washGroup+'-guide'">
+     <strong>{{t(model.transport==='pickup'?'washPickupHelp':'washBring')}}</strong>
+     <span>{{washAssignment()}} {{t('washDetails')}}</span>
+    </div>
+   }
+  }
+ </section>
+}
+@if(showFees){
+ @let charges=price();
+ @if(charges.items.length){
+  <section class="supply-breakdown" aria-live="polite">
+   <h4>{{t('supply_heading')}}</h4>
+   @if(baseCents!==null){<div><span>{{baseLabel||t('supply_base')}}</span><span>{{money(baseCents)}}</span></div>}
+   @for(item of charges.items;track item.key){
+    <div [attr.data-charge]="item.key">
+     <span>{{t(item.key+'_fee')}} <small class="supply-source">{{t(model[item.key])}}</small></span>
+     <span>{{item.cents?'+'+money(item.cents):t('supply_included')}}</span>
+    </div>
+   }
+   @if(baseCents!==null){
+    @if(discountCents>0){<div class="fee-discount"><span>{{t('supply_discount')}}</span><span>−{{money(discountCents)}}</span></div>}
+    <div class="fee-total"><span>{{t('supply_total')}}</span><strong>{{money(baseCents+charges.cents-discountCents)}}</strong></div>
+   }@else{
+    <div class="fee-total"><span>{{t('supply_subtotal')}}</span><strong>{{money(charges.cents)}}</strong></div>
+    @if(pendingPrice){<p>{{t('supply_pending')}}</p>}
+   }
+  </section>
+ }
+}

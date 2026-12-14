@@ -1,0 +1,104 @@
+<div class="af" [class.af-compact]="collapsed" [class.af-mobile]="small">
+ @if(drawer){<div class="af-shade" (click)="closeDrawer()" aria-hidden="true"></div>}
+ <div #rail class="af-rail" [class.af-open]="drawer" id="af-rail" [attr.role]="drawer?'dialog':null" [attr.aria-modal]="drawer?true:null" [attr.aria-label]="t('sections')" [attr.inert]="small&&!drawer?'':null">
+  <div class="af-brand">
+   <a href="#home" (click)="leave($event)" [attr.title]="t('return')" [attr.aria-label]="t('return')"><img [src]="collapsed?'/favorago-mark-v182.png':'/favorago-logo-final-v143.png'" alt="FavoraGo"></a>
+   @if(small){<button class="af-ib af-dismiss" (click)="closeDrawer()" [attr.aria-label]="t('close')"><af-icon name="close"/></button>}
+  </div>
+  <div class="admin-nav" role="navigation" [attr.aria-label]="t('sections')">
+   @for(group of menus;track group.title){
+    <div class="af-group">
+     @if(group.title!=='primary'&&!collapsed){
+      <button class="af-group-toggle" [attr.aria-expanded]="!folded.has(group.title)" (click)="fold(group.title)">
+       {{t(group.title)}}<af-icon name="down"/>
+      </button>
+     }
+     @if(collapsed||!folded.has(group.title)){
+      @for(v of group.items;track v){
+       <button class="af-link" [attr.data-tab]="v" [attr.aria-current]="tab===v?'page':null" [attr.title]="label(v)" [attr.aria-label]="label(v)" [disabled]="busy" (click)="go({tab:v})">
+        <af-icon [name]="v"/>@if(!collapsed){<span>{{label(v)}}</span>}
+        @if(badge(v);as count){<small>{{collapsed?'':count}}</small>}
+       </button>
+      }
+     }
+    </div>
+   }
+  </div>
+  <div class="af-bottom"><a class="af-link" href="#home" (click)="leave($event)" [attr.title]="t('return')" [attr.aria-label]="t('return')"><af-icon name="back"/>@if(!collapsed){<span>{{t('return')}}</span>}</a></div>
+ </div>
+ <div class="af-body" [attr.inert]="drawer?'':null">
+  <div class="af-top">
+   <button #opener class="af-ib af-menu" (click)="openDrawer()" aria-controls="af-rail" [attr.aria-label]="t('menu')" [attr.aria-expanded]="drawer"><af-icon name="menu"/></button>
+   <button class="af-ib af-collapse" (click)="collapse()" [attr.aria-label]="t(collapsed?'expand':'collapse')" [attr.title]="t(collapsed?'expand':'collapse')" [attr.aria-expanded]="!collapsed" aria-controls="af-rail"><af-icon name="panel"/></button>
+   <i class="af-line"></i>
+   <button class="af-find" [attr.aria-label]="t('search')" aria-keyshortcuts="Control+k Meta+k" (click)="openSearch()"><af-icon name="search"/><span>{{t('searchHint')}}</span><kbd>{{shortcut}}</kbd></button>
+   <div class="af-gap"></div>
+   <div class="af-popzone af-quickzone">
+    <button class="af-quick" #quickBtn [attr.aria-expanded]="popup==='quick'" (click)="toggle('quick',quickBtn)" [attr.aria-label]="t('quick')"><af-icon name="bolt"/><span>{{t('quick')}}</span><af-icon name="down"/></button>
+    @if(popup==='quick'){
+     <div class="af-popup af-shortcuts">
+      <strong>{{t('quick')}}</strong>
+      @for(s of quick;track s.name){<button (click)="go(s)" [disabled]="busy"><af-icon [name]="s.icon"/>{{t(s.name)}}</button>}
+      @if(!quick.length){<a href="#home" (click)="leave($event)"><af-icon name="external"/>{{t('return')}}</a>}
+     </div>
+    }
+   </div>
+   <div class="af-popzone af-alertzone">
+    <button #notices class="af-ib af-bell" [attr.aria-label]="t('alertTitle')+' · '+pendingCount" [attr.title]="t('alertTitle')" [attr.aria-expanded]="popup==='alerts'" (click)="toggle('alerts',notices)">
+     <af-icon name="bell"/>@if(pendingCount){<small>{{pendingCount>99?'99+':pendingCount}}</small>}
+    </button>
+    @if(popup==='alerts'){
+     <div class="af-popup af-notifications">
+      <div class="af-row"><strong>{{t('alertTitle')}}</strong><button class="af-ib" [attr.title]="t('refresh')" [attr.aria-label]="t('refresh')" [disabled]="checking()" (click)="fetchAlerts()"><af-icon name="refresh" [class.af-spin]="checking()"/></button></div>
+      @if(alertError()){<p role="status">{{t('alertError')}}</p>}
+      @for(a of alertRows;track a.key){<button [disabled]="busy" (click)="go(a)"><af-icon [name]="a.icon"/><span>{{a.name}}</span><b>{{a.count}}</b><af-icon name="arrow"/></button>}
+      @empty{ @if(!alertError()){<p role="status">{{received()?t('clearInfo'):label('loading')}}</p>} }
+     </div>
+    }
+   </div>
+   <i class="af-line af-profile-line"></i>
+   <div class="af-popzone">
+    <button #profileBtn class="af-profile" [attr.aria-expanded]="popup==='profile'" [attr.aria-label]="t('profile')" (click)="toggle('profile',profileBtn)"><span class="af-avatar">{{initial}}</span><span class="af-name"><b>{{accountName||t(role)}}</b><small>{{t(role)}}</small></span><af-icon name="down"/></button>
+    @if(popup==='profile'){
+     <div class="af-popup af-account">
+      <strong>{{accountName||t(role)}}</strong>
+      <a data-go="home" href="#home" (click)="leave($event)"><af-icon name="external"/>{{t('site')}}</a>
+      <a href="#account" (click)="leave($event)"><af-icon name="user"/>{{t('account')}}</a>
+      <label><af-icon name="globe"/><select [attr.aria-label]="t('language')" [value]="lang" (change)="localeChange.emit($any($event.target).value)">@for(l of languages;track l.id){<option [value]="l.id" [selected]="l.id===lang">{{l.name}}</option>}</select></label>
+      <button class="af-signout" (click)="canLeave()&&signOut.emit()"><af-icon name="logout"/>{{t('logout')}}</button>
+     </div>
+    }
+   </div>
+  </div>
+  <div class="af-main">
+   <div class="af-heading">
+    <div><h1 #focusTop tabindex="-1">{{tab==='overview'?t('overview'):label(tab)}}</h1>
+    @if(tab==='overview'&&overview?.asOf){<div class="af-asof"><i></i>{{t('refreshed')}} {{timeAt(overview.asOf)}} · {{t('rangeToday')}}</div>}</div>
+    @if(tab==='overview'||canRefresh){
+     <div class="af-tools">
+      @if(tab==='overview'){
+       <label class="af-period"><af-icon name="bookings"/><span>{{t('last'+period)}}</span><af-icon name="down"/>
+        <select aria-label="{{t('period')}}" [disabled]="busy" [value]="period" (change)="periodChange.emit(+$any($event.target).value)">@for(d of [7,30,90];track d){<option [value]="d" [selected]="period===d">{{t('last'+d)}}</option>}</select>
+       </label>
+      }
+      <button class="af-refresh" [disabled]="busy" [attr.aria-label]="t('refresh')" [attr.title]="t('refresh')" (click)="reload.emit()"><af-icon [class.af-spin]="busy" name="refresh"/>@if(tab!=='overview'){<span>{{t('refresh')}}</span>}</button>
+     </div>
+    }
+   </div>
+   @if(!tabs.length){<div class="af-noaccess">{{t('accessEmpty')}}</div>}
+   @if(tab==='overview'&&overview){
+    <fg-admin-insights [data]="overview" [tabs]="tabs" [lang]="lang" [label]="label" [alerts]="alertRows" [alertError]="alertError()" [ready]="received()" [busy]="busy"
+      (jump)="go($event)" (openAlerts)="seeAlerts()"/>
+   }
+   <ng-content/>
+  </div>
+ </div>
+ <dialog #palette class="af-palette" [attr.aria-label]="t('search')" (click)="backdrop($event)">
+  <div class="af-searchhead"><af-icon name="search"/><input #searchBox type="search" role="combobox" aria-controls="af-hits" aria-autocomplete="list" aria-expanded="true" [attr.aria-activedescendant]="palette.open&&matches.length?'af-hit-'+cursor:null" [value]="query" (input)="query=searchBox.value;cursor=0;hits.scrollTop=0" (keydown)="searchKey($event)" [placeholder]="t('search')" [attr.aria-label]="t('search')" maxlength="100" autocomplete="off"><button class="af-ib" [attr.aria-label]="t('close')" (click)="palette.close()"><af-icon name="close"/></button></div>
+  <div class="af-hits" id="af-hits" #hits role="listbox" [attr.aria-label]="t('search')">
+   @if(palette.open){@for(hit of matches;track $index){
+    <button role="option" [attr.id]="'af-hit-'+$index" [attr.aria-selected]="cursor===$index" tabindex="-1" (pointermove)="cursor=$index" (click)="go(hit)"><af-icon [name]="hit.icon"/><span>{{hit.name}}<small>{{hit.subtitle}}</small></span><af-icon name="arrow"/></button>
+   }@empty{<p>{{t('none')}}</p>}}
+  </div>
+ </dialog>
+</div>

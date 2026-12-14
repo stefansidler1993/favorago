@@ -1,0 +1,7 @@
+<section class="receipt-view" [attr.aria-label]="t('tipReceiptTitle')" [attr.aria-busy]="loading()">
+ <div class="receipt-toolbar"><h4>{{t('tipReceiptTitle')}}</h4><button type="button" class="button outline" [disabled]="loading()||downloading()||!source()" (click)="download()">{{t(downloading()?'tipWorking':'tipReceiptDownload')}}</button></div>
+ @if(loading()){<p role="status">{{t('tipWorking')}}</p>}
+ @if(error()){<div class="receipt-error" role="alert"><p>{{t(error())}}</p><button type="button" class="button outline" (click)="load()">{{t('tipReceiptRetry')}}</button></div>}
+ @if(downloadError()){<p class="receipt-error" role="alert">{{t('tipReceiptDownloadError')}}</p>}
+ @if(source()){<iframe #frame [title]="t('tipReceiptTitle')" sandbox="allow-same-origin" referrerpolicy="no-referrer" (load)="fit(frame)"></iframe>}
+</section>

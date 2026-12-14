@@ -16,11 +16,8 @@ function hasCompletionEvidence(array $booking):bool {
  return false;
 }
 
-function completionEvidenceSatisfied(array $booking):bool {
- // Result photographs are optional, even when the customer permits them.
- return true;
-}
-
+// Result photos are optional. Consent allows attaching them, never makes
+// them a condition of completion. The separate vehicle inspection is unchanged.
 function evidenceTaskIndex(array $data,$raw):?int {
  $tasks=$data['task_selection']??[];
  if(!$tasks){if($raw!==null&&$raw!=='')throw new RuntimeException('invalid');return null;}

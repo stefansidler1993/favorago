@@ -1,0 +1,1 @@
+import{i as de,r as Te}from"./chunk-CaOrC1Ak.js";import"./main-Q4PUKNQ5.js";export{Te as taskThumbnail};

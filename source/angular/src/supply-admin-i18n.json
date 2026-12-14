@@ -1,0 +1,72 @@
+{
+  "es": {
+    "label": "Suplemento por visita (CHF)",
+    "help": "Quien aporte los suministros recibe el 100 % del suplemento por visita. La comisión solo se aplica a la mano de obra. Deja el importe en blanco para pedir un presupuesto o escribe 0 si está incluido.",
+    "quote": "Con presupuesto",
+    "error": "Introduce un número entre 0,00 CHF y 10.000,00 CHF con un máximo de dos decimales.",
+    "intro": "Activa las opciones que verá el cliente en cada categoría. Los cambios solo se aplican a las nuevas reservas.",
+    "free": "Sin coste",
+    "advice": "Asesoramiento",
+    "disableAll": "Desactivar todas",
+    "empty": "Sin opciones seleccionadas. Al guardar, se desactivará esta categoría.",
+    "instructions": "Recogida y devolución en FavoraGo",
+    "private": "Solo lo verán los administradores y el colaborador asignado cuando FavoraGo aporte estos artículos.",
+    "review": "Revisar opciones de suministros"
+  },
+  "de": {
+    "label": "Zuschlag pro Einsatz (CHF)",
+    "help": "Wer die Artikel bereitstellt, erhält 100 % des Zuschlags pro Einsatz. Die Provision gilt nur für die Arbeitsleistung. Lass den Betrag für eine Offerte leer oder gib 0 ein, wenn die Kosten inbegriffen sind.",
+    "quote": "Nach Offerte",
+    "error": "Gib einen Betrag zwischen CHF 0.00 und CHF 10’000.00 mit höchstens zwei Nachkommastellen ein.",
+    "intro": "Wähle für jede Kategorie die Optionen, die Kundinnen und Kunden sehen sollen. Änderungen gelten nur für neue Buchungen.",
+    "free": "Kostenlos",
+    "advice": "Beratung",
+    "disableAll": "Alle deaktivieren",
+    "empty": "Keine Option ausgewählt. Beim Speichern wird diese Kategorie deaktiviert.",
+    "instructions": "Abholung und Rückgabe bei FavoraGo",
+    "private": "Wenn FavoraGo diese Artikel bereitstellt, sehen nur die Administration und der zugeteilte Partner diese Hinweise.",
+    "review": "Optionen für die Ausstattung prüfen"
+  },
+  "en": {
+    "label": "Surcharge per visit (CHF)",
+    "help": "Whoever supplies the items receives 100% of the surcharge per visit. Commission applies only to labour. Leave the amount blank for a quote or enter 0 if included.",
+    "quote": "Quote required",
+    "error": "Enter an amount from CHF 0.00 to CHF 10,000.00 with up to two decimal places.",
+    "intro": "Choose which options customers see in each category. Changes apply to new bookings only.",
+    "free": "Free",
+    "advice": "Advice",
+    "disableAll": "Disable all",
+    "empty": "No options selected. This category will be disabled when you save.",
+    "instructions": "FavoraGo pick-up and return",
+    "private": "Only administrators and the assigned provider can see these instructions when FavoraGo supplies the items.",
+    "review": "Review supply options"
+  },
+  "fr": {
+    "label": "Supplément par visite (CHF)",
+    "help": "La personne ou l’entreprise qui fournit les articles reçoit 100 % du supplément par visite. La commission s’applique uniquement à la main-d’œuvre. Laissez le montant vide pour un devis ou saisissez 0 si le prix inclut les articles.",
+    "quote": "Sur devis",
+    "error": "Saisissez un montant compris entre 0,00 CHF et 10 000,00 CHF avec deux décimales au maximum.",
+    "intro": "Choisissez les options à proposer aux clients dans chaque catégorie. Les modifications concernent uniquement les nouvelles réservations.",
+    "free": "Sans frais",
+    "advice": "Conseil",
+    "disableAll": "Tout désactiver",
+    "empty": "Aucune option sélectionnée. Cette catégorie sera désactivée à l’enregistrement.",
+    "instructions": "Retrait et retour chez FavoraGo",
+    "private": "Lorsque FavoraGo fournit ces articles, seuls les administrateurs et le partenaire désigné voient ces consignes.",
+    "review": "Vérifier les options de fourniture"
+  },
+  "it": {
+    "label": "Supplemento per visita (CHF)",
+    "help": "Chi fornisce gli articoli riceve il 100% del supplemento per visita. La commissione si applica solo alla manodopera. Lascia vuoto il campo per un preventivo o inserisci 0 se il costo è incluso.",
+    "quote": "Su preventivo",
+    "error": "Inserisci un importo tra 0,00 CHF e 10.000,00 CHF con al massimo due decimali.",
+    "intro": "Scegli le opzioni da mostrare ai clienti per ogni categoria. Le modifiche valgono solo per le nuove prenotazioni.",
+    "free": "Senza costi",
+    "advice": "Consulenza",
+    "disableAll": "Disattiva tutte",
+    "empty": "Nessuna opzione selezionata. Al salvataggio, questa categoria verrà disattivata.",
+    "instructions": "Ritiro e restituzione presso FavoraGo",
+    "private": "Quando FavoraGo fornisce gli articoli, solo gli amministratori e il collaboratore assegnato vedono queste istruzioni.",
+    "review": "Controlla le opzioni di fornitura"
+  }
+}

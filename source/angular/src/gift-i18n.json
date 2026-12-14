@@ -150,7 +150,19 @@
     "sendingMail": "Enviando el PDF…",
     "deliveryFailed": "El envío anterior falló. Puedes reintentarlo aquí.",
     "referralNoReward": "No tienes descuentos de referidos disponibles.",
-    "referralLocked": "El descuento ya está vinculado a un pago o la reserva no permite cambios."
+    "referralLocked": "El descuento ya está vinculado a un pago o la reserva no permite cambios.",
+    "giftAmountsTitle": "Importes de las tarjetas regalo",
+    "giftAmountsGuide": "Ofrece hasta 8 importes distintos, de 1 a 1.000 CHF en francos enteros. Los cambios solo afectan a las nuevas compras.",
+    "giftAmountLabel": "Importe",
+    "giftAmountRemove": "Quitar importe",
+    "giftAmountAdd": "Añadir importe",
+    "giftAmountsSave": "Guardar importes",
+    "giftAmountsCancel": "Descartar cambios",
+    "giftAmountsSaved": "Importes guardados.",
+    "giftAmountsInvalid": "Indica entre 1 y 8 importes en francos enteros, de 1 a 1.000 CHF.",
+    "giftAmountsDuplicate": "Hay importes repetidos. Elige valores diferentes.",
+    "giftAmountsConflict": "Otro administrador cambió los importes. Revisa la lista actualizada y vuelve a aplicar tus cambios.",
+    "giftAmountChanged": "El importe elegido ya no está disponible. Revisa los nuevos importes antes de continuar."
   },
   "en": {
     "gifts": "Gift cards",
@@ -303,7 +315,19 @@
     "sendingMail": "Sending the PDF…",
     "deliveryFailed": "The previous delivery failed. You can retry it here.",
     "referralNoReward": "You have no referral discounts available.",
-    "referralLocked": "The discount is already linked to a payment or this booking cannot be changed."
+    "referralLocked": "The discount is already linked to a payment or this booking cannot be changed.",
+    "giftAmountsTitle": "Gift card amounts",
+    "giftAmountsGuide": "Offer up to 8 different amounts in whole francs, from CHF 1 to CHF 1,000. Changes apply only to new purchases.",
+    "giftAmountLabel": "Amount",
+    "giftAmountRemove": "Remove amount",
+    "giftAmountAdd": "Add amount",
+    "giftAmountsSave": "Save amounts",
+    "giftAmountsCancel": "Discard changes",
+    "giftAmountsSaved": "Amounts saved.",
+    "giftAmountsInvalid": "Enter 1 to 8 amounts in whole francs, from CHF 1 to CHF 1,000.",
+    "giftAmountsDuplicate": "Enter each amount only once.",
+    "giftAmountsConflict": "Another administrator changed the amounts. Review the updated list and reapply your changes.",
+    "giftAmountChanged": "This amount is no longer available. Review the new amounts before continuing."
   },
   "de": {
     "gifts": "Gutscheine",
@@ -456,7 +480,19 @@
     "sendingMail": "PDF wird gesendet…",
     "deliveryFailed": "Der letzte Versand ist fehlgeschlagen. Du kannst ihn hier erneut versuchen.",
     "referralNoReward": "Du hast keine verfügbaren Empfehlungsrabatte.",
-    "referralLocked": "Der Rabatt ist bereits mit einer Zahlung verbunden oder die Buchung kann nicht geändert werden."
+    "referralLocked": "Der Rabatt ist bereits mit einer Zahlung verbunden oder die Buchung kann nicht geändert werden.",
+    "giftAmountsTitle": "Gutscheinbeträge",
+    "giftAmountsGuide": "Biete bis zu 8 verschiedene Beträge zwischen CHF 1 und CHF 1’000 in ganzen Franken an. Änderungen gelten nur für neue Käufe.",
+    "giftAmountLabel": "Betrag",
+    "giftAmountRemove": "Betrag entfernen",
+    "giftAmountAdd": "Betrag hinzufügen",
+    "giftAmountsSave": "Beträge speichern",
+    "giftAmountsCancel": "Änderungen verwerfen",
+    "giftAmountsSaved": "Beträge gespeichert.",
+    "giftAmountsInvalid": "Gib 1 bis 8 Beträge zwischen CHF 1 und CHF 1’000 in ganzen Franken ein.",
+    "giftAmountsDuplicate": "Jeder Betrag darf nur einmal vorkommen.",
+    "giftAmountsConflict": "Die Beträge wurden zwischenzeitlich geändert. Prüfe die aktualisierte Liste und gib deine Änderungen erneut ein.",
+    "giftAmountChanged": "Dieser Betrag ist nicht mehr verfügbar. Prüfe die neuen Beträge, bevor du fortfährst."
   },
   "fr": {
     "gifts": "Cartes cadeaux",
@@ -609,7 +645,19 @@
     "sendingMail": "Envoi du PDF…",
     "deliveryFailed": "Le dernier envoi a échoué. Vous pouvez réessayer ici.",
     "referralNoReward": "Vous n’avez aucune réduction de parrainage disponible.",
-    "referralLocked": "La réduction est déjà liée à un paiement ou cette réservation ne peut plus être modifiée."
+    "referralLocked": "La réduction est déjà liée à un paiement ou cette réservation ne peut plus être modifiée.",
+    "giftAmountsTitle": "Montants des cartes cadeaux",
+    "giftAmountsGuide": "Proposez jusqu’à 8 montants différents en francs entiers, de 1 à 1 000 CHF. Les modifications concernent uniquement les nouveaux achats.",
+    "giftAmountLabel": "Montant",
+    "giftAmountRemove": "Supprimer le montant",
+    "giftAmountAdd": "Ajouter un montant",
+    "giftAmountsSave": "Enregistrer les montants",
+    "giftAmountsCancel": "Annuler les modifications",
+    "giftAmountsSaved": "Montants enregistrés.",
+    "giftAmountsInvalid": "Saisissez entre 1 et 8 montants en francs entiers, de 1 à 1 000 CHF.",
+    "giftAmountsDuplicate": "Chaque montant doit être différent.",
+    "giftAmountsConflict": "Un autre administrateur a modifié les montants. Vérifiez la liste actualisée et saisissez à nouveau vos modifications.",
+    "giftAmountChanged": "Ce montant n’est plus disponible. Vérifiez les nouveaux montants avant de continuer."
   },
   "it": {
     "gifts": "Buoni regalo",
@@ -762,6 +810,18 @@
     "sendingMail": "Invio del PDF…",
     "deliveryFailed": "L’invio precedente non è riuscito. Puoi riprovare qui.",
     "referralNoReward": "Non hai sconti inviti disponibili.",
-    "referralLocked": "Lo sconto è già collegato a un pagamento o la prenotazione non può essere modificata."
+    "referralLocked": "Lo sconto è già collegato a un pagamento o la prenotazione non può essere modificata.",
+    "giftAmountsTitle": "Importi delle carte regalo",
+    "giftAmountsGuide": "Offri fino a 8 importi diversi in franchi interi, da 1 a 1.000 CHF. Le modifiche valgono solo per i nuovi acquisti.",
+    "giftAmountLabel": "Importo",
+    "giftAmountRemove": "Rimuovi importo",
+    "giftAmountAdd": "Aggiungi importo",
+    "giftAmountsSave": "Salva importi",
+    "giftAmountsCancel": "Annulla modifiche",
+    "giftAmountsSaved": "Importi salvati.",
+    "giftAmountsInvalid": "Inserisci da 1 a 8 importi in franchi interi, da 1 a 1.000 CHF.",
+    "giftAmountsDuplicate": "Inserisci ogni importo una sola volta.",
+    "giftAmountsConflict": "Un altro amministratore ha modificato gli importi. Controlla l’elenco aggiornato e inserisci di nuovo le modifiche.",
+    "giftAmountChanged": "Questo importo non è più disponibile. Controlla i nuovi importi prima di continuare."
   }
 }

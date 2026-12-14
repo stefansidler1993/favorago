@@ -1,9 +1,16 @@
 <?php
 require_once __DIR__.'/monthly-period.php';
 require_once __DIR__.'/recurring-services.php';
+require_once __DIR__.'/wash-policy.php';
 function recurringSource(string $id,string $owner='',bool $lock=false):array {
  $r=query('SELECT * FROM bookings WHERE id=?'.($lock?' FOR UPDATE':''),[$id])->fetch();$d=$r?json_decode($r['data'],true):[];
  if(!$r||($owner&&$r['customer']!==$owner)||!supportsRecurringService($r['service'])||!in_array($r['status'],['quote_pending','subscription_pending'],true)||empty($d['recurring_requested'])||!in_array($d['cleaning_frequency']??'', ['weekly','fortnightly','monthly'],true)||query('SELECT id FROM payments WHERE booking=?',[$id])->fetch())throw new RuntimeException('conflict');
+ if($r['service']==='carwash'){
+  requireCurrentWashPlan(['service'=>'carwash','source_details'=>$d]);
+  // A destination selected for one booking never becomes a standing instruction.
+  unset($d['wash_location']);
+  $r['data']=json_encode($d,JSON_THROW_ON_ERROR);
+ }
  return $r;
 }
 function recurringOfferSource(mixed $id,string $service,int $visits):array {

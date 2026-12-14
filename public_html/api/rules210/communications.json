@@ -1,0 +1,158 @@
+{
+  "hours": {
+    "type": "localized",
+    "default": {},
+    "label": "Horario de atención",
+    "max": 180,
+    "help": "Se muestra en Ayuda. Indica los días y el horario de Suiza."
+  },
+  "email": {
+    "type": "text",
+    "default": "",
+    "label": "Correo de soporte",
+    "max": 140
+  },
+  "phone": {
+    "type": "text",
+    "default": "",
+    "label": "Teléfono de soporte",
+    "max": 20,
+    "help": "Usa el formato internacional, p. ej. +41441234567."
+  },
+  "whatsapp": {
+    "type": "text",
+    "default": "",
+    "label": "Número de WhatsApp con prefijo internacional",
+    "max": 20
+  },
+  "welcome": {
+    "type": "bool",
+    "default": false,
+    "label": "Dar la bienvenida al verificar el correo",
+    "private": true
+  },
+  "lead_hours": {
+    "type": "number",
+    "default": 0,
+    "label": "Avisar antes del inicio de la reserva",
+    "private": true,
+    "min": 0,
+    "max": 168,
+    "step": 1,
+    "unit": "h",
+    "help": "Para cliente y colaborador. Cero desactiva el aviso."
+  },
+  "pending_minutes": {
+    "type": "number",
+    "default": 0,
+    "label": "Avisar al cliente si sigue sin colaborador",
+    "private": true,
+    "min": 0,
+    "max": 1440,
+    "step": 1,
+    "unit": "min",
+    "help": "Desde la publicación de la solicitud. Cero desactiva el aviso."
+  },
+  "inbox": {
+    "type": "bool",
+    "default": true,
+    "label": "Mostrar avisos en Notificaciones",
+    "private": true,
+    "help": "Canales para avisos programados, incluidas las reseñas, renovaciones y caducidad de documentos cuando se activan en sus secciones."
+  },
+  "mail": {
+    "type": "bool",
+    "default": true,
+    "label": "Enviar avisos por correo electrónico",
+    "private": true
+  },
+  "push": {
+    "type": "bool",
+    "default": true,
+    "label": "Enviar notificaciones push",
+    "private": true
+  },
+  "sms": {
+    "type": "bool",
+    "default": false,
+    "label": "Ofrecer recordatorios de reservas por SMS",
+    "help": "Solo para visitas próximas, con autorización expresa del usuario en su perfil. Usa la cuenta de Twilio existente y un servicio de mensajería MG."
+  },
+  "sms_sid": {
+    "type": "text",
+    "default": "",
+    "label": "Twilio Messaging Service SID (MG)",
+    "private": true,
+    "max": 34
+  },
+  "sms_max": {
+    "type": "number",
+    "default": 10,
+    "label": "Máximo diario de SMS de recordatorio",
+    "private": true,
+    "min": 0,
+    "max": 1000,
+    "step": 1
+  },
+  "templates": {
+    "type": "rows",
+    "default": [],
+    "label": "Personalizar correos por evento",
+    "private": true,
+    "max": 32,
+    "columns": {
+      "event": {
+        "type": "select",
+        "default": "welcome210",
+        "label": "Evento",
+        "options": {
+          "welcome210": "Te damos la bienvenida a FavoraGo",
+          "visit210": "Tu servicio se acerca",
+          "unassigned210": "Seguimos buscando a alguien para tu servicio",
+          "feedback210": "¿Qué te pareció el servicio?",
+          "packageReminder210": "Tu próxima renovación",
+          "document210": "Un documento caduca pronto",
+          "update": "Novedades de tu cuenta",
+          "pending": "Tu solicitud está abierta",
+          "offered": "Estamos asignando tu solicitud",
+          "providerOffer": "Colaborador · Tienes una nueva solicitud",
+          "confirmed": "Reserva confirmada",
+          "onway": "Desplazamiento iniciado",
+          "active": "Servicio iniciado",
+          "completion": "Confirma la finalización",
+          "providerCompletion": "Colaborador · Finalización registrada",
+          "completed": "Servicio completado",
+          "providerCompleted": "Colaborador · Servicio completado",
+          "cancelled": "Reserva cancelada",
+          "paid": "Pago confirmado",
+          "message": "Nuevo mensaje de tu reserva",
+          "supportReply": "Respuesta de soporte",
+          "withdrawalRequested": "Retiro solicitado",
+          "withdrawalApproved": "Retiro aprobado",
+          "withdrawalRejected": "Revisa tu solicitud de retiro",
+          "quote_pending": "Presupuesto solicitado",
+          "quote_sent": "Tu presupuesto está disponible",
+          "cash_pending": "Confirma el pago en efectivo",
+          "cash_paid": "Pago en efectivo confirmado",
+          "packagePaymentFailed": "Revisa el pago de tu paquete",
+          "packageReview": "Estamos revisando tu paquete",
+          "providerCancelled": "Colaborador · Reserva cancelada",
+          "subscription_pending": "Pendiente de pago mensual"
+        }
+      },
+      "title": {
+        "type": "localized",
+        "default": {},
+        "label": "Asunto",
+        "max": 100
+      },
+      "message": {
+        "type": "localized",
+        "default": {},
+        "label": "Mensaje",
+        "max": 1400
+      }
+    },
+    "help": "Una plantilla por evento. Deja un idioma vacío para conservar el texto original. Usa {name}, {service} y {date} si están disponibles. Los enlaces seguros y los importes se conservan."
+  }
+}

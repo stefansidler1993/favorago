@@ -1,0 +1,89 @@
+{
+  "free_hours": {
+    "type": "number",
+    "default": 24,
+    "label": "Cancelación gratuita hasta antes del inicio",
+    "min": 1,
+    "max": 720,
+    "step": 1,
+    "unit": "h",
+    "service": true,
+    "help": "Solo para nuevas reservas. El plazo se calcula desde la hora de inicio."
+  },
+  "late_percent": {
+    "type": "number",
+    "default": 100,
+    "label": "Cargo por cancelación tardía",
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "unit": "%",
+    "service": true,
+    "help": "Solo con colaborador asignado. El 0 % elimina el cargo. Los reembolsos se revisan por separado."
+  },
+  "max_changes": {
+    "type": "number",
+    "default": 0,
+    "label": "Cambios de fecha por el cliente",
+    "min": 0,
+    "max": 50,
+    "step": 1,
+    "service": true,
+    "help": "0 permite cambios sin límite. El equipo de soporte puede gestionar excepciones."
+  },
+  "quote_hours": {
+    "type": "number",
+    "default": 0,
+    "label": "Validez del presupuesto puntual",
+    "min": 0,
+    "max": 2160,
+    "step": 1,
+    "unit": "h",
+    "service": true,
+    "help": "El plazo empieza al enviar la oferta y termina como máximo al inicio del servicio. Con 0 solo aplica la hora de inicio."
+  },
+  "retention_enabled": {
+    "type": "bool",
+    "default": true,
+    "label": "Ofrecer descuento antes de cancelar la suscripción",
+    "service": true
+  },
+  "retention_percent": {
+    "type": "number",
+    "default": 15,
+    "label": "Descuento de continuidad",
+    "min": 1,
+    "max": 99,
+    "step": 1,
+    "unit": "%",
+    "service": true
+  },
+  "retention_cycles": {
+    "type": "number",
+    "default": 3,
+    "label": "Número de mensualidades con descuento",
+    "min": 1,
+    "max": 36,
+    "step": 1,
+    "service": true
+  },
+  "pause_months": {
+    "type": "number",
+    "default": 0,
+    "label": "Pausa máxima en meses",
+    "min": 0,
+    "max": 3,
+    "step": 1,
+    "service": true,
+    "help": "0 desactiva las nuevas pausas. En planes mensuales aptos se omiten los próximos ciclos, sin cobros ni nuevas visitas. Las visitas pagadas se mantienen."
+  },
+  "reminder_days": {
+    "type": "number",
+    "default": 0,
+    "label": "Días de antelación del aviso de renovación",
+    "min": 0,
+    "max": 28,
+    "step": 1,
+    "help": "0 desactiva el recordatorio."
+  }
+}

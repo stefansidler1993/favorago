@@ -1,0 +1,42 @@
+<div class="doc-panel" [class.expanded]="expanded" (keydown.escape)="expanded&&toggle()">
+  <div class="menu-head">
+    <div>
+      <h2>{{text[0]}}</h2>
+      <p>{{text[1]}}</p>
+    </div>
+    <svg class="folder" viewBox="0 0 118 104" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="doc-folder234" x1=".15" y1=".1" x2="1" y2=".96"><stop stop-color="#55afff"/><stop offset="1" stop-color="#0863db"/></linearGradient>
+        <linearGradient id="doc-shield234" x2=".65" y2="1"><stop stop-color="#28dbc1"/><stop offset="1" stop-color="#008b85"/></linearGradient>
+      </defs>
+      <circle cx="63" cy="49" r="47" fill="#d0eaff"/>
+      <path d="M9 34q0-7 7-7h23q4 0 7 5l4 6h43q6 0 6 7v37H17q-6 0-6-7Z" fill="#115fbe"/>
+      <g transform="rotate(-10,53,44)"><rect x="24" y="15" width="47" height="58" rx="5" fill="#b3d9ff" stroke="#fcfdff" stroke-width="2"/></g>
+      <g transform="rotate(7,65,40)"><rect x="37" y="11" width="51" height="64" rx="5" fill="#fff"/>
+       <rect x="45" y="19" width="16" height="5" rx="2" fill="#3385ed"/>
+       <path d="M46 32h33m-33 8h26" stroke="#bfdcfa" stroke-width="3.5" stroke-linecap="round"/>
+      </g>
+      <path d="M10 53q-2-6 4-6h82q6 0 4 7l-5 25q-1 7-8 7H25q-7 0-8-7Z" fill="url(#doc-folder234)"/>
+      <path d="M16 48h80" stroke="#a4d7ff" stroke-width="1.5"/>
+      <path d="M28 62h19" stroke="#fff" stroke-opacity=".87" stroke-width="4" stroke-linecap="round"/>
+      <path d="M87 54q8 5 19 6v13q0 14-19 23-19-9-19-23V60q11-1 19-6Z" fill="url(#doc-shield234)" stroke="#fff" stroke-width="2.5"/>
+      <path d="M82 72v-4a5 5 0 0 1 10 0v4" fill="none" stroke="#fff" stroke-width="2.3"/>
+      <rect x="79" y="71" width="16" height="12" rx="3" fill="white"/>
+      <path d="M87 76v2" stroke="#079f91" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+    @if(items.length>1){
+      <button type="button" class="show-all" aria-controls="doc-tabs234" [attr.aria-expanded]="expanded" (click)="toggle()">{{text[expanded?3:2]}}
+       <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg>
+      </button>
+    }
+  </div>
+  <div class="doc-list229" id="doc-tabs234" #menu role="group" [attr.aria-label]="text[0]">
+    @for(item of items;track item.id){
+      <button type="button" [attr.data-doc]="item.id" [attr.aria-pressed]="selection===item.id" aria-controls="doc-body234" (click)="choose(item.id)">
+        <span class="symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="paths[item.id]"/></svg></span>
+        <span class="text">{{item.label}}<small [attr.data-state]="item.state">{{item.detail}}</small></span>
+        <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="m8 5 5 5-5 5"/></svg>
+      </button>
+    }
+  </div>
+</div>

@@ -1,0 +1,57 @@
+{
+  "es": {
+    "optional": "Opcional",
+    "situation": "Situación",
+    "proof": "Documento",
+    "confirm": "Confirmar",
+    "review": "Revisa y envía",
+    "attach": "Adjunta el justificante",
+    "alternative": "O sube tu documento",
+    "change": "Cambiar",
+    "retry": "Volver a intentar"
+  },
+  "de": {
+    "optional": "Freiwillig",
+    "situation": "Status",
+    "proof": "Nachweis",
+    "confirm": "Bestätigen",
+    "review": "Prüfen und senden",
+    "attach": "Nachweis hochladen",
+    "alternative": "Oder Dokument hochladen",
+    "change": "Ändern",
+    "retry": "Erneut versuchen"
+  },
+  "en": {
+    "optional": "Optional",
+    "situation": "Status",
+    "proof": "Document",
+    "confirm": "Confirm",
+    "review": "Review and send",
+    "attach": "Attach your document",
+    "alternative": "Or upload your document",
+    "change": "Change",
+    "retry": "Try again"
+  },
+  "fr": {
+    "optional": "Facultatif",
+    "situation": "Situation",
+    "proof": "Justificatif",
+    "confirm": "Confirmer",
+    "review": "Vérifie et envoie",
+    "attach": "Ajoute le justificatif",
+    "alternative": "Ou dépose ton document",
+    "change": "Modifier",
+    "retry": "Réessayer"
+  },
+  "it": {
+    "optional": "Facoltativo",
+    "situation": "Situazione",
+    "proof": "Documento",
+    "confirm": "Conferma",
+    "review": "Verifica e invia",
+    "attach": "Allega il documento",
+    "alternative": "Oppure carica il documento",
+    "change": "Modifica",
+    "retry": "Riprova"
+  }
+}

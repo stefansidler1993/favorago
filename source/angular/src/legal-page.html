@@ -1,17 +1,92 @@
-@if(compact){<div class="legal-compact"><p class="legal-compact-date">{{copy.updated}}</p>@for(section of sections;track $index;let i=$index){<section><h3>{{i+1}}. {{section[0]}}</h3><p>{{section[1]}}</p></section>}<p><a href="mailto:support@favorago.ch">support@favorago.ch</a></p></div>}@else{
-<section class="section page services-catalog legal-page">
- <header class="catalog-intro">
-  <div class="catalog-intro-copy"><span class="eyebrow">FavoraGo · {{copy.updated}}</span><h1>{{kind==='terms'?copy.termsTitle:copy.privacyTitle}}</h1><p>{{kind==='terms'?copy.termsIntro:copy.privacyIntro}}</p></div>
-  <aside class="catalog-guide legal-contact"><span class="catalog-guide-label">{{kind==='privacy'?copy.contact:copy.bookingContact}}</span><p><strong>Stefan Sidler Lachapell</strong><br>FavoraGo<br>General Herzog-Strasse 41<br>5600 Lenzburg, Aargau, Schweiz</p><a [href]="kind==='privacy'?'mailto:datenschutz@favorago.ch':'mailto:support@favorago.ch'">{{kind==='privacy'?'datenschutz@favorago.ch':'support@favorago.ch'}}</a></aside>
+@if(compact){<div class="legal-compact"><p class="legal-compact-date">{{kind==='privacy'?copy.privacyUpdated:copy.updated}}</p>@for(section of sections;track $index;let i=$index){<section><h3>{{i+1}}. {{section[0]}}</h3><p>{{section[1]}}</p></section>}<p><a href="mailto:support@favorago.ch">support@favorago.ch</a></p></div>}@else{
+@let chapters=sections;
+<section class="legal-page" [attr.lang]="lang" [style.--header-offset]="headerHeight()+'px'" aria-labelledby="legal-title">
+ <header class="legal-hero">
+  <div class="legal-wrap legal-cover">
+   <div class="legal-heading">
+    <div class="legal-brand">
+     <span class="legal-symbol">
+      @if(kind==='privacy'){<fg-icon name="shield"/>}
+      @else{<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Zm0 0v6h6M8 9h2m-2 4h8m-8 4h6"/></svg>}
+     </span>
+     FavoraGo
+    </div>
+    <h1 id="legal-title">{{kind==='terms'?copy.termsTitle:copy.privacyTitle}}</h1>
+    <p>{{kind==='terms'?copy.termsIntro:copy.privacyIntro}}</p>
+    <div class="legal-date"><fg-icon name="calendar"/>{{kind==='privacy'?copy.privacyUpdated:copy.updated}}</div>
+   </div>
+   <div class="legal-contact">
+    <h2>{{contactLabel}}</h2>
+    <p><strong>Stefan Sidler Lachapell</strong><br>FavoraGo<br>General Herzog-Strasse 41<br>5600 Lenzburg, Aargau, Schweiz</p>
+    <a [href]="'mailto:'+contactEmail">
+     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+     <span>{{contactEmail}}</span>
+    </a>
+   </div>
+  </div>
  </header>
- @if(kind==='terms'){
- <section class="legal-summary" aria-labelledby="cancellation-summary"><div class="legal-summary-heading"><span class="icon-tile"><fg-icon name="calendar"/></span><h2 id="cancellation-summary">{{copy.cancellationTitle}}</h2></div><div class="legal-summary-grid"><div class="legal-rule"><span>{{copy.early}}</span><strong>{{copy.free}}</strong></div><div class="legal-rule legal-rule-late"><span>{{copy.late}}</span><strong>{{copy.full}}</strong></div></div><button type="button" class="legal-text-link" (click)="jump(3)">{{sections[3][0]}} <span aria-hidden="true">→</span></button></section>
- }@else{
- <aside class="legal-review" aria-labelledby="privacy-review"><span class="icon-tile"><fg-icon name="help"/></span><div><h2 id="privacy-review">{{copy.reviewTitle}}</h2><p>{{copy.reviewText}}</p></div></aside>
- }
- <div class="legal-layout"><nav class="legal-index" [attr.aria-label]="copy.contents"><h2>{{copy.contents}}</h2>@for(section of sections;track $index;let i=$index){<button type="button" (click)="jump(i)"><span aria-hidden="true">{{i+1}}.</span>{{section[0]}}</button>}</nav>
- <div class="legal-sections">@for(section of sections;track $index;let i=$index){<section class="legal-article" [attr.aria-labelledby]="sectionId(i)"><h2 [id]="sectionId(i)" tabindex="-1"><span aria-hidden="true">{{i+1}}.</span> {{section[0]}}</h2><p>{{section[1]}}</p></section>}</div></div>
- <footer class="legal-bottom"><a class="button outline" [href]="kind==='terms'?'#privacy':'#terms'">{{kind==='terms'?copy.privacyLink:copy.termsLink}}</a><a class="button primary" [href]="kind==='privacy'?'mailto:datenschutz@favorago.ch':'mailto:support@favorago.ch'">{{kind==='privacy'?copy.contact:copy.bookingContact}} <span aria-hidden="true">↗</span></a></footer>
+ <div class="legal-wrap">
+  @if(kind==='terms'){
+   <section class="legal-summary" aria-labelledby="cancellation-summary">
+    <div class="legal-summary-heading">
+     <h2 id="cancellation-summary">{{copy.cancellationTitle}}</h2>
+     <p>{{scope}}</p>
+     <button type="button" class="legal-text-link" (click)="jump(3)">
+      {{chapters[3][0]}}
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg>
+     </button>
+    </div>
+    <div class="legal-rule">
+     <fg-icon name="check"/>
+     <span>{{termText(copy.early)}}</span>
+     <strong>{{copy.free}}</strong>
+    </div>
+    <div class="legal-rule legal-rule-late">
+     <fg-icon name="clock"/>
+     <span>{{termText(copy.late)}}</span>
+     <strong>{{termText(copy.full)}}</strong>
+    </div>
+   </section>
+  }@else{
+   <aside class="legal-review" aria-labelledby="privacy-review">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></svg>
+    <div><h2 id="privacy-review">{{copy.reviewTitle}}</h2><p>{{copy.reviewText}}</p></div>
+   </aside>
+  }
+  <div class="legal-layout">
+   <nav class="legal-index" #indexPanel [attr.aria-label]="copy.contents" (keydown.escape)="escapeMenu($event)">
+    <h2>{{copy.contents}}</h2>
+    <button class="legal-toggle" type="button" #indexToggle [attr.aria-expanded]="expanded()" aria-controls="legal-contents" (click)="toggleMenu()">
+     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/></svg>
+     {{copy.contents}}
+     <span>{{active()+1}} / {{chapters.length}}</span>
+     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <div id="legal-contents" #indexList [class.is-expanded]="expanded()">
+     @for(section of chapters;track $index;let i=$index){
+      <button type="button" [attr.aria-current]="active()===i?'location':null" [attr.aria-controls]="sectionId(i)" (click)="jump(i)">
+       <span aria-hidden="true">{{i+1}}</span>{{section[0]}}
+      </button>
+     }
+    </div>
+   </nav>
+   <div class="legal-sections">
+    @for(section of chapters;track $index;let i=$index){
+     <section class="legal-article" [attr.aria-labelledby]="sectionId(i)">
+      <h2 #sectionHeading [id]="sectionId(i)" tabindex="-1"><span aria-hidden="true">{{i+1}}</span>{{section[0]}}</h2>
+      <p>{{section[1]}}</p>
+     </section>
+    }
+    <div class="legal-bottom">
+     <a class="legal-other" [href]="kind==='terms'?'#privacy':'#terms'">{{kind==='terms'?copy.privacyLink:copy.termsLink}}
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+     </a>
+     <a class="legal-email" [href]="'mailto:'+contactEmail">{{contactLabel}}
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+     </a>
+    </div>
+   </div>
+  </div>
+ </div>
 </section>
-
 }

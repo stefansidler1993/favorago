@@ -1,0 +1,122 @@
+@let tx=labels;
+@let status=state?.status || 'unavailable';
+<section class="paper227" [attr.data-document]="cert?'cert':ahv?'ahv':'record'" [attr.aria-label]="tx.title" [attr.aria-busy]="!!working()">
+  @if(!cert){<div class="heading227">
+    <span class="shield227"><fg-icon [name]="ahv?'admin':'shield'" aria-hidden="true"/></span>
+    <h3>{{tx.title}}</h3>
+    <span class="status227" [attr.data-status]="status" role="status">
+      @if(status==='pending'){<fg-icon name="clock"/>}
+      @if(status==='reviewed'){<fg-icon name="check"/>}
+      {{ahv&&status==='missing'&&!admin?ahvText.optional:tx[status]}}
+    </span>
+  </div>}@else{<span class="cert-status232" role="status" [attr.data-status]="status">{{tx[status]}}</span>}
+  @if(saved();as note){<p #notice class="ok227" role="status"><fg-icon name="check"/>{{tx[note]}}</p>}
+  @if(state;as s){
+    @if(status==='unavailable'){
+      <p>{{ahv&&admin?ahvText.setup:tx.unavailableHelp}}</p>
+    }@else{
+      @if(!admin){
+        @if(status==='missing'&&!cert){<p>{{tx.invitation}}</p>}
+        @if(status==='pending'){<p>{{tx.wait}}</p>}
+        @if(status==='reviewed'){<p>{{s.hasFile?tx.complete:tx.expired}}</p>}
+      }@else if(status==='missing'){
+        <p>{{tx.adminMissing}}</p>
+      }
+      @if(status==='resubmit' && s.reason){
+        <p class="feedback227">{{tx[s.reason]}}</p>
+      }
+      @if(ahv&&open&&!admin&&status!=='pending'&&status!=='reviewed'&&!file&&!removing){
+        <details class="guide231">
+          <summary><fg-icon name="help" aria-hidden="true"/>{{ahvText.tip}}</summary>
+          <p>{{ahvText.help}}</p>
+        </details>
+      }
+      @if(s.hasFile || s.reviewedAt){
+        <dl>
+          @if(s.hasFile && s.uploadedAt){<div><dt>{{tx.received}}</dt><dd>{{date(s.uploadedAt)}}</dd></div>}
+          @if(s.reviewedAt){<div><dt>{{tx.reviewDate}}</dt><dd>{{date(s.reviewedAt)}}</dd></div>}
+          @if(s.hasFile && (s.keep||s.expiresAt)){
+            <div><dt>{{s.keep?retentionTag234(lang):tx.storedTo}}</dt><dd>{{s.keep?retained234(lang):date(s.expiresAt!)}}</dd></div>
+          }
+        </dl>
+      }
+      @if((s.hasFile || (!admin && status==='reviewed')) && !removing && !file){
+        <div class="actions227 file-actions227">
+          @if(s.hasFile){
+            <button type="button" class="button quiet227" data-action="download" (click)="send('download')" [disabled]="!!working()">
+              <fg-icon name="upload" aria-hidden="true" class="down227"/>{{tx.download}}
+            </button>
+          }
+          @if(!admin){
+            <button type="button" class="button remove227" data-action="remove" [disabled]="!!working()" (click)="clear();removing=true">
+              <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg>
+              {{s.hasFile?tx.withdraw:tx.withdrawNote}}
+            </button>
+          }
+        </div>
+      }
+      @if(admin){
+        @if(status==='pending' && s.hasFile){
+          <div class="review227">
+            @if(cert||ahv||!downloaded()){<p>{{tx.reviewHelp}}</p>}
+            <label class="decision227">
+              {{tx.decision}}
+              <select #choice [value]="reason" (change)="decide(choice.value)" [disabled]="!!working()||!downloaded()">
+                <option value="">{{tx.review}}</option>
+                @for(key of reasons;track key){<option [value]="key">{{tx[key]}}</option>}
+              </select>
+            </label>
+            <label class="allow227">
+              <input #ack type="checkbox" [checked]="checked" (change)="setChecked(ack.checked)" [disabled]="!!working()||!downloaded()">
+              <span>{{cert&&reason?certText.ackRetry:ahv&&reason?ahvText.ackRetry:tx.acknowledge}}</span>
+            </label>
+            <button type="button" class="button primary" [attr.data-action]="reason?'resubmit':'review'" (click)="send('review')"
+              [disabled]="!!working()||!downloaded()||!checked">{{reason?tx.replaceRequest:tx.review}}</button>
+          </div>
+        }
+      }@else if(removing){
+        <div class="remove-box227">
+          <p>{{s.hasFile?tx.deleteInfo:tx.deleteNote}}</p>
+          <div class="actions227">
+            <button type="button" class="button danger227" data-action="confirm-remove" (click)="send('remove')" [disabled]="!!working()">{{s.hasFile?tx.confirmRemoval:tx.confirmNote}}</button>
+            <button type="button" class="button quiet227" (click)="clear()" [disabled]="!!working()">{{tx.cancel}}</button>
+          </div>
+        </div>
+      }@else if(!open){
+        @if(!cert||cert.active){<p data-state="paused">{{paused}}</p>}
+      }@else{
+        <div #stage class="stage234">
+          <fg-document-upload234 [lang]="lang" [scope]="cert?cert.service+'-'+cert.kind:family" [file]="file" [disabled]="!!working()" [sending]="working()==='submit'"
+            [label]="s.hasFile?tx.replace:tx.choose" [maximum]="tx.max" [compact]="s.hasFile&&status!=='resubmit'"
+            (picked)="select($event)" (discarded)="clear()"/>
+          @if(!file){
+            <div class="guidance229">
+              <details>
+                <summary><fg-icon name="shield"/>{{tx.privacySummary}}</summary>
+                <p class="muted227">{{tx.privacy}}</p>
+              </details>
+              @if(!cert){<a [href]="officialUrl" target="_blank" rel="noopener noreferrer">{{tx.order}} <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13 16 4m-7 0h7v7M5 5H3v12h12v-2"/></svg></a>}
+            </div>
+          }@else{
+            <p class="muted227 privacy234"><fg-icon name="shield"/><span>{{tx.privacy}}</span></p>
+            @if(s.hasFile||status==='reviewed'){<p class="feedback227">{{tx.replaceInfo}}</p>}
+            <label class="allow227">
+              <input #consent type="checkbox" [checked]="checked" (change)="setChecked(consent.checked)" [disabled]="!!working()">
+              <span>{{tx.consent}}</span>
+            </label>
+            <div class="actions227 send234">
+              <button type="button" class="button primary" data-action="upload" (click)="send('submit')" [disabled]="!!working()||!checked">{{s.hasFile?tx.sendReplacement:tx.submit}}</button>
+              <button type="button" class="button quiet227" data-action="cancel-file" (click)="clear()" [disabled]="!!working()">{{tx.cancel}}</button>
+            </div>
+          }
+        </div>
+      }
+    }
+  }@else{<p>{{tx.unavailableHelp}}</p>}
+  @if(error();as code){
+    <div #notice role="alert" class="error227">
+      {{cert&&code==='unavailable'?certText.storageError:ahv&&code==='unavailable'?ahvText.storageError:tx[code]}}
+      @if(code==='conflict'||code==='forbidden'){<button type="button" class="button quiet227" (click)="reload()">{{tx.reload}}</button>}
+    </div>
+  }@else if(working()&&working()!=='submit'){<p class="working234" role="status">{{tx.working}}</p>}
+</section>

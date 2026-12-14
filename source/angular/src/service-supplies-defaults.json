@@ -1,0 +1,34 @@
+{
+  "cleaning": [
+    "products",
+    "materials",
+    "equipment"
+  ],
+  "carwash": [
+    "products",
+    "materials",
+    "equipment"
+  ],
+  "garden": [
+    "products",
+    "materials",
+    "equipment"
+  ],
+  "assembly": [
+    "materials",
+    "equipment"
+  ],
+  "moving": [
+    "materials",
+    "equipment"
+  ],
+  "pets": [
+    "products",
+    "materials",
+    "equipment"
+  ],
+  "digital": [
+    "materials",
+    "equipment"
+  ]
+}

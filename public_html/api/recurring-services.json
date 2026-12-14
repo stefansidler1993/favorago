@@ -1,0 +1,94 @@
+{
+  "services": [
+    "cleaning",
+    "garden",
+    "shopping",
+    "pets",
+    "digital",
+    "admin",
+    "companionship",
+    "carwash",
+    "assembly",
+    "moving",
+    "custom"
+  ],
+  "package_names": {
+    "cleaning": {
+      "es": "Paquete mensual · Limpieza",
+      "en": "Monthly package · Cleaning",
+      "de": "Monatspaket · Reinigung",
+      "fr": "Forfait mensuel · Ménage",
+      "it": "Pacchetto mensile · Pulizia"
+    },
+    "garden": {
+      "es": "Paquete mensual · Jardinería",
+      "en": "Monthly package · Gardening",
+      "de": "Monatspaket · Gartenhilfe",
+      "fr": "Forfait mensuel · Jardinage",
+      "it": "Pacchetto mensile · Giardinaggio"
+    },
+    "shopping": {
+      "es": "Paquete mensual · Compras y recados",
+      "en": "Monthly package · Shopping and errands",
+      "de": "Monatspaket · Einkauf und Besorgungen",
+      "fr": "Forfait mensuel · Courses et démarches",
+      "it": "Pacchetto mensile · Spesa e commissioni"
+    },
+    "pets": {
+      "es": "Paquete mensual · Cuidado de mascotas",
+      "en": "Monthly package · Pet care",
+      "de": "Monatspaket · Tierbetreuung",
+      "fr": "Forfait mensuel · Garde d’animaux",
+      "it": "Pacchetto mensile · Cura degli animali"
+    },
+    "digital": {
+      "es": "Paquete mensual · Ayuda tecnológica",
+      "en": "Monthly package · Tech help",
+      "de": "Monatspaket · Technische Hilfe",
+      "fr": "Forfait mensuel · Aide numérique",
+      "it": "Pacchetto mensile · Assistenza digitale"
+    },
+    "admin": {
+      "es": "Paquete mensual · Ayuda administrativa",
+      "en": "Monthly package · Administrative help",
+      "de": "Monatspaket · Administrative Hilfe",
+      "fr": "Forfait mensuel · Aide administrative",
+      "it": "Pacchetto mensile · Aiuto amministrativo"
+    },
+    "companionship": {
+      "es": "Paquete mensual · Acompañamiento",
+      "en": "Monthly package · Everyday companionship",
+      "de": "Monatspaket · Begleitung im Alltag",
+      "fr": "Forfait mensuel · Accompagnement",
+      "it": "Pacchetto mensile · Accompagnamento"
+    },
+    "carwash": {
+      "es": "Paquete mensual · Lavado de coches",
+      "en": "Monthly package · Car cleaning",
+      "de": "Monatspaket · Autoreinigung",
+      "fr": "Forfait mensuel · Nettoyage automobile",
+      "it": "Pacchetto mensile · Pulizia auto"
+    },
+    "assembly": {
+      "es": "Paquete mensual · Montaje de muebles",
+      "en": "Monthly package · Furniture assembly",
+      "de": "Monatspaket · Möbelmontage",
+      "fr": "Forfait mensuel · Montage de meubles",
+      "it": "Pacchetto mensile · Montaggio mobili"
+    },
+    "moving": {
+      "es": "Paquete mensual · Ayuda para mudanzas",
+      "en": "Monthly package · Moving help",
+      "de": "Monatspaket · Umzugshilfe",
+      "fr": "Forfait mensuel · Aide au déménagement",
+      "it": "Pacchetto mensile · Aiuto traslochi"
+    },
+    "custom": {
+      "es": "Paquete mensual · Solicitud personalizada",
+      "en": "Monthly package · Custom request",
+      "de": "Monatspaket · Individuelle Anfrage",
+      "fr": "Forfait mensuel · Demande personnalisée",
+      "it": "Pacchetto mensile · Richiesta personalizzata"
+    }
+  }
+}

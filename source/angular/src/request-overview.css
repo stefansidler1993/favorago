@@ -1,0 +1,264 @@
+/* Loaded with the request detail. Keep all overrides local to this dialog. */
+fg-app dialog.booking-detail-dialog:not(.receipt-dialog){
+ --rq-ink:#113451;--rq-sub:#46637b;--rq-blue:#0866a5;--rq-line:#d7e4ee;--rq-pad:26px;
+ background:#fff;color:var(--rq-ink);overscroll-behavior:contain;
+ scroll-padding-block:64px 100px;overflow-x:hidden;
+}
+fg-app dialog.booking-detail-dialog:not(.receipt-dialog) .dialog-content{padding:var(--rq-pad);min-width:0}
+fg-app dialog.booking-detail-dialog:not(.receipt-dialog)>.close-dialog{top:10px;right:10px;z-index:6;margin:12px 12px -56px 0;background:#f1f7fb;color:#175983;border-color:#d8e5ee;width:42px;height:42px}
+fg-app dialog.booking-detail-dialog fg-request-overview{display:block;min-width:0;overflow-wrap:anywhere;color:var(--rq-ink);margin-bottom:16px}
+.booking-detail-dialog .rq-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.booking-detail-dialog .rq-heading{display:grid;align-items:center;grid-template-columns:52px minmax(0,1fr) auto;column-gap:14px;row-gap:5px;padding:0 46px 0 0}
+.booking-detail-dialog .rq-brand,.booking-detail-dialog .rq-person{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:#e4f3ff;color:#03649f}
+.booking-detail-dialog .rq-brand fg-icon{width:29px;height:29px}
+.booking-detail-dialog .rq-reference{display:block;color:#577085;font-size:12px;font-weight:600;letter-spacing:.025em;line-height:1.4;margin-bottom:3px}
+fg-app .booking-detail-dialog .rq-title h2{margin:0;padding:0;font-size:clamp(23px,3vw,30px);font-weight:780;color:var(--rq-ink);letter-spacing:-.035em;line-height:1.22;text-wrap:balance}
+.booking-detail-dialog .rq-state{display:inline-flex;align-items:center;gap:7px;justify-self:end;max-width:260px;color:#895208;background:#fff6dc;border:1px solid #f4d799;font-size:12.5px;font-weight:700;border-radius:24px;line-height:1.35;padding:7px 11px}
+.booking-detail-dialog .rq-state:before{content:'';height:7px;width:7px;border-radius:50%;background:currentColor;flex:none}
+.booking-detail-dialog .rq-state.rq-positive{color:#096643;background:#e7f8ed;border-color:#bee9cf}
+.booking-detail-dialog .rq-state.rq-closed{color:#834049;background:#fff0f1;border-color:#f2d1d6}
+fg-app .booking-detail-dialog .rq-summary.booking-when-where{display:grid;grid-template-columns:minmax(0,1.23fr) minmax(0,.8fr) minmax(0,1.45fr) minmax(0,1.1fr);align-items:center;margin:20px 0 0;gap:0;padding:16px 2px;background:#f2f8fc;border:1px solid #d8e7f0;border-radius:16px;line-height:1.45}
+.booking-detail-dialog .rq-summary>div{display:flex;align-items:flex-start;gap:9px;padding:0 14px;min-width:0}
+.booking-detail-dialog .rq-summary>div+div{border-left:1px solid #cddfec}
+.booking-detail-dialog .rq-summary>div>div{min-width:0;display:grid;gap:2px}
+.booking-detail-dialog .rq-summary fg-icon{width:18px;height:18px;flex:0 0 18px;color:var(--rq-blue);margin-top:1px}
+.booking-detail-dialog .rq-summary span{color:var(--rq-sub);font-size:12px;font-weight:550}
+.booking-detail-dialog .rq-summary strong{font-size:14px;color:var(--rq-ink);font-weight:700;line-height:1.45}
+.booking-detail-dialog .rq-slot div>span:last-child:not(.rq-sr){font-size:14px;font-weight:650;font-variant-numeric:tabular-nums}
+.booking-detail-dialog .rq-summary .rq-price{justify-content:flex-end;text-align:right;align-self:stretch;align-items:center}
+.booking-detail-dialog .rq-price .rq-amount{font-size:clamp(19px,2.1vw,24px);font-variant-numeric:tabular-nums;color:#005d9b;letter-spacing:-.035em;font-weight:780;line-height:1.23}
+.booking-detail-dialog .rq-price.rq-net .rq-amount{color:#087248}
+fg-app .booking-detail-dialog .rq-private,fg-app .booking-detail-dialog .rq-driving{display:flex;align-items:center;gap:7px;margin:9px 0 0;color:var(--rq-sub);font-size:13px;line-height:1.4;min-height:0}
+.booking-detail-dialog :is(.rq-driving,.rq-private) fg-icon{width:17px;height:17px;flex:0 0 17px;color:#12775c}
+fg-app .booking-detail-dialog .rq-driving{background:#fff5dc;color:#75430d;font-weight:650;border-radius:10px;padding:10px}
+.booking-detail-dialog .rq-driving fg-icon{color:inherit}
+.booking-detail-dialog .rq-contact{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0 0;font-size:14px}
+.booking-detail-dialog .rq-contact img,.booking-detail-dialog .rq-person{width:38px;height:38px;object-fit:cover;border-radius:50%}
+.booking-detail-dialog .rq-contact .booking-directions{margin:0 0 0 auto;min-height:42px}
+.booking-detail-dialog .rq-columns{display:grid;gap:20px;align-items:start;grid-template-columns:minmax(0,1fr);margin:18px 0 0}
+.booking-detail-dialog .rq-columns.rq-divided{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.booking-detail-dialog .rq-divided .rq-supplies{grid-column:2;grid-row:1}
+.booking-detail-dialog .rq-divided .service-detail-overview{grid-column:1;grid-row:1}
+.booking-detail-dialog .rq-columns :is(.service-detail-overview,.rq-supplies){min-width:0;margin:0}
+fg-app .booking-detail-dialog .rq-columns :is(.service-detail-overview,.rq-supplies)>h3{color:var(--rq-ink);margin:0 0 11px;font-size:17px;line-height:1.35;letter-spacing:-.02em;font-weight:730}
+.booking-detail-dialog .rq-supply-sheet{border:1px solid var(--rq-line);border-radius:14px;padding:0 14px;overflow:hidden;background:#fff}
+.booking-detail-dialog .rq-supply{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:3px 9px;padding:11px 0}
+.booking-detail-dialog .rq-supply+.rq-supply{border-top:1px solid #e7eef3}
+.booking-detail-dialog .rq-symbol{display:grid;place-items:center;color:#0966a2;width:30px;height:30px;border-radius:9px;background:#eef6fc}
+.booking-detail-dialog .rq-symbol svg{width:18px;height:18px}
+.booking-detail-dialog .rq-supply-label{display:grid;gap:1px;font-size:13.5px;line-height:1.35}
+.booking-detail-dialog .rq-fee{color:var(--rq-sub);font-size:12px;font-weight:550}
+.booking-detail-dialog .rq-owner{color:#39556c;background:#eef3f6;line-height:1.35;font-size:12px;font-weight:650;text-align:center;padding:5px 9px;border-radius:8px;max-width:135px}
+.booking-detail-dialog .rq-owner.rq-own{color:#045888;background:#e4f3ff}
+.booking-detail-dialog .rq-owner.rq-company{color:#154b71;background:#eaf3fa;border:1px solid #cfe3f0}
+.booking-detail-dialog :is(.rq-pickup,.rq-pickup-note){grid-column:1/-1;min-width:0;margin:6px 0 0;background:#f2f8fc;color:#2d526e;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.5}
+.booking-detail-dialog .rq-pickup strong{display:block;color:var(--rq-ink);margin-bottom:3px}
+.booking-detail-dialog .rq-pickup span{white-space:pre-line}
+.booking-detail-dialog .rq-pickup-note{margin:0 0 12px}
+.booking-detail-dialog .rq-instructions{grid-column:2/-1;font-size:13px;margin:0;padding:0;background:none;border:none}
+.booking-detail-dialog .rq-instructions summary{cursor:pointer;color:var(--rq-blue);padding:6px 0;font-weight:620}
+.booking-detail-dialog .rq-instructions p{margin:4px 0;color:var(--rq-sub);font-size:13px;white-space:pre-line}
+.booking-detail-dialog .rq-subtotal{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:12px 14px;margin:0 -14px;background:#f1f8fd;color:#244760;font-weight:600;font-size:13px;line-height:1.35}
+.booking-detail-dialog .rq-subtotal strong{color:#00588e;font-weight:750;font-size:14px}
+.booking-detail-dialog .rq-provider-share{background:#effaf4;color:#16583d}
+.booking-detail-dialog .rq-provider-share span{flex:1 1 165px}
+.booking-detail-dialog .rq-provider-share strong{color:#096643;font-variant-numeric:tabular-nums}
+.booking-detail-dialog .rq-columns .service-detail-tasks{list-style:none;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:0!important}
+.booking-detail-dialog .rq-columns .service-detail-tasks>li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;margin:0;padding:10px 12px;min-width:0;line-height:1.45;border:1px solid var(--rq-line);border-radius:13px;background:#fff}
+.booking-detail-dialog .rq-columns .service-detail-tasks>li.task-finished{background:#f3fbf6;border-color:#c4e5d1}
+.booking-detail-dialog .rq-columns .payment-task-index{display:grid;place-items:center;margin:2px 0 0;width:30px;height:30px;border-radius:9px;background:#e9f5fe;color:#0c639d}
+.booking-detail-dialog .rq-columns .payment-task-index fg-icon{width:17px;height:17px}
+.booking-detail-dialog .rq-columns .task-finished .payment-task-index{background:#dcf4e4;color:#137044}
+.booking-detail-dialog .rq-columns :is(.payment-task-content,.booked-task-scope,.booked-task-scope-body,.package-scope-list,.service-detail-notes,.service-detail-original,p,li,summary){min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal;word-break:normal}
+.booking-detail-dialog .rq-columns .payment-task-content{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 6px}
+.booking-detail-dialog .rq-columns .payment-task-content>.booked-task-scope{grid-column:1/-1}
+.booking-detail-dialog .rq-columns .payment-task-content>.booked-task-scope summary{min-height:32px;gap:8px;line-height:1.4;font-size:14px}
+.booking-detail-dialog .rq-columns .payment-task-content .scope-chevron{display:block;width:9px;height:9px;flex:0 0 9px;border-right:2px solid #346993;border-bottom:2px solid #346993;transform:rotate(45deg);color:transparent;font-size:0;margin:0 6px 4px}
+.booking-detail-dialog .rq-columns .payment-task-content details[open] .scope-chevron{transform:rotate(225deg);margin:4px 6px 0}
+.booking-detail-dialog .rq-columns .payment-task-content>.payment-task-facts{grid-column:1;grid-row:2;min-width:0;align-self:center;gap:4px 10px}
+.booking-detail-dialog .rq-columns .payment-task-content>.task-progress-state{grid-column:2;grid-row:2;max-width:104px}
+.booking-detail-dialog .rq-columns :is(.task-completion-button,fg-task-evidence){grid-column:1/-1;min-width:0}
+.booking-detail-dialog .rq-columns .service-pets-info{margin:10px 0 0;display:flex;align-items:center;justify-content:space-between;border-radius:10px}
+.booking-detail-dialog .rq-columns .service-detail-original{padding:0}
+.booking-detail-dialog .rq-columns .service-detail-original summary{min-height:40px;cursor:pointer;font-size:13px;color:#075e94}
+.booking-detail-dialog .rq-columns .service-detail-overview:empty{display:none}
+fg-app .booking-detail-dialog .dialog-content:has(>.rq-actions){padding-bottom:0}
+.booking-detail-dialog .rq-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;position:sticky;bottom:0;z-index:4;background:#fff;margin:14px calc(-1 * var(--rq-pad)) 0;padding:12px var(--rq-pad) max(12px,env(safe-area-inset-bottom));border-top:1px solid var(--rq-line);box-shadow:0 -7px 18px #12325008}
+.booking-detail-dialog .rq-actions .button{margin:0;min-height:48px;font-size:15px;line-height:1.35;overflow-wrap:anywhere;white-space:normal}
+.booking-detail-dialog .rq-actions .button.primary{min-width:min(276px,100%);gap:9px}
+.booking-detail-dialog .rq-actions .button.primary fg-icon{width:20px;height:20px;flex-shrink:0}
+@media(max-width:780px){
+ fg-app dialog.booking-detail-dialog:not(.receipt-dialog){--rq-pad:17px}
+ .booking-detail-dialog .rq-columns.rq-divided{grid-template-columns:minmax(0,1fr);gap:17px}
+ .booking-detail-dialog .rq-divided .rq-supplies,.booking-detail-dialog .rq-divided .service-detail-overview{grid-column:1;grid-row:auto}
+ fg-app .booking-detail-dialog .rq-summary.booking-when-where{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);padding:0 13px;gap:0;margin-top:14px}
+ .booking-detail-dialog .rq-summary>div{padding:12px 0;gap:7px}
+ .booking-detail-dialog .rq-summary>div+div{border-left:none}
+ .booking-detail-dialog .rq-summary .rq-hours{justify-content:flex-end;text-align:right}
+ .booking-detail-dialog .rq-summary :is(.rq-place,.rq-price){align-self:stretch;align-items:center;border-top:1px solid #cfdfeb}
+ .booking-detail-dialog .rq-summary .rq-hours fg-icon{display:none}
+ .booking-detail-dialog .rq-summary .rq-amount{font-size:19px}
+}
+@media(max-width:600px){
+ .booking-detail-dialog .rq-heading{grid-template-columns:40px minmax(0,1fr);gap:7px 10px;padding:0}
+ .booking-detail-dialog .rq-heading .rq-brand{width:40px;height:40px;border-radius:12px}
+ .booking-detail-dialog .rq-brand fg-icon{width:23px;height:23px}
+ .booking-detail-dialog .rq-heading .rq-title{padding-right:42px}
+ .booking-detail-dialog .rq-title .rq-reference{font-size:11.5px;margin-bottom:2px}
+ .booking-detail-dialog .rq-heading .rq-state{grid-column:1/-1;justify-self:start;max-width:100%;font-size:12px;padding:5px 9px;margin-top:3px}
+ .booking-detail-dialog .rq-columns .service-detail-tasks>li{padding:9px 10px}
+ .booking-detail-dialog .rq-actions{gap:8px}
+ .booking-detail-dialog .rq-actions .button{padding:10px 12px;font-size:14px;min-width:0;max-width:100%}
+ .booking-detail-dialog .rq-actions .button.primary{min-width:0;flex:1}
+ .booking-detail-dialog .rq-actions .button.outline{max-width:40%}
+ .booking-detail-dialog .rq-summary strong{font-size:13.5px}
+ .booking-detail-dialog .rq-contact .booking-directions{flex-basis:100%}
+}
+@media(max-width:365px){
+ fg-app dialog.booking-detail-dialog:not(.receipt-dialog){--rq-pad:12px}
+ .booking-detail-dialog .rq-supply-sheet{padding:0 9px}
+ .booking-detail-dialog .rq-supply{grid-template-columns:24px minmax(0,1fr) auto;gap:6px}
+ .booking-detail-dialog .rq-owner{max-width:100px;padding:5px 6px}
+ .booking-detail-dialog .rq-symbol{width:24px;height:26px}
+ .booking-detail-dialog .rq-subtotal{padding:11px 9px;margin:0 -9px}
+ .booking-detail-dialog .rq-summary .rq-slot fg-icon{display:none}
+ .booking-detail-dialog .rq-actions .button.primary fg-icon{display:none}
+ .booking-detail-dialog .rq-columns .payment-task-content>.task-progress-state{max-width:80px}
+}
+
+
+.booking-detail-dialog .payment-service-summary>header{flex-wrap:wrap;gap:8px}
+.booking-detail-dialog .payment-service-summary>header>div,
+.booking-detail-dialog #payment-service-heading{min-width:0;overflow-wrap:anywhere}
+.booking-detail-dialog .rq-columns .payment-task-content>.booked-task-scope summary{min-height:38px}
+@media(max-width:480px){
+ .booking-detail-dialog .rq-columns .payment-task-content>.booked-task-scope summary{min-height:44px}
+ .booking-detail-dialog .rq-instructions summary{min-height:38px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .booking-detail-dialog .rq-actions{padding-block:7px}
+ .booking-detail-dialog .rq-actions .button{min-height:42px;padding-block:6px}
+}
+
+/* In-dialog shortcuts stay local to a booking and never alter the site's route. */
+fg-app dialog.booking-detail-dialog:not(.receipt-dialog){
+ --rq-ink:#102945;--rq-sub:#49637c;--rq-blue:#0969d8;--rq-line:#dfe8f1;
+}
+fg-app dialog.booking-detail-dialog:not(.receipt-dialog) .dialog-content:has(>.rq-shortcuts){padding-bottom:0}
+fg-app .booking-detail-dialog .rq-shortcuts{
+ position:sticky;bottom:0;z-index:4;display:grid;grid-auto-flow:column;
+ grid-auto-columns:minmax(0,1fr);gap:6px;background:#fff;margin:12px calc(-1 * var(--rq-pad)) 0;
+ padding:10px var(--rq-pad) max(10px,env(safe-area-inset-bottom));border-top:1px solid var(--rq-line);
+ box-shadow:0 -8px 20px #10294508;
+}
+.booking-detail-dialog .rq-shortcuts button{
+ display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;
+ border:0;border-radius:10px;min-width:0;padding:5px;color:#405b75;background:transparent;
+ font-size:13px;font-weight:650;line-height:1.25;transition:background-color .12s;
+}
+.booking-detail-dialog .rq-shortcuts button>span{min-width:0;overflow-wrap:anywhere}
+.booking-detail-dialog .rq-shortcuts button :is(fg-icon,svg){width:19px;height:19px;flex:none}
+.booking-detail-dialog .rq-shortcuts button[aria-current]{
+ color:#075dbd;background:#eaf4ff;
+}
+.booking-detail-dialog :is([data-rq-target],.rq-shortcuts button):focus-visible{
+ outline:2px solid var(--rq-blue);outline-offset:2px;border-radius:8px;
+}
+.booking-detail-dialog :is(.rq-chat,.rq-manage,.arrival-card.arrival-detail){
+ background:white;border:1px solid var(--rq-line);border-radius:16px;
+ margin:16px 0;padding:18px;min-width:0;color:var(--rq-ink);overflow-wrap:anywhere;
+}
+fg-app .booking-detail-dialog :is(.rq-chat,.rq-manage,.arrival-card.arrival-detail)>h3,
+fg-app .booking-detail-dialog h3.rq-feedback{
+ display:flex;align-items:center;gap:8px;color:var(--rq-ink);font-size:17px;line-height:1.35;letter-spacing:-.02em;
+ font-weight:730;margin:0 0 12px;
+}
+.booking-detail-dialog :is(.rq-chat,.rq-manage,.arrival-detail)>h3 fg-icon{
+ width:20px;height:20px;flex:none;color:var(--rq-blue)
+}
+.booking-detail-dialog h3.rq-feedback>span{color:#a06600}
+.booking-detail-dialog .rq-chat h3 span{font-size:14px;font-weight:560;color:var(--rq-sub)}
+.booking-detail-dialog .rq-chat .messages{margin:14px 0;gap:8px;overscroll-behavior:contain}
+.booking-detail-dialog .rq-chat .messages div{border-radius:4px 14px 14px;background:#f1f5fa;max-width:90%;color:var(--rq-ink);padding:10px 12px}
+.booking-detail-dialog .rq-chat .messages .self{border-radius:14px 4px 14px 14px;background:#e6f2ff}
+.booking-detail-dialog .rq-chat .messages p{margin:0;color:inherit;font-size:14px;line-height:1.5}
+.booking-detail-dialog .rq-chat .messages small{display:block;margin-top:4px;color:#526980;font-size:11.5px;line-height:1.4}
+.booking-detail-dialog .rq-chat .messages .self small{text-align:right}
+.booking-detail-dialog .rq-chat .messages .rq-chat-empty{color:var(--rq-sub)}
+.booking-detail-dialog .rq-chat .message-form{margin:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.booking-detail-dialog .rq-chat .message-form :is(input,.button){margin:0;min-width:0;min-height:46px;font-size:16px}
+.booking-detail-dialog .rq-chat .message-form .button{font-size:14px;max-width:124px;white-space:normal}
+.booking-detail-dialog .rq-manage>.actions{
+ margin:12px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(204px,100%),1fr));
+ gap:8px;align-items:stretch;padding:0;border:0;
+}
+.booking-detail-dialog .rq-manage>.actions+.actions{border-top:1px solid var(--rq-line);padding-top:12px}
+.booking-detail-dialog .rq-manage>.actions:empty{display:none}
+.booking-detail-dialog .rq-manage>.actions .button{
+ min-height:46px;margin:0;justify-content:center;padding:10px;white-space:normal;line-height:1.35;
+ overflow-wrap:anywhere;font-size:14px;border-radius:11px;
+}
+.booking-detail-dialog .rq-manage>.actions .button fg-icon{width:18px;height:18px;flex:none}
+.booking-detail-dialog .rq-manage>.actions .button:not(.primary,.danger){color:#13599c;border-color:#d9e6f2}
+.booking-detail-dialog .rq-manage>.actions .muted{grid-column:1/-1;font-size:13px;color:var(--rq-sub)}
+.booking-detail-dialog .rq-manage>p.muted{font-size:13px;color:var(--rq-sub);line-height:1.5}
+.booking-detail-dialog .rq-manage .button.danger{color:#ae3445;border-color:#ecd5db;background:white}
+.booking-detail-dialog .rq-manage .button.danger:hover{background:#fff4f6}
+.booking-detail-dialog .rq-columns .task-progress-overview{background:#f3f8fd;margin:0 0 10px;padding:12px}
+.booking-detail-dialog .rq-columns .task-progress-overview>div{align-items:center;font-size:13px;gap:4px}
+.booking-detail-dialog .rq-columns .task-progress-overview progress{accent-color:#098862}
+.booking-detail-dialog .rq-columns .task-progress-overview progress::-webkit-progress-bar{background:#deeaf5;border-radius:8px}
+.booking-detail-dialog .rq-columns .task-progress-overview progress::-webkit-progress-value{background:#098862;border-radius:8px}
+.booking-detail-dialog .rq-columns .task-progress-overview fg-photo-permission{margin-top:7px}
+.booking-detail-dialog .rq-columns .task-progress-overview .photo-permission.is-compact{margin:0}
+.booking-detail-dialog .rq-columns .task-progress-overview p[role=status]{font-weight:650;color:var(--rq-ink)}
+.booking-detail-dialog .rq-columns :is(.service-detail-overview,.rq-supplies) {overflow-wrap:anywhere}
+fg-app dialog.booking-detail-dialog .secure-payment-panel{border-color:var(--rq-line)!important;box-shadow:none;background:#fff;border-radius:16px;padding:18px!important}
+@media(max-width:700px){
+ fg-app .booking-detail-dialog .rq-shortcuts{padding:6px 5px max(6px,env(safe-area-inset-bottom));gap:2px}
+ .booking-detail-dialog .rq-shortcuts button{font-size:12px;flex-direction:column;min-height:48px;gap:4px;padding:4px 1px}
+ .booking-detail-dialog .rq-shortcuts button :is(fg-icon,svg){width:18px;height:18px}
+ .booking-detail-dialog :is(.rq-chat,.rq-manage,.arrival-card.arrival-detail){padding:14px}
+ fg-app dialog.booking-detail-dialog .secure-payment-panel{padding:14px!important}
+ .booking-detail-dialog .rq-manage>.actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .booking-detail-dialog .rq-manage>.actions .button{font-size:13px;gap:5px;padding:8px}
+ .booking-detail-dialog .rq-manage>.actions .button:last-child:nth-child(odd){grid-column:1/-1}
+ .booking-detail-dialog .rq-manage>.actions .button fg-icon{display:none}
+ .booking-detail-dialog .rq-chat h3{flex-wrap:wrap}
+}
+@media(max-width:390px){
+ .booking-detail-dialog .rq-shortcuts button{font-size:11px;letter-spacing:-.02em}
+ .booking-detail-dialog .rq-manage>.actions{grid-template-columns:minmax(0,1fr)}
+ .booking-detail-dialog .rq-manage>.actions .button fg-icon{display:block}
+ .booking-detail-dialog .rq-chat .message-form .button{padding-inline:10px}
+ .booking-detail-dialog :is(.rq-chat,.rq-manage,.arrival-card.arrival-detail){padding:12px}
+ fg-app dialog.booking-detail-dialog .secure-payment-panel{padding:12px!important}
+}
+@media(max-height:495px){
+ fg-app .booking-detail-dialog .rq-shortcuts{padding-block:4px}
+ .booking-detail-dialog .rq-shortcuts button{min-height:38px;flex-direction:row;font-size:11.5px}
+ .booking-detail-dialog .rq-shortcuts button :is(fg-icon,svg){display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .booking-detail-dialog .rq-shortcuts button{transition:none}
+}
+
+@media(hover:hover){
+ .booking-detail-dialog .rq-shortcuts button:not([aria-current]):hover{color:#102945;background:#f1f5f9}
+}
+.booking-detail-dialog .rq-manage .rq-pin h3{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:15px}
+.booking-detail-dialog .rq-manage .rq-pin h3 strong,
+.booking-detail-dialog .rq-manage label.rq-pin input{
+ font-size:20px;letter-spacing:.15em;font-variant-numeric:tabular-nums;color:#102945;
+}
+.booking-detail-dialog .rq-manage .rq-pin h3 strong{background:white;border:1px solid var(--rq-line);border-radius:9px;padding:5px 8px}
+.booking-detail-dialog .rq-manage label.rq-pin input{max-width:220px}
+fg-app .booking-detail-dialog .rq-supply .rq-instructions summary{
+ display:flex;align-items:center;justify-content:space-between;gap:9px;
+ min-height:38px;line-height:1.4;font-size:13px;border-radius:8px;
+}
+fg-app .booking-detail-dialog .rq-instructions summary::after{
+ content:'';height:8px;width:8px;flex:none;border:solid currentColor;
+ border-width:0 1.8px 1.8px 0;transform:rotate(45deg);margin:0 5px 4px 0;
+}
+fg-app .booking-detail-dialog .rq-instructions[open] summary::after{transform:rotate(225deg);margin:4px 5px 0 0}

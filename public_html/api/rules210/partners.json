@@ -1,0 +1,150 @@
+{
+  "offer_minutes": {
+    "type": "number",
+    "label": "Tiempo para aceptar la oferta",
+    "default": 15,
+    "min": 1,
+    "max": 240,
+    "step": 1,
+    "unit": "min",
+    "service": true
+  },
+  "assignment": {
+    "type": "select",
+    "label": "Prioridad de asignación",
+    "default": "standard",
+    "options": {
+      "standard": "Orden habitual",
+      "nearest": "Menor distancia",
+      "rating": "Mejor valoración",
+      "experience": "Más servicios realizados",
+      "repeat": "Ya conoce al cliente",
+      "open": "Publicar sin oferta individual"
+    },
+    "help": "Se respetan siempre la disponibilidad, los requisitos y las preferencias del cliente.",
+    "service": true
+  },
+  "radius_km": {
+    "type": "number",
+    "label": "Desplazamiento máximo del colaborador",
+    "default": 0,
+    "min": 0,
+    "max": 1000,
+    "step": 1,
+    "unit": "km",
+    "help": "Si se activa, solo se asigna con una distancia conocida en Cobertura o dentro del mismo código postal.",
+    "service": true
+  },
+  "min_rating": {
+    "type": "number",
+    "label": "Valoración mínima",
+    "default": 0,
+    "min": 0,
+    "max": 5,
+    "step": 0.1,
+    "unit": "★",
+    "help": "Los colaboradores sin reseñas pueden empezar. Cero desactiva el filtro.",
+    "service": true
+  },
+  "max_day": {
+    "type": "number",
+    "label": "Máximo de trabajos diarios",
+    "default": 0,
+    "min": 0,
+    "max": 30,
+    "step": 1,
+    "unit": "",
+    "help": "Incluye ofertas vigentes de todos los servicios. Cero desactiva el límite.",
+    "service": true
+  },
+  "cash_jobs": {
+    "type": "number",
+    "label": "Servicios previos para aceptar efectivo",
+    "default": 5,
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "unit": "",
+    "help": "Solo se cuentan servicios terminados entre el mismo cliente y colaborador. Se mantienen las verificaciones de perfil y deuda."
+  },
+  "allow_preferred": {
+    "type": "bool",
+    "label": "Permitir elegir al colaborador anterior",
+    "default": true,
+    "service": true
+  },
+  "before": {
+    "type": "bool",
+    "label": "Foto previa con autorización",
+    "default": false,
+    "help": "Exige una foto antes de empezar solo si el cliente lo autoriza. El lavado conserva sus controles de vehículo.",
+    "service": true
+  },
+  "after": {
+    "type": "bool",
+    "label": "Recordatorio de foto final opcional",
+    "default": false,
+    "help": "Si el cliente autoriza las fotos, se recuerda al colaborador que puede añadir una foto del resultado. Puede finalizar sin subirla.",
+    "service": true
+  },
+  "start_pin": {
+    "type": "bool",
+    "label": "PIN del cliente para iniciar",
+    "default": false,
+    "help": "En los lavados con recogida del vehículo, validar el PIN de recogida también permite iniciar el servicio.",
+    "service": true
+  },
+  "finish_pin": {
+    "type": "bool",
+    "label": "PIN del cliente para terminar",
+    "default": false,
+    "help": "Si activas esta opción, el colaborador deberá introducir un PIN distinto para finalizar el servicio.",
+    "service": true
+  },
+  "required_docs": {
+    "type": "text",
+    "label": "Documentos obligatorios",
+    "default": "",
+    "max": 400,
+    "private": true,
+    "help": "Escribe los nombres separados por comas. Solo se asignará a quien tenga los documentos vigentes en el registro.",
+    "service": true
+  },
+  "documents": {
+    "type": "rows",
+    "label": "Registro de documentos verificados",
+    "default": [],
+    "columns": {
+      "provider": {
+        "type": "text",
+        "label": "ID de colaborador",
+        "default": "",
+        "max": 32
+      },
+      "document": {
+        "type": "text",
+        "label": "Documento",
+        "default": "",
+        "max": 120
+      },
+      "valid_until": {
+        "type": "date",
+        "label": "Válido hasta",
+        "default": ""
+      }
+    },
+    "max": 200,
+    "private": true,
+    "help": "Anota únicamente verificaciones ya realizadas. No incluyas números de documentos ni imágenes."
+  },
+  "remind_days": {
+    "type": "number",
+    "label": "Aviso previo al vencimiento",
+    "default": 30,
+    "min": 0,
+    "max": 180,
+    "step": 1,
+    "unit": "d",
+    "private": true
+  }
+}

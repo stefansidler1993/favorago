@@ -1,0 +1,145 @@
+{
+  "carwash": [
+    {
+      "key": "vehicle",
+      "type": "text"
+    },
+    {
+      "key": "transport",
+      "type": "select",
+      "options": [
+        "arranged",
+        "onsite",
+        "pickup"
+      ]
+    },
+    {
+      "key": "site",
+      "type": "text",
+      "when": [
+        "transport",
+        "onsite"
+      ]
+    },
+    {
+      "key": "plate",
+      "type": "text",
+      "when": [
+        "transport",
+        "pickup"
+      ]
+    },
+    {
+      "key": "gearbox",
+      "type": "select",
+      "options": [
+        "manual",
+        "automatic"
+      ],
+      "when": [
+        "transport",
+        "pickup"
+      ]
+    },
+    {
+      "key": "driveConsent",
+      "type": "check",
+      "when": [
+        "transport",
+        "pickup"
+      ]
+    },
+    {
+      "key": "photoConsent",
+      "type": "check"
+    }
+  ],
+  "moving": [
+    {
+      "key": "objects",
+      "type": "text"
+    },
+    {
+      "key": "stairs",
+      "type": "text"
+    },
+    {
+      "key": "destination",
+      "type": "text"
+    }
+  ],
+  "assembly": [
+    {
+      "key": "furniture",
+      "type": "text"
+    },
+    {
+      "key": "wall",
+      "type": "text"
+    },
+    {
+      "key": "tools",
+      "type": "text"
+    }
+  ],
+  "garden": [
+    {
+      "key": "tools",
+      "type": "text"
+    },
+    {
+      "key": "waste",
+      "type": "text"
+    }
+  ],
+  "pets": [
+    {
+      "key": "animal",
+      "type": "text"
+    },
+    {
+      "key": "care",
+      "type": "text"
+    }
+  ],
+  "shopping": [
+    {
+      "key": "shoppingList",
+      "type": "text"
+    },
+    {
+      "key": "budget",
+      "type": "number",
+      "min": 1,
+      "max": 5000
+    }
+  ],
+  "digital": [
+    {
+      "key": "device",
+      "type": "text"
+    },
+    {
+      "key": "backup",
+      "type": "text"
+    }
+  ],
+  "admin": [
+    {
+      "key": "documents",
+      "type": "text"
+    }
+  ],
+  "companionship": [
+    {
+      "key": "mobility",
+      "type": "text"
+    }
+  ],
+  "custom": [
+    {
+      "key": "scope",
+      "type": "text"
+    }
+  ]
+}

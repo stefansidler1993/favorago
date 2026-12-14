@@ -1,0 +1,73 @@
+<section class="runtime-settings" [attr.aria-busy]="loading()">
+ <header class="runtime-heading"><div><span class="runtime-eyebrow">FAVORAGO</span><h2>{{t('title')}}</h2><p>{{t('intro')}}</p></div><span class="runtime-owner">{{t('ownerOnly')}}</span></header>
+ @if(!data()&&loading()){<p role="status" class="runtime-loading">{{t('reading')}}</p>}
+ @if(data()){
+ <nav class="runtime-tabs" [attr.aria-label]="t('categories')">@for(g of groups;track g){<button type="button" [class.active]="group===g" [attr.aria-pressed]="group===g" (click)="selectGroup(g)">{{t('group_'+g)}}</button>}</nav>
+ <form ngNativeValidate (ngSubmit)="save()">
+ <div class="runtime-section-heading"><h3>{{t('group_'+group)}}</h3><p>{{t('help_'+group)}}</p></div>
+ <div class="runtime-grid">@for(f of fields();track f.key){
+  <article class="runtime-field" [id]="'setting-'+f.key" tabindex="-1" [class.wide]="['plans','readers','company','policy'].includes(f.type)" [class.is-switch]="f.type==='bool'">
+   @if(f.type==='bool'){<label class="runtime-switch"><span>{{t(f.key)}}</span><input type="checkbox" [name]="f.key" [(ngModel)]="values[f.key]" [disabled]="loading()||reset[f.key]"></label>}
+   @else if(f.type==='company'||f.type==='policy'){
+    @let item=reset[f.key]&&f.installationValue?f.installationValue:values[f.key];
+    @let locked=loading()||!!reset[f.key];
+    <h4>{{t(f.key)}}</h4>
+    @if(reset[f.key]){<p class="business-notice" role="status">{{t('businessReset')}}</p>}
+    @if(f.type==='company'){
+     <p>{{t('companyHelp')}}</p>
+     <div class="business-fields">
+      <label>{{t('companyName')}}<input id="companyName" name="companyName" [(ngModel)]="item.name" autocomplete="organization" maxlength="140" required [disabled]="locked"></label>
+      <label>{{t('companyWeb')}}<input id="companyWeb" name="companyWeb" [(ngModel)]="item.website" placeholder="favorago.ch" maxlength="160" inputmode="url" spellcheck="false" [disabled]="locked"></label>
+      <label class="business-address">{{t('companyAddress')}}<textarea id="companyAddress" name="companyAddress" [(ngModel)]="item.address" rows="3" maxlength="400" autocomplete="street-address" required [disabled]="locked"></textarea></label>
+      <label>{{t('companyVat')}}<select id="companyVat" name="companyVat" [(ngModel)]="item.vat_registered" [disabled]="locked" required>
+       @if(item.vat_registered==null){<option [ngValue]="null" disabled>{{t('vatUnspecified')}}</option>}
+       <option [ngValue]="false">{{t('vatNotRegistered')}}</option>
+       <option [ngValue]="true">{{t('vatRegistered')}}</option>
+      </select></label>
+      @if(item.vat_registered){<label>{{t('companyVatId')}}<input id="companyVatId" name="companyVatId" [(ngModel)]="item.vat_id" maxlength="50" [disabled]="locked" required></label>}
+     </div>
+     @if(item.vat_registered){<p class="business-notice">{{t('vatHelp')}}</p>}
+     @if(error()==='companyInvalid'){<p class="business-error" role="alert">{{t(error())}}</p>}
+    }@else{
+     <p>{{t('insuranceHelp')}}</p>
+     <label class="runtime-switch business-publish"><span>{{t('publishInsurance')}}</span><input type="checkbox" id="publishInsurance" name="publishInsurance" [(ngModel)]="item.active" [disabled]="locked"></label>
+     @if(item.active){
+      <div class="business-fields">
+       <label>{{t('insurer')}}<input id="insurer" name="insurer" [(ngModel)]="item.insurer" maxlength="80" required [disabled]="locked"></label>
+       @for(k of insuranceAmounts;track k){
+        <label>{{t(k)}} (CHF)<input type="text" [id]="k" [name]="k" [fgChf]="lang" [(ngModel)]="item[k]" [min]="k==='deductible_chf'?0:0.01" max="1000000000000" step="0.01" required [disabled]="locked"></label>
+       }
+      </div>
+     }
+     @if(error()==='policyInvalid'){<p class="business-error" role="alert">{{t(error())}}</p>}
+    }
+   }
+   @else if(f.type==='secret'){
+    <label [for]="'config-'+f.key">{{t(f.key)}}</label><span class="runtime-credential" [class.configured]="f.configured">{{t(f.configured?'configured':'notConfigured')}}</span>
+    <select [id]="'config-'+f.key" [name]="f.key+'Action'" [(ngModel)]="secretMode[f.key]" [disabled]="loading()||reset[f.key]"><option value="keep">{{t('keepSecret')}}</option><option value="replace">{{t('replaceSecret')}}</option><option value="clear">{{t('clearSecret')}}</option></select>
+    @if(secretMode[f.key]==='replace'&&!reset[f.key]){<label class="runtime-new-secret">{{t('newSecret')}}<input type="password" [name]="f.key+'Value'" [(ngModel)]="secretValue[f.key]" autocomplete="new-password" maxlength="4096" required [disabled]="loading()"></label>}
+    <small>{{t('secretHelp')}}</small>
+   }@else if(f.type==='plans'){
+    <h4>{{t(f.key)}}</h4><p>{{t('plansHelp')}}</p>@for(plan of values.billing_plans;track $index;let i=$index){<div class="runtime-plan"><label>{{t('planId')}}<input [name]="'planId'+i" [(ngModel)]="plan.id" required maxlength="80" [disabled]="loading()||reset[f.key]"></label><label>{{t('planName')}}<input [name]="'planName'+i" [(ngModel)]="plan.name" required maxlength="100" [disabled]="loading()||reset[f.key]"></label><label>{{t('priceId')}}<input [name]="'planPrice'+i" [(ngModel)]="plan.price_id" required placeholder="price_…" [disabled]="loading()||reset[f.key]"></label><button type="button" class="runtime-text-button" [disabled]="loading()||reset[f.key]" (click)="removePlan(i)">{{t('remove')}}</button></div>}
+    <button type="button" class="button outline" [disabled]="loading()||reset[f.key]||values.billing_plans.length>=50" (click)="addPlan()">{{t('addPlan')}}</button>
+   }@else if(f.type==='readers'){<label>{{t(f.key)}}<textarea name="terminalReaders" [(ngModel)]="readers" rows="3" placeholder="tmr_…" [disabled]="loading()||reset[f.key]"></textarea></label><small>{{t('readersHelp')}}</small>}
+   @else if(sidFields.includes(f.key)){
+    <label [for]="'config-'+f.key">{{t(f.key)}} ({{sidKind(f.key)}})</label>
+    <fg-twilio-sid [inputId]="'config-'+f.key" [kind]="sidKind(f.key)" [label]="t(f.key)" [lang]="lang"
+      [(value)]="values[f.key]" [disabled]="loading()||!!reset[f.key]"/>
+   }
+   @else{<label [for]="'config-'+f.key" >{{t(f.key)}}</label><input [id]="'config-'+f.key" [name]="f.key" [type]="f.type==='int'?'number':'text'" [(ngModel)]="values[f.key]" [min]="f.min??null" [max]="f.max??null" [step]="f.type==='int'?1:null" [required]="f.type==='int'" [disabled]="loading()||reset[f.key]" autocomplete="off" spellcheck="false">}
+   <div class="runtime-source"><span>{{t(f.overridden?'sourceAdmin':'sourceInstallation')}}</span>@if(f.overridden){<label class="runtime-reset"><input type="checkbox" [name]="'reset'+f.key" [(ngModel)]="reset[f.key]" [disabled]="loading()"><span>{{t('resetField')}}</span></label>}</div>
+  </article>
+ }</div>
+ <div class="runtime-save"><div><strong aria-live="polite">{{t(changes()?'changesPending':'changes')}} · {{changes()}}</strong><span>{{t('saveHelp')}}</span></div><button class="button primary" [disabled]="loading()||!changes()">{{t(loading()?'saving':'save')}}</button><button type="button" class="button outline" [disabled]="loading()" (click)="load()">{{t('reload')}}</button></div>
+ </form>
+ <details class="runtime-installation"><summary>{{t('installationTitle')}}</summary><p>{{t('installationHelp')}}</p><dl><div><dt>{{t('origin')}}</dt><dd>{{data().installation.origin}}</dd></div>@for(k of ['database','administrators','bankEncryption','giftEncryption'];track k){<div><dt>{{t(k)}}</dt><dd>{{t(data().installation[k]?'configured':'notConfigured')}}</dd></div>}</dl><p>{{t('managedElsewhere')}}</p><p>{{t('legacyTransfers')}}</p></details>
+ @if(data().warning){<p class="runtime-warning" role="alert">{{t(data().warning)}}</p>}
+ }
+ @if(error()&&!(group==='business'&&['companyInvalid','policyInvalid'].includes(error()))){
+  <div class="runtime-error" role="alert">{{t(error())}}
+   @if(!data()){<button type="button" class="button outline" [disabled]="loading()" (click)="load()">{{t('retryPanel')}}</button>}
+  </div>
+ }@if(saved()&&!changes()){<p class="runtime-success" role="status">{{t('saved')}}</p>}@if(auditWarning()){<p class="runtime-warning" role="alert">{{t('auditWarning')}}</p>}
+</section>

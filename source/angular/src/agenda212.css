@@ -1,0 +1,29 @@
+:host{display:block;min-width:0;--visit-ink:#102945;--visit-label:#50657e;--visit-blue:#0961c5;--visit-line:#dfe8f1;--visit-radius:16px}
+:host button{font:inherit;cursor:pointer;text-align:start;overflow-wrap:anywhere}
+:host button:focus-visible{outline:3px solid #1473cf;outline-offset:3px}
+.agenda-event-head,.job-card-detail .job-top{display:flex;align-items:center;width:100%;gap:12px;margin-bottom:6px}
+.visit-icon{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;color:#0965c7;background:#eaf3ff;border-radius:13px}
+.visit-icon fg-icon{width:24px;height:24px}
+[data-service]:is([data-service=garden],[data-service=assembly],[data-service=shopping]) .visit-icon{color:#087856;background:#e3f7ee}
+[data-service]:is([data-service=pets],[data-service=companionship],[data-service=digital]) .visit-icon{color:#6545af;background:#f1edff}
+[data-service]:is([data-service=moving],[data-service=carwash]) .visit-icon{color:#056b89;background:#e2f6fb}
+.visit-title{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px 10px;min-width:0;flex:1}
+.visit-title>strong{font-size:16px;line-height:1.35;letter-spacing:-.025em;color:var(--visit-ink);font-weight:730}
+.visit-title .status[data-status]{border:0;border-radius:7px;padding:4px 8px;font-size:12px;font-weight:650;white-space:normal;line-height:1.25}
+.visit-title .status[data-status]::before{width:5px;height:5px;flex-basis:5px}
+.visit-line,.visit-note,.visit-link{display:inline-flex;gap:9px;align-items:center;max-width:100%;line-height:1.45;font-size:13px}
+.visit-line{color:var(--visit-label)}
+.visit-time{font-weight:620;color:#243f5c;font-variant-numeric:tabular-nums}
+.visit-line fg-icon,.visit-note fg-icon{width:16px;height:16px;flex:0 0 16px}
+.visit-line fg-icon{color:#67809b}
+.visit-note{color:#09665f;background:#e7f7f4;border-radius:8px;font-size:12px;font-weight:630;padding:5px 9px}
+.agenda-transfer,.booking-transfer{color:#75430c;background:#fff3df}
+.visit-link{font-weight:680;color:var(--visit-blue);gap:6px}
+.visit-link svg{width:17px;height:17px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+:host .visit-review{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;padding:10px;margin-top:12px;border:1px solid #c8ddfa;border-radius:10px;background:#eef6ff;color:#0758ae;font-size:13px;font-weight:660;line-height:1.4;text-align:center}
+.visit-review span{font-size:17px;line-height:1}
+@media(hover:hover){
+ :host button:hover>.visit-link,.job-card-detail:hover .booking-link{text-decoration:underline;text-underline-offset:3px}
+ :host .visit-review:hover{background:#deefff;border-color:#8fb9eb}
+}
+@media (forced-colors:active){.visit-review,.visit-title .status[data-status]{border:1px solid}}

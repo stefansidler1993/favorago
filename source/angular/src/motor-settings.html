@@ -1,0 +1,31 @@
+<section aria-labelledby="motor-title">
+  <h3 id="motor-title" tabindex="-1"><fg-icon name="shield"/>{{labels.title}}</h3>
+  <p>{{labels.intro}}</p>
+  <fieldset [disabled]="disabled">
+    <legend>{{labels.question}}</legend>
+    <div class="motor-modes">
+      @for(option of modes;track option.key){
+        <label class="motor-option" [class.selected]="option.key===policy.mode">
+          <input type="radio" name="motor-mode" [value]="option.key"
+                 [checked]="option.key===policy.mode" (change)="choose(option.key)">
+          <span>{{labels[option.key]}}<small>{{labels[option.hint]}}</small></span>
+        </label>
+      }
+    </div>
+  </fieldset>
+  @if(policy.mode!=='required'&&tasks.length){
+    <details class="motor-details">
+      <summary>{{labels.tasks}}<span class="motor-count" aria-live="polite">{{count}} / {{tasks.length}}</span></summary>
+      <p>{{labels.tasksHelp}}</p>
+      <div class="motor-tasks">
+        @for(task of tasks;track task.id;let i=$index){
+          <label [class.selected]="policy.task_ids.includes(task.id)">
+            <input type="checkbox" [name]="'motor-task-'+task.id" [disabled]="disabled"
+                   [checked]="policy.task_ids.includes(task.id)" (change)="setTask(task.id,$any($event.target).checked)">
+            <span>{{taskName(task,i)}}</span>
+          </label>
+        }
+      </div>
+    </details>
+  }
+</section>

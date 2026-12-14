@@ -1,0 +1,240 @@
+/* Admin pages only. The viewport belongs to the sidebar and header; fit the
+   record lists and editors to the space that remains when the menu opens. */
+@media screen {
+ :host .af-section {
+  container: admin-body / inline-size;
+  min-width:0; overflow-wrap:anywhere; color:var(--fg-text);
+  --fg-text:#112942; --fg-muted:#51657c; --fg-border:#dfe6ef;
+  --fg-blue:#0067cd; --fg-blue-soft:#edf5ff; --fg-radius:14px; --fg-control-radius:9px;
+  --fg-shadow:0 1px 3px #11294208,0 3px 10px #11294203;
+  --panel-padding:clamp(16px,2vw,22px);
+ }
+ :host .af-section > * {min-width:0}
+ :host .af-section :is(.admin-card,.review-card,.discount-campaign-setup,.discount-recipients,.panel-load-state),
+ :host .af-section ::ng-deep :is(.runtime-settings,.admin-feature-page>.package-card,.admin-feature-page>.withdrawal-card,.admin-feature-page>label,.damage-card) {
+  border-color:var(--fg-border); border-radius:var(--fg-radius); box-shadow:var(--fg-shadow)
+ }
+ :host .af-section .admin-card h2,:host .af-section .review-overview h2 {
+  font-size:19px; font-weight:700; color:var(--fg-text); letter-spacing:-.025em; margin-bottom:10px
+ }
+ :host .af-section .admin-card :is(p,label),:host .af-section .review-overview p {
+  font-size:14px; line-height:1.55
+ }
+ :host .af-section .admin-card label {min-width:0}
+ :host .af-section .admin-card :is(input:not([type=checkbox],[type=radio],[type=file]),textarea,select) {
+  max-width:100%; min-width:0; padding:10px 12px; line-height:1.45; min-height:42px
+ }
+ :host .af-section .admin-card .rate-row {gap:14px}
+ :host .af-section .admin-card .check input {flex:none; accent-color:var(--fg-blue)}
+ :host .af-section .selection,:host .af-section .confirmation {border:1px solid #b0cfee; scroll-margin-top:86px}
+ :host .af-section .confirmation {box-shadow:0 0 0 3px var(--fg-blue-soft)}
+ :host .af-section ::ng-deep .button {
+  border-radius:var(--fg-control-radius); padding:9px 14px; min-height:40px;
+  font-size:13px; line-height:1.4; font-weight:650; white-space:normal; min-width:0
+ }
+ :host .af-section ::ng-deep .button.primary {
+  background:var(--fg-blue); border-color:var(--fg-blue); box-shadow:0 1px 2px #004c981c; color:#fff
+ }
+ :host .af-section ::ng-deep .button.primary:hover:not(:disabled) {
+  background:#0056ad; border-color:#0056ad; box-shadow:0 2px 5px #004c9821
+ }
+ :host .af-section ::ng-deep .button.outline {border-color:#d1dce7; color:#194469}
+ :host .af-section ::ng-deep .button.outline:not(:disabled):hover {border-color:#97bae0; color:#0458ae; background:#f6faff}
+ :host .af-section ::ng-deep :is(input,select,textarea,button,a,summary):focus-visible {
+  outline:2px solid #1574d6; outline-offset:2px
+ }
+
+ /* Keep filter, results and paging controls together as one surface. */
+ :host .af-section .admin-toolbar {
+  margin:0; padding:14px 16px; border-radius:14px 14px 0 0; gap:10px;
+  background:white; border:1px solid var(--fg-border); border-bottom:0
+ }
+ :host .af-section .admin-toolbar :is(input,select) {
+  min-height:40px; padding:9px 12px; font-size:14px; color:var(--fg-text);
+  border:1px solid #cedae7; line-height:1.45; text-overflow:ellipsis; margin:0
+ }
+ :host .af-section .admin-toolbar input[type=search],
+ :host .af-section ::ng-deep .admin-feature-page>label input[type=search] {
+  padding-left:39px; background:#fff no-repeat 12px center / 18px 18px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2351657c' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='7.25'/%3E%3Cpath d='m16 16 5 5'/%3E%3C/svg%3E")
+ }
+ :host .af-section .admin-toolbar input {flex:1 1 195px}
+ :host .af-section .admin-toolbar select {flex:0 1 180px}
+ :host .af-section .admin-toolbar .button {margin:0; min-height:40px}
+ :host .af-section .record-table {border-radius:0; box-shadow:none}
+ :host .af-section .record-table + .pagination {
+  margin:0 0 18px; padding:12px 16px; border:1px solid var(--fg-border); border-top:0;
+  border-radius:0 0 14px 14px; background:#fff; color:var(--fg-muted); box-shadow:var(--fg-shadow)
+ }
+ :host .af-section .pagination {font-variant-numeric:tabular-nums}
+ :host .af-section .pagination .button {margin:0; padding:7px 13px; min-height:36px}
+ :host .af-section .record-table :is(.account-state,.account-type,.pill) {
+  padding:4px 9px; font-weight:600; border-radius:999px; white-space:normal; line-height:1.4
+ }
+ :host .af-section .record-table .empty-cell {padding:clamp(28px,5vw,60px) 16px; color:var(--fg-muted)}
+ :host .af-section .record-table td small {font-size:12px; line-height:1.45; margin-top:3px}
+ :host .af-section .record-table tr:focus-within {background:#f6faff}
+ :host .af-section .record-table pre {background:#f6f8fc; color:#284763; border-radius:8px; padding:10px}
+
+ /* The number of moderation queues changes when reviews need attention. */
+ :host .af-section .review-tabs {display:flex; flex-wrap:wrap; gap:8px}
+ :host .af-section .review-tabs button {
+  padding:8px 12px; gap:9px; font-size:13px; font-weight:600; border-radius:10px; min-width:0
+ }
+ :host .af-section .review-tabs strong {font-variant-numeric:tabular-nums}
+ :host .af-section .review-search:focus-within {outline:2px solid #1574d6; outline-offset:2px}
+ :host .af-section .review-overview {margin:0 0 16px}
+ :host .af-section .review-searchbar {flex-wrap:wrap}
+ :host .af-section .review-searchbar>span {white-space:normal}
+ :host .af-section .coupon-fields {align-items:end}
+ :host .af-section .coupon-item {flex-wrap:wrap; margin-bottom:0}
+ :host .af-section .coupon-item h3 {margin:0 0 8px}
+ :host .af-section .coupon-item strong {color:var(--fg-blue); font-size:20px}
+ :host .af-section .coupon-item>button {margin:0; max-width:100%}
+
+ /* The parent supplies a single visible title for each page. */
+ :host .af-section ::ng-deep .admin-feature-page>:is(.feature-actions,.finance-page-header) h2 {
+  position:absolute; inline-size:1px; block-size:1px; overflow:hidden; clip-path:inset(50%); margin:0
+ }
+ :host .af-section ::ng-deep .admin-feature-page>.feature-actions {
+  margin:0 0 16px; gap:10px; flex-wrap:wrap; justify-content:flex-end
+ }
+ :host .af-section ::ng-deep .admin-feature-page>.feature-actions p {
+  color:var(--fg-muted); margin:0; font-size:14px; line-height:1.5
+ }
+ :host .af-section ::ng-deep .finance-workspace .finance-overview article {
+  border:1px solid var(--fg-border); background:#fff; border-radius:14px; box-shadow:var(--fg-shadow)
+ }
+ :host .af-section ::ng-deep .service-frequency-summary span {white-space:normal}
+ :host .af-section ::ng-deep .service-editor .service-editor-actions {
+  position:sticky; bottom:0; z-index:2; background:#fff; padding:12px 0 calc(12px + env(safe-area-inset-bottom));
+  box-shadow:0 -8px 12px -12px #11294255
+ }
+ :host .af-section ::ng-deep .service-editor :is(input,textarea,select,button) {scroll-margin-block:90px 150px}
+
+ /* Advanced settings use their own component and sticky action bar. */
+ :host .af-section ::ng-deep fg-control-center {
+  --ink:var(--fg-text); --brand:var(--fg-blue); --soft:var(--fg-muted); --line:var(--fg-border)
+ }
+ :host .af-section ::ng-deep .cc {margin-top:0; gap:16px}
+ :host .af-section ::ng-deep .cc :is(.side,.field,.area-top,.cc-actions-bar,.entry) {
+  border-radius:14px; box-shadow:var(--fg-shadow)
+ }
+ :host .af-section ::ng-deep .cc .area-top {background:#fff}
+ :host .af-section ::ng-deep .cc .area-top h2 {font-size:clamp(19px,2.1cqw,23px)}
+ :host .af-section ::ng-deep .cc .cc-actions-bar.urgent {bottom:calc(10px + env(safe-area-inset-bottom)); box-shadow:0 4px 18px #1330541c}
+ :host .af-section ::ng-deep .cc .sections button[aria-pressed=true] {color:#005db8; background:#eaf3ff}
+}
+@media screen and (min-width:851px) {
+ :host .af-section ::ng-deep .admin-feature-table {border-color:var(--fg-border); border-radius:14px}
+ :host .af-section ::ng-deep :is(.record-table,.admin-feature-page .admin-feature-table) th {
+  padding:12px 15px; background:#f7f9fc; color:#50667d; font-size:12px; font-weight:650;
+  border-bottom:1px solid var(--fg-border); white-space:normal
+ }
+ :host .af-section ::ng-deep :is(.record-table,.admin-feature-page .admin-feature-table) td:not([colspan]) {
+  padding:11px 15px; font-size:13px; color:#304660; font-variant-numeric:tabular-nums
+ }
+ :host .af-section .record-table .account-phone {white-space:normal}
+ :host .af-section .record-table :is(.account-person img,.account-initial) {width:36px; height:36px; flex-basis:36px; font-size:15px}
+ :host .af-section .record-table :is(b,.account-person b) {color:var(--fg-text); font-size:14px}
+ :host .af-section .record-table td .link-button {padding:7px 12px; background:var(--fg-blue-soft); border-radius:8px; min-height:36px}
+ :host .af-section .record-table td .link-button:hover:not(:disabled) {background:#deedff; color:#0054a9}
+ :host .af-section .record-table tbody tr:hover {background:#f7faff}
+ :host .af-section .admin-card :is(input:not([type=checkbox],[type=radio]),textarea,select) {font-size:14px}
+ @container admin-body (max-width:960px) {
+  :host .af-section .record-table table {display:block; position:relative; width:100%}
+  :host .af-section .record-table thead {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+  :host .af-section .record-table tbody {display:block}
+  :host .af-section .record-table tbody tr {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; padding:16px}
+  :host .af-section .record-table tbody tr+tr {border-top:1px solid var(--fg-border)}
+  :host .af-section .record-table tbody tr td[data-label] {display:block; min-width:0; padding:0; border:0; max-width:none}
+  :host .af-section .record-table td[data-label]::before {content:attr(data-label); display:block; margin-bottom:4px; font-size:12px; font-weight:650; color:var(--fg-muted)}
+  :host .af-section .record-table td:last-child:has(>button)::before {display:none}
+  :host .af-section .record-table td:last-child:has(>button) {align-self:center; justify-self:end; grid-column-end:-1}
+  :host .af-section .record-table td:only-child {grid-column:1/-1}
+ }
+}
+@container admin-body (max-width:850px) {
+ :host .af-section :is(.profile-review-grid,.discount-campaign-grid,.admin-columns,.discount-offer-grid,.review-grid) {grid-template-columns:minmax(0,1fr)}
+ :host .af-section .review-overview {flex-wrap:wrap}
+ :host .af-section .review-guidelines {margin-left:0; max-width:100%; width:100%}
+ :host .af-section .admin-toolbar {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); padding:12px}
+ :host .af-section .admin-toolbar :is(input,select) {grid-column:1/-1; width:100%}
+ :host .af-section .admin-toolbar .button {width:100%; padding-inline:8px}
+ :host .af-section ::ng-deep .gift-admin-metrics {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container admin-body (max-width:609.98px) {
+ :host .af-section .admin-toolbar .button.primary:not(:has(+.ghost)) {grid-column:1/-1}
+}
+@container admin-body (min-width:610px) and (max-width:1060px) {
+ :host .af-section .admin-toolbar {display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:10px}
+ :host .af-section .admin-toolbar input {width:100%; grid-column:span 5}
+ :host .af-section .admin-toolbar input:not(:has(+select)) {grid-column:span 9}
+ :host .af-section .admin-toolbar :is(.button,select) {width:100%; grid-column:span 4; padding-inline:8px}
+ :host .af-section .admin-toolbar .button.primary, :host .af-section .admin-toolbar .button.primary:has(+.outline) {grid-column:span 3}
+ :host .af-section .admin-toolbar .button.primary+.outline, :host .af-section .admin-toolbar .button.primary+.outline+.outline {grid-column:span 6}
+ :host .af-section .admin-toolbar .button.ghost:last-child {grid-column:1/-1}
+}
+@media screen and (max-width:850px) {
+ :host .af-section .admin-toolbar, :host .af-section .record-table + .pagination {
+  border:1px solid var(--fg-border); border-radius:14px; margin:0 0 12px; padding:12px
+ }
+ :host .af-section .record-table + .pagination {margin-top:12px}
+ :host .af-section .record-table tbody tr {border-radius:14px; border-color:var(--fg-border); box-shadow:var(--fg-shadow)}
+ :host .af-section .admin-toolbar :is(input,select), :host .af-section .review-search input {font-size:16px; min-height:44px}
+ :host .af-section .admin-toolbar .button, :host .af-section ::ng-deep .button, :host .af-section .review-tabs button {min-height:44px}
+}
+/* The team list has four columns. Keep each person's ID and email together
+   on a phone, with the original column headers available to screen readers. */
+@media screen and (max-width:600px) {
+ :host .af-section ::ng-deep .admin-feature-page .admin-feature-table:not(.service-records) table {display:block; position:relative}
+ :host .af-section ::ng-deep .admin-feature-table:not(.service-records) thead {
+  position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)
+ }
+ :host .af-section ::ng-deep .admin-feature-table:not(.service-records) tbody {display:block}
+ :host .af-section ::ng-deep .admin-feature-table:not(.service-records) tbody tr {
+  display:grid; grid-template-columns:minmax(0,1fr); gap:8px;
+  align-items:center; padding:14px; overflow-wrap:anywhere
+ }
+ :host .af-section ::ng-deep .admin-feature-table:not(.service-records) tbody tr+tr {border-top:1px solid var(--fg-border)}
+ :host .af-section ::ng-deep .admin-feature-page .admin-feature-table:not(.service-records) tbody tr td {
+  padding:0; border:0; min-width:0; max-width:none; font-size:13px; grid-column:1/-1
+ }
+ :host .af-section ::ng-deep .admin-feature-table td code {white-space:normal; color:var(--fg-muted)}
+}
+@media screen and (max-height:590px) {
+ :host .af-section ::ng-deep .service-editor .service-editor-actions {position:static}
+}
+/* Shared form backgrounds reset the native arrow. Reinstate the affordance
+   on single-value selectors, including those inside the service editor. */
+@media screen {
+ :host .af-section ::ng-deep select:not([multiple],[size]) {
+  appearance:none; padding-right:34px; cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2351657c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E");
+  background-position:right 10px center; background-size:17px; background-repeat:no-repeat
+ }
+ :host .af-section .admin-toolbar select, :host .af-section .admin-card select {padding-right:34px}
+ :host .af-section ::ng-deep select:disabled {cursor:not-allowed}
+}
+@media (forced-colors:active) {
+ :host .af-section ::ng-deep select:not([multiple],[size]) {appearance:auto; background-image:none}
+}
+
+.private-docs229{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));column-gap:16px;align-items:start}
+:host .af-section .admin-toolbar select:has(option[value=permitDeclared]){flex-basis:310px;max-width:100%}
+:host .record-table :is(.record-flag227,.permit-flag229,.ahv-flag231){display:block;max-width:210px;margin-top:7px;white-space:normal;overflow-wrap:anywhere;line-height:1.4;color:#435c73}
+:host .record-table :is(.record-flag227,.permit-flag229,.ahv-flag231):is([data-state=pending],[data-state=resubmit]){color:#85500a;font-weight:650}
+:host .record-table :is(.record-flag227,.ahv-flag231)[data-state=reviewed],
+:host .record-table .permit-flag229[data-state=verified]{color:#086348}
+:host .record-table .permit-flag229:is([data-state=expiring],[data-state=declared],[data-state=reviewed]){color:#85500a;font-weight:650}
+:host .record-table .permit-flag229:is([data-state=expired],[data-state=rejected]){color:#9c3228;font-weight:650}
+:host .record-table .permit-flag229 time{display:block;font-weight:500;color:#47637a;margin-top:2px}
+.private-docs229 fg-service-certifications232{display:block;grid-column:1/-1;min-width:0}
+:host .record-table .cert-flag232{display:flex;flex-wrap:wrap;align-items:center;gap:3px 7px;margin-top:7px;max-width:210px;white-space:normal;overflow-wrap:anywhere;line-height:1.4;color:#435c73}
+:host .record-table .cert-flag232 b{color:#115b9a;background:#e7f3ff;border-radius:10px;padding:1px 6px;font-size:12px;font-variant-numeric:tabular-nums}
+:host .record-table .cert-flag232 span:last-child{font-weight:650;color:#85500a}
+:host .record-table .cert-flag232[data-state=reviewed] span:last-child{color:#086348}
+:host .record-table .account-person [data-own-car]{display:flex;align-items:center;gap:6px;white-space:normal;overflow-wrap:anywhere;color:#305371;font-weight:600}
+:host .record-table [data-own-car] svg{width:16px;height:16px;flex:none;color:#1861a4}
+:host .profile-facts [data-own-car] dd{font-weight:600;color:#234b70}
+:host .record-table .account-person [data-own-car=unknown],:host .profile-facts [data-own-car=unknown] dd{font-weight:500;color:#52687a}

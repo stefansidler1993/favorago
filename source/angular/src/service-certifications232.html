@@ -1,0 +1,81 @@
+<section data-document="certs" [attr.aria-label]="tx.title">
+  <header>
+    <span class="stamp"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="6.5"/><path d="M8.2 14l-1.5 8 5.3-3 5.3 3-1.5-8M9.5 8.4l1.7 1.7 3.4-3.3"/></svg></span>
+    <h3>{{tx.title}}</h3>
+    @if(!admin){<span class="badge">{{tx.optional}}</span>}
+  </header>
+  @if(!state.available){
+    <p role="status">{{admin?tx.setup:tx.unavailableHelp}}</p>
+  }@else{
+    @if(!active.length){
+      <p>{{admin?tx.adminMissing:tx.noServices}}</p>
+      @if(!admin&&canEdit){
+        <button class="link" type="button" data-action="select-services" (click)="editServices.emit()">{{tx.selectServices}} <i class="arrow"></i></button>
+      }
+    }@else{
+      <div class="cert-step234">
+        <h4>@if(!admin){<span class="step-index">1</span>}{{admin?tx.activeAdmin:tx.pickService}}</h4>
+        @if(!admin&&canEdit){
+          <button class="link" type="button" [disabled]="locked" (click)="editServices.emit()">{{tx.manage}}</button>
+        }
+      </div>
+      @if(active.length>=5){
+        <div class="find234">
+         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+         <input #query type="text" role="searchbox" autocomplete="off" [attr.aria-label]="tx.search" [placeholder]="tx.search"
+          maxlength="96" [disabled]="locked" [value]="search" (input)="search=query.value" (keydown.escape)="search=''">
+         @if(search){<button type="button" [attr.aria-label]="tx.clearSearch" (click)="search='';query.focus()" [disabled]="locked">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+         </button>}
+        </div>
+      }
+      <div class="service-picks234" #servicesList role="group" [attr.aria-label]="admin?tx.activeAdmin:tx.services">
+       @for(id of matches;track id){
+        <button type="button" [attr.data-cert-service]="id" [attr.aria-pressed]="selected===id" [disabled]="locked" (click)="chooseService(id)">
+          <fg-icon [name]="id"/><span>{{serviceName(id)}}</span>
+          @if(count(id)){<small [class.attention]="attention(id)">{{count(id)}}</small>}
+        </button>
+       }@empty{<p role="status">{{tx.noMatch}}</p>}
+      </div>
+    }
+    @if(inactive.length){
+      <h4 class="former">{{tx.inactive}}</h4>
+      <div class="service-picks234" role="group" [attr.aria-label]="tx.inactive">
+        @for(id of inactive;track id){
+          <button type="button" [attr.data-cert-service]="id" [attr.aria-pressed]="selected===id" [disabled]="locked" (click)="chooseService(id)">
+           <fg-icon [name]="id"/>{{serviceName(id)}} <small>{{count(id)}}</small>
+          </button>
+        }
+      </div>
+    }
+    @if(selected){
+      @let current=active.includes(selected);
+      <div #list class="entries">
+        <h4>@if(!admin&&current){<span class="step-index">2</span>}<span>{{tx.certType}} · {{serviceName(selected)}}</span></h4>
+        @if(!admin){<p>{{current?tx.addHelp:tx.retained}}</p>
+         @if(current&&instructions){<p class="extra233">{{instructions}}</p>}}
+        @for(k of options;track k){
+          @let doc=record(k);
+          @let open=kind===k&&!collapsed;
+          <article [class.chosen232]="open">
+            <button type="button" class="kind" [attr.data-cert-kind]="k" [attr.aria-pressed]="open" [attr.aria-expanded]="open" [disabled]="locked" (click)="chooseKind(k)">
+              <span class="cert-symbol"><fg-icon [name]="k==='safety'?'shield':k==='other'?'custom':'admin'"/></span>
+              <span class="label">{{label(k)}}
+                @if(doc.status!=='missing'){<small [attr.data-state]="doc.status">{{tx[doc.status]}}</small>}
+              </span>
+              @if(open){<i class="arrow current" aria-hidden="true"></i>}
+              @else if(doc.status==='missing'){<span class="add">{{tx.add}}</span>}
+              @else{<i class="arrow"></i>}
+            </button>
+            @if(kind===k){
+              <div [hidden]="collapsed">
+              <fg-record-check227 [cert]="{service:selected,kind:k,active:current,title:serviceName(selected)+' · '+label(k)}"
+                [state]="doc" [owner]="owner" [lang]="lang" [admin]="admin" [csrf]="csrf" (certChanged)="updated($event)"/>
+              </div>
+            }
+          </article>
+        }
+      </div>
+    }
+  }
+</section>

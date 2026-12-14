@@ -1,0 +1,105 @@
+/* Shared navigation, compact status notices and form feedback */
+@media screen {
+ fg-app #content{scroll-margin-top:88px}
+ fg-app #content:focus{outline:none}
+ fg-app .skip:focus{z-index:130;color:#075699;font-weight:750;border-radius:10px;box-shadow:0 4px 22px #00294f26}
+ fg-app :is(a,button,summary,select,[tabindex="0"]):focus-visible{outline:3px solid #0074ba;outline-offset:3px}
+ fg-app .topline.announcement-bar span{max-width:none;text-align:left}
+ fg-app .announcement-copy{flex-shrink:0}
+ fg-app>header .mobile-workspace{display:none}
+ fg-app>.bottom-nav a[aria-current=page]{color:#005786;font-weight:750;background:#eaf5fc;border-radius:12px}
+ fg-app>.bottom-nav a[aria-current=page] fg-icon{color:inherit}
+ fg-app .connection-status,fg-app .resume-service{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;border-radius:14px;background:#fff7e6;color:#754414;font-size:14px;line-height:1.55;border:1px solid #efd8b2}
+ fg-app>.connection-status{margin:14px var(--page-gutter,5vw)}
+ fg-app .connection-status span{flex:1 1 230px}
+ fg-app .connection-status .button{flex-shrink:0;background:#fff;color:#075888;border:1px solid #b2cddf}
+ fg-app dialog .connection-status{margin:14px 30px 14px 0}
+ fg-app .access-card .connection-status{margin-top:20px;justify-content:center}
+ fg-app dialog .resume-service{background:#eef7fc;color:#254969;border-color:#cfe3f2;margin:12px 0 18px;flex-wrap:nowrap}
+ fg-app dialog .resume-service fg-icon{color:#0066a6;flex:0 0 24px}
+ fg-app dialog .resume-service strong{display:block}
+ fg-app dialog .password-row{display:flex;margin:-4px 0 12px;align-items:center;background:white;border:1px solid #afc6d8;border-radius:12px;overflow:hidden;gap:2px}
+ fg-app dialog .password-row:focus-within{border-color:#0068a8;box-shadow:0 0 0 3px #0068a823}
+ fg-app dialog .password-row input{border:none;outline:none;min-width:0;flex:1;box-shadow:none;margin:0}
+ fg-app dialog .password-row button{background:transparent;color:#005f99;border:0;padding:10px 14px;min-height:44px;font-size:14px;font-weight:700;outline-offset:-4px}
+ fg-app dialog .password-row button:hover{text-decoration:underline}
+ fg-app dialog .password-row+small{display:block;margin-bottom:16px}
+ fg-app .booking-form-dialog .time-slot-option.slot-elapsed{background:#f1f4f6;border-color:#dbe2e7;box-shadow:none;cursor:not-allowed}
+ fg-app .time-slot-option.slot-elapsed :is(strong,small){color:#526779}
+ fg-app .booking-form-dialog :is(input,textarea,select){scroll-margin-block:85px 185px}
+ fg-app .booking-form-dialog .booking-steps li button{line-height:1.3;text-align:left}
+ fg-app .booking-form-dialog .booking-steps li.current button{color:#005f9b}
+ fg-app .booking-form-dialog .booking-steps li:not(.done) button:disabled{opacity:1}
+ fg-app .booking-form-dialog .booking-steps li:not(.current,.done) button:disabled{color:#52677b}
+ fg-app .notifications-empty{padding:clamp(26px,5vw,60px) 20px;display:grid;place-items:center;gap:12px;text-align:center}
+ fg-app .notifications-empty :is(p,h2){margin:0}
+ fg-app .notifications-empty .button{margin-top:8px}
+ fg-app .notification-item{gap:14px;text-align:left}
+ fg-app .notification-item span:first-of-type{flex:1}
+ fg-app .notification-item:disabled{cursor:default;opacity:1}
+ fg-app .hero-slider-wrap:has(>fg-hero-slider:empty){display:none!important}
+ fg-app main .hero:has(fg-hero-slider:empty){grid-template-columns:minmax(0,800px)!important;justify-content:center}
+}
+@media screen and (max-width:1000px){
+ fg-app>header #site-navigation.open{display:flex;top:100%;padding:14px var(--page-gutter,16px) 20px;justify-content:flex-start;max-height:calc(100dvh - 146px - env(safe-area-inset-bottom,0px));overflow:auto;overscroll-behavior:contain;gap:3px}
+ fg-app>header #site-navigation .mobile-workspace{display:grid;grid-template-columns:100%;gap:2px;border-bottom:1px solid #dee9f0;padding-bottom:12px;margin-bottom:8px}
+ fg-app>header #site-navigation .mobile-workspace .tabs{display:flex;width:100%;margin:6px 0 10px}
+ fg-app>header #site-navigation .mobile-workspace .tabs button{flex:1;min-width:0;min-height:44px}
+ fg-app>header #site-navigation .mobile-workspace a{display:flex;gap:12px;font-size:15px;white-space:normal;min-height:44px}
+ fg-app>header #site-navigation .mobile-workspace a fg-icon{width:20px;height:20px;color:#0665a2;flex-shrink:0}
+ fg-app>header #site-navigation .mobile-workspace a.active{color:#005282;background:#e9f5fd}
+ fg-app>header #site-navigation .desktop-bookings{display:none}
+ fg-app>header:has(#site-navigation.open){z-index:46}
+ fg-app>header .header-actions :is(.mobile-menu,.login,.icon-button){min-width:42px;min-height:44px}
+}
+@media screen and (max-width:600px){
+ fg-app .bottom-nav{padding:6px 5px calc(6px + env(safe-area-inset-bottom,0px))}
+ fg-app dialog .booking-steps li{min-width:0;flex:1}
+ fg-app dialog .booking-steps li button{white-space:normal;overflow-wrap:anywhere;gap:4px}
+ fg-app dialog :is(input:not([type=checkbox],[type=radio],[type=file]),textarea,select){font-size:16px}
+}
+@media screen and (prefers-reduced-motion:reduce){
+ html:focus-within,html{scroll-behavior:auto!important}
+ fg-app .topline.announcement-bar .announcement-window{overflow:hidden;mask-image:none}
+ fg-app .announcement-window .announcement-track{animation:none;display:block;width:auto}
+ fg-app .announcement-window .announcement-group:first-child{justify-content:center;padding:0;gap:0}
+ fg-app .announcement-window .announcement-group>span:not(:first-child){display:none}
+ fg-app .announcement-window .announcement-group>span:first-child{white-space:normal}
+ fg-app .announcement-window .announcement-copy{flex:1;flex-wrap:wrap;gap:0 8px}
+ fg-app .announcement-window .announcement-copy>span{font-size:12px}
+ fg-app .announcement-window .announcement-group[aria-hidden=true]{display:none}
+ fg-app :is(.search-typewriter i,.access-loader){animation:none}
+}
+@media screen and (max-width:600px){
+ fg-app main .partner-section{grid-template-columns:minmax(0,1fr);padding-inline:18px}
+ fg-app main .partner-section>*{min-width:0;max-width:100%}
+ fg-app main .partner-section h2{font-size:clamp(26px,7vw,32px);overflow-wrap:anywhere;hyphens:auto}
+ fg-app main .partner-section .partner-preview{width:100%;min-width:0;transform:none}
+ fg-app main .tabs.agenda-view-toggle{display:grid;grid-template-columns:1fr 1fr;gap:4px;width:100%;padding:5px}
+ fg-app main .tabs.agenda-view-toggle button{min-width:0;min-height:44px;justify-content:center;text-align:center;white-space:normal;line-height:1.3;font-size:13px;overflow-wrap:anywhere;padding:8px}
+ fg-app main .tabs.agenda-view-toggle button:last-child:nth-child(odd){grid-column:1/-1}
+ fg-app main .tabs.agenda-view-toggle .payment-pending-tab:not(.has-unpaid):not(.selected){color:#3d596e}
+ fg-app main .tabs.agenda-view-toggle .pending-payment-count{display:inline-flex;align-items:center;justify-content:center}
+}
+fg-app dialog .dialog-content>a[href="#security"]{display:block;min-height:44px;padding:12px 0;text-align:center;color:#075987;font-weight:600;font-size:14px}
+fg-app dialog .dialog-content>a[href="#security"]:hover{text-decoration:underline}
+fg-app main .notifications-empty{min-height:auto;align-content:center;grid-auto-rows:auto}
+fg-app main .notifications-empty p{min-height:auto}
+
+fg-app .route-load{display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;min-height:245px;padding:26px 12px;text-align:center;font-size:16px;font-weight:650;color:#14395c}
+fg-app .route-load .fg-wait-track{margin-top:3px;width:138px}
+@media screen and (max-width:600px){
+ fg-app .time-slot-picker .time-slot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ fg-app .booking-form-dialog .time-slot-option{min-width:0;flex-direction:column;justify-content:center;gap:6px;padding:12px 6px}
+ fg-app .booking-form-dialog .time-slot-option strong{font-size:14px;overflow-wrap:anywhere;hyphens:auto}
+ fg-app .booking-form-dialog .time-slot-option small{font-size:12px;line-height:1.4}
+ fg-app .booking-form-dialog .time-slot-option>span{min-width:0;text-align:center}
+}
+
+.platform-reminder{background:#fef1cc;color:#644215;padding:12px 22px;font-weight:650;line-height:1.5;text-align:center;overflow-wrap:anywhere}.platform-reminder.test{background:#173550;color:#fff}
+
+/* Keep the self-contained staff workspace independent from the customer grid. */
+body fg-app main#content.admin-view211{display:block;width:100%;max-width:none;margin:0;padding:0;background:#f6f8fc;overflow:visible}
+body:has(main.admin-view211){padding-bottom:0;background:#f6f8fc}
+html:has(main.admin-view211){scroll-padding-top:76px}
+body:has(.af-rail.af-open),body:has(.af-palette[open]){overflow:hidden}

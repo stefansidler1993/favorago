@@ -1,0 +1,57 @@
+{
+  "rounding": {
+    "type":"select","default":"hour","label":"Redondeo de la facturación",
+    "options":{"quarter":"15 minutos","half":"30 minutos","hour":"60 minutos"},
+    "help":"Se redondea al alza la suma de las tareas y la preparación. La agenda sigue reservando horas completas.",
+    "service":true
+  },
+  "minimum": {
+    "type":"number","default":0,"step":0.05,"min":0,"max":10000,"unit":"CHF","service":true,
+    "label":"Mínimo por visita",
+    "help":"Mínimo de mano de obra antes de suplementos y descuentos. Los presupuestos manuales conservan el importe acordado."
+  },
+  "sunday_pct": {
+    "type":"number","default":0,"step":0.01,"min":0,"max":100,"unit":"%","service":true,
+    "label":"Domingos",
+    "help":"Domingos, festivos, noches y urgencias solo se aplican a reservas puntuales. Los porcentajes se suman sobre la mano de obra según la hora de inicio en Suiza."
+  },
+  "holiday_pct": {
+    "type":"number","default":0,"step":0.01,"min":0,"max":100,"unit":"%","service":true,
+    "label":"Festivos","help":"Utiliza el calendario de reservas. Los días bloqueados siguen cerrados."
+  },
+  "night_pct": {
+    "type":"number","default":0,"step":0.01,"min":0,"max":100,"unit":"%","service":true,"label":"Horario nocturno"
+  },
+  "night_from":{"type":"time","default":"20:00","label":"Inicio del horario nocturno","service":true},
+  "night_until":{"type":"time","default":"06:00","label":"Fin del horario nocturno","service":true},
+  "urgent_fee": {
+    "type":"number","default":0,"step":0.05,"min":0,"max":1000,"unit":"CHF","service":true,"label":"Suplemento por urgencia"
+  },
+  "urgent_hours": {
+    "type":"number","default":4,"step":1,"min":1,"max":168,"unit":"h","service":true,"label":"Umbral de urgencia",
+    "help":"Se aplica si faltan menos horas que las indicadas para el inicio del servicio."
+  },
+  "km_fee": {
+    "type":"number","default":0,"step":0.01,"min":0,"max":100,"unit":"CHF/km","service":true,
+    "label":"Desplazamiento por kilómetro","help":"Usa los kilómetros de la zona de cobertura del código postal. Se cobra una vez por visita. Sin zona asignada, el desplazamiento cuesta cero."
+  },
+  "included_km": {
+    "type":"number","default":0,"step":0.1,"min":0,"max":1000,"unit":"km","service":true,"label":"Kilómetros incluidos"
+  },
+  "zone_fees":{
+    "type":"rows","default":[],"max":100,"service":true,"label":"Suplementos por código postal",
+    "help":"Un código postal solo puede aparecer en una fila. Se suma al desplazamiento en cada visita.",
+    "columns":{
+      "postcodes":{"type":"text","max":500,"default":"","label":"Códigos postales separados por comas"},
+      "fee":{"type":"number","default":0,"min":0,"max":1000,"step":0.05,"unit":"CHF","label":"Suplemento por visita"}
+    }
+  },
+  "override_commission": {
+    "type":"bool","default":false,"label":"Usar una comisión específica","private":true,"service":true,
+    "help":"Al desactivarla se aplica la comisión general en las nuevas reservas. Las reservas previas conservan la acordada."
+  },
+  "commission": {
+    "type":"number","default":30,"step":0.01,"min":0,"max":99.99,"unit":"%","private":true,"service":true,
+    "label":"Comisión específica de FavoraGo"
+  }
+}

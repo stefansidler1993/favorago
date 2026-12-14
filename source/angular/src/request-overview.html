@@ -1,0 +1,78 @@
+@let bill=price;
+@let slot=scheduled;
+@let supply=supplies;
+<div class="rq-heading">
+ <div class="rq-brand" aria-hidden="true"><fg-icon [name]="booking.service"/></div>
+ <div class="rq-title">
+  <span class="rq-reference">{{openJob?copy.request:label('detailReference')}} · #{{booking.id.slice(0,8)}}</span>
+  <h2 tabindex="-1" id="rq212-summary" data-rq-target="summary">{{label(booking.service)}}</h2>
+ </div>
+ <span class="rq-state" [class.rq-positive]="openJob||['confirmed','active','completed'].includes(booking.status)" [class.rq-closed]="booking.status==='cancelled'" role="status">{{status}}</span>
+</div>
+<section class="rq-summary booking-when-where" [attr.aria-label]="label('detailWhenWhere')">
+ <div class="rq-slot"><fg-icon name="calendar"/><div><span class="rq-sr">{{copy.when}}</span><strong>{{slot.day}}</strong>@if(slot.time){<span>{{slot.time}}</span>}</div></div>
+ <div class="rq-hours"><fg-icon name="clock"/><div><span>{{copy.duration}}</span><strong>{{duration}}</strong></div></div>
+ <div class="rq-place"><fg-icon name="pin"/><div><span>{{copy.location}}</span><strong>{{place}}</strong></div></div>
+ <div class="rq-price" [class.rq-net]="provider">
+  <div><span>{{bill.label}}</span><strong class="rq-amount">{{bill.amount===null?copy.pending:money(bill.amount)}}</strong></div>
+ </div>
+</section>
+@if(openJob){<p class="rq-private"><fg-icon name="shield"/>{{copy.privacy}}</p>}
+@if(detail.motor_required||detail.service_requirements?.motor_required){
+ <p class="rq-driving"><fg-icon name="shield"/>{{label('motorLicenseRequired')}}</p>
+}
+@if(detail.driving_required||detail.service_requirements?.driving){
+ <p class="rq-driving"><fg-icon name="carwash"/>{{label('vehicleTransferRequired')}}</p>
+}
+@if(!openJob&&(booking.counterpart?.name||(assigned&&directions))){
+ <div class="rq-contact">
+  @if(booking.counterpart?.name){
+   @if(booking.counterpart.avatar){<img [src]="'/api/platform?file='+booking.counterpart.avatar" alt="" width="38" height="38"/>}
+   @else{<span class="rq-person"><fg-icon name="user"/></span>}
+   <strong>{{booking.counterpart.name}}</strong>
+   @if(customer&&booking.provider_verified){<span class="provider-verified-badge"><fg-icon name="shield"/>{{label('verified')}}</span>}
+  }
+  @if(assigned&&directions){<a class="button outline booking-directions" [href]="directions" target="_blank" rel="noopener noreferrer"><fg-icon name="pin"/>{{label(arrangedWash?'washNavigate':'navigateToClient')}}</a>}
+ </div>
+}
+<div class="rq-columns" [class.rq-divided]="supply.lines.length>0">
+ @if(supply.lines.length){
+  <section class="rq-supplies">
+   <h3>{{copy.supplyTitle}}</h3>
+   <div class="rq-supply-sheet">
+    @for(row of supply.lines;track row.key){
+     <div class="rq-supply" [attr.data-category]="row.category">
+      <span class="rq-symbol">
+       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        @switch(row.category){
+         @case('products'){<path d="M7 3h9l3 2-4 2H9L7 3Zm2 4v3l-3 4v6a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-5l-3-5V7m2 0 2 3M6 15h10"/>}
+         @case('materials'){<path d="M3 7l9-5 9 5v10l-9 5-9-5V7Zm0 0 9 5 9-5m-9 5v10M7.5 4.5l9 5v4"/>}
+         @default{<path d="M4 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Zm4 0V4h8v3M2 12h20M7 11v3m10-3v3"/>}
+        }
+       </svg>
+      </span>
+      <div class="rq-supply-label">
+       <strong>{{terms[row.key+'_fee']}}</strong>
+       @if(row.fee){<span class="rq-fee">{{row.fee}}</span>}
+      </div>
+      <span class="rq-owner" [class.rq-own]="row.own" [class.rq-company]="row.company">{{row.who}}</span>
+      @if(row.pickup){
+       <div class="rq-pickup"><strong>{{copy.pickupTitle}}</strong><span>{{row.pickup}}</span></div>
+      }
+      @if(row.description||row.note){
+       <details class="rq-instructions">
+        <summary>{{copy.details}}</summary>
+        @if(row.description){<p>{{row.description}}</p>}
+        @if(row.note){<p>{{row.note}}</p>}
+       </details>
+      }
+     </div>
+    }
+    @if(supply.pickupNotice){<div class="rq-pickup-note">{{copy.pickupNotice}}</div>}
+    @if(supply.subtotal>0){<div class="rq-subtotal"><span>{{copy.priceExtras}}</span><strong>{{money(supply.subtotal/100)}}</strong></div>}
+    @if(supply.providerShare){<div class="rq-subtotal rq-provider-share"><span>{{copy.providerShare}}</span><strong>{{supply.providerShare}}</strong></div>}
+   </div>
+  </section>
+ }
+ <ng-content/>
+</div>

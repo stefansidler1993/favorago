@@ -1,0 +1,138 @@
+<div class="insights" [attr.aria-busy]="busy">
+ @if(cards.length){
+  <div class="kpis" [style.--cards]="cards.length" role="group" [attr.aria-label]="t('compareHint')">
+   @for(c of cards;track c.key){
+    <button [attr.data-metric]="c.key" class="metric" [style.--tint]="c.hue" [style.--accent]="c.color" [attr.aria-pressed]="c.key===current?.key" (click)="select(c)"
+      [attr.title]="t(c.key)+' · '+t('previous')+' '+amount(c.key,c.previous)">
+     <span class="metric-top"><i><af-icon [name]="c.key"/></i>{{t(c.key)}}</span>
+     <strong [class.long]="amount(c.key,c.total).length>13">{{amount(c.key,c.total)}}</strong>
+     <span class="metric-foot">
+      <span class="rate" [class.positive]="c.total>c.previous" [class.negative]="c.total<c.previous">
+       @if(c.delta!==null&&c.delta!==0){<af-icon [name]="c.delta>0?'up':'fall'"/><span class="sr">{{t(c.delta>0?'up':'down')}}</span>}
+       {{percentage(c)}}<span class="sr"> {{t('vs')}}</span>
+      </span>
+      <svg class="spark" viewBox="0 -3 100 38" preserveAspectRatio="none" aria-hidden="true">
+       <defs><linearGradient [attr.id]="'fade-'+c.key" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" [attr.stop-color]="c.color" stop-opacity=".22"/><stop offset="100%" [attr.stop-color]="c.color" stop-opacity="0"/></linearGradient></defs>
+       <path [attr.d]="c.spark+' L100 34 L0 34Z'" [attr.fill]="'url(#fade-'+c.key+')'"/>
+       <path [attr.d]="c.spark" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.65" vector-effect="non-scaling-stroke"/>
+      </svg>
+     </span>
+    </button>
+   }
+  </div>
+ }
+ <div [class.first-row]="!!current&&(!ready||alerts.length||alertError||tabs.includes('bookings'))">
+  @if(current;as c){
+   <section class="box graph" [style.--accent]="c.color" [style.--tint]="c.hue">
+    <div class="row chart-row">
+     <h2>{{t(c.key)}} <button class="info" [attr.aria-expanded]="info" [attr.aria-label]="t('info')" (click)="info=!info"><af-icon name="info"/></button></h2>
+     <div class="chart-actions">
+      @if(oldRows.length){
+       <button class="compare" (click)="toggleCompare()" [attr.aria-label]="t('comparison')" [attr.aria-pressed]="compare"><i></i>{{t('compare')}}</button>
+      }
+      <button class="square" (click)="table=!table;cursor=-1" [attr.aria-label]="t(table?'chart':'table')" [attr.title]="t(table?'chart':'table')"><af-icon [name]="table?'trend':'table'"/></button>
+     </div>
+    </div>
+    @if(info){<div class="note" role="status">{{t(c.key+'Note')}}</div>}
+    <div class="legend">
+     <span><i></i>{{dateLabel(rows[0])}} – {{dateLabel(rows.at(-1))}} <b>{{amount(c.key,c.total)}}</b></span>
+     @if(compare&&oldRows.length){<span><i class="prev"></i>{{dateLabel(oldRows[0])}} – {{dateLabel(oldRows.at(-1))}} <b>{{amount(c.key,c.previous)}}</b></span>}
+    </div>
+    @if(table){
+     <div class="data-box" tabindex="0" role="region" [attr.aria-label]="t('daily')">
+      <table><thead><tr><th>{{t('date')}}</th><th>{{t(c.key)}}</th>@if(compare&&oldRows.length){<th>{{t('previous')}}</th><th>{{t(c.key)}}</th>}</tr></thead>
+       <tbody>@for(d of rows;track d.date;let i=$index){<tr><td>{{dateLabel(d,true)}}</td><td>{{amount(c.key,d[c.key])}}</td>
+        @if(compare&&oldRows.length){<td>{{dateLabel(oldRows[i],true)}}</td><td>{{amount(c.key,c.prior[i])}}</td>}</tr>}</tbody>
+      </table>
+     </div>
+    }@else if(empty){
+     <div class="empty chart-empty"><af-icon name="trend"/>{{t('noActivity')}}</div>
+    }@else{
+     <div class="plot-frame">
+      <div class="y-axis" aria-hidden="true">@for(n of axis;track n){<span>{{yLabel(n)}}</span>}</div>
+      <div class="plot">
+       <div class="plot-area" role="slider" tabindex="0" [attr.aria-label]="t(c.key)" aria-valuemin="1" [attr.aria-valuemax]="rows.length" [attr.aria-valuenow]="cursor>=0?cursor+1:1" [attr.aria-valuetext]="pointText()"
+        (keydown)="move($event)" (focus)="cursor=cursor>=0?cursor:0" (pointermove)="focusPoint($event)" (pointerdown)="focusPoint($event)" (pointerleave)="$event.pointerType!=='touch'&&(cursor=-1)" (blur)="cursor=-1">
+        <svg class="line-chart" viewBox="0 0 840 200" preserveAspectRatio="none" aria-hidden="true">
+         <defs><linearGradient id="af-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" [attr.stop-color]="c.color" stop-opacity=".19"/><stop offset="100%" [attr.stop-color]="c.color" stop-opacity=".01"/></linearGradient></defs>
+         @for(n of [0,50,100,150,200];track n){<line x1="0" x2="840" [attr.y1]="n" [attr.y2]="n" stroke="#dae4f0" [attr.stroke-dasharray]="n===200?null:'3 4'" vector-effect="non-scaling-stroke"/>}
+         <path [attr.d]="line+' L840 200 L0 200Z'" fill="url(#af-fill)"/>
+         @if(compare&&beforeLine){<path [attr.d]="beforeLine" vector-effect="non-scaling-stroke" stroke-width="1.9" stroke-dasharray="5 5" stroke="#91a6c1" fill="none"/>}
+         <path [attr.d]="line" vector-effect="non-scaling-stroke" [attr.stroke]="c.color" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        </svg>
+        @if(cursor>=0&&cursor<rows.length){
+         <div class="hair" [style.left.%]="pos"><b [style.bottom.%]="100*c.values[cursor]/max"></b></div>
+         <div class="tip" [style.left.%]="pos" [class.reverse]="pos>49" aria-hidden="true">
+          <span>{{dateLabel(rows[cursor])}}</span> <b>{{amount(c.key,c.values[cursor])}}</b>
+          @if(compare&&oldRows.length){<span>{{dateLabel(oldRows[cursor])}}</span> <b>{{amount(c.key,c.prior[cursor])}}</b>}
+         </div>
+        }
+       </div>
+       <div class="x-axis" aria-hidden="true">
+        @for(i of ticks;track i){<span [style.left.%]="100*i/(rows.length-1)">{{dateLabel(rows[i])}}</span>}
+       </div>
+      </div>
+     </div>
+    }
+   </section>
+  }@else if(!snapshot.length&&!alerts.length&&!(data?.activity?.length)){
+   <p class="box empty">{{t('noStats')}}</p>
+  }
+  @if(!ready||alerts.length||alertError||tabs.includes('bookings')){
+   <section class="box todo">
+    <div class="row"><h2>{{t('tasks')}}</h2><button class="af-see-alerts" (click)="openAlerts.emit()" [attr.aria-label]="t('reviewAll')">{{t('full')}}<af-icon name="arrow"/></button></div>
+    @if(alertError){<p class="note">{{t('alertError')}}</p>}
+    <div class="tasks">
+     @for(a of alerts;track a.key){
+      <button [attr.data-alert]="a.key" [disabled]="busy" (click)="jump.emit(a)"><span class="tile"><af-icon [name]="a.icon"/></span><span>{{a.name}}</span><strong>{{a.count}}</strong><af-icon name="arrow"/></button>
+     }@empty{
+      @if(!alertError){<div class="empty"><af-icon name="completed"/><b>{{ready?t('allClear'):label('loading')}}</b>@if(ready){<span>{{t('clearInfo')}}</span>}</div>}
+     }
+    </div>
+   </section>
+  }
+ </div>
+ @if(tabs.includes('bookings')){
+  <div class="halves">
+   <section class="box">
+    <div class="row"><h2>{{t('status')}}</h2><span class="note-tag">{{t('allTime')}}</span></div>
+    @if(sum){
+     <div class="distribution">
+      <button class="ring" [style.background]="donut" (click)="jump.emit({tab:'bookings',filter:''})" [attr.aria-label]="t('orders')+' · '+sum">
+       <span><b>{{number.format(sum)}}</b>{{t('orders')}}</span>
+      </button>
+      <div class="states">
+       @for(st of stats;track st.key){<button (click)="jump.emit({tab:'bookings',filter:st.key})" [attr.data-state]="st.key"><i [style.background]="st.color"></i><span>{{label(st.key)}}</span><b>{{number.format(st.total)}}</b><small>{{share(st.total)}}</small></button>}
+      </div>
+     </div>
+    }@else{<div class="empty">{{t('statusEmpty')}}</div>}
+   </section>
+   <section class="box">
+    <div class="row"><h2>{{t('top')}}</h2><span class="note-tag">{{t('last'+(data.period||30))}}</span></div>
+    <div class="ranking">
+     @for(s of data.popular||[];track s.service){
+      <div><span>{{label(s.service)}}</span><div><i [style.width.%]="100*s.total/top"></i></div><b>{{number.format(s.total)}}</b></div>
+     }@empty{<div class="empty">{{t('noActivity')}}</div>}
+    </div>
+   </section>
+  </div>
+ }
+ @if(snapshot.length){
+  <section class="box">
+   <div class="row"><h2>{{t('snapshot')}}</h2><span class="note-tag">{{t('allTime')}}</span></div>
+   <div class="totals">
+    @for(s of snapshot;track s.key){
+     <button (click)="jump.emit({tab:s.tab})"><span>{{t(s.name)}} <af-icon name="arrow"/></span><b>{{amount(s.key,s.amount)}}</b></button>
+    }
+   </div>
+  </section>
+ }
+ @if(tabs.includes('audit')){
+  <section class="box recent">
+   <div class="row"><h2>{{t('activity')}}</h2><button (click)="jump.emit({tab:'audit'})">{{t('full')}}<af-icon name="arrow"/></button></div>
+   @for(r of data.activity?.slice(0,5)||[];track r.id){
+    <div class="event"><af-icon name="audit"/><div><b>{{label(r.action)}}</b><span>{{r.actor_name}} · {{r.target}}</span></div><time>{{stamp(r.created)}}</time></div>
+   }@empty{<div class="empty">{{t('noEvents')}}</div>}
+  </section>
+ }
+</div>

@@ -1,5 +1,29 @@
 {
   "cleaning": {
+    "clean_rooms": [
+      "reference",
+      2
+    ],
+    "clean_windows": [
+      "reference",
+      3
+    ],
+    "clean_ovens": [
+      "appliances",
+      5
+    ],
+    "clean_fridges": [
+      "appliances",
+      1
+    ],
+    "clean_beds": [
+      "reference",
+      4
+    ],
+    "clean_tidying": [
+      "clean",
+      15
+    ],
     "clean_microwave": [
       "clean",
       0
@@ -60,12 +84,28 @@
       "clean",
       14
     ],
-    "clean_tidying": [
-      "clean",
-      15
+    "other": [
+      "services",
+      0
     ]
   },
   "assembly": {
+    "task_08": [
+      "assembly",
+      4
+    ],
+    "task_09": [
+      "assembly",
+      5
+    ],
+    "task_10": [
+      "assembly",
+      6
+    ],
+    "assemble_bench": [
+      "assembly",
+      7
+    ],
     "assemble_sideboard": [
       "pets",
       13
@@ -73,6 +113,10 @@
     "assemble_cart": [
       "pets",
       14
+    ],
+    "other": [
+      "services",
+      1
     ]
   },
   "shopping": {
@@ -81,20 +125,20 @@
       0
     ],
     "task_02": [
-      "outdoor",
-      1
+      "extra",
+      14
     ],
     "task_03": [
-      "outdoor",
-      4
+      "extra",
+      12
     ],
     "task_04": [
       "outdoor",
       2
     ],
     "task_05": [
-      "outdoor",
-      1
+      "extra",
+      13
     ],
     "task_06": [
       "outdoor",
@@ -104,9 +148,17 @@
       "outdoor",
       6
     ],
+    "task_08": [
+      "companionship",
+      14
+    ],
     "task_09": [
       "outdoor",
       7
+    ],
+    "errand_return": [
+      "companionship",
+      15
     ],
     "errand_flowers": [
       "outdoor",
@@ -120,26 +172,46 @@
       "outdoor",
       4
     ],
-    "task_08": [
-      "companionship",
-      14
-    ],
-    "errand_return": [
-      "companionship",
-      15
+    "other": [
+      "details",
+      3
     ]
   },
   "garden": {
+    "task_01": [
+      "reference",
+      11
+    ],
+    "task_02": [
+      "reference",
+      10
+    ],
     "task_03": [
       "outdoor",
       8
+    ],
+    "task_04": [
+      "extra",
+      8
+    ],
+    "task_05": [
+      "extra",
+      9
     ],
     "task_06": [
       "outdoor",
       9
     ],
+    "task_07": [
+      "extra",
+      11
+    ],
     "task_08": [
       "outdoor",
+      10
+    ],
+    "task_09": [
+      "extra",
       10
     ],
     "garden_hedge": [
@@ -161,6 +233,10 @@
     "garden_support": [
       "outdoor",
       15
+    ],
+    "other": [
+      "services",
+      3
     ]
   },
   "pets": {
@@ -215,6 +291,10 @@
     "pet_toys": [
       "pets",
       12
+    ],
+    "other": [
+      "details",
+      2
     ]
   },
   "digital": {
@@ -277,6 +357,10 @@
     "digital_passwords": [
       "digital",
       14
+    ],
+    "other": [
+      "services",
+      5
     ]
   },
   "admin": {
@@ -292,6 +376,10 @@
       "organisation",
       2
     ],
+    "task_04": [
+      "details",
+      0
+    ],
     "task_05": [
       "organisation",
       3
@@ -304,13 +392,17 @@
       "organisation",
       5
     ],
+    "task_08": [
+      "extra",
+      6
+    ],
     "task_09": [
-      "organisation",
-      2
+      "details",
+      1
     ],
     "task_10": [
-      "organisation",
-      5
+      "extra",
+      7
     ],
     "admin_labels": [
       "organisation",
@@ -320,21 +412,17 @@
       "organisation",
       7
     ],
+    "admin_expenses": [
+      "extra",
+      15
+    ],
     "admin_contacts": [
       "organisation",
       8
     ],
-    "task_04": [
-      "digital",
-      13
-    ],
-    "task_08": [
-      "digital",
-      15
-    ],
-    "admin_expenses": [
-      "digital",
-      15
+    "other": [
+      "services",
+      6
     ]
   },
   "companionship": {
@@ -393,9 +481,25 @@
     "companion_photos": [
       "companionship",
       13
+    ],
+    "other": [
+      "services",
+      7
     ]
   },
   "custom": {
+    "task_01": [
+      "extra",
+      0
+    ],
+    "task_02": [
+      "extra",
+      1
+    ],
+    "task_03": [
+      "extra",
+      2
+    ],
     "task_04": [
       "organisation",
       9
@@ -412,6 +516,18 @@
       "organisation",
       12
     ],
+    "task_08": [
+      "extra",
+      3
+    ],
+    "task_09": [
+      "extra",
+      4
+    ],
+    "custom_light_move": [
+      "pets",
+      15
+    ],
     "custom_seasonal": [
       "organisation",
       13
@@ -424,9 +540,9 @@
       "organisation",
       15
     ],
-    "custom_light_move": [
-      "pets",
-      15
+    "other": [
+      "extra",
+      5
     ]
   },
   "moving": {
@@ -496,6 +612,22 @@
     ]
   },
   "carwash": {
+    "carwash_package_exterior": [
+      "packages",
+      4
+    ],
+    "carwash_package_interior": [
+      "packages",
+      5
+    ],
+    "carwash_package_complete": [
+      "packages",
+      6
+    ],
+    "carwash_package_deep": [
+      "packages",
+      7
+    ],
     "carwash_exterior": [
       "carwash",
       0

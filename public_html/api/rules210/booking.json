@@ -1,0 +1,143 @@
+{
+  "lead_hours": {
+    "type": "number",
+    "label": "Anticipación mínima",
+    "default": 0,
+    "min": 0,
+    "max": 720,
+    "step": 1,
+    "unit": "h",
+    "help": "Las reservas de última hora pueden omitir esta anticipación.",
+    "service": true
+  },
+  "allow_urgent": {
+    "type": "bool",
+    "label": "Permitir reservas de última hora",
+    "default": false,
+    "help": "Cuando se activa, se puede reservar antes del plazo mínimo.",
+    "service": true
+  },
+  "horizon_days": {
+    "type": "number",
+    "label": "Días de anticipación máxima",
+    "default": 0,
+    "min": 0,
+    "max": 730,
+    "step": 1,
+    "unit": "d",
+    "help": "Cero deja el calendario sin fecha límite.",
+    "service": true
+  },
+  "min_hours": {
+    "type": "number",
+    "label": "Duración mínima",
+    "default": 1,
+    "min": 1,
+    "max": 8,
+    "step": 1,
+    "unit": "h",
+    "help": "Si faltan tareas para llegar al mínimo, se pide al cliente que ajuste su selección.",
+    "service": true
+  },
+  "max_hours": {
+    "type": "number",
+    "label": "Duración máxima",
+    "default": 8,
+    "min": 1,
+    "max": 8,
+    "step": 1,
+    "unit": "h",
+    "service": true
+  },
+  "gap_minutes": {
+    "type": "number",
+    "label": "Traslado entre servicios",
+    "default": 60,
+    "min": 0,
+    "max": 240,
+    "step": 1,
+    "unit": "min"
+  },
+  "confirm_hours": {
+    "type": "number",
+    "label": "Confirmación automática",
+    "default": 24,
+    "min": 1,
+    "max": 168,
+    "step": 1,
+    "unit": "h",
+    "help": "Desde el aviso de fin del colaborador. Las incidencias y los pagos pendientes detienen la confirmación.",
+    "service": true
+  },
+  "capacity": {
+    "type": "number",
+    "label": "Reservas simultáneas por zona",
+    "default": 0,
+    "min": 0,
+    "max": 500,
+    "step": 1,
+    "unit": "",
+    "help": "Cero desactiva el límite. Se cuenta cada servicio por zona o, sin zonas, por prefijo postal. Los borradores no pagados no ocupan plaza.",
+    "service": true
+  },
+  "windows": {
+    "type": "rows",
+    "label": "Horario por día de la semana",
+    "default": [],
+    "columns": {
+      "day": {
+        "type": "select",
+        "label": "Día",
+        "default": "1",
+        "options": {
+          "1": "Lunes",
+          "2": "Martes",
+          "3": "Miércoles",
+          "4": "Jueves",
+          "5": "Viernes",
+          "6": "Sábado",
+          "0": "Domingo"
+        }
+      },
+      "opens": {
+        "type": "time",
+        "label": "Apertura",
+        "default": "08:00"
+      },
+      "closes": {
+        "type": "time",
+        "label": "Cierre",
+        "default": "20:00"
+      }
+    },
+    "max": 7,
+    "help": "Sin filas se admiten todos los días. Al añadir horarios, se cierran los días sin horario. El servicio debe terminar antes del cierre o justo a esa hora.",
+    "service": true
+  },
+  "holidays": {
+    "type": "rows",
+    "label": "Festivos y días bloqueados",
+    "default": [],
+    "columns": {
+      "day": {
+        "type": "date",
+        "label": "Fecha",
+        "default": ""
+      },
+      "label": {
+        "type": "text",
+        "label": "Motivo",
+        "default": "",
+        "max": 120
+      },
+      "closed": {
+        "type": "bool",
+        "label": "Bloquear reservas",
+        "default": true
+      }
+    },
+    "max": 100,
+    "help": "Desactiva el bloqueo para aceptar reservas en un festivo con los suplementos configurados.",
+    "service": true
+  }
+}

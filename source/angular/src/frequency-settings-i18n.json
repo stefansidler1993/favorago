@@ -1,0 +1,67 @@
+{
+  "es": {
+    "frequencies": "Frecuencias",
+    "frequencyAdminTitle": "Frecuencias por servicio",
+    "frequencyAdminHelp": "Elige las opciones que podrán contratar los clientes. Para ofrecer solo reservas puntuales, deja activada únicamente «Una vez».",
+    "frequencyExistingHelp": "Los cambios se aplican a nuevas reservas y a suscripciones cuyo pago aún no se haya iniciado. Las suscripciones activas y los pagos ya iniciados mantienen sus condiciones.",
+    "frequencyAtLeastOne": "Mantén al menos una opción activa. Puedes desactivar el servicio completo en Servicios.",
+    "frequencyOn": "Activa",
+    "frequencyOff": "Inactiva",
+    "frequencyUnavailable": "Esta frecuencia ya no está disponible. Revisa las opciones actuales antes de continuar.",
+    "frequencyOptionsRequired": "Debes activar al menos una frecuencia por servicio.",
+    "frequencyDescription": "Descripción de la frecuencia",
+    "frequencyDescriptionHelp": "La descripción se muestra debajo de cada opción al reservar. Puedes editarla en los cinco idiomas usando las pestañas de idioma. Si la dejas vacía, se utiliza el texto predeterminado."
+  },
+  "en": {
+    "frequencies": "Frequencies",
+    "frequencyAdminTitle": "Frequencies by service",
+    "frequencyAdminHelp": "Choose the options customers can book. To offer one-time bookings only, leave only “Once” enabled.",
+    "frequencyExistingHelp": "Changes apply to new bookings and subscriptions whose payment has not started. Active subscriptions and payments already started keep their agreed terms.",
+    "frequencyAtLeastOne": "Keep at least one option enabled. You can disable the entire service in Services.",
+    "frequencyOn": "Enabled",
+    "frequencyOff": "Disabled",
+    "frequencyUnavailable": "This frequency is no longer available. Review the current options before continuing.",
+    "frequencyOptionsRequired": "Enable at least one frequency per service.",
+    "frequencyDescription": "Frequency description",
+    "frequencyDescriptionHelp": "This description appears below each option when booking. Edit it in all five languages using the language tabs. Leave it blank to use the default text."
+  },
+  "de": {
+    "frequencies": "Häufigkeiten",
+    "frequencyAdminTitle": "Häufigkeiten pro Service",
+    "frequencyAdminHelp": "Wähle die buchbaren Optionen. Für ausschliesslich einmalige Buchungen aktiviere nur «Einmalig».",
+    "frequencyExistingHelp": "Änderungen gelten für neue Buchungen und Abonnements, deren Zahlung noch nicht begonnen hat. Aktive Abonnements und bereits begonnene Zahlungen behalten ihre vereinbarten Bedingungen.",
+    "frequencyAtLeastOne": "Mindestens eine Option muss aktiv bleiben. Den gesamten Service kannst du unter Services deaktivieren.",
+    "frequencyOn": "Aktiv",
+    "frequencyOff": "Inaktiv",
+    "frequencyUnavailable": "Diese Häufigkeit ist nicht mehr verfügbar. Prüfe die aktuellen Optionen, bevor du fortfährst.",
+    "frequencyOptionsRequired": "Aktiviere mindestens eine Häufigkeit pro Service.",
+    "frequencyDescription": "Beschreibung der Häufigkeit",
+    "frequencyDescriptionHelp": "Diese Beschreibung erscheint bei der Buchung unter der jeweiligen Option. Bearbeite sie über die Sprachreiter in allen fünf Sprachen. Ein leeres Feld verwendet den Standardtext."
+  },
+  "fr": {
+    "frequencies": "Fréquences",
+    "frequencyAdminTitle": "Fréquences par service",
+    "frequencyAdminHelp": "Choisissez les options proposées aux clients. Pour proposer uniquement des réservations ponctuelles, activez seulement «Une fois».",
+    "frequencyExistingHelp": "Les changements concernent les nouvelles réservations et les abonnements dont le paiement n’a pas commencé. Les abonnements actifs et les paiements déjà commencés conservent leurs conditions.",
+    "frequencyAtLeastOne": "Gardez au moins une option active. Vous pouvez désactiver le service complet dans Services.",
+    "frequencyOn": "Active",
+    "frequencyOff": "Inactive",
+    "frequencyUnavailable": "Cette fréquence n’est plus disponible. Vérifiez les options actuelles avant de continuer.",
+    "frequencyOptionsRequired": "Activez au moins une fréquence par service.",
+    "frequencyDescription": "Description de la fréquence",
+    "frequencyDescriptionHelp": "Cette description apparaît sous chaque option lors de la réservation. Modifiez-la dans les cinq langues à l’aide des onglets. Laissez le champ vide pour utiliser le texte par défaut."
+  },
+  "it": {
+    "frequencies": "Frequenze",
+    "frequencyAdminTitle": "Frequenze per servizio",
+    "frequencyAdminHelp": "Scegli le opzioni prenotabili dai clienti. Per offrire solo prenotazioni singole, lascia attiva soltanto «Una volta».",
+    "frequencyExistingHelp": "Le modifiche si applicano alle nuove prenotazioni e agli abbonamenti il cui pagamento non è ancora iniziato. Gli abbonamenti attivi e i pagamenti già iniziati mantengono le condizioni concordate.",
+    "frequencyAtLeastOne": "Mantieni almeno un’opzione attiva. Puoi disattivare l’intero servizio in Servizi.",
+    "frequencyOn": "Attiva",
+    "frequencyOff": "Inattiva",
+    "frequencyUnavailable": "Questa frequenza non è più disponibile. Verifica le opzioni attuali prima di continuare.",
+    "frequencyOptionsRequired": "Attiva almeno una frequenza per servizio.",
+    "frequencyDescription": "Descrizione della frequenza",
+    "frequencyDescriptionHelp": "Questa descrizione appare sotto ogni opzione durante la prenotazione. Modificala nelle cinque lingue usando le schede. Lascia il campo vuoto per usare il testo predefinito."
+  }
+}

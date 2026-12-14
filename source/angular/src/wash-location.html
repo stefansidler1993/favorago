@@ -1,0 +1,77 @@
+@if(visible()){
+ @let location=place();
+ @let editable=canEdit();
+ @let requested=requestedKind;
+ <section class="wash-location" [attr.aria-label]="t('title')" [attr.aria-busy]="busy()">
+  <div class="wash-title">
+   <fg-icon name="pin" aria-hidden="true"/>
+   <h3>{{t('title')}}</h3>
+   <span class="wash-status" [class.assigned]="!!location">{{t(location?location.kind:beforeVisit()?(requested?'addressPending':'pending'):'unassigned')}}</span>
+  </div>
+  @if(requested&&(!location||editing)){
+   <div class="wash-requested">
+    <span>{{t(actor==='customer'?'yourChoice':'customerChoice')}}</span>
+    <strong>{{t(requested)}}</strong>
+   </div>
+  }
+  @if(pickup&&pickupAddress){
+   <div class="wash-pickup">
+    <strong>{{t('pickupAddress')}}</strong>
+    <span>{{pickupAddress}}</span>
+   </div>
+  }
+  @if(location){
+   <div class="wash-place">
+    @if(pickup){<small>{{t('washAddress')}}</small>}
+    <strong>{{location.name}}</strong>
+    <span>{{location.address}}</span>
+    <small>{{t(location.by==='favorago'?'byFavoraGo':'byProvider')}}</small>
+    @if(directions){<a class="wash-directions" [href]="directions" target="_blank" rel="noopener noreferrer"><fg-icon name="pin"/>{{t('directions')}}</a>}
+   </div>
+  }
+  @if(!handedOver&&(beforeVisit()||booking.status==='onway')){
+   @if(pickup){
+    <p class="wash-note">{{t(actor==='customer'?'customerPickup':actor==='provider'?'providerPickup':'staffPickup')}}</p>
+   }@else{
+    <p class="wash-note">{{t(actor==='customer'?(location?'bring':'wait'):'staffNote')}}</p>
+   }
+  }
+  @if(editable && (!location||editing)){
+   <form class="wash-editor" (ngSubmit)="submit()" autocomplete="off">
+    @if(allowedKinds().length>1){
+     <label>{{t('type')}}
+      <select name="washKind" [(ngModel)]="kind" [disabled]="busy()" required>
+       @for(k of allowedKinds();track k){<option [value]="k">{{t(k)}}</option>}
+      </select>
+     </label>
+    }@else if(!requested){
+     <strong>{{t(kind)}}</strong>
+    }
+    <label>{{t('name')}}
+     <input name="washName" [(ngModel)]="name" required minlength="2" maxlength="120" [disabled]="busy()">
+    </label>
+    <label>{{t('address')}}
+     <input name="washAddress" [(ngModel)]="address" required minlength="5" maxlength="240" [disabled]="busy()">
+     <small>{{t('example')}}</small>
+    </label>
+    <div class="wash-actions">
+     <button class="wash-save" type="submit" [disabled]="busy()||unchanged()||error()==='conflict'">{{t(busy()?'working':'save')}}</button>
+     @if(location){
+      <button type="button" class="wash-cancel" [disabled]="busy()" (click)="resetDraft()">{{t('cancel')}}</button>
+     }
+    </div>
+   </form>
+  }@else if(editable){
+   <button type="button" class="wash-edit" (click)="resetDraft(true)">{{t('edit')}}</button>
+  }@else if(!location && actor!=='customer' && beforeVisit()){
+   <p class="wash-callout">{{t(requested&&!enabled(requested)?(actor==='favorago'?'restoreKind':'contactTeam'):'restricted')}}</p>
+  }
+  @if(error();as message){
+   <p class="wash-alert" role="alert">{{t(message)}}</p>
+   @if(message==='conflict'||message==='forbidden'){
+    <button type="button" class="wash-refresh" (click)="updated.emit()">{{t('refresh')}}</button>
+   }
+  }
+  @if(saved()){<p class="wash-saved" role="status">{{t('saved')}}</p>}
+ </section>
+}

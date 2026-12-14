@@ -1,0 +1,29 @@
+/* Access screens: scoped to avoid inheriting site footer and dashboard styles. */
+.access-page{width:100%;min-width:0;min-height:560px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:64px 24px;background:radial-gradient(ellipse at 50% 15%,#eaf5ef 0,transparent 65%),#f5f8fb}
+.access-page .access-card{width:100%;max-width:650px;padding:42px 48px 0;border:1px solid #dce7e4;border-radius:24px;background:#fff;box-shadow:0 14px 48px #163d5810;text-align:center;overflow:hidden}
+.access-page .access-illustration{position:relative;width:128px;height:120px;margin:0 auto 24px;display:grid;place-items:center}
+.access-page .access-orbit{position:absolute;inset:0;border:1px solid #d9e9e2;border-radius:50%;background:#f2f8f4;transform:rotate(-16deg)}
+.access-page .access-lock{position:relative;width:82px;height:88px;display:grid;place-items:center;background:#fff;border:1px solid #d7e6e0;border-radius:23px;box-shadow:0 8px 20px #245f4510;transform:rotate(-7deg)}
+.access-page .access-lock svg{width:52px;height:52px;stroke:#1b5947;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.access-page .access-shield{position:absolute;right:0;bottom:3px;display:grid;place-items:center;width:40px;height:40px;border:4px solid white;border-radius:50%;background:#d8efdf;color:#17683e}
+.access-page .access-shield fg-icon{width:20px;height:20px}
+.access-page .access-eyebrow{margin:0 0 12px;font-size:12px;font-weight:750;letter-spacing:.12em;line-height:1.5;text-transform:uppercase;color:#28654e}
+.access-page h1{margin:0 auto 16px;max-width:19ch;font-size:clamp(25px,3vw,34px);line-height:1.2;letter-spacing:-.035em;color:#173e57;overflow-wrap:break-word}
+.access-page .access-description{max-width:49ch;margin:0 auto;color:#536b7b;font-size:15px;line-height:1.75;text-wrap:pretty}
+.access-page .access-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:28px 0 32px}
+.access-page .access-actions .button{min-height:48px;padding:12px 19px;border-radius:12px;font-size:14px;line-height:1.4;white-space:normal}
+.access-page .access-actions .primary{background:#18753e;color:#fff;border-color:#18753e}
+.access-page .access-actions .primary:hover{background:#105d30;border-color:#105d30}
+.access-page .access-actions .outline{background:#fff;border-color:#cbd9e2;color:#254c66}
+.access-page .access-actions .outline:hover{background:#f3f7fa}
+.access-page .access-actions fg-icon{width:18px;height:18px}
+.access-page .access-help{display:flex;align-items:flex-start;justify-content:center;gap:9px;border-top:1px solid #e4ece8;background:#f9fbfa;margin:0 -48px;padding:21px 28px;text-align:left}
+.access-page .access-help>fg-icon{width:18px;height:18px;color:#587467;margin-top:3px}
+.access-page .access-help p{font-size:13px;line-height:1.75;color:#526c60;margin:0}
+.access-page .access-help a{color:#17683e;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.access-page .access-help a:hover{color:#104c2d}
+.access-page .access-note{display:flex;align-items:center;justify-content:center;gap:8px;max-width:540px;margin:0;text-align:center;color:#596f7e;font-size:12px;line-height:1.6}
+.access-page .access-note fg-icon{width:16px;height:16px}
+.access-page a:focus-visible,.access-page button:focus-visible{outline:3px solid #0764ba;outline-offset:4px}
+@media(max-width:600px){.access-page{min-height:480px;padding:32px 16px;gap:18px}.access-page .access-card{padding:30px 22px 0;border-radius:20px}.access-page .access-illustration{width:112px;height:104px;margin-bottom:20px}.access-page .access-lock{width:72px;height:78px}.access-page .access-lock svg{width:46px;height:46px}.access-page .access-description{font-size:14px}.access-page .access-actions{flex-direction:column;gap:10px;margin:24px 0}.access-page .access-actions .button{width:100%}.access-page .access-help{margin:0 -22px;padding:18px 22px}.access-page .access-help a{display:inline-block}.access-page .access-note{font-size:11px;padding-inline:8px}}
+@media(prefers-reduced-motion:reduce){.access-page .button{transition:none;transform:none}}

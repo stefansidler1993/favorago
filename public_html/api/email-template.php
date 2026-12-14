@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__.'/money-chf.php';
+require_once __DIR__.'/communications-template210.php';
 // Transactional mail: allowlisted snapshots, inline styles and a plain-text equivalent.
 function mailCopy(string $language):array {
  static $all=null;$all??=json_decode(file_get_contents(__DIR__.'/email-i18n.json'),true,512,JSON_THROW_ON_ERROR);
@@ -30,7 +32,7 @@ function mailBookingSnapshot(array $b,string $owner,string $language,array $cata
  return $snapshot;
 }
 function enqueueEventMail(string $owner,string $booking,string $kind,?string $accessUrl=null):void {
- if(!featuresReady())return;
+ if(!featuresReady()||(function_exists('rules210')&&!empty(rules210('general')['test_mode'])))return;
  $p=query('SELECT data FROM profiles WHERE id=?',[$owner])->fetchColumn();$p=$p?json_decode($p,true):[];
  $language=in_array($p['language']??'',['de','en','es','fr','it'],true)?$p['language']:'de';
  $b=$booking?query('SELECT * FROM bookings WHERE id=?',[$booking])->fetch():false;
@@ -61,7 +63,7 @@ function refreshBookingMailAmounts(array $payload,string $owner,?array $booking=
   elseif($kind==='paid')return $payload;
   else {$amount=$kind==='quote_sent'?($d['quote']['amount']??null):($d['estimate']??null);if($kind==='quote_sent'&&is_numeric($amount)){require_once __DIR__.'/subscription-discount.php';$quoted=applyOneOffDiscount(array_replace($d,['estimate'=>$amount]));$amount=$quoted['estimate'];}$field='amount';}
  }
- if(is_numeric($amount)&&$amount>0)$payload['booking'][$field]='CHF '.number_format((float)$amount,2,'.',"'");
+ if(is_numeric($amount)&&$amount>0)$payload['booking'][$field]=formatSwissFrancs((float)$amount,true,$payload['language']??'de');
  return $payload;
 }
 function isLegacyGenericMail(array $payload):bool {
@@ -70,13 +72,14 @@ function isLegacyGenericMail(array $payload):bool {
  return strcasecmp($body,'Your booking has an update. Open FavoraGo to view the details.')===0;
 }
 function renderTransactionalMail(array $payload,array $profile,array $user,array $config):array {
- $lang=$payload['language']??$profile['language']??'de';if(!in_array($lang,['de','en','es','fr','it'],true))$lang='de';$t=mailCopy($lang);$origin=mailOrigin($config['origin']);
+ $lang=$payload['language']??$profile['language']??'de';if(!in_array($lang,['de','en','es','fr','it'],true))$lang='de';$t=mailCopy($lang)+communicationCopy210($lang);$origin=mailOrigin($config['origin']);
  $event=$payload['event']??'update';$auth=in_array($event,['reset','verify'],true)||!empty($payload['auth'])||str_contains($payload['body']??'','#security?');
  $provider=!empty($payload['provider']);$key=$event;
  if($provider)$key=['offered'=>'providerOffer','completion'=>'providerCompletion','completed'=>'providerCompleted','pending'=>'update','cancelled'=>'providerCancelled'][$event]??$event;
  if(in_array($event,['packageScheduleReview','packageInvoiceReview'],true))$key='packageReview';
  $title=$t[$key.'Title']??$t['updateTitle'];$intro=$t[$key.'Body']??$t['updateBody'];
  $route=str_starts_with($event,'withdrawal')?'earnings':($event==='supportReply'?'help':(str_starts_with($event,'package')?'wallet':($provider&&$event==='offered'?'jobs':'bookings')));
+ if($event==='welcome210'||$event==='document210')$route='account';
  $url=$origin.'/#'.$route;$action=$t['open'];$legacy=($payload['template']??0)!==2;
  if($legacy&&isLegacyGenericMail($payload)){
   // Old queue rows have no event/booking identity. Never guess a reservation or send the old English placeholder.
@@ -89,6 +92,9 @@ function renderTransactionalMail(array $payload,array $profile,array $user,array
  if($auth){$candidate=$payload['access_url']??'';if(!str_starts_with($candidate,$origin.'/#security?')||preg_match('/[\r\n]/',$candidate))throw new InvalidArgumentException('Invalid access link');$url=$candidate;$action=$t[$event.'Title']??$t['open'];}
  $name=$payload['name']??$user['name']??'';$hello=$t['hello'].($name!==''?' '.$name:'').',';
  $rows=[];$b=$payload['booking']??[];
+ if(!$auth&&!$legacy&&function_exists('rules210')){
+  [$title,$intro]=communicationText210($key,$lang,$title,$intro,['name'=>$name,'service'=>$b['service']??'','date'=>$b['date']??''],rules210('communications'));
+ }
  if($provider){unset($b['amount'],$b['paidAmount']);}else{unset($b['netAmount']);}
  foreach(['reference'=>'reference','service'=>'service','date'=>'date','postcode'=>'area','hours'=>'duration','deadline'=>'deadline','amount'=>'amount','netAmount'=>'netAmount','paidAmount'=>'paidAmount'] as $field=>$label){if(isset($b[$field])&&$b[$field]!=='')$rows[]=[$t[$label],(string)$b[$field].($field==='date'?' · '.$t[!empty($b['window'])?'window':'exact']:'')];}
  $plain=$hello."\n\n".$title."\n\n".$intro."\n\n";

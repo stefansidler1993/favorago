@@ -1,0 +1,57 @@
+{
+  "es": {
+    "region": "Confianza y seguridad",
+    "profile": "Perfiles verificados · Identidad comprobada",
+    "price": "Precios claros · Revisa el total antes de confirmar",
+    "payment": "Pago seguro · Tarjeta en FavoraGo",
+    "twint": "Pago seguro · Tarjeta o TWINT en FavoraGo",
+    "reviews": "Opiniones de clientes · Tras completar el servicio",
+    "help": "¿Necesitas ayuda? · Te orientamos con tu reserva",
+    "previous": "Mensaje anterior",
+    "next": "Siguiente mensaje"
+  },
+  "de": {
+    "region": "Vertrauen und Sicherheit",
+    "profile": "Geprüfte Profile · Identität bestätigt",
+    "price": "Klare Preise · Prüfe den Betrag vor der Buchung",
+    "payment": "Sicher bezahlen · Per Karte bei FavoraGo",
+    "twint": "Sicher bezahlen · Karte oder TWINT bei FavoraGo",
+    "reviews": "Kundenbewertungen · Nach Abschluss des Auftrags",
+    "help": "Brauchst du Hilfe? · Support zu deiner Buchung",
+    "previous": "Vorheriger Hinweis",
+    "next": "Nächster Hinweis"
+  },
+  "en": {
+    "region": "Trust and safety",
+    "profile": "Verified profiles · Identity checked",
+    "price": "Clear pricing · Check the total before you confirm",
+    "payment": "Secure payments · Pay by card on FavoraGo",
+    "twint": "Secure payments · Card or TWINT on FavoraGo",
+    "reviews": "Customer reviews · After the service is complete",
+    "help": "Need help? · Get support with your booking",
+    "previous": "Previous message",
+    "next": "Next message"
+  },
+  "fr": {
+    "region": "Confiance et sécurité",
+    "profile": "Profils vérifiés · Identité contrôlée",
+    "price": "Tarifs clairs · Vérifiez le total avant de confirmer",
+    "payment": "Paiement sécurisé · Par carte sur FavoraGo",
+    "twint": "Paiement sécurisé · Carte ou TWINT sur FavoraGo",
+    "reviews": "Avis des clients · Après la prestation",
+    "help": "Besoin d’aide ? · Assistance pour votre réservation",
+    "previous": "Message précédent",
+    "next": "Message suivant"
+  },
+  "it": {
+    "region": "Fiducia e sicurezza",
+    "profile": "Profili verificati · Identità confermata",
+    "price": "Prezzi chiari · Verifica il totale prima di confermare",
+    "payment": "Pagamento sicuro · Con carta su FavoraGo",
+    "twint": "Pagamento sicuro · Carta o TWINT su FavoraGo",
+    "reviews": "Recensioni dei clienti · A servizio concluso",
+    "help": "Serve aiuto? · Assistenza per la tua prenotazione",
+    "previous": "Messaggio precedente",
+    "next": "Messaggio successivo"
+  }
+}

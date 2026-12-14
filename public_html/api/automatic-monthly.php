@@ -2,14 +2,24 @@
 require_once __DIR__.'/monthly-period.php';
 require_once __DIR__.'/recurring-services.php';
 require_once __DIR__.'/subscription-discount.php';
+require_once __DIR__.'/service-supplies-core.php';
+require_once __DIR__.'/wash-policy.php';
+// A source price includes supplies and both legs of each pickup. FavoraGo funds any
+// promotion, so validate the original contract, not the discounted invoice.
+function packageCoversSupplies(array $requirements,int $visits,int $gross):bool {
+ $charges=supplyCharges($requirements);
+ if(($requirements['supply_policy']??'')==='owner-v1'&&$charges['quote'])return false;
+ return $visits>0&&$gross>=($charges['total_cents']+washPickupFeeCents($requirements))*$visits;
+}
 // A monthly package is priced from the server-side booking snapshot, never browser prices.
 function automaticMonthlyTerms(array $row):array {
  $d=json_decode($row['data'],true);$visits=['weekly'=>4,'fortnightly'=>2,'monthly'=>1][$d['cleaning_frequency']??'']??0;
- if(!supportsRecurringService($row['service'])||empty($d['recurring_requested'])||!$visits||!empty($d['duration_pending']))throw new RuntimeException('recurringOfferRequired');
+ if(!supportsRecurringService($row['service'])||empty($d['recurring_requested'])||!$visits||!empty($d['duration_pending'])||!empty($d['price_review_required']))throw new RuntimeException('recurringOfferRequired');
  $perVisit=$d['estimate']??null;$hours=$d['hours']??null;
  if(!is_numeric($perVisit)||!is_finite((float)$perVisit)||$perVisit<=0||!is_numeric($hours)||$hours<1||$hours>8||floor((float)$hours)!=(float)$hours)throw new RuntimeException('recurringOfferRequired');
  $amount=(int)round((float)$perVisit*100)*$visits;
- if($amount<100||$amount>1000000)throw new RuntimeException('packagePriceInvalid');
+ // The estimate already includes the transfer. Check the agreed fees without adding them again.
+ if($amount<100||$amount>1000000||!packageCoversSupplies($d['service_requirements']??[],$visits,$amount))throw new RuntimeException('packagePriceInvalid');
  return ['visits'=>$visits,'hours'=>(int)$hours,'monthly_amount'=>$amount,'frequency'=>$d['cleaning_frequency']];
 }
 function automaticMonthlySubscribe(array $u,array $b):void {

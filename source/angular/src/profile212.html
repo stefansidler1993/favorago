@@ -1,0 +1,326 @@
+@let data=app.data();
+@if(app.route()==='account'){
+  @let p=app.profile;
+  @let canWork=app.role()==='provider';
+  @let hasDocs=!!data.profile?.provider;
+  @let hasDraft=changed();
+  @let tab=section();
+  <section class="dashboard person212 account229">
+    <div class="section-head personal-head">
+      <h1>{{t('account')}}</h1>
+      <button type="button" class="quiet" [attr.aria-label]="t('logout')" [title]="t('logout')" (click)="app.logout()"><fg-icon name="logout"/>{{t('logout')}}</button>
+    </div>
+    <section class="identity229" [class.compact229]="tab!=='profile'" [class.docs-id234]="tab==='documents'">
+      <svg class="alps229" viewBox="0 0 530 152" aria-hidden="true" preserveAspectRatio="xMaxYMax meet">
+        <circle cx="368" cy="83" r="73" fill="#9ae8ee" opacity=".13"/>
+        <circle cx="368" cy="83" r="54" fill="#9ae8ee" opacity=".16"/>
+        <circle cx="368" cy="83" r="36" fill="#ebffeb" opacity=".94"/>
+        <path fill="#9be1ee" d="m123 147 63-47 36 6 61-44 25 17 23-10 35 17 55-25 52 31 57-27v87H123Z"/>
+        <path fill="#63bdd9" d="m125 152 157-90-12 25 17-5 37 33 69-41 30 10 29-19 56 27 22-1v61Z"/>
+        <path fill="#4c9bdf" d="m28 152 82-37 26 5 52-34 22 10 88-58 90 68 56-19 41 9 45-21v77Z"/>
+        <path fill="#2378c2" d="m141 152 116-65 41-49-9 42 14 5-6 29 58 23 91-45 84 21v39Z"/>
+        <path fill="#eafcff" d="m249 70 49-32 52 39-25-10 1 8-15-11-12-4-11 20-2-14-18 11 4-10Z"/>
+        <path fill="#1979b7" d="m108 152 83-41 52 17 69-27 32 8 64-26 49-43 73 68v44Z"/>
+        <path fill="#1a5fa4" d="m342 152 68-38 47-74-1 51 24 20 50 3v38Z"/>
+        <path fill="#dff8ff" d="m419 73 38-33 38 35-26-12-7 3-7-9-13 19 1-12Z"/>
+        <path fill="#1ca9ab" d="M60 152c115-9 121-37 224-18 112 17 149-54 246-40v58Z"/>
+        <path fill="#087b88" d="M203 152c148 0 221-50 327-24v24Z"/>
+        <path fill="#055f77" d="M368 152q83-25 162-6v6Z"/>
+        <g fill="#06637f">
+         <path d="m474 140 8-18h-5l10-22 10 22h-5l8 18zm34-18 8-16h-5l10-22 9 22v17zm-12 14 8-18 8 18zM365 152l10-24 11 24zm24-2 6-15 7 15Z"/>
+        </g>
+        <path fill="none" stroke="white" stroke-width="2" opacity=".85" stroke-linecap="round" d="m235 40 6 3 6-5m118-10 5 3 6-5m-19 12 3 2 4-4"/>
+      </svg>
+      <a class="avatar-link" href="#wallet?tab=profile" [attr.aria-label]="t('photo')" [title]="t('photo')">
+        @if(data.profile?.avatar&&data.profile.avatar!==failedAvatar()){
+          <img [src]="avatar(data.profile.avatar)" alt="" (error)="failedAvatar.set(data.profile.avatar)">
+        }@else{<span aria-hidden="true">{{initials()}}</span>}
+        <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7l2-3h8l2 3h2a2 2 0 012 2v9a2 2 0 01-2 2H4a2 2 0 01-2-2V9a2 2 0 012-2h2z"/><circle cx="12" cy="13" r="4"/></svg></i>
+      </a>
+      <div class="who229">
+        <span class="role229">{{t(app.role())}}</span>
+        <h2>{{data.profile?.name || data.user?.name || t('account')}}</h2>
+        <span class="mail">{{data.user?.email}}</span>
+      </div>
+    </section>
+    @if(canWork || hasDocs){
+      <div class="account-nav229" role="group" [attr.aria-label]="t('account')">
+        <button type="button" data-account="profile" [attr.aria-pressed]="tab==='profile'" (click)="selectSection('profile')">
+          <fg-icon name="user"/><span>{{labels.profile}}</span>
+        </button>
+        @if(canWork){
+          <button type="button" data-account="work" [attr.aria-pressed]="tab==='work'" (click)="selectSection('work')">
+            <fg-icon name="briefcase"/><span>{{labels.work}}</span>
+          </button>
+        }
+        @if(hasDocs){
+          <button type="button" data-account="documents" [attr.aria-pressed]="tab==='documents'" (click)="selectSection('documents')">
+            <fg-icon name="shield"/><span>{{labels.documents}}</span>
+            @if(actionsNeeded();as n){<b>{{n}}</b>}
+          </button>
+        }
+      </div>
+    }
+    <form #accountForm class="personal-form" novalidate (ngSubmit)="save(accountForm)">
+      <div class="profile-grid" [hidden]="tab!=='profile'">
+        <section class="piece personal-details" aria-labelledby="personal-title">
+          <div class="card-top229">
+            <h2 id="personal-title">{{text.account}}</h2>
+            @if(!editing()){
+              <button class="edit229" data-edit="details" type="button" (click)="startEditing()">
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m4 15 11-11a3 3 0 0 1 5 5L9 20l-6 1zM13 6l5 5"/></svg>{{labels.edit}}
+              </button>
+            }
+          </div>
+          @if(canWork&&!hasDocs){
+            <button type="button" class="jump intro229" (click)="selectSection('work')"><fg-icon name="briefcase"/><span>{{labels.start}}</span><i class="arrow" aria-hidden="true"></i></button>
+          }
+          @if(canWork&&hasDocs&&needsCarAnswer){
+            <button type="button" class="jump intro229" data-action="complete-car" (click)="completeCar()">
+              <fg-icon name="carwash"/><span>{{carLabels.shortcut}}</span><i class="arrow" aria-hidden="true"></i>
+            </button>
+          }
+          @if(editing()){
+            <label class="input-label">{{t('name')}}<input name="name" [(ngModel)]="p.name" required maxlength="100" autocomplete="name" pattern=".*\S.*"></label>
+            <div class="phone-line">
+              <label class="input-label" for="profile-phone">{{t('phone')}}</label>
+              <a class="inline" href="#wallet" [attr.aria-label]="t('editPhone')">{{data.security?.phone?text.change:t('verify')}}</a>
+            </div>
+            <div class="phone-wrap">
+              <input id="profile-phone" name="phone" type="tel" [ngModel]="data.security?.phone" [placeholder]="t('unverified')" readonly>
+              @if(data.security?.phone){<span class="phone-check" role="img" [attr.aria-label]="t('verified')" [title]="t('verified')"><fg-icon name="check"/></span>}
+            </div>
+            <fg-address [address]="p.address||''" [addressRequired]="false" [postcode]="p.area||''" [city]="p.city||''"
+                        [lang]="app.lang()" [required]="true" (changeAddress)="app.setAddress($event,'profile')"/>
+            @if(!p.name?.trim() || p.area?.length!==4){<p class="hint">{{text.postal}}</p>}
+  
+          }@else{
+            <dl class="summary229">
+              <div><dt><span class="symbol"><fg-icon name="user"/></span>{{t('name')}}</dt><dd>{{p.name}}</dd></div>
+              <div><dt><span class="symbol mint"><fg-icon name="phone"/></span>{{t('phone')}}</dt>
+                <dd>{{data.security?.phone||t('unverified')}}@if(data.security?.phone){<span class="phone-check" role="img" [attr.aria-label]="t('verified')" [title]="t('verified')"><fg-icon name="check"/></span>}</dd>
+                <a class="inline" href="#wallet" [attr.aria-label]="t('editPhone')">{{data.security?.phone?text.change:t('verify')}}</a>
+              </div>
+              <div><dt><span class="symbol lilac"><fg-icon name="pin"/></span>{{labels.address}}</dt>
+                <dd>@if(p.address){ {{p.address}}<br> }{{p.area}} {{p.city}}</dd>
+                @if(!p.address){<button type="button" class="inline" (click)="startEditing(true)">{{labels.empty}}</button>}
+              </div>
+            </dl>
+          }
+        </section>
+        <div class="right-stack">
+          @if(!canWork&&p.provider&&(savedCarMissing||needsCarAnswer)){
+            <section class="piece">
+              <h2><span class="symbol mint"><fg-icon name="briefcase"/></span>{{carLabels.context}}</h2>
+              <fg-own-car233 scope="personal" [lang]="app.lang()" [(value)]="p.hasOwnCar"/>
+            </section>
+          }
+          <section class="piece" aria-labelledby="personal-notices">
+            <h2 id="personal-notices"><span class="symbol"><fg-icon name="bell"/></span>{{t('notifications')}}</h2>
+            <label class="switch-row">
+              <span>{{text.reminders}}</span>
+              <input type="checkbox" name="notifications" [(ngModel)]="p.notifications" (ngModelChange)="app.notificationChoice210($event)">
+            </label>
+            @if(p.notifications && (app.communication210().sms || p.sms_reminders)){
+              <label class="consent">
+                <input type="checkbox" name="smsReminders210" [(ngModel)]="p.sms_reminders">
+                <span>{{app.communicationText210('consent')}}</span>
+              </label>
+            }
+            <a class="jump inbox-link" href="#notifications" (click)="unreadOnly.set(false)">
+              <span>{{text.reset}}</span><span class="count">{{text.unread}} · {{app.unread()}}</span><i class="arrow" aria-hidden="true"></i>
+            </a>
+          </section>
+          <section class="piece shortcut-links">
+            <h2>{{labels.shortcuts}}</h2>
+            <a class="jump" href="#wallet"><span class="symbol mint"><fg-icon name="shield"/></span><span>{{t('accountSettings')}}</span><i class="arrow" aria-hidden="true"></i></a>
+            <a class="jump" href="#wallet?tab=profile"><span class="symbol"><fg-icon name="user"/></span><span>{{t('photo')}}</span><i class="arrow" aria-hidden="true"></i></a>
+            @if(app.role()==='customer'){
+              <a class="jump" href="#wallet?tab=payments"><span class="symbol"><fg-icon name="calendar"/></span><span>{{t('customerSubscriptions')}}</span><i class="arrow" aria-hidden="true"></i></a>
+            }
+            @if(app.role()==='provider'&&p.provider){
+              <a class="jump" href="#earnings"><span class="symbol mint"><fg-icon name="wallet"/></span><span>{{t('earnings')}}</span><i class="arrow" aria-hidden="true"></i></a>
+            }
+            @if(data.admin){
+              <a class="jump" href="#admin"><span class="symbol"><fg-icon name="admin"/></span><span>{{t('administration')}}</span><i class="arrow" aria-hidden="true"></i></a>
+            }
+          </section>
+        </div>
+      </div>
+
+      @if(app.role()==='provider'){
+        <section class="piece partner-options" [hidden]="tab!=='work'" aria-labelledby="partner-title">
+          <h2 id="partner-title"><span class="symbol mint"><fg-icon name="briefcase"/></span>{{text.partner}}</h2>
+          <div class="switches">
+            <label class="switch-row"><span>{{text.enable}}</span><input name="provider" type="checkbox" [(ngModel)]="p.provider" (ngModelChange)="confirmOff.set(false)"></label>
+            @if(p.provider){
+              <label class="switch-row"><span>{{t('available')}}</span><input type="checkbox" name="available" [(ngModel)]="p.available"></label>
+            }
+          </div>
+          @if(p.provider){
+            <fg-own-car233 scope="work" [lang]="app.lang()" [(value)]="p.hasOwnCar"/>
+            <h3 id="day-options">{{labels.workDays}}<span class="count">{{p.days.length}} / 7</span></h3>
+            <div class="days" role="group" aria-labelledby="day-options">
+              @for(n of days;track n){
+                <button type="button" [attr.aria-pressed]="p.days.includes(n)" [attr.aria-label]="weekday(n)" [title]="weekday(n)" (click)="app.toggleDay(n)">
+                  @if(p.days.includes(n)){<fg-icon name="check"/>}{{app.weekday(n)}}
+                </button>
+              }
+            </div>
+            <h3 id="service-options">{{text.offer}}<span class="count">{{p.services.length}}</span></h3>
+            <div class="service-options" role="group" aria-labelledby="service-options">
+              @for(s of app.services;track s.id){
+                <button type="button" [attr.aria-pressed]="p.services.includes(s.id)" (click)="app.toggleService(s.id)">
+                  <fg-icon [name]="s.id"/><span>{{t(s.id)}}</span>
+                  <span class="mark" aria-hidden="true">@if(p.services.includes(s.id)){<fg-icon name="check"/>}</span>
+                </button>
+              }
+            </div>
+            @if(certVisible&&hasDocs){
+              <div class="proof-link232">
+                <span class="symbol teal232"><fg-icon name="shield"/></span>
+                <div><strong>{{certLabels.title}}</strong>
+                <small>{{savedServicesChanged()||!data.profile.services?.length?certLabels.saveFirst:certLabels.shortcut}}</small></div>
+                @if(!savedServicesChanged()&&data.profile.services?.length){
+                  <button type="button" data-action="open-cert" (click)="chooseDoc('cert')">{{certLabels.view}}<i class="arrow"></i></button>
+                }
+              </div>
+            }
+            <label class="input-label bio">{{t('bio')}}<textarea name="bio" [(ngModel)]="p.bio" maxlength="2000" rows="3"></textarea></label>
+            @if(!data.profile?.provider || !(data.profile?.services?.length || data.profile?.area)){
+              <p class="hint">{{t('approvalNote')}}</p>
+            }
+          }@else if(data.profile?.provider){
+            <div class="off229">
+              <h3>{{labels.disable}}</h3>
+              <p>{{labels.pause}}</p>
+              <p>{{labels.warning}}</p>
+              <label class="consent"><input type="checkbox" name="confirmOff" [ngModel]="confirmOff()" (ngModelChange)="confirmOff.set($event)" required><span>{{labels.confirmOff}}</span></label>
+            </div>
+          }@else{<p class="hint">{{t('approvalNote')}}</p>}
+        </section>
+      }
+
+      @if(hasDraft||editing()){
+        <div class="save-line" [class.has-draft]="hasDraft" [hidden]="tab==='documents'">
+          <span role="status">@if(hasDraft){<i aria-hidden="true"></i>{{text.pending}}}</span>
+          <button class="discard229" type="button" (click)="discard()" [disabled]="app.busy()">{{labels.discard}}</button>
+          <button class="button primary" type="submit" [disabled]="app.busy()">
+            <fg-icon name="check"/>{{saving()?text.saving:t('save')}}
+          </button>
+        </div>
+      }
+    </form>
+    @if(tab==='profile'){
+      @if(data.loyalty;as loyalty){
+      @if(loyalty.pointsPerVisit||loyalty.birthdayEnabled||loyalty.birthday){
+        <section class="piece perks210">
+          <h2><span class="symbol mint"><fg-icon name="companionship"/></span>{{t('customerRewards210')}}</h2>
+          @if(loyalty.pointsPerVisit){
+            <div class="balance210"><strong>{{loyalty.points}} {{t('loyaltyPoints210')}}</strong><span>+{{loyalty.pointsPerVisit}} {{t('pointsPerService210')}}</span></div>
+            <p class="hint">{{t('pointsInfo210')}}</p>
+          }
+          @if(loyalty.birthday){
+            <p>{{t('anniversary210')}} · {{loyalty.birthday.slice(3)}}/{{loyalty.birthday.slice(0,2)}}</p>
+            <button type="button" class="button ghost" [disabled]="app.busy()" (click)="app.saveBirthday210(true)">{{t('removeBirthday210')}}</button>
+          }@else if(loyalty.birthdayEnabled){
+            <form ngNativeValidate (ngSubmit)="app.saveBirthday210()">
+              <label class="input-label">{{t('anniversary210')}}<input required name="birthday210" [(ngModel)]="app.loyaltyDate210" pattern="(0[1-9]|[12][0-9]|3[01])/(0[1-9]|1[012])" maxlength="5" placeholder="31/12" autocomplete="off"></label>
+              <button type="submit" class="button outline" [disabled]="app.busy()">{{t('save')}}</button>
+            </form>
+            <p class="hint">{{t('birthdayPurpose210')}}</p>
+          }
+        </section>
+      }
+    }
+
+    }
+    @if(hasDocs && visitedDocuments()){
+      <section class="documents229" [hidden]="tab!=='documents'" [attr.aria-label]="labels.documents">
+        <fg-document-menu234 [items]="documentItems()" [active]="tab==='documents'" [selection]="doc()" [lang]="app.lang()" (selectItem)="chooseDoc($event)"/>
+        <div class="doc-detail229" id="doc-body234" #docDetails>
+          @if(permitVisible&&data.workPermit){
+            <div [hidden]="doc()!=='permit'">
+              @defer(on immediate){
+                <fg-work-proof230 [identity]="data.verification?.identity===true" [state]="data.workPermit" [owner]="data.user.id" [lang]="app.lang()"
+                  [csrf]="data.csrf" (changed)="updateDocument('workPermit',$event)"/>
+              }
+            </div>
+          }
+          @if(ahvVisible&&data.ahvProof){
+            <div [hidden]="doc()!=='ahv'">
+              @defer(when doc()==='ahv'){
+                <fg-record-check227 [ahv]="true" [state]="data.ahvProof" [owner]="data.user.id" [lang]="app.lang()"
+                  [csrf]="data.csrf" (changed)="updateDocument('ahvProof',$event)"/>
+              }
+            </div>
+          }
+          @if(certVisible&&data.serviceProofs){
+            <div [hidden]="doc()!=='cert'">
+              @defer(when doc()==='cert'){
+                <fg-service-certifications232 [state]="data.serviceProofs" [services]="data.profile?.services||[]"
+                  [owner]="data.user.id" [lang]="app.lang()" [csrf]="data.csrf" [canEdit]="canWork"
+                  (editServices)="editServices()" (changed)="updateDocument('serviceProofs',$event)"/>
+              }
+            </div>
+          }
+          @if(recordVisible&&data.recordCheck){
+            <div [hidden]="doc()!=='record'">
+              @defer(on immediate){
+                <fg-record-check227 [state]="data.recordCheck" [owner]="data.user.id" [lang]="app.lang()"
+                  [csrf]="data.csrf" (changed)="updateDocument('recordCheck',$event)"/>
+              }
+            </div>
+          }
+          <div [hidden]="doc()!=='license'">
+            @defer(when doc()==='license'){<fg-driver-license [lang]="app.lang()" [csrf]="data.csrf" (licenseStatus)="licenseStatus.set($event)"/>}
+          </div>
+        </div>
+      </section>
+    }
+  </section>
+}@else{
+
+  <section class="dashboard person212 inbox">
+    <div class="section-head personal-head">
+      <h1>{{t('notifications')}}</h1>
+      @if(app.unread()){
+        <button type="button" class="quiet mark-all" [disabled]="app.busy()" (click)="app.api({op:'seen'})">
+          <fg-icon name="check"/>{{t('markRead')}}
+        </button>
+      }
+    </div>
+    @if(data.notifications.length){
+      <div class="notice-tabs" role="group" [attr.aria-label]="t('notifications')">
+        <button type="button" [attr.aria-pressed]="!unreadOnly()" (click)="unreadOnly.set(false)">{{text.all}} <span class="count">{{data.notifications.length}}</span></button>
+        <button type="button" [attr.aria-pressed]="unreadOnly()" (click)="unreadOnly.set(true)">{{text.unread}} <span class="count">{{app.unread()}}</span></button>
+      </div>
+    }
+    <div class="piece inbox-items">
+      @for(n of messages();track n.id){
+        <button type="button" class="list-row notification-item" [class.unread]="isUnread(n)" (click)="app.notificationTarget(n)" [disabled]="!n.booking&&!app.noticeRoute(n)">
+          <span class="symbol"><fg-icon [name]="noticeIcon(n)"/></span>
+          <span class="notice-copy">
+            <span class="subject"><strong>{{app.noticeLabel(n)}}</strong>
+              @if(noticeService(n.booking);as service){<span class="context">{{service}}</span>}
+            </span>
+            <small><span class="state">{{isUnread(n)?text.unread:text.read}}</span> {{app.date(n.created)}}</small>
+          </span>
+          @if(n.booking||app.noticeRoute(n)){<i class="arrow" aria-hidden="true"></i>}
+        </button>
+      }@empty{
+        <div class="notifications-empty">
+          <span class="symbol mint"><fg-icon [name]="unreadOnly()?'check':'bell'"/></span>
+          @if(unreadOnly()&&data.notifications.length){
+            <h2>{{text.clear}}</h2>
+            <button type="button" class="button outline" (click)="unreadOnly.set(false)">{{text.reset}}</button>
+          }@else{
+            <h2>{{t('noNotifications')}}</h2>
+            <p>{{t('uxNews')}}</p>
+            <a class="button outline" [href]="app.role()==='provider'?'#jobs':'#bookings'">{{t(app.role()==='provider'?'jobs':'bookings')}}</a>
+          }
+        </div>
+      }
+    </div>
+  </section>
+}

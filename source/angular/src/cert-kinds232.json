@@ -1,0 +1,232 @@
+{
+  "es": {
+    "cleaning": [
+      "Limpieza profesional",
+      "Higiene y desinfección"
+    ],
+    "assembly": [
+      "Montaje y carpintería",
+      "Uso seguro de herramientas"
+    ],
+    "shopping": [
+      "Logística y reparto",
+      "Manipulación de alimentos"
+    ],
+    "garden": [
+      "Jardinería y paisajismo",
+      "Manejo seguro de maquinaria"
+    ],
+    "pets": [
+      "Cuidado y manejo de animales",
+      "Primeros auxilios para animales"
+    ],
+    "digital": [
+      "Soporte informático",
+      "Protección de datos"
+    ],
+    "admin": [
+      "Gestión administrativa",
+      "Protección de datos"
+    ],
+    "companionship": [
+      "Acompañamiento y atención personal",
+      "Primeros auxilios"
+    ],
+    "moving": [
+      "Mudanzas y transporte",
+      "Manipulación segura de cargas"
+    ],
+    "carwash": [
+      "Limpieza y cuidado del vehículo",
+      "Uso seguro de productos de lavado"
+    ],
+    "custom": [
+      "Formación profesional",
+      "Seguridad en el trabajo"
+    ]
+  },
+  "de": {
+    "cleaning": [
+      "Professionelle Reinigung",
+      "Hygiene und Desinfektion"
+    ],
+    "assembly": [
+      "Möbelmontage und Schreinerei",
+      "Sicherer Umgang mit Werkzeug"
+    ],
+    "shopping": [
+      "Logistik und Lieferung",
+      "Lebensmittelhygiene"
+    ],
+    "garden": [
+      "Garten- und Landschaftsbau",
+      "Sicherer Umgang mit Maschinen"
+    ],
+    "pets": [
+      "Tierbetreuung und Tierpflege",
+      "Erste Hilfe für Tiere"
+    ],
+    "digital": [
+      "IT-Support",
+      "Datenschutz"
+    ],
+    "admin": [
+      "Kaufmännische Ausbildung",
+      "Datenschutz"
+    ],
+    "companionship": [
+      "Alltagsbegleitung und Betreuung",
+      "Erste Hilfe"
+    ],
+    "moving": [
+      "Umzug und Transport",
+      "Sicherer Umgang mit Lasten"
+    ],
+    "carwash": [
+      "Fahrzeugreinigung und Pflege",
+      "Sicherer Umgang mit Reinigungsmitteln"
+    ],
+    "custom": [
+      "Berufsausbildung",
+      "Arbeitssicherheit"
+    ]
+  },
+  "en": {
+    "cleaning": [
+      "Professional cleaning",
+      "Hygiene and disinfection"
+    ],
+    "assembly": [
+      "Furniture assembly and carpentry",
+      "Safe use of tools"
+    ],
+    "shopping": [
+      "Logistics and delivery",
+      "Food handling"
+    ],
+    "garden": [
+      "Gardening and landscaping",
+      "Machinery safety"
+    ],
+    "pets": [
+      "Animal care and handling",
+      "Pet first aid"
+    ],
+    "digital": [
+      "IT support",
+      "Data protection"
+    ],
+    "admin": [
+      "Office administration",
+      "Data protection"
+    ],
+    "companionship": [
+      "Companionship and personal care",
+      "First aid"
+    ],
+    "moving": [
+      "Removals and transport",
+      "Safe handling of loads"
+    ],
+    "carwash": [
+      "Vehicle cleaning and detailing",
+      "Safe use of cleaning products"
+    ],
+    "custom": [
+      "Professional training",
+      "Workplace safety"
+    ]
+  },
+  "fr": {
+    "cleaning": [
+      "Nettoyage professionnel",
+      "Hygiène et désinfection"
+    ],
+    "assembly": [
+      "Montage et menuiserie",
+      "Sécurité des outils"
+    ],
+    "shopping": [
+      "Logistique et livraison",
+      "Hygiène alimentaire"
+    ],
+    "garden": [
+      "Jardinage et paysagisme",
+      "Sécurité des machines"
+    ],
+    "pets": [
+      "Soins aux animaux",
+      "Premiers secours animaliers"
+    ],
+    "digital": [
+      "Assistance informatique",
+      "Protection des données"
+    ],
+    "admin": [
+      "Gestion administrative",
+      "Protection des données"
+    ],
+    "companionship": [
+      "Accompagnement et aide à la personne",
+      "Premiers secours"
+    ],
+    "moving": [
+      "Déménagement et transport",
+      "Manutention des charges"
+    ],
+    "carwash": [
+      "Nettoyage et entretien automobile",
+      "Utilisation sûre des produits"
+    ],
+    "custom": [
+      "Formation professionnelle",
+      "Sécurité au travail"
+    ]
+  },
+  "it": {
+    "cleaning": [
+      "Pulizia professionale",
+      "Igiene e disinfezione"
+    ],
+    "assembly": [
+      "Montaggio e falegnameria",
+      "Uso sicuro degli attrezzi"
+    ],
+    "shopping": [
+      "Logistica e consegne",
+      "Igiene alimentare"
+    ],
+    "garden": [
+      "Giardinaggio e paesaggistica",
+      "Uso sicuro dei macchinari"
+    ],
+    "pets": [
+      "Cura e gestione degli animali",
+      "Primo soccorso per animali"
+    ],
+    "digital": [
+      "Assistenza informatica",
+      "Protezione dei dati"
+    ],
+    "admin": [
+      "Gestione amministrativa",
+      "Protezione dei dati"
+    ],
+    "companionship": [
+      "Accompagnamento e assistenza",
+      "Primo soccorso"
+    ],
+    "moving": [
+      "Traslochi e trasporti",
+      "Movimentazione sicura dei carichi"
+    ],
+    "carwash": [
+      "Lavaggio e cura del veicolo",
+      "Uso sicuro dei detergenti"
+    ],
+    "custom": [
+      "Formazione professionale",
+      "Sicurezza sul lavoro"
+    ]
+  }
+}

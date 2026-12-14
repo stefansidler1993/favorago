@@ -1,0 +1,72 @@
+{
+  "es": {
+    "title": "Permiso de conducir",
+    "intro": "Cuando el trabajo requiere conducir un vehículo de motor, solo pueden aceptarlo colaboradores con el permiso aprobado y vigente hasta el final del servicio.",
+    "question": "¿Cuándo se necesita el permiso?",
+    "none": "Solo en las tareas marcadas",
+    "noneHelp": "Si no marcas ninguna, el servicio queda sin este requisito.",
+    "optional": "Preguntar al cliente",
+    "optionalHelp": "El cliente indica si el colaborador tendrá que conducir.",
+    "required": "En todas las reservas",
+    "requiredHelp": "El permiso es obligatorio para cualquier tarea de este servicio.",
+    "tasks": "Tareas que siempre exigen permiso",
+    "tasksHelp": "Al elegir una de estas tareas, el permiso será obligatorio sin preguntar al cliente.",
+    "task": "Tarea"
+  },
+  "de": {
+    "title": "Führerausweis",
+    "intro": "Muss jemand für den Auftrag ein Motorfahrzeug führen, dürfen ihn nur Partner mit einem geprüften und bis zum Auftragsende gültigen Führerausweis annehmen.",
+    "question": "Wann ist ein Führerausweis erforderlich?",
+    "none": "Nur bei markierten Aufgaben",
+    "noneHelp": "Ohne Auswahl ist für diesen Service kein Führerausweis nötig.",
+    "optional": "Bei der Buchung fragen",
+    "optionalHelp": "Die Kundschaft gibt an, ob der Partner fahren muss.",
+    "required": "Bei jeder Buchung",
+    "requiredHelp": "Für alle Aufgaben dieses Services ist ein Führerausweis nötig.",
+    "tasks": "Aufgaben mit Führerausweispflicht",
+    "tasksHelp": "Bei diesen Aufgaben ist der Führerausweis immer erforderlich. Die Frage bei der Buchung entfällt.",
+    "task": "Aufgabe"
+  },
+  "en": {
+    "title": "Driving licence",
+    "intro": "When the job requires driving a motor vehicle, only partners with an approved licence valid until the end of the job can accept it.",
+    "question": "When is a licence required?",
+    "none": "Only for selected tasks",
+    "noneHelp": "Leave all tasks unchecked if this service never requires a licence.",
+    "optional": "Ask the customer",
+    "optionalHelp": "The customer specifies whether the partner needs to drive.",
+    "required": "For every booking",
+    "requiredHelp": "A licence is mandatory for every task in this service.",
+    "tasks": "Tasks that always require a licence",
+    "tasksHelp": "Selecting any of these tasks makes the licence mandatory and skips the question at booking.",
+    "task": "Task"
+  },
+  "fr": {
+    "title": "Permis de conduire",
+    "intro": "Si la mission exige de conduire un véhicule à moteur, seuls les partenaires dont le permis est approuvé et valable jusqu’à la fin de la mission peuvent l’accepter.",
+    "question": "Quand le permis est-il obligatoire ?",
+    "none": "Pour les tâches cochées uniquement",
+    "noneHelp": "Si aucune tâche n’est cochée, ce service ne nécessite pas de permis.",
+    "optional": "Demander au client",
+    "optionalHelp": "Le client précise si le partenaire doit conduire.",
+    "required": "À chaque réservation",
+    "requiredHelp": "Le permis est obligatoire pour toutes les tâches de ce service.",
+    "tasks": "Tâches qui exigent toujours un permis",
+    "tasksHelp": "Si le client choisit une de ces tâches, le permis est obligatoire sans poser la question.",
+    "task": "Tâche"
+  },
+  "it": {
+    "title": "Licenza di condurre",
+    "intro": "Se il lavoro richiede di guidare un veicolo a motore, possono accettarlo solo i collaboratori con una licenza approvata e valida fino alla fine del servizio.",
+    "question": "Quando è necessaria la licenza?",
+    "none": "Solo per le attività selezionate",
+    "noneHelp": "Se non selezioni alcuna attività, il servizio non richiede la licenza.",
+    "optional": "Chiedi al cliente",
+    "optionalHelp": "Il cliente indica se il collaboratore dovrà guidare.",
+    "required": "Per ogni prenotazione",
+    "requiredHelp": "La licenza è obbligatoria per tutte le attività di questo servizio.",
+    "tasks": "Attività che richiedono sempre la licenza",
+    "tasksHelp": "Se il cliente sceglie una di queste attività, la licenza è obbligatoria e la domanda viene saltata.",
+    "task": "Attività"
+  }
+}

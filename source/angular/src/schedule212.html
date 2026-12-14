@@ -1,0 +1,208 @@
+@let a=app;
+@let canWork=a.data().profile?.provider;
+@let owed=a.pendingPaymentBookings().length;
+@let image=photo();
+<section class="dashboard day212" [class.work212]="pro">
+ <div class="day-head">
+  <div>
+   <p>@if(name){ {{tx('hello')}} {{name}} }@else{ {{t(a.role())}} }</p>
+   <h1>{{t(pro?'myJobs':'bookings')}}</h1>
+  </div>
+  <div class="day-actions">
+   @if(pro){
+    <button class="day-refresh" type="button" [attr.aria-label]="t('refresh')" [attr.title]="t('refresh')" [disabled]="refreshing()||a.openJobsLoading()" (click)="refresh()"><fg-line212 name="refresh"/></button>
+    <button class="day-primary" type="button" [disabled]="a.openJobsLoading()" (click)="show('open')"><fg-icon name="search"/><span>{{tx('openJobs')}}</span><b>{{openings().length}}</b></button>
+   }@else{
+    <a href="#services" class="day-primary"><fg-line212 name="plus"/><span>{{tx('newFull')}}</span></a>
+   }
+  </div>
+ </div>
+ @let permit=a.data().workPermit?.status;
+ @let record=a.data().recordCheck?.status;
+ @let needPermit=requested('permit',permit);
+ @let needRecord=requested('record',record);
+ @let needAhv=requested('ahv',a.data().ahvProof?.status);
+ @let needCert=needsCertificate()||firstCertificate(a.data());
+ @if(pro&&canWork&&(needPermit||needRecord||needAhv||needCert)){
+  <div class="doc-notices229">
+   @if(needPermit){
+    <a class="record-notice227 permit-notice229" href="#account?doc=permit">
+      <span class="record-symbol227"><fg-icon name="briefcase" aria-hidden="true"/></span>
+      <span>{{permitCopy.title}}<small>{{permitReminder(permit)}}</small></span>
+      <b aria-hidden="true">›</b>
+    </a>
+   }
+   @if(needAhv){
+    <a class="record-notice227" href="#account?doc=ahv">
+      <span class="record-symbol227"><fg-icon name="admin" aria-hidden="true"/></span>
+      <span>{{ahvCopy.shortTitle}}<small>{{a.data().ahvProof?.status==='resubmit'?ahvCopy.reminder:ahvCopy.invitation}}</small></span>
+      <b aria-hidden="true">›</b>
+    </a>
+   }
+   @if(needCert){
+    <a class="record-notice227" href="#account?doc=cert">
+      <span class="record-symbol227"><fg-icon name="admin" aria-hidden="true"/></span>
+      <span>{{certCopy.shortTitle}}<small>{{needsCertificate()?certCopy.reminder:certCopy.shortcut}}</small></span>
+      <b aria-hidden="true">›</b>
+    </a>
+   }
+   @if(needRecord){
+    <a class="record-notice227" href="#account?doc=record">
+      <span class="record-symbol227"><fg-icon name="shield" aria-hidden="true"/></span>
+      <span>{{recordCopy.title}}<small>{{record==='resubmit'?recordCopy.resubmit:recordCopy.reminder}}</small></span>
+      <b aria-hidden="true">›</b>
+    </a>
+   }
+  </div>
+ }
+ <div class="day-start">
+  <article class="day-lead">
+   @if(image){<div class="day-art"><img [src]="image" alt="" (error)="brokenPhoto.set(image)"></div>}
+   @else{<div class="day-emblem"><fg-icon [name]="spotlight()?.row.service||'calendar'"/></div>}
+   @if(spotlight();as priority){
+    @let b=priority.row;
+    <div class="day-summary">
+     <div class="day-label"><span [attr.data-step]="priority.title">{{priority.title==='running'?t(b.status):tx(priority.title)}}</span></div>
+     <h2>{{t(b.service)}}</h2>
+     <p><fg-icon name="calendar"/>{{a.bookingTime(b)}}</p>
+     <p class="day-person">@if(a.arrangedWash(b)){<fg-icon name="pin"/><span>@if(b.counterpart?.name){ {{b.counterpart.name}} · }{{b.details.wash_location?.name||t('washPending')}}</span>}@else if(b.counterpart?.name){<fg-icon name="user"/><span>{{b.counterpart.name}}@if(b.details?.city){ · {{b.details.city}}}</span>}@else if(b.details?.city||b.postcode){<fg-icon name="pin"/>{{b.postcode}} {{b.details?.city}}}</p>
+     @if(b.status==='active'&&b.details?.task_selection?.length){
+      @let done=a.taskDoneCount(b);
+      @let count=b.details.task_selection.length;
+      <div class="day-progress"><span>{{tx('tasks')}} {{done}} / {{count}}</span><progress [attr.aria-label]="t('taskProgressTitle')" [max]="count" [value]="done"></progress></div>
+     }
+     <button type="button" class="day-detail" (click)="priority.cta==='checkPayment'?a.openPendingPayment(b):open(b.id)">{{tx(priority.cta)}}<fg-line212 name="arrow"/></button>
+    </div>
+   }@else{
+    <div class="day-summary day-empty">
+     <h2>{{tx(pro?(canWork?'quiet':'setup'):'first')}}</h2>
+     <p>{{tx(pro?(canWork?'jobTip':'setupTip'):'guide')}}</p>
+     @if(pro&&canWork){<button type="button" class="day-detail" (click)="showAvailability()">{{tx('plan')}}<fg-line212 name="arrow"/></button>}
+     @else{<a class="day-detail" [href]="pro?'#account':'#services'">{{pro?t('account'):tx('browse')}}<fg-line212 name="arrow"/></a>}
+    </div>
+   }
+  </article>
+  <section class="day-links" [attr.aria-label]="tx('fast')">
+   <h2>{{tx('fast')}}</h2>
+   @if(pro){
+    <button type="button" (click)="show('offers',true)"><i><fg-line212 name="inbox"/></i><span>{{tx('offers')}}</span>@if(offers().length){<b>{{offers().length}}</b>}<fg-line212 name="right"/></button>
+    @if(canWork){
+     <a href="#earnings"><i><fg-icon name="wallet"/></i><span>{{t('earnings')}}</span><fg-line212 name="right"/></a>
+     <button type="button" (click)="showAvailability()"><i><fg-icon name="clock"/></i><span>{{tx('plan')}}</span><fg-line212 name="right"/></button>
+    }@else{
+     <a href="#account"><i><fg-icon name="user"/></i><span>{{tx('setup')}}</span><fg-line212 name="right"/></a>
+     <a href="#help"><i><fg-icon name="help"/></i><span>{{t('help')}}</span><fg-line212 name="right"/></a>
+    }
+   }@else{
+    @if(owed){
+     <button type="button" (click)="show('payments',true)"><i><fg-icon name="card"/></i><span>{{tx('pendingMoney')}}</span><b>{{owed}}</b><fg-line212 name="right"/></button>
+    }@else if(latest();as last){
+     <button type="button" (click)="a.book(last.service)" [attr.aria-label]="tx('bookAgain')+' · '+t(last.service)"><i><fg-line212 name="story"/></i><span>{{tx('repeat')}}<small>{{t(last.service)}}</small></span><fg-line212 name="right"/></button>
+    }@else{<a href="#services"><i><fg-line212 name="grid"/></i><span>{{tx('browse')}}</span><fg-line212 name="right"/></a>}
+    <a href="#wallet?tab=payments"><i><fg-line212 name="repeat"/></i><span>{{t('subscriptions')}}</span><fg-line212 name="right"/></a>
+    @if(a.data().referralsEnabled!==false){
+     <a href="#referrals"><i><fg-line212 name="gift"/></i><span>{{t('referrals')}}</span><fg-line212 name="right"/></a>
+    }@else{<a href="#gifts?view=wallet"><i><fg-line212 name="gift"/></i><span>{{t('gifts')}}</span><fg-line212 name="right"/></a>}
+   }
+  </section>
+ </div>
+ @if(pro&&canWork){<fg-availability [lang]="a.lang()" [label]="a.agendaLabel"/>}
+ @if(!pro){<fg-aftercare [shortLabel]="tx('shortRate')" [promptDays]="a.reviewConfig210().prompt_days??7" [bookings]="a.customerBookings()" [label]="a.agendaLabel" [timeLabel]="a.aftercareTime" (select)="review($event)"/>}
+ <div class="tabs agenda-view-toggle" #views role="group" [attr.aria-label]="t(a.route())">
+  <button type="button" [class.selected]="a.agendaView&&!payments" [attr.aria-pressed]="a.agendaView&&!payments" (click)="show('calendar')"><fg-icon name="calendar"/>{{t('agendaCalendar')}}</button>
+  <button type="button" [class.selected]="!a.agendaView&&!payments&&!available" [attr.aria-pressed]="!a.agendaView&&!payments&&!available" (click)="show('list')"><fg-line212 name="list"/>{{t('agendaList')}}</button>
+  @if(!pro){
+   <button type="button" class="payment-pending-tab" [class.has-unpaid]="owed>0" [class.selected]="payments" [attr.aria-pressed]="payments" (click)="show('payments')"><fg-icon name="card"/><span class="day-wide">{{tx('pendingMoney')}}</span><span class="day-narrow">{{tx('shortBills')}}</span><span class="pending-payment-count" aria-live="polite">{{owed}}</span></button>
+  }@else{
+   <button type="button" [class.selected]="available" [attr.aria-pressed]="available" [disabled]="a.openJobsLoading()" (click)="show(!openings().length&&offers().length?'offers':'open')"><fg-icon name="briefcase"/>{{a.openJobsLoading()?t('loading'):tx('opportunities')}}<span class="day-number">{{openings().length+offers().length}}</span></button>
+  }
+ </div>
+ @if(payments){
+  <section class="pending-payment-panel">
+   <header>
+   <h2>{{t('pendingPaymentsTitle')}}</h2>
+   <p>{{t('pendingPaymentsHelp')}}</p>
+   </header>
+   <div class="pending-payment-grid">@for(b of app.pendingPaymentBookings();track b.id){<article class="pending-payment-card">
+   <div class="pending-payment-heading">
+   <span class="icon-tile">
+   <fg-icon [name]="b.service"/>
+   </span>
+   <div>
+   <h3>{{t(b.service)}}</h3>
+   <span class="pending-payment-label">{{t((app.paymentConfirming()===b.id||['pending','creating'].includes(app.paymentState(b)))?'pendingPaymentsProcessing':'dispatchAwaitingPayment')}}</span>
+   </div>
+   </div>
+   <p class="pending-payment-date">
+   <fg-icon name="calendar"/>{{app.bookingTime(b)}}</p>
+   <div class="pending-payment-bottom">
+   <strong>{{app.money(b.details.estimate)}}</strong>
+   <button type="button" class="button primary" (click)="app.openPendingPayment(b)">{{t((app.paymentConfirming()===b.id||['pending','creating'].includes(app.paymentState(b)))?'pendingPaymentsReview':'dispatchContinue')}}</button>
+   </div>
+   </article>}@empty{<div class="empty panel">
+   <fg-icon name="shield"/>
+   <h3>{{t('pendingPaymentsEmpty')}}</h3>
+   <p>{{t('pendingPaymentsEmptyHelp')}}</p>
+   </div>}</div>
+   </section>
+ }@else if(a.agendaView){
+  <fg-service-agenda [bookings]="pro?a.providerAgenda():a.customerBookings()" [canReview]="a.canReviewBooking" (review)="review($event)" [provider]="pro" [lang]="a.lang()" [label]="a.agendaLabel" (selectBooking)="open($event)"/>
+ }@else{
+  <div class="tabs day-filters" role="group" [attr.aria-label]="t('status')">
+   @if(!pro){
+    @for(v of filters;track v){<button type="button" [class.selected]="a.filter===v" [attr.aria-pressed]="a.filter===v" (click)="a.filter=v">{{tx(v==='all'?'statusAll':v)}}</button>}
+   }@else{
+    @for(v of jobFilters;track v){<button type="button" [hidden]="available!==['pending','offered'].includes(v)" [class.selected]="a.jobTab===v"  [attr.aria-pressed]="a.jobTab===v" (click)="jobFilter(v)">{{v==='pending'?tx('open'):t(v==='offered'?'forYou':v==='reviews'?'receivedReviews':'myJobs')}}@if(v==='offered'&&offers().length){<b>{{offers().length}}</b>}</button>}
+   }
+  </div>
+  @if(pro&&a.jobTab==='reviews'){
+   <section class="provider-reviews" aria-labelledby="received-reviews-title">
+   <header class="provider-reviews-header">
+   <div>
+   <h2 id="received-reviews-title">{{t('receivedReviews')}}</h2>
+   <p>{{t('receivedReviewsHelp')}}</p>
+   </div>@if(app.receivedReviews().length){<div class="provider-review-score">
+   <strong>{{app.reviewAverage(app.receivedReviewAverage())}}<small> / 5</small>
+   </strong>
+   <span>{{app.receivedReviews().length}} {{t('publicReviewsCount')}}</span>
+   </div>}</header>
+   <div class="provider-reviews-grid">@for(b of app.receivedReviews();track b.id){<article class="panel provider-review-card">
+   <div class="testimonial-top">
+   <span class="testimonial-stars" [attr.aria-label]="b.details.review.rating+' / 5'">@for(n of [1,2,3,4,5];track n){<span aria-hidden="true" [class.filled]="n<=b.details.review.rating">★</span>}</span>
+   <span class="testimonial-service">{{t(b.service)}}</span>
+   </div>@if(b.details.review.text){<blockquote>{{b.details.review.text}}</blockquote>}@else{<p class="muted">{{t('publicReviewNoComment')}}</p>}<div class="provider-review-meta">
+   <strong>{{b.counterpart?.name || t('publicReviewCustomer')}}</strong>@if(b.details.review.created){<time [attr.datetime]="app.reviewISO(b.details.review.created)">{{app.date(b.details.review.created)}}</time>}</div>
+   <button type="button" class="button outline" (click)="open(b.id)">{{t('receivedReviewBooking')}}</button>
+   </article>}@empty{<div class="empty panel">
+   <fg-icon name="message"/>
+   <h3>{{t('receivedReviewsEmpty')}}</h3>
+   <p>{{t('receivedReviewsEmptyHelp')}}</p>
+   </div>}</div>
+   </section>
+  }@else{
+   @let rows=visible();
+   <div class="day-tools">
+    <div class="day-search"><fg-icon name="search"/><input type="text" #searchBox [placeholder]="tx('search')" [attr.aria-label]="tx('search')" [ngModel]="query()" (ngModelChange)="query.set($event)" (keydown.escape)="query.set('')" maxlength="130">
+     @if(query()){<button [attr.aria-label]="tx('clear')" type="button" (click)="query.set('');searchBox.focus()"><fg-icon name="close"/></button>}
+    </div>
+    <label><fg-line212 name="order"/><select [ngModel]="order()" (ngModelChange)="order.set($event)" [attr.aria-label]="tx('sort')">@for(mode of ['earliest','ascending','descending'];track mode){<option [value]="mode">{{tx(mode)}}</option>}</select></label>
+   </div>
+   @if(a.openJobsLoading()){<p role="status">{{t('loading')}}</p>}
+   @else{<p class="day-results" role="status">{{tx('results')}} · {{rows.length}}</p>}
+   <div class="jobs-grid" id="available-jobs-results" tabindex="-1" [hidden]="a.openJobsLoading()" [attr.aria-label]="t(pro?'jobs':'bookings')">
+    @for(b of rows;track b.id){<fg-booking-card [booking]="b" [label]="a.agendaLabel" [time]="a.bookingTime(b)" [status]="a.bookingStatusLabel(b)" [amount]="b.details.estimate!=null?a.money(b.details.estimate):t('quote')" [reviewable]="a.canReviewBooking(b)" (detail)="open($event)" (review)="review($event)"/>}
+    @empty{
+     <div class="empty panel">
+      @if(query().trim()||(!pro&&a.filter!=='all')){
+       <fg-icon name="search"/><h2>{{tx('noMatch')}}</h2><p>{{tx('tryAgain')}}</p><button class="button outline" type="button" (click)="reset()">{{tx('reset')}}</button>
+      }@else if(pro&&a.jobTab!=='pending'){
+       <fg-icon name="briefcase"/><h2>{{tx(a.jobTab==='mine'?'mineEmpty':'offerEmpty')}}</h2><p>{{tx(a.jobTab==='mine'?'jobTip':'offerHint')}}</p><button type="button" class="button outline" (click)="show('open')">{{tx('openJobs')}}</button>
+      }@else{
+       <fg-icon name="calendar"/><h2>{{t(pro?'noJobs':'emptyBookings')}}</h2><p>{{t(pro?'noJobsSub':'emptyBookingsSub')}}</p><a class="button outline" [href]="pro?'#account':'#services'">{{pro?t('account'):tx('browse')}}</a>
+      }
+     </div>
+    }
+   </div>
+  }
+ }
+</section>

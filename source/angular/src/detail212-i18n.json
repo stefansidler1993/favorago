@@ -1,0 +1,72 @@
+{
+  "es": {
+    "nav": "Secciones del servicio",
+    "summary": "Resumen",
+    "tasks": "Tareas",
+    "actions": "Acciones",
+    "pay": "Pago",
+    "chat": "Chat",
+    "visit": "Llegada",
+    "feedback": "Opinión",
+    "job": "Gestionar el trabajo",
+    "booking": "Gestionar la reserva",
+    "startChat": "Envía un mensaje para coordinar este servicio.",
+    "review": "Después del servicio"
+  },
+  "de": {
+    "nav": "Bereiche des Auftrags",
+    "summary": "Übersicht",
+    "tasks": "Aufgaben",
+    "actions": "Aktionen",
+    "pay": "Zahlung",
+    "chat": "Chat",
+    "visit": "Ankunft",
+    "feedback": "Feedback",
+    "job": "Auftrag verwalten",
+    "booking": "Buchung verwalten",
+    "startChat": "Schreibe eine Nachricht, um den Einsatz abzusprechen.",
+    "review": "Nach dem Einsatz"
+  },
+  "fr": {
+    "nav": "Sections de la prestation",
+    "summary": "Résumé",
+    "tasks": "Tâches",
+    "actions": "Gérer",
+    "pay": "Paiement",
+    "chat": "Chat",
+    "visit": "Arrivée",
+    "feedback": "Avis",
+    "job": "Gérer la mission",
+    "booking": "Gérer la réservation",
+    "startChat": "Envoyez un message pour organiser cette prestation.",
+    "review": "Après la prestation"
+  },
+  "it": {
+    "nav": "Sezioni del servizio",
+    "summary": "Riepilogo",
+    "tasks": "Attività",
+    "actions": "Gestisci",
+    "pay": "Importo",
+    "chat": "Chat",
+    "visit": "Arrivo",
+    "feedback": "Opinione",
+    "job": "Gestisci il lavoro",
+    "booking": "Gestisci la prenotazione",
+    "startChat": "Invia un messaggio per organizzare il servizio.",
+    "review": "Dopo il servizio"
+  },
+  "en": {
+    "nav": "Service sections",
+    "summary": "Overview",
+    "tasks": "Tasks",
+    "actions": "Manage",
+    "pay": "Payment",
+    "chat": "Chat",
+    "visit": "Arrival",
+    "feedback": "Feedback",
+    "job": "Manage job",
+    "booking": "Manage booking",
+    "startChat": "Send a message to coordinate this service.",
+    "review": "After the service"
+  }
+}

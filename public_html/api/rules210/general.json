@@ -1,0 +1,225 @@
+{
+  "maintenance": {
+    "type": "bool",
+    "label": "Modo mantenimiento",
+    "default": false,
+    "help": "Pausa las altas y los nuevos pedidos. Las cuentas y las reservas existentes siguen accesibles."
+  },
+  "maintenance_text": {
+    "type": "localized",
+    "label": "Aviso de mantenimiento",
+    "default": {},
+    "max": 350
+  },
+  "test_mode": {
+    "type": "bool",
+    "label": "Entorno de pruebas",
+    "default": false,
+    "help": "Solo para una instalación separada con claves de prueba o sin pagos. Suspende el envío de avisos y SMS. Los datos se guardan en la base actual."
+  },
+  "registration": {
+    "type": "bool",
+    "label": "Aceptar nuevos registros",
+    "default": true
+  },
+  "bookings": {
+    "type": "bool",
+    "label": "Aceptar nuevas reservas",
+    "default": true
+  },
+  "language": {
+    "type": "select",
+    "label": "Idioma inicial",
+    "default": "auto",
+    "help": "El cliente puede elegir otro idioma disponible.",
+    "options": {
+      "auto": "Detectar en el navegador",
+      "de": "Deutsch",
+      "es": "Español",
+      "en": "English",
+      "fr": "Français",
+      "it": "Italiano"
+    }
+  },
+  "lang_de": {
+    "type": "bool",
+    "label": "Deutsch",
+    "default": true
+  },
+  "lang_es": {
+    "type": "bool",
+    "label": "Español",
+    "default": true
+  },
+  "lang_en": {
+    "type": "bool",
+    "label": "English",
+    "default": true
+  },
+  "lang_fr": {
+    "type": "bool",
+    "label": "Français",
+    "default": true
+  },
+  "lang_it": {
+    "type": "bool",
+    "label": "Italiano",
+    "default": true
+  },
+  "hero_tag": {
+    "type": "localized",
+    "label": "Encabezado de la portada",
+    "default": {},
+    "max": 70
+  },
+  "hero_title": {
+    "type": "localized",
+    "label": "Título principal",
+    "default": {},
+    "max": 85
+  },
+  "hero_accent": {
+    "type": "localized",
+    "label": "Segunda línea del título",
+    "default": {},
+    "max": 85
+  },
+  "hero_text": {
+    "type": "localized",
+    "label": "Introducción de la portada",
+    "default": {},
+    "max": 260
+  },
+  "hero_image": {
+    "type": "image",
+    "label": "Imagen de portada",
+    "default": "",
+    "help": "Sustituye las imágenes del carrusel de inicio."
+  },
+  "footer_text": {
+    "type": "localized",
+    "label": "Texto del pie de página",
+    "default": {},
+    "max": 225
+  },
+  "faqs": {
+    "type": "rows",
+    "label": "Preguntas frecuentes",
+    "default": [],
+    "help": "Elige una pregunta para editarla o añade una nueva. Los idiomas sin traducción conservan el texto original.",
+    "max": 80,
+    "columns": {
+      "topic": {
+        "type": "select",
+        "label": "Pregunta original",
+        "default": "new",
+        "options": {
+          "new": "Nueva pregunta",
+          "book": "¿Cómo reservo un servicio?",
+          "time": "¿Puedo elegir una franja en vez de una hora exacta?",
+          "match": "¿Qué significa que mi solicitud está abierta?",
+          "change": "¿Cómo cambio o cancelo una reserva?",
+          "recurring": "¿Cómo funcionan los paquetes mensuales y el colaborador habitual?",
+          "finish": "¿Qué hago cuando termina el servicio?",
+          "pay": "¿Cuándo y cómo pago?",
+          "pendingPayment": "Ya pagué, pero aparece pendiente. ¿Qué hago?",
+          "refund": "¿Dónde veo un reembolso?",
+          "documents": "¿Qué diferencia hay entre los comprobantes y la factura?",
+          "phone": "¿Por qué debo confirmar mi teléfono?",
+          "account": "¿Cómo cambio el idioma o los datos de mi cuenta?",
+          "verification": "¿Qué necesito para trabajar como colaborador?",
+          "withdraw": "¿Cómo solicito el retiro de mis ganancias?",
+          "cash": "¿Puedo aceptar efectivo?"
+        }
+      },
+      "category": {
+        "type": "select",
+        "label": "Categoría",
+        "default": "booking",
+        "options": {
+          "booking": "Reservas",
+          "payments": "Pagos",
+          "account": "Cuenta",
+          "providers": "Colaboradores"
+        }
+      },
+      "active": {
+        "type": "bool",
+        "label": "Mostrar",
+        "default": true
+      },
+      "question": {
+        "type": "localized",
+        "label": "Pregunta",
+        "default": {},
+        "max": 200
+      },
+      "answer": {
+        "type": "localized",
+        "label": "Respuesta",
+        "default": {},
+        "max": 1500
+      }
+    }
+  },
+  "permissions": {
+    "type": "rows",
+    "label": "Permisos individuales",
+    "default": [],
+    "help": "Restringe las áreas de cada miembro del equipo dentro de su rol actual. Los propietarios conservan el acceso completo.",
+    "private": true,
+    "max": 150,
+    "columns": {
+      "person": {
+        "type": "staff",
+        "label": "Miembro del equipo",
+        "default": ""
+      },
+      "overview": {
+        "type": "bool",
+        "label": "Resumen",
+        "default": true
+      },
+      "tickets": {
+        "type": "bool",
+        "label": "Soporte e incidencias",
+        "default": true
+      },
+      "bookings": {
+        "type": "bool",
+        "label": "Reservas",
+        "default": true
+      },
+      "providers": {
+        "type": "bool",
+        "label": "Colaboradores",
+        "default": true
+      },
+      "users": {
+        "type": "bool",
+        "label": "Usuarios",
+        "default": true
+      },
+      "services": {
+        "type": "bool",
+        "label": "Servicios y paquetes",
+        "default": true
+      },
+      "finance": {
+        "type": "bool",
+        "label": "Finanzas",
+        "default": true
+      },
+      "payments": {
+        "type": "bool",
+        "label": "Pagos",
+        "default": true
+      },
+      "export": {
+        "type": "bool",
+        "label": "Exportaciones",
+        "default": true
+      }
+    }
+  }
+}

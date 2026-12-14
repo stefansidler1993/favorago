@@ -6,6 +6,9 @@ function invoiceDiscountProposal(array $snap,array $invoice):?array {
  if(isset($snap['invoice_discounts'][$id]))return ($snap['invoice_discounts'][$id]['state']??'')==='void'?null:$snap['invoice_discounts'][$id];
  if(($invoice['billing_reason']??'')==='subscription_create')return $snap['promotion']??null;
  if(($invoice['billing_reason']??'')!=='subscription_cycle')return null;
+ // Voided invoices during a planned pause never consume a discount.
+ $created=(int)($invoice['created']??0);
+ if(isset($snap['pause_from'],$snap['pause_until'])&&$created>=$snap['pause_from']&&$created<$snap['pause_until'])return null;
  $rule=$snap['discount_campaign']??($snap['subscription_rule']??null);if(!$rule||empty($rule['enabled']))return null;
  $campaign=$rule['id']??'default';$at=(int)($invoice['created']??0);if(!$at||$at<(int)($rule['created']??0))return null;
  $count=$campaign==='default'&&!empty($snap['promotion'])&&in_array($snap['promotion']['kind']??'',['subscription','referral'],true)?1:0;

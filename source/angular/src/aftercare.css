@@ -1,0 +1,21 @@
+:host{display:block;min-width:0}
+.aftercare-pending,.aftercare-invite{background:#fff;border:1px solid #d5e3ed;border-radius:16px;padding:22px;margin:20px 0;color:#17354c;overflow-wrap:anywhere}
+header{display:flex;align-items:flex-start;gap:14px}
+h2,h3{margin:0 0 5px;font-size:1.2rem;line-height:1.3}
+p{margin:0;line-height:1.55;color:#486477;font-size:14px}
+.aftercare-mark{display:grid;place-items:center;flex:0 0 44px;height:44px;border-radius:14px;background:#e5f5f3;color:#076d65;font-size:24px}
+.aftercare-list article{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-top:16px;margin-top:16px;border-top:1px solid #d5e3ed}
+.aftercare-list article>div{display:grid;gap:5px;min-width:0;flex:1 1 200px}
+.aftercare-list span,.aftercare-list small{color:#486477;font-size:14px;line-height:1.5}
+.aftercare-invite .button{margin-top:16px}
+.button{min-height:44px;max-width:100%;white-space:normal;line-height:1.45}
+.button:focus-visible{outline:3px solid #0873ae;outline-offset:4px}
+@media(max-width:600px){
+ .aftercare-pending,.aftercare-invite{padding:16px}
+ .aftercare-list article{align-items:stretch;flex-direction:column;gap:12px}
+ .aftercare-list article>div{flex-basis:auto}
+ .aftercare-mark{height:34px;flex-basis:34px;font-size:20px;border-radius:11px}
+ header{gap:10px}
+ h2,h3{font-size:1.12rem}
+ .button{width:100%}
+}

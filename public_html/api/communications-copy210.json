@@ -1,0 +1,72 @@
+{
+  "es": {
+    "welcome210Title": "Te damos la bienvenida a FavoraGo",
+    "visit210Title": "Tu servicio se acerca",
+    "unassigned210Title": "Seguimos buscando a alguien para tu servicio",
+    "feedback210Title": "¿Qué te pareció el servicio?",
+    "packageReminder210Title": "Tu próxima renovación",
+    "document210Title": "Un documento caduca pronto",
+    "welcome210Body": "Tu correo ya está verificado. Explora los servicios disponibles o completa tu perfil.",
+    "visit210Body": "Comprueba el horario y las indicaciones de la reserva. Puedes aclarar detalles en el chat.",
+    "unassigned210Body": "Tu solicitud sigue abierta. Te avisaremos cuando alguien la acepte. Si necesitas ayuda, contacta con soporte.",
+    "feedback210Body": "Puedes valorar el trabajo y compartir tu experiencia desde el detalle de la reserva.",
+    "packageReminder210Body": "Tu suscripción se renovará pronto. Revisa los detalles y la próxima fecha de cobro en tu cuenta.",
+    "document210Body": "Revisa tus documentos de colaborador y contacta con soporte para actualizar el que va a caducar."
+  },
+  "en": {
+    "welcome210Title": "Welcome to FavoraGo",
+    "visit210Title": "Your booking is coming up",
+    "unassigned210Title": "We’re still looking for a helper",
+    "feedback210Title": "How was the service?",
+    "packageReminder210Title": "Your upcoming renewal",
+    "document210Title": "A document is expiring soon",
+    "welcome210Body": "Your email address is verified. Discover available services or complete your profile.",
+    "visit210Body": "Check the time and instructions in the booking. You can clarify details in the chat.",
+    "unassigned210Body": "Your request is still open. We’ll let you know when it’s accepted. Contact support if you need help.",
+    "feedback210Body": "You can rate the work and share your experience in your booking details.",
+    "packageReminder210Body": "Your subscription will renew soon. Review the details and next billing date in your account.",
+    "document210Body": "Check your partner documents and contact support to update the one that is expiring."
+  },
+  "de": {
+    "welcome210Title": "Willkommen bei FavoraGo",
+    "visit210Title": "Dein Termin steht bevor",
+    "unassigned210Title": "Wir suchen noch jemanden für deinen Auftrag",
+    "feedback210Title": "Wie war der Service?",
+    "packageReminder210Title": "Deine nächste Verlängerung",
+    "document210Title": "Ein Dokument läuft bald ab",
+    "welcome210Body": "Deine E-Mail-Adresse ist bestätigt. Entdecke die verfügbaren Dienste oder ergänze dein Profil.",
+    "visit210Body": "Prüfe die Zeit und die Hinweise zur Buchung. Kläre offene Fragen im Chat.",
+    "unassigned210Body": "Deine Anfrage ist noch offen. Wir geben dir Bescheid, sobald sie angenommen wurde. Bei Fragen hilft dir der Support.",
+    "feedback210Body": "In den Buchungsdetails kannst du die Arbeit bewerten und deine Erfahrung teilen.",
+    "packageReminder210Body": "Dein Abo verlängert sich bald. Prüfe die Details und das nächste Zahlungsdatum in deinem Konto.",
+    "document210Body": "Prüfe deine Partnerdokumente und kontaktiere den Support, um das ablaufende Dokument zu erneuern."
+  },
+  "fr": {
+    "welcome210Title": "Bienvenue sur FavoraGo",
+    "visit210Title": "Ton rendez-vous approche",
+    "unassigned210Title": "Nous cherchons encore une personne pour ta demande",
+    "feedback210Title": "Comment s’est passé le service ?",
+    "packageReminder210Title": "Ton prochain renouvellement",
+    "document210Title": "Un document arrive à échéance",
+    "welcome210Body": "Ton adresse e-mail est vérifiée. Découvre les services disponibles ou complète ton profil.",
+    "visit210Body": "Vérifie l’horaire et les indications de la réservation. Tu peux poser tes questions dans le chat.",
+    "unassigned210Body": "Ta demande est toujours ouverte. Nous te préviendrons dès qu’elle sera acceptée. Contacte l’assistance si nécessaire.",
+    "feedback210Body": "Tu peux évaluer la prestation et partager ton expérience dans le détail de la réservation.",
+    "packageReminder210Body": "Ton abonnement sera bientôt renouvelé. Vérifie les détails et la prochaine date de paiement dans ton compte.",
+    "document210Body": "Vérifie tes documents de partenaire et contacte l’assistance pour mettre à jour celui qui va expirer."
+  },
+  "it": {
+    "welcome210Title": "Benvenuto su FavoraGo",
+    "visit210Title": "Il tuo appuntamento si avvicina",
+    "unassigned210Title": "Stiamo ancora cercando qualcuno per la tua richiesta",
+    "feedback210Title": "Come è andato il servizio?",
+    "packageReminder210Title": "Il tuo prossimo rinnovo",
+    "document210Title": "Un documento scade a breve",
+    "welcome210Body": "La tua e-mail è verificata. Scopri i servizi disponibili o completa il tuo profilo.",
+    "visit210Body": "Verifica l’orario e le indicazioni della prenotazione. Puoi chiarire i dettagli in chat.",
+    "unassigned210Body": "La tua richiesta è ancora aperta. Ti avviseremo appena verrà accettata. Per assistenza contatta il supporto.",
+    "feedback210Body": "Puoi valutare il lavoro e raccontare la tua esperienza nei dettagli della prenotazione.",
+    "packageReminder210Body": "Il tuo abbonamento si rinnoverà a breve. Verifica i dettagli e la prossima data di pagamento nel tuo account.",
+    "document210Body": "Controlla i documenti da collaboratore e contatta l’assistenza per aggiornare quello in scadenza."
+  }
+}

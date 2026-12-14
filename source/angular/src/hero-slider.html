@@ -1,8 +1,69 @@
-<div class="slider" role="region" [attr.aria-label]="copy.gallery" (mouseenter)="hover=true" (mouseleave)="hover=false" (focusin)="focused=true" (focusout)="focusOut($event)">
- <div class="stage" (touchstart)="touchStart($event)" (touchend)="touchEnd($event)">
- @for(id of scenes;track id;let i=$index){<div class="scene" [class.active]="index()===i" [attr.aria-hidden]="index()!==i" [attr.data-scene]="id"><span class="photo-ai" role="img" [attr.aria-label]="copy[id]"></span></div>}
- <button type="button" class="advance-photo" (click)="advance()" [attr.aria-label]="copy.next"></button>
- <div class="scene-caption"><div><small>{{copy.eyebrow}}</small><strong>{{copy[scene]}}</strong><p>{{copy[scene+'Sub']}}</p></div><button class="explore" type="button" (click)="choose.emit(scene)" [attr.aria-label]="copy.explore+': '+copy[scene]">↗</button></div>
+@if(scenes().length){
+ <div class="gallery213" role="region" [attr.aria-label]="copy.gallery"
+      (pointerenter)="hover=$event.pointerType==='mouse'" (pointerleave)="hover=false"
+      (focusin)="focused=true" (focusout)="focusOut($event)">
+  @if(custom()){
+   <div class="stage213"><img [src]="cover()" alt="" draggable="false" data-scene="cover" class="active" fetchpriority="high" (error)="broken.set(cover())"></div>
+  }@else if(name()){
+   <div class="controls213">
+    <button type="button" class="stage213 choice213" [attr.aria-label]="copy.explore+' · '+name()" [title]="copy.stock"
+            (pointerdown)="pointerStart()" (touchstart)="touchStart($event)" (touchend)="touchEnd($event)"
+            (touchcancel)="touchCancel()" (click)="openPhoto($event)">
+     @for(id of scenes();track id;let i=$index){
+      @if(showPhoto(i)){
+       <img [src]="photo(id)" alt="" draggable="false" [attr.data-scene]="id" [class.active]="index()===i"
+            [attr.fetchpriority]="i===index()?'high':'low'">
+      }
+     }
+     <span class="photo-action214" [class.solo]="scenes().length===1">
+      <span>{{name()}}</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg>
+     </span>
+    </button>
+    @if(scenes().length>1){
+     <div class="sequence213">
+      <button type="button" (click)="move(-1)" [attr.aria-label]="copy.previous">
+       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>
+      </button>
+      <button type="button" (click)="togglePlayback()" [attr.aria-label]="paused()?copy.play:copy.pause">
+       <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="paused()?'M6 4 20 12 6 20Z':'M8 5v14M16 5v14'"/></svg>
+      </button>
+      <button type="button" (click)="move(1)" [attr.aria-label]="copy.next">
+       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg>
+      </button>
+     </div>
+    }
+   </div>
+   @if(review();as r){
+    <button type="button" class="photo-review214" [attr.aria-label]="copy.more+' · '+r.service+' · '+r.rating+' / 5'"
+            aria-haspopup="dialog" (click)="read()">
+     <span class="opinion-header214">
+      <span class="score214"><span aria-hidden="true">★</span> {{r.rating}}</span>
+      <span class="review-service214">{{r.service}}</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg>
+     </span>
+     <span class="quote214" dir="auto">«{{r.text}}»</span>
+    </button>
+    @if(expanded()){
+     <dialog #fullReview class="opinion-dialog214" aria-labelledby="opinion-title214" (close)="!fullReview.open && expanded.set(false)">
+      <button class="close214" type="button" autofocus [attr.aria-label]="copy.less" (click)="fullReview.close()">
+       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+      <h2 id="opinion-title214">{{copy.feedback}}</h2>
+      <div class="opinion-body214" aria-live="polite">
+       <div class="opinion-header214">
+        <span class="score214"><span aria-hidden="true">★</span> {{r.rating}} / 5</span>
+        <strong>{{r.service}}</strong>
+       </div>
+       <blockquote dir="auto">{{r.text}}</blockquote>
+       <p>{{r.author||copy.customer}}</p>
+      </div>
+      @if(opinions().length>1){
+       <button class="next214" type="button" (click)="reviewOffset.set(reviewOffset()+1)">{{copy.nextReview}} <span aria-hidden="true">→</span></button>
+      }
+     </dialog>
+    }
+   }
+  }
  </div>
- @if(review;as r){<article class="feedback" [class.review-expanded]="expanded()"><div class="feedback-heading"><span class="quote" aria-hidden="true">“</span><div><small>{{copy.feedback}}</small><span class="stars" [attr.aria-label]="r.rating+' / 5'">@for(n of [1,2,3,4,5];track n){<span [class.filled]="n<=r.rating" aria-hidden="true">★</span>}</span></div>@if(items.length>1){<button type="button" (click)="nextReview()" [attr.aria-label]="copy.nextReview">→</button>}</div><blockquote>{{r.text}}</blockquote><button type="button" class="read-review" [attr.aria-expanded]="expanded()" (click)="expanded.set(!expanded())">{{expanded()?copy.less:copy.more}}</button><div class="review-author"><strong [title]="r.authorName||copy.customer">{{r.authorName||copy.customer}}</strong><span>{{reviewIndex()%items.length+1}} / {{items.length}}</span></div></article>}
-</div>
+}

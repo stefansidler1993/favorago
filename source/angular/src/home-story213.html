@@ -1,0 +1,99 @@
+<section class="story-path" aria-labelledby="story-steps-title">
+ <div class="story-intro">
+  <div><span class="story-label">{{t('how')}}</span><h2 id="story-steps-title">{{t('howTitle')}}</h2></div>
+  <a class="story-action quiet" href="#services">{{t('find')}}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+ </div>
+ <ol role="list">
+  @for(n of [1,2,3];track n){
+   <li>
+    <div class="story-sketch" aria-hidden="true">
+     <svg viewBox="0 0 100 90">
+      <circle cx="47" cy="45" r="39" fill="currentColor" opacity=".09" stroke="none"/>
+      @switch(n){
+       @case(1){
+        <g transform="rotate(-7 42 43)">
+         <rect x="20" y="23" width="49" height="46" rx="7" fill="#fff"/>
+         <path d="M20 36h49M33 18v10m23-10v10"/>
+         <path d="M30 45h4m8 0h4m8 0h4M30 55h4m8 0h4" stroke-width="3"/>
+        </g>
+        <path d="M79 50c0 8-11 18-11 18S57 58 57 50a11 11 0 1 1 22 0Z" stroke="#087856" fill="#d7f7e8"/>
+        <circle cx="68" cy="50" r="3.6" stroke="#087856" fill="#fff"/>
+        <path d="M77 14v8m-4-4h8M9 58v5m-2.5-2.5h5" stroke-width="1.7"/>
+       }
+       @case(2){
+        <path d="M28 31c8-15 25-17 36-9" stroke-dasharray="3 5"/>
+        <path d="M60 16l5 7-9 1" stroke-dasharray="none"/>
+        <path d="M14 65v-3a16 16 0 1 1 32 0v3Z" fill="#fff" stroke="#0769ce"/>
+        <circle cx="30" cy="37" r="9" stroke="#0769ce" fill="#e6f3ff"/>
+        <path d="M43 61v-3a20 20 0 1 1 40 0v3H43Z" fill="#fff"/>
+        <circle cx="63" cy="30" r="10" fill="#d7f7e8"/>
+        <path d="M54 53v8m18-8v8M58 48l4 4 6-7"/>
+        <path d="M10 33v7m-3.5-3.5h7M83 20v7m-3.5-3.5h7" stroke-width="1.7"/>
+       }
+       @case(3){
+        <path d="M31 22h32a10 10 0 0 1 10 10v17a10 10 0 0 1-10 10H45L30 71V59a10 10 0 0 1-10-10V32a10 10 0 0 1 11-10Z" fill="#fff"/>
+        <path d="M32 35h23m-23 9h14"/>
+        <circle cx="67" cy="52" r="14" fill="#d7f7e8" stroke="#087856"/>
+        <path d="m60.5 52 4.5 4.5 8-9" stroke="#087856" stroke-width="2.5"/>
+        <path d="M77 13v9m-4.5-4.5h9M10 51v6m-3-3h6" stroke-width="1.7"/>
+       }
+      }
+     </svg>
+     <span>0{{n}}</span>
+    </div>
+    <div class="story-description"><h3>{{t('step'+n)}}</h3><p>{{t('step'+n+'Desc')}}</p></div>
+   </li>
+  }
+ </ol>
+</section>
+<div class="story-promos">
+ <section class="story-offer gift213" aria-labelledby="gift-title213">
+  <div class="story-art" aria-hidden="true">
+   <div class="story-card">
+    <img src="/favorago-logo-final-v143.png" width="220" height="70" loading="lazy" alt="">
+    <span class="story-weave"></span>
+    <svg class="story-bow" viewBox="0 0 84 62">
+     <path d="M42 32 21 59l-1-13L8 45l27-20M42 32l21 27 1-13 12-1-27-20" fill="#024d9f"/>
+     <path d="M40 24C34 13 16-3 8 9c-10 15 1 25 30 23M44 24C50 13 68-3 76 9c10 15-1 25-30 23" fill="#2691fc"/>
+     <path d="M39 30C28 18 15 13 11 19c-5 8 13 13 28 11M45 30c11-12 24-17 28-11 5 8-13 13-28 11" fill="#005aba"/>
+     <rect x="35" y="21" width="14" height="14" rx="5" fill="#0b74de"/>
+    </svg>
+   </div>
+   <svg class="story-glints" viewBox="0 0 214 200"><path d="M162 17q2 11 11 12-9 1-11 12-2-11-11-12 9-1 11-12ZM51 167q1 9 10 10-9 1-10 10-1-9-10-10 9-1 10-10Z" fill="#087856"/><path d="M30 36v12m-6-6h12M187 153v12m-6-6h12" fill="none" stroke="#0769ce" stroke-linecap="round" stroke-width="2.5"/></svg>
+  </div>
+  <div class="story-copy">
+   <span class="story-label">{{t('gifts')}}</span>
+   <h2 id="gift-title213">{{t('giftBannerTitle')}}</h2>
+   <p>{{t('giftBannerHelp')}}</p>
+  </div>
+  <a class="story-action" href="#gifts">{{t('giftBannerAction')}}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+ </section>
+ <section class="story-offer work213" aria-labelledby="partner-title213">
+  <div class="story-photo" aria-hidden="true"><img src="/images/favorago-slider-garden-v182.webp" width="1448" height="1086" alt="" loading="lazy"></div>
+  <div class="story-copy">
+   <span class="story-label">{{t('partner')}}</span>
+   <h2 id="partner-title213">{{t('partnerTitle')}}</h2>
+   <p>{{t('partnerSub')}}</p>
+  </div>
+  <a class="story-action" href="#partner">{{t('join')}}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+ </section>
+</div>
+@let items=faq();
+<section class="story-faq" aria-labelledby="questions213">
+ <div>
+  <span class="story-label">{{t('help')}}</span>
+  <h2 id="questions213">{{t('questionsTitle')}}</h2>
+  @if(items.length){<p>{{t('questionsSub')}}</p>}
+  <a class="story-action support213" href="#help">{{t('support')}}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+ </div>
+ @if(items.length){
+  <div class="story-answers">
+   @for(q of items;track q.id){
+    <details>
+     <summary>{{q.question}}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path class="upright" d="M12 5v14"/></svg></summary>
+     <p>{{q.answer}}</p>
+    </details>
+   }
+  </div>
+ }
+</section>

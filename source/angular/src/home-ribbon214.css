@@ -1,0 +1,34 @@
+:host{display:block}
+:host .announcement-bar.ribbon214{position:relative;background:linear-gradient(98deg,#102e4a,#104857 70%,#0d5156);color:white;display:block;margin:0;padding:0;border:0;overflow:visible;height:auto}
+.ribbon-inner{max-width:780px;margin:auto;display:grid;grid-template-columns:40px minmax(0,1fr) 40px 40px;align-items:center;min-height:40px;padding-inline:6px}
+/* The grid reserves space for the longest translation so the header stays still. */
+.ribbon-message{display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden;overflow:clip;--entry:100%}
+.ribbon-message.reverse{--entry:-100%}
+.ribbon-line{display:flex;grid-area:1/1;min-width:0;visibility:hidden;align-items:center;justify-content:center;gap:10px;text-align:center;color:#eff8ff;font:450 13px/1.35 'Inter Variable',sans-serif}
+.ribbon-line strong{font-weight:690;color:#fff}
+.ribbon-line strong+span:before{content:'·';margin:0 9px;color:#8fefcc}
+.ribbon-line fg-icon{width:18px;height:18px;flex:none;color:#96f4d6}
+.ribbon-inner button{border:none;background:transparent;width:40px;height:40px;padding:0;color:white;cursor:pointer;display:grid;place-items:center;border-radius:9px}
+.ribbon-inner button:hover{background:#ffffff19}
+.ribbon-inner button:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+.ribbon-inner svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ribbon-inner .ribbon-play svg{width:16px;height:16px;stroke-width:2.7}
+.ribbon-line.is-active,.ribbon-line.is-leaving{visibility:visible}
+.ribbon-line.is-leaving{pointer-events:none}
+.ribbon-progress{height:2px;position:absolute;inset:auto 0 0;background:#72e1bd;pointer-events:none;transform-origin:left center;animation:ribbonClock linear both}
+@keyframes ribbonClock{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes slideIn215{from{transform:translateX(var(--entry))}to{transform:translateX(0)}}
+@keyframes slideOut215{from{transform:translateX(0)}to{transform:translateX(calc(-1 * var(--entry)))}}
+@media(prefers-reduced-motion:no-preference){
+ .sliding .is-active{animation:slideIn215 .62s cubic-bezier(.5,0,.24,1) both}
+ .sliding .is-leaving{animation:slideOut215 .62s cubic-bezier(.5,0,.24,1) both}
+}
+@media(max-width:670px){
+ .ribbon-inner{min-height:48px;padding-inline:3px;grid-template-columns:36px minmax(0,1fr) 36px 36px}
+ .ribbon-inner button{width:36px;height:44px}
+ .ribbon-line{gap:7px;font-size:12px;line-height:1.35;padding:4px 0}
+ .ribbon-line strong{display:block}
+ .ribbon-line strong+span:before{content:none}
+}
+@media(max-width:390px){.ribbon-line{font-size:11.5px}.ribbon-line fg-icon{display:none}}
+@media(prefers-reduced-motion:reduce){.ribbon-progress,.is-leaving{display:none}}

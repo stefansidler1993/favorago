@@ -1,0 +1,127 @@
+:host{display:block;min-width:0;--ht-ink:#102b49;--ht-soft:#4d647a;--ht-line:#dbe7ef;color:var(--ht-ink)}
+.ht-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;width:min(1200px,calc(100% - 2 * var(--hp-pad,24px)));margin:clamp(32px,4vw,62px) auto;overflow-wrap:anywhere}
+.ht-wrap>*{min-width:0}
+:host fg-icon{flex:none;display:inline-flex}
+:host :is(a,button):focus-visible,#home-reviews article:focus-visible{outline:3px solid #1074ce;outline-offset:3px}
+#home-reviews.ht-public{margin:0;display:block;padding:0;border:0;border-radius:0;background:transparent;scroll-margin-top:115px}
+.ht-label{font-weight:710;font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:#0867bf;line-height:1.4;margin:0 0 9px}
+.ht-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:22px}
+#public-reviews-title{font-weight:770;font-size:clamp(26px,2.75vw,39px);letter-spacing:-.04em;line-height:1.19;text-wrap:balance;color:var(--ht-ink);margin:0}
+#home-reviews.ht-public .reviews-score{flex:none;display:grid;align-content:center;gap:6px;min-width:0;margin:0;border-left:1px solid #ccdce8;padding:0 0 0 26px}
+#home-reviews .reviews-score>span{color:var(--ht-soft);font-size:13px;line-height:1.45}
+#home-reviews .reviews-score .ht-score{display:flex;align-items:center;gap:8px;font-weight:770;color:var(--ht-ink);font-size:31px;letter-spacing:-.04em;line-height:1.1}
+.ht-gold{font-size:24px;color:#a86100}
+#home-reviews .ht-score small{font-size:16px;font-weight:570;letter-spacing:0;color:var(--ht-soft)}
+.ht-voices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+#home-reviews.ht-public .testimonial-card{display:flex;flex-direction:column;grid-column:auto;padding:clamp(18px,2vw,26px);border-radius:20px;border:1px solid var(--ht-line);box-shadow:0 4px 15px #152f5004;min-width:0;align-self:stretch;scroll-margin-top:110px}
+.ht-meta,.ht-author,.ht-done,.ht-foot,.ht-foot>div,.ht-foot>p{display:flex;align-items:center;gap:10px}
+.ht-meta{justify-content:space-between;flex-wrap:wrap}
+.ht-meta time{font-size:12px;color:var(--ht-soft)}
+.ht-meta .testimonial-stars{color:#c5d4e1;line-height:1.3;letter-spacing:0;font-size:19px;gap:3px}
+.ht-meta .testimonial-stars .filled{color:#a65e00}
+#home-reviews .testimonial-card blockquote,.ht-silent{margin:17px 0 24px;font-size:16px;line-height:1.65;color:#1b3852;overflow-wrap:anywhere}
+#home-reviews blockquote.ht-folded{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.ht-silent{color:var(--ht-soft);font-size:14px}
+.ht-read,.reviews-more,.ht-action{display:inline-flex;justify-content:center;align-items:center;line-height:1.4;min-height:44px;max-width:100%;margin:0;border:0;background:none;color:#065ba7;font-size:14px;font-weight:680;text-align:center;text-decoration:none;white-space:normal;overflow-wrap:anywhere}
+.ht-read{margin:-17px 0 11px;align-self:flex-start;padding:0}
+.ht-read:hover,.reviews-more:hover{text-decoration:underline;text-underline-offset:3px}
+.ht-author{margin-top:auto;padding-top:16px;border-top:1px solid #e8eff4}
+.ht-service,.ht-motif{display:grid;place-items:center;position:relative;background:#eaf4ff;color:#0666bb;border-radius:13px;width:43px;height:43px;flex:none}
+.ht-service fg-icon{width:23px;height:23px}
+.ht-author div{min-width:0;display:grid;gap:3px;font-size:13px;line-height:1.45;color:var(--ht-soft)}
+.ht-author .testimonial-author-name{font-size:14px;color:var(--ht-ink);font-weight:680}
+.ht-done{margin:12px 0 0;font-size:12px;font-weight:610;color:#087454;line-height:1.45;gap:6px}
+.ht-done fg-icon{width:15px;height:15px}
+.ht-foot{margin-top:18px;gap:12px 24px;justify-content:space-between;flex-wrap:wrap}
+.ht-foot>p{align-items:flex-start;gap:8px;color:var(--ht-soft);font-size:13px;line-height:1.5;flex:1 1 340px;max-width:62ch}
+.ht-foot>p fg-icon{width:18px;height:18px;color:#087856}
+.ht-foot>div{gap:6px 19px;flex-wrap:wrap}
+.ht-foot .reviews-more{padding:8px 4px}
+.ht-action{gap:11px;background:#fff;border:1px solid #bad6ed;border-radius:13px;padding:11px 17px}
+.ht-action:hover{background:#e4f1ff;border-color:#89b6de}
+.ht-action span{font-size:18px;line-height:1}
+#home-reviews.ht-first{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:20px;padding:25px 29px;background:#f1f7fc;border:1px solid var(--ht-line);border-radius:20px}
+.ht-first .reviews-empty{min-width:0;margin:0;padding:0;border:none;background:transparent}
+.ht-first #public-reviews-title{font-size:clamp(18px,1.8vw,23px);letter-spacing:-.026em;line-height:1.32}
+.ht-first .reviews-empty p{margin:5px 0 0;max-width:76ch;color:var(--ht-soft);font-size:14px;line-height:1.55}
+.ht-motif{width:54px;height:54px;background:#dfefff;border-radius:17px}
+.ht-motif fg-icon{width:27px;height:27px}
+.ht-motif span{position:absolute;top:-3px;right:-4px;border:2px solid #f1f7fc;background:#087856;color:white;width:24px;height:24px;display:grid;place-items:center;font-size:13px;border-radius:50%;line-height:1}
+@media(max-width:920px){
+ #home-reviews.ht-first{grid-template-columns:auto minmax(0,1fr);gap:13px 18px;align-items:start}
+ .ht-first .ht-action{justify-self:start;grid-column:2}
+ .ht-foot>div{margin-left:24px}
+}
+@media(max-width:690px){
+ .ht-wrap{gap:16px}
+ .ht-heading{display:grid;gap:14px;margin-bottom:15px}
+ #home-reviews.ht-public .reviews-score{display:flex;align-items:center;flex-wrap:wrap;gap:6px 13px;border:0;padding:0}
+ #home-reviews .reviews-score .ht-score{font-size:23px;gap:5px}
+ #home-reviews .ht-score small{font-size:14px}
+ .ht-voices{gap:12px;grid-template-columns:minmax(0,1fr)}
+ #home-reviews .testimonial-card blockquote{font-size:15px;margin:13px 0 18px}
+ .ht-author{padding-top:13px}
+ .ht-done{margin-top:9px}
+ .ht-foot>div{width:100%;margin:0;display:grid;grid-template-columns:minmax(0,1fr)}
+ #home-reviews.ht-first{padding:19px;align-items:center;gap:13px}
+ .ht-first .reviews-empty{display:contents}
+ .ht-first .reviews-empty p,.ht-first .ht-action{grid-column:1/-1;width:100%;margin:0}
+ .ht-motif{width:42px;height:42px;border-radius:13px}
+ .ht-motif fg-icon{width:23px;height:23px}
+ .ht-motif span{width:21px;height:21px;font-size:11px}
+}
+/* Keep these refinements on the public disclosure only. Other uses of the shared panel include checkout and receipts. */
+#home-coverage ::ng-deep .trust-panel.compact{margin:0;border:1px solid #cde4dc;border-radius:20px;box-shadow:none;background:#f3faf7;overflow-wrap:anywhere}
+#home-coverage ::ng-deep .trust-panel.compact>details>summary{padding:18px 24px;grid-template-columns:minmax(0,1fr) auto auto;gap:5px 16px}
+#home-coverage ::ng-deep .trust-panel.compact>details>summary:hover{background:#ebf7f1}
+#home-coverage ::ng-deep .trust-panel.compact .trust-compact-header{gap:15px}
+#home-coverage ::ng-deep .trust-panel.compact .trust-compact-header h2{font-size:17px;line-height:1.35;letter-spacing:-.016em}
+#home-coverage ::ng-deep .trust-panel.compact .trust-compact-header p{font-size:14px;margin-top:4px}
+#home-coverage ::ng-deep .trust-panel.compact .trust-compact-header p strong{color:#087454}
+#home-coverage ::ng-deep .trust-panel.compact>details>summary .coverage-disclosure-label{grid-column:2;grid-row:1;font-size:14px;text-decoration:none;color:#075b47}
+#home-coverage ::ng-deep .trust-panel.compact>details>summary .coverage-chevron{grid-column:3;grid-row:1;border-color:#075b47}
+#home-coverage ::ng-deep .trust-panel.compact>details:not([open])>summary .coverage-client-facts{display:none}
+#home-coverage ::ng-deep .trust-panel.compact>details>summary .coverage-client-note{font-size:13px;margin-top:1px}
+#home-coverage ::ng-deep .trust-panel.compact>details>summary:has(.trust-compact-logo) .coverage-client-note{margin-left:51px}
+#home-coverage ::ng-deep .trust-panel.compact>details[open]>summary{margin-bottom:15px}
+@media(max-width:700px){
+ #home-coverage ::ng-deep .trust-panel.compact>details>summary{padding:17px;grid-template-columns:minmax(0,1fr) auto;gap:9px}
+ #home-coverage ::ng-deep .trust-panel.compact .trust-compact-header{gap:11px}
+ #home-coverage ::ng-deep .trust-panel.compact .trust-compact-header h2{font-size:15px}
+ #home-coverage ::ng-deep .trust-panel.compact .trust-compact-header p{font-size:13px}
+ #home-coverage ::ng-deep .trust-panel.compact>details>summary .coverage-disclosure-label{grid-column:1/-1;grid-row:auto;font-size:13px}
+ #home-coverage ::ng-deep .trust-panel.compact>details>summary .coverage-chevron{grid-column:2}
+ #home-coverage ::ng-deep .trust-panel.compact>details>summary:has(.trust-compact-logo) .coverage-client-note{margin:0}
+}
+
+/* The approval badge and insurance have independent eligibility rules. */
+#home-verification{
+ display:grid;grid-template-columns:76px minmax(0,1fr) minmax(0,1.12fr);
+ align-items:center;gap:6px 24px;padding:25px 29px;
+ border:1px solid #cfe6e1;border-radius:20px;
+ background:linear-gradient(108deg,#edf8ff,#effbf4 73%);scroll-margin-top:110px
+}
+.ht-verified-art{grid-row:1/3;width:100%;height:auto}
+#ht-verified-title{margin:0;align-self:end;font-weight:770;font-size:clamp(18px,1.8vw,23px);line-height:1.3;letter-spacing:-.027em;color:var(--ht-ink)}
+#home-verification p{grid-column:2;margin:0;align-self:start;color:#405d70;font-size:14px;line-height:1.55;max-width:61ch;text-wrap:pretty}
+#home-verification ul{display:grid;grid-column:3;grid-row:1/3;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;list-style:none;margin:0;padding:7px 0 7px 24px;border-left:1px solid #c4e2d8}
+#home-verification li{display:flex;gap:8px;align-items:center;font-size:14px;line-height:1.4;font-weight:610;color:#183f42;margin:0;padding:0;hyphens:auto;text-wrap:pretty}
+#home-verification fg-icon{width:20px;height:20px;border-radius:50%;padding:3px;color:white;background:#087856}
+@media(max-width:1110px){
+ #home-verification{grid-template-columns:65px minmax(0,.9fr) minmax(0,1fr);gap:6px 18px;padding:21px}
+ #home-verification ul{padding-left:17px;gap:10px 13px}
+ #home-verification li{font-size:13px}
+}
+@media(max-width:980px){
+ #home-verification{grid-template-columns:60px minmax(0,1fr);gap:7px 17px}
+ #home-verification ul{grid-column:1/-1;grid-row:auto;padding:13px 0 0;border-left:none;border-top:1px solid #c4e2d8;margin-top:6px}
+}
+@media(max-width:590px){
+ #home-verification{grid-template-columns:43px minmax(0,1fr);padding:18px;gap:12px}
+ .ht-verified-art{grid-row:1}
+ #ht-verified-title{align-self:center}
+ #home-verification p{grid-column:1/-1}
+ #home-verification ul{margin-top:0;grid-template-columns:minmax(0,1fr)}
+ #home-verification li{font-size:13px;gap:6px}
+ #home-verification fg-icon{width:17px;height:17px;padding:2px}
+}

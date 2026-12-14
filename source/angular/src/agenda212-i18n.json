@@ -1,0 +1,7 @@
+{
+  "de": {"previous":"Vorheriger Tag mit Terminen","next":"Nächster Tag mit Terminen"},
+  "en": {"previous":"Previous day with appointments","next":"Next day with appointments"},
+  "es": {"previous":"Día anterior con servicios","next":"Siguiente día con servicios"},
+  "fr": {"previous":"Jour précédent avec des rendez-vous","next":"Prochain jour avec des rendez-vous"},
+  "it": {"previous":"Giorno precedente con appuntamenti","next":"Prossimo giorno con appuntamenti"}
+}

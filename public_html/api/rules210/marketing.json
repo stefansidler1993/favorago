@@ -1,0 +1,138 @@
+{
+  "reward_chf": {
+    "type": "number",
+    "label": "Importe por nuevo referido",
+    "min": 1,
+    "max": 500,
+    "default": 20,
+    "step": 1,
+    "unit": "CHF",
+    "help": "Las invitaciones ya registradas mantienen su importe."
+  },
+  "points_per_visit": {
+    "type": "number",
+    "label": "Puntos por servicio pagado y completado",
+    "min": 0,
+    "max": 1000,
+    "default": 0,
+    "step": 1,
+    "unit": "",
+    "help": "Cero desactiva el programa. Se incluyen servicios anteriores."
+  },
+  "campaigns": {
+    "type": "rows",
+    "label": "Campañas automáticas para reservas puntuales",
+    "default": [],
+    "private": true,
+    "max": 40,
+    "help": "Se aplica la mejor oferta. Cada código comparte presupuesto e historial. Para empezar otra campaña utiliza un código nuevo.",
+    "columns": {
+      "enabled": {
+        "type": "bool",
+        "label": "Activar campaña",
+        "default": false
+      },
+      "code": {
+        "type": "text",
+        "label": "Código único",
+        "default": "",
+        "max": 32,
+        "help": "Letras, cifras y guiones."
+      },
+      "trigger": {
+        "type": "select",
+        "label": "Clientes",
+        "default": "welcome",
+        "options": {
+          "welcome": "Primera compra",
+          "invited": "Primera compra con invitación",
+          "birthday": "Cumpleaños",
+          "visits": "Servicios completados",
+          "inactive": "Días de inactividad",
+          "zone": "Por localidad",
+          "points": "Canje de puntos"
+        }
+      },
+      "percent": {
+        "type": "number",
+        "label": "Descuento",
+        "min": 1,
+        "max": 99,
+        "default": 15,
+        "step": 1,
+        "unit": "%"
+      },
+      "threshold": {
+        "type": "number",
+        "label": "Servicios, días o puntos necesarios",
+        "min": 1,
+        "max": 100000,
+        "default": 5,
+        "step": 1,
+        "unit": ""
+      },
+      "postcodes": {
+        "type": "text",
+        "label": "Códigos postales separados por comas",
+        "default": "",
+        "max": 500
+      },
+      "budget_chf": {
+        "type": "number",
+        "label": "Presupuesto máximo",
+        "min": 1,
+        "max": 1000000,
+        "default": 100,
+        "step": 1,
+        "unit": "CHF",
+        "help": "Reserva el importe del descuento al confirmar la solicitud."
+      },
+      "starts_on": {
+        "type": "date",
+        "label": "Desde",
+        "default": ""
+      },
+      "ends_on": {
+        "type": "date",
+        "label": "Hasta",
+        "default": ""
+      }
+    }
+  },
+  "banners": {
+    "type": "rows",
+    "label": "Anuncios en la portada",
+    "default": [],
+    "max": 8,
+    "columns": {
+      "enabled": {
+        "type": "bool",
+        "label": "Mostrar anuncio",
+        "default": false
+      },
+      "title": {
+        "type": "localized",
+        "label": "Título",
+        "default": {},
+        "max": 100
+      },
+      "message": {
+        "type": "localized",
+        "label": "Mensaje",
+        "default": {},
+        "max": 280
+      },
+      "starts_on": {
+        "type": "date",
+        "label": "Desde",
+        "default": ""
+      },
+      "ends_on": {
+        "type": "date",
+        "label": "Hasta",
+        "default": ""
+      }
+    },
+    "private": true
+  }
+}

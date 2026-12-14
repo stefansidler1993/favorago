@@ -1,0 +1,145 @@
+@let lead=hero('newHeroLead');
+@let accent=hero('newHeroAccent');
+@let cover=app.general210().hero_image||'';
+@let longTitle=lead.length>19||accent.length>19||hero('heroTag').length>27;
+<section class="hero hp-intro" [class.hp-long]="longTitle" [class.hp-empty]="!slides().length&&!cover" aria-labelledby="hp-title">
+ <fg-hero-slider #gallery [ids]="slides()" [services]="cards()" [reviews]="app.data().publicReviews" [cover]="cover" [lang]="app.lang()" (choose)="open($event)"/>
+ <div class="hp-wrap hp-top">
+  <div class="hp-heading">
+   <span class="hp-label">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="0" y="0" width="24" height="24" rx="5" fill="#db232c"/><path fill="white" d="M10 4.5h4V10h5.5v4H14v5.5h-4V14H4.5v-4H10z"/></svg>
+    {{hero('heroTag')}}
+   </span>
+   <h1 id="hp-title" class="hero-value-title">{{lead}}<br><em>{{accent}}
+    @if(!longTitle){<svg viewBox="0 0 260 15" preserveAspectRatio="none" aria-hidden="true"><path d="M1 13Q86 -7 245 5Q262 7 257 11Q113 4 7 15Z" fill="#79d9a5"/></svg>}
+   </em></h1>
+   <p class="hp-description" [class.hp-edited]="customText">{{hero('heroSub')}}</p>
+  </div>
+  <form ngNativeValidate class="search-bar hp-search" role="search" (ngSubmit)="submit()">
+   <div class="hp-find">
+    <fg-icon name="search" aria-hidden="true"/>
+    <div class="hp-entry">
+     <label for="hp-service">{{t('need')}}</label>
+     <input #field name="service" id="hp-service" role="combobox" aria-autocomplete="list" enterkeyhint="search" autocomplete="off" maxlength="160"
+       [attr.aria-expanded]="choices().length>0" [attr.aria-controls]="choices().length?'hp-options':null"
+       [attr.aria-activedescendant]="choices()[selected()]?'hp-option-'+selected():null"
+       [placeholder]="app.searchFocused?'':(gallery.paused()||gallery.scenes().length<2||app.announcementPaused()||!dynamicExamples()?staticExample():app.searchExampleText())"
+       [ngModel]="app.search" (ngModelChange)="change($event)" (keydown)="key($event)"
+       (focus)="app.searchFocused=true;change(app.search)" (blur)="app.searchFocused=false;hide()">
+    </div>
+    @if(app.search){
+     <button type="button" class="hp-clear" [attr.aria-label]="copy('clear')" (click)="field.focus();reset()"><fg-icon name="close"/></button>
+    }
+    @if(choices().length){
+     <ul id="hp-options" role="listbox" [attr.aria-label]="copy('suggestion')">
+      @for(c of choices();track c.id;let i=$index){
+       <li role="option" [id]="'hp-option-'+i" [attr.aria-selected]="selected()===i" (pointerdown)="$event.preventDefault()" (click)="open(c.id)">
+        <fg-icon [name]="c.id"/><span>{{c.name}}</span><small>{{c.rate?copy('from')+' '+c.rate+' / '+t('hour'):copy('quote')}}</small>
+       </li>
+      }
+     </ul>
+    }
+   </div>
+   <div class="hp-location">
+    <fg-icon name="pin" aria-hidden="true"/>
+    <fg-address mode="place" [postcode]="app.postcode" [city]="app.searchCity" [lang]="app.lang()" (changeAddress)="app.setSearchPlace($event)"/>
+   </div>
+   <button class="hp-go" type="submit">
+    {{copy('search')}} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+   </button>
+  </form>
+  @if(popular().length){
+   <div class="hp-shortcuts" role="group" [attr.aria-label]="copy('popularNav')">
+    @for(c of popular();track c.id){
+     <button type="button" [attr.data-shortcut]="c.id" (click)="open(c.id)">
+      <fg-icon [name]="c.id" aria-hidden="true"/><span>{{c.name}}</span>
+     </button>
+    }
+   </div>
+  }
+  <div class="hp-assurance">
+   <span><fg-icon name="calendar"/>{{copy('save')}}</span>
+   <span><fg-icon name="check"/>{{copy('price')}}</span>
+   @if(score()){
+    <button type="button" (click)="scrollReviews(trust)"><span aria-hidden="true">★</span>{{score()}}</button>
+   }@else{<span><fg-icon name="message"/>{{copy('contact')}}</span>}
+  </div>
+ </div>
+</section>
+<section class="home-catalog hp-wrap" aria-labelledby="hp-services">
+ <div class="hp-catalog-head">
+  <h2 id="hp-services">{{copy('popular')}}</h2>
+  <a class="hp-all" href="#services" [attr.aria-label]="t('all')" (click)="reset()">{{copy('all')}}
+   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+  </a>
+ </div>
+ <div class="hp-grid" id="home-service-cards">
+  @for(c of cards().slice(0,app.homeServiceCount);track c.id){
+   <article class="hp-card" [attr.data-service]="c.id" [class.hp-current]="panel()?.id===c.id">
+    <button type="button" class="hp-main" [attr.aria-label]="t('catalogChoose')+' · '+c.name"
+            [attr.aria-describedby]="'hp-info-'+c.id" (click)="open(c.id)">
+     <span class="hp-art" aria-hidden="true"><span></span>
+      @if(c.popular){
+       <b class="hp-badge">
+        <svg viewBox="0 0 24 24"><path d="m12 2 3.05 6.33L22 9.25l-5 4.91L18.18 21 12 17.75 5.82 21 7 14.16 2 9.25l6.95-.92Z"/></svg>
+        {{copy('badge')}}
+       </b>
+      }
+     </span>
+     <span class="hp-detail" [id]="'hp-info-'+c.id">
+      <strong>{{c.name}}</strong>
+      <span class="hp-pitch">{{c.pitch}}</span>
+      <span class="hp-rate">@if(c.rate){<span>{{copy('from')}}</span> <b>{{c.rate}}</b> / {{t('hour')}}}@else{<b>{{copy('quote')}}</b>}</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+     </span>
+    </button>
+    @if(c.tasks.length){
+     <button type="button" class="hp-toggle" [id]="'hp-toggle-'+c.id" [attr.aria-expanded]="panel()?.id===c.id"
+             [attr.aria-controls]="panel()?.id===c.id?'hp-tasks-'+c.id:null"
+             [attr.aria-label]="(panel()?.id===c.id?copy('hide'):copy('tasks'))+' · '+c.name+' ('+c.tasks.length+')'"
+             (click)="toggleTasks(c.id)" (keydown.escape)="closeTasks(c.id)">
+      <span>{{copy('tasks')}}</span><b>{{c.tasks.length}}</b>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+     </button>
+    }
+   </article>
+   @if(panel()?.id===c.id){
+    <section class="hp-menu" [id]="'hp-tasks-'+c.id" [attr.aria-labelledby]="'hp-task-title-'+c.id"
+          [style.--desk]="panelRow(4)" [style.--small]="panelRow(2)" (keydown.escape)="closeTasks(c.id)">
+     <div class="hp-menu-head">
+      <h3 [id]="'hp-task-title-'+c.id">{{c.name}} · {{copy('taskHeading')}} ({{c.tasks.length}})</h3>
+      <button type="button" [attr.aria-label]="copy('hide')" (click)="closeTasks(c.id)"><fg-icon name="close"/></button>
+     </div>
+     <ul tabindex="0" [attr.aria-label]="copy('taskHeading')">
+      @for(task of c.tasks;track task.id){
+       <li><span class="task-example-thumb" aria-hidden="true" [style]="task.thumbnail()"></span>{{task.name}}</li>
+      }
+     </ul>
+     <div class="hp-menu-action">
+      <p>{{t('categoryTasksScope')}}</p>
+      <button type="button" (click)="open(c.id)">{{t('catalogChoose')}} <span aria-hidden="true">→</span></button>
+     </div>
+    </section>
+   }
+  }@empty{<p role="status">{{app.loading()?t('loading'):copy('empty')}}</p>}
+ </div>
+ @if(cards().length>4){
+  <div class="home-load-more">
+   @if(app.homeServiceCount<cards().length){
+    <button type="button" aria-controls="home-service-cards" (click)="app.homeServiceCount=app.homeServiceCount+4">{{t('homeLoadMore')}} <span aria-hidden="true">+</span></button>
+   }
+   <span role="status">{{cards().slice(0,app.homeServiceCount).length}} / {{cards().length}} {{t('services')}}</span>
+  </div>
+ }
+</section>
+@for(banner of app.data().activeBanners||[];track $index){
+ <section class="hp-wrap campaign-banner210">
+  <svg viewBox="0 0 24 24" aria-hidden="true" class="hp-offer-mark"><path d="M2.5 12.5v-9h9l10 10-8 8z"/><circle cx="7.5" cy="8.25" r="1.25"/></svg>
+  <div><h2>{{app.bannerText210(banner.title)}}</h2>@if(app.bannerText210(banner.message)){<p>{{app.bannerText210(banner.message)}}</p>}</div>
+  <a href="#services" (click)="reset()">{{t('services')}} <span aria-hidden="true">→</span></a>
+ </section>
+}
+<div #trust class="hp-trust">
+ @defer(on immediate){<fg-home-trust213 [app]="app"/>}
+</div>
+@defer(on immediate){<fg-home-story213 [app]="app"/>}

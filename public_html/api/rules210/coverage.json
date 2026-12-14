@@ -1,0 +1,102 @@
+{
+  "zones": {
+    "type": "rows",
+    "label": "Zonas de servicio",
+    "default": [],
+    "columns": {
+      "name": {
+        "type": "text",
+        "label": "Zona o municipio",
+        "default": "",
+        "max": 120
+      },
+      "canton": {
+        "type": "text",
+        "label": "Siglas del cantón",
+        "default": "",
+        "max": 2
+      },
+      "postcodes": {
+        "type": "text",
+        "label": "Códigos postales",
+        "default": "",
+        "max": 1000
+      },
+      "distance": {
+        "type": "number",
+        "label": "Distancia desde la base",
+        "default": 0,
+        "min": 0,
+        "max": 1000,
+        "step": 0.1,
+        "unit": "km"
+      },
+      "active": {
+        "type": "bool",
+        "label": "Zona activa",
+        "default": true
+      }
+    },
+    "max": 100,
+    "help": "Separa los códigos de cuatro cifras con comas. Al añadir zonas solo se admiten los códigos activos. Sin zonas se mantiene la cobertura anterior.",
+    "service": true
+  },
+  "blocked_cantons": {
+    "type": "text",
+    "label": "Cantones desactivados",
+    "default": "",
+    "max": 100,
+    "help": "Usa las siglas de los cantones definidos en las zonas, separadas por comas.",
+    "service": true
+  },
+  "radius_km": {
+    "type": "number",
+    "label": "Radio de cobertura desde la base",
+    "default": 0,
+    "min": 0,
+    "max": 1000,
+    "step": 1,
+    "unit": "km",
+    "help": "Usa la distancia configurada en cada zona. Cero desactiva el límite.",
+    "service": true
+  },
+  "waitlist": {
+    "type": "bool",
+    "label": "Lista de espera fuera de cobertura",
+    "default": false,
+    "help": "El cliente puede abrir una solicitud de aviso en Soporte. No se realiza ningún cobro.",
+    "service": true
+  },
+  "distances": {
+    "type": "rows",
+    "label": "Trayectos entre códigos postales",
+    "default": [],
+    "columns": {
+      "origin": {
+        "type": "text",
+        "label": "Código del colaborador",
+        "default": "",
+        "max": 4
+      },
+      "destination": {
+        "type": "text",
+        "label": "Código del cliente",
+        "default": "",
+        "max": 4
+      },
+      "km": {
+        "type": "number",
+        "label": "Distancia del trayecto",
+        "default": 1,
+        "min": 0,
+        "max": 1000,
+        "step": 0.1,
+        "unit": "km"
+      }
+    },
+    "max": 100,
+    "private": true,
+    "help": "Registra las distancias para asignar por proximidad. Cada trayecto se aplica en ambos sentidos. No se usa la ubicación en tiempo real.",
+    "service": true
+  }
+}

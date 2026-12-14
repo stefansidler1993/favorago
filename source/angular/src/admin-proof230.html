@@ -1,0 +1,104 @@
+@let s=state;
+@let tx=text;
+@let p=labels;
+@let t=shared;
+<section class="proof230" data-document="permit" [attr.aria-label]="p.title" [attr.aria-busy]="!!working()">
+  <header>
+    <span class="emblem230"><fg-icon name="briefcase" aria-hidden="true"/></span>
+    <h3>{{p.title}}</h3>
+    <span role="status" class="status227" [attr.data-status]="s.status">{{p[s.status]}}</span>
+  </header>
+  @if(s.status==='unavailable'){<p>{{tx.unavailable}}</p>}
+  @else if(s.status==='missing'){<p>{{tx.missing}}</p>}
+  @else{
+    @if(s.status==='declared'||s.status==='resubmit'||s.status==='reviewed'){
+      <p class="note230">{{tx.legacy}}</p>
+    }
+    @if(s.situation||s.hasFile||s.reviewedAt){
+      <dl>
+        @if(s.situation){<div><dt>{{tx.situation}}</dt><dd>{{tx[s.situation]}}</dd></div>}
+        @if(s.proofType){<div><dt>{{tx.document}}</dt><dd>{{kindLabel(s.proofType)}}</dd></div>}
+        @if(s.hasFile&&s.uploadedAt){<div><dt>{{t.received}}</dt><dd>{{date(s.uploadedAt)}}</dd></div>}
+        @if(s.reviewedAt){<div><dt>{{t.reviewDate}}</dt><dd>{{date(s.reviewedAt)}}</dd></div>}
+        @if(s.status!=='pending'&&s.validUntil){<div><dt>{{tx.validUntil}}</dt><dd>{{date(s.validUntil)}}</dd></div>}
+        @if(s.status==='verified'&&!s.validUntil&&s.situation==='other'){<div><dt>{{tx.validUntil}}</dt><dd>{{tx.noExpiry}}</dd></div>}
+        @if(s.hasFile&&s.keep){<div><dt>{{retentionTag234(lang)}}</dt><dd>{{retained234(lang)}}</dd></div>}
+        @else if(s.hasFile&&s.expiresAt){<div><dt>{{tx.stored}}</dt><dd>{{date(s.expiresAt)}}</dd></div>}
+      </dl>
+    }
+    @if(s.status==='rejected'&&s.reason){<p class="alert230">{{tx[s.reason]}}</p>}
+    @if(s.hasFile){
+      <button type="button" class="button download230" data-action="download" (click)="send('download')" [disabled]="!!working()">
+        <fg-icon name="upload" aria-hidden="true"/>{{t.download}}
+      </button>
+    }
+    @if(s.status==='pending'){
+      @if(reused){
+        <div class="identity230">
+          <strong>Stripe Identity</strong>
+          @if(hasReference){<code dir="ltr">{{s.identityReference}}</code><p>{{tx.compare}}</p>}
+          @else{<p class="alert230">{{tx.identityUnavailable}}</p>}
+        </div>
+      }@else if(!downloaded()){
+        <p class="muted230">{{tx.beforeReview}}</p>
+      }
+      <div class="review230">
+        <label>{{t.decision}}
+          <select #decision name="reason" [value]="reason" [disabled]="!!working()||!canReview" (change)="setReason(decision.value)">
+            <option value="">{{tx.verify}}</option>
+            <optgroup [label]="tx.reject">
+              @for(r of rejections;track r){<option [value]="r">{{tx[r]}}</option>}
+            </optgroup>
+          </select>
+        </label>
+        @if(!reason){
+          @if(legacyUpload){
+            <label>{{tx.situation}}
+              <select #basis name="situation" [value]="situation" [disabled]="!!working()||!canReview" (change)="setSituation(basis.value)" required>
+                <option value="">{{tx.select}}</option>
+                @for(k of situations;track k){<option [value]="k">{{tx[k]}}</option>}
+              </select>
+            </label>
+            @if(kinds.length>1){
+              <label>{{tx.document}}
+                <select #kind name="proofType" [value]="proofType" [disabled]="!!working()||!canReview" (change)="setProof(kind.value)" required>
+                  <option value="">{{tx.select}}</option>
+                  @for(k of kinds;track k){<option [value]="k">{{kindLabel(k)}}</option>}
+                </select>
+              </label>
+            }
+          }
+          @if(!noExpiry){
+            <label>{{tx.validUntil}}
+              <input #until name="validUntil" type="date" required [min]="today" max="9999-12-31" [value]="validUntil" [disabled]="!!working()||!canReview||lockedDate"
+                (input)="validUntil=until.value;confirmed=false">
+            </label>
+            @if(validUntil&&validUntil<today){<p class="alert230" role="alert">{{tx.outdated}}</p>}
+          }
+          @if(situation==='other'){
+            <label class="check230">
+              <input #indefinite name="noExpiry" type="checkbox" [checked]="noExpiry" [disabled]="!!working()||!canReview" (change)="noExpiry=indefinite.checked;confirmed=false">
+              <span>{{tx.noExpiry}}</span>
+            </label>
+          }
+        }
+        <label class="check230">
+          <input #ack name="confirmed" type="checkbox" [checked]="confirmed" [disabled]="!!working()||!canReview" (change)="setConfirmed(ack.checked)">
+          <span>{{reason?tx.confirmReject:situation==='swiss'?tx.confirmSwiss:tx.confirm}}</span>
+        </label>
+        <button type="button" class="button submit230" [attr.data-action]="reason?'reject':'verify'" (click)="send('review')" [disabled]="!valid">
+          {{reason?tx.reject:tx.verify}}
+        </button>
+      </div>
+    }
+  }
+  @if(error();as key){
+    <div class="alert230" role="alert">
+      {{key==='conflict'||key==='serverError'?t[key]:tx[key]}}
+      @if(key==='conflict'||key==='forbidden'){
+        <button type="button" class="button download230" (click)="reload()">{{t.reload}}</button>
+      }
+    </div>
+  }@else if(working()){<p role="status">{{t.working}}</p>}
+  @else if(saved()){<p class="ok230" role="status">{{t.recorded}}</p>}
+</section>

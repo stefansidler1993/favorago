@@ -1,0 +1,1088 @@
+{
+  "booking": [
+    {
+      "field": "lead_hours",
+      "de": "Mindestvorlauf",
+      "en": "Minimum notice",
+      "es": "Anticipación mínima",
+      "fr": "Délai minimum",
+      "it": "Preavviso minimo"
+    },
+    {
+      "field": "allow_urgent",
+      "de": "Kurzfristige Buchungen zulassen",
+      "en": "Allow last-minute bookings",
+      "es": "Permitir reservas de última hora",
+      "fr": "Autoriser les réservations de dernière minute",
+      "it": "Consenti prenotazioni dell’ultimo minuto"
+    },
+    {
+      "field": "horizon_days",
+      "de": "Maximale Vorausbuchung in Tagen",
+      "en": "Maximum days in advance",
+      "es": "Días de anticipación máxima",
+      "fr": "Délai maximal en jours",
+      "it": "Massimo anticipo in giorni"
+    },
+    {
+      "field": "min_hours",
+      "de": "Mindestdauer",
+      "en": "Minimum duration",
+      "es": "Duración mínima",
+      "fr": "Durée minimale",
+      "it": "Durata minima"
+    },
+    {
+      "field": "max_hours",
+      "de": "Höchstdauer",
+      "en": "Maximum duration",
+      "es": "Duración máxima",
+      "fr": "Durée maximale",
+      "it": "Durata massima"
+    },
+    {
+      "field": "gap_minutes",
+      "de": "Wegzeit zwischen Einsätzen",
+      "en": "Travel between jobs",
+      "es": "Traslado entre servicios",
+      "fr": "Trajet entre deux missions",
+      "it": "Spostamento tra servizi"
+    },
+    {
+      "field": "confirm_hours",
+      "de": "Automatische Bestätigung",
+      "en": "Automatic confirmation",
+      "es": "Confirmación automática",
+      "fr": "Confirmation automatique",
+      "it": "Conferma automatica"
+    },
+    {
+      "field": "capacity",
+      "de": "Gleichzeitige Buchungen je Gebiet",
+      "en": "Simultaneous bookings per area",
+      "es": "Reservas simultáneas por zona",
+      "fr": "Réservations simultanées par zone",
+      "it": "Prenotazioni simultanee per zona"
+    },
+    {
+      "field": "windows",
+      "de": "Zeiten nach Wochentag",
+      "en": "Hours by weekday",
+      "es": "Horario por día de la semana",
+      "fr": "Horaires par jour",
+      "it": "Orari per giorno"
+    },
+    {
+      "field": "holidays",
+      "de": "Feiertage und Sperrtage",
+      "en": "Holidays and blocked days",
+      "es": "Festivos y días bloqueados",
+      "fr": "Jours fériés et bloqués",
+      "it": "Festività e giorni bloccati"
+    }
+  ],
+  "pricing": [
+    {
+      "field": "rounding",
+      "de": "Abrechnungseinheit",
+      "en": "Billing increments",
+      "es": "Redondeo de la facturación",
+      "fr": "Arrondi de la facturation",
+      "it": "Arrotondamento della fatturazione"
+    },
+    {
+      "field": "minimum",
+      "de": "Mindestpreis pro Einsatz",
+      "en": "Minimum per visit",
+      "es": "Mínimo por visita",
+      "fr": "Minimum par intervention",
+      "it": "Minimo per intervento"
+    },
+    {
+      "field": "sunday_pct",
+      "de": "Sonntage",
+      "en": "Sundays",
+      "es": "Domingos",
+      "fr": "Dimanches",
+      "it": "Domeniche"
+    },
+    {
+      "field": "holiday_pct",
+      "de": "Feiertage",
+      "en": "Public holidays",
+      "es": "Festivos",
+      "fr": "Jours fériés",
+      "it": "Giorni festivi"
+    },
+    {
+      "field": "night_pct",
+      "de": "Nachtzuschlag",
+      "en": "Night hours",
+      "es": "Horario nocturno",
+      "fr": "Horaire de nuit",
+      "it": "Fascia notturna"
+    },
+    {
+      "field": "night_from",
+      "de": "Beginn der Nachtzeit",
+      "en": "Night hours start",
+      "es": "Inicio del horario nocturno",
+      "fr": "Début de la période de nuit",
+      "it": "Inizio della fascia notturna"
+    },
+    {
+      "field": "night_until",
+      "de": "Ende der Nachtzeit",
+      "en": "Night hours end",
+      "es": "Fin del horario nocturno",
+      "fr": "Fin de la période de nuit",
+      "it": "Fine della fascia notturna"
+    },
+    {
+      "field": "urgent_fee",
+      "de": "Zuschlag für kurzfristige Buchungen",
+      "en": "Short-notice fee",
+      "es": "Suplemento por urgencia",
+      "fr": "Supplément pour urgence",
+      "it": "Supplemento per urgenza"
+    },
+    {
+      "field": "urgent_hours",
+      "de": "Frist für kurzfristige Buchungen",
+      "en": "Short-notice threshold",
+      "es": "Umbral de urgencia",
+      "fr": "Seuil d’urgence",
+      "it": "Soglia di urgenza"
+    },
+    {
+      "field": "km_fee",
+      "de": "Anfahrt pro Kilometer",
+      "en": "Travel per kilometre",
+      "es": "Desplazamiento por kilómetro",
+      "fr": "Déplacement par kilomètre",
+      "it": "Trasferta al chilometro"
+    },
+    {
+      "field": "included_km",
+      "de": "Inbegriffene Kilometer",
+      "en": "Included kilometres",
+      "es": "Kilómetros incluidos",
+      "fr": "Kilomètres inclus",
+      "it": "Chilometri inclusi"
+    },
+    {
+      "field": "zone_fees",
+      "de": "Zuschläge nach PLZ",
+      "en": "Postcode surcharges",
+      "es": "Suplementos por código postal",
+      "fr": "Suppléments par code postal",
+      "it": "Supplementi per codice postale"
+    },
+    {
+      "field": "override_commission",
+      "de": "Eigene Provision verwenden",
+      "en": "Use a custom commission",
+      "es": "Usar una comisión específica",
+      "fr": "Utiliser une commission spécifique",
+      "it": "Usa una commissione specifica"
+    },
+    {
+      "field": "commission",
+      "de": "Individuelle FavoraGo-Provision",
+      "en": "Custom FavoraGo commission",
+      "es": "Comisión específica de FavoraGo",
+      "fr": "Commission spécifique de FavoraGo",
+      "it": "Commissione specifica di FavoraGo"
+    }
+  ],
+  "coverage": [
+    {
+      "field": "zones",
+      "de": "Einsatzgebiete",
+      "en": "Service areas",
+      "es": "Zonas de servicio",
+      "fr": "Zones de service",
+      "it": "Zone di servizio"
+    },
+    {
+      "field": "blocked_cantons",
+      "de": "Deaktivierte Kantone",
+      "en": "Disabled cantons",
+      "es": "Cantones desactivados",
+      "fr": "Cantons désactivés",
+      "it": "Cantoni disattivati"
+    },
+    {
+      "field": "radius_km",
+      "de": "Umkreis ab Standort",
+      "en": "Radius from base",
+      "es": "Radio de cobertura desde la base",
+      "fr": "Rayon depuis la base",
+      "it": "Raggio dalla sede"
+    },
+    {
+      "field": "waitlist",
+      "de": "Warteliste ausserhalb des Gebiets",
+      "en": "Waitlist outside coverage",
+      "es": "Lista de espera fuera de cobertura",
+      "fr": "Liste d’attente hors zone",
+      "it": "Lista di attesa fuori zona"
+    },
+    {
+      "field": "distances",
+      "de": "Strecken zwischen PLZ",
+      "en": "Routes between postcodes",
+      "es": "Trayectos entre códigos postales",
+      "fr": "Trajets entre codes postaux",
+      "it": "Tragitti tra codici postali"
+    }
+  ],
+  "partners": [
+    {
+      "field": "offer_minutes",
+      "de": "Annahmefrist",
+      "en": "Offer response time",
+      "es": "Tiempo para aceptar la oferta",
+      "fr": "Délai d’acceptation",
+      "it": "Tempo per accettare"
+    },
+    {
+      "field": "assignment",
+      "de": "Priorität bei der Vergabe",
+      "en": "Assignment priority",
+      "es": "Prioridad de asignación",
+      "fr": "Priorité d’attribution",
+      "it": "Priorità di assegnazione"
+    },
+    {
+      "field": "radius_km",
+      "de": "Maximale Anfahrt",
+      "en": "Maximum partner travel",
+      "es": "Desplazamiento máximo del colaborador",
+      "fr": "Trajet maximal du prestataire",
+      "it": "Spostamento massimo del collaboratore"
+    },
+    {
+      "field": "min_rating",
+      "de": "Mindestbewertung",
+      "en": "Minimum rating",
+      "es": "Valoración mínima",
+      "fr": "Note minimale",
+      "it": "Valutazione minima"
+    },
+    {
+      "field": "max_day",
+      "de": "Tägliches Auftragslimit",
+      "en": "Daily job limit",
+      "es": "Máximo de trabajos diarios",
+      "fr": "Maximum de missions par jour",
+      "it": "Massimo di lavori al giorno"
+    },
+    {
+      "field": "cash_jobs",
+      "de": "Bisherige Aufträge für Barzahlung",
+      "en": "Previous jobs to accept cash",
+      "es": "Servicios previos para aceptar efectivo",
+      "fr": "Missions précédentes pour accepter les espèces",
+      "it": "Lavori precedenti per accettare contanti"
+    },
+    {
+      "field": "allow_preferred",
+      "de": "Frühere Partner zur Auswahl anbieten",
+      "en": "Allow customers to choose a previous partner",
+      "es": "Permitir elegir al colaborador anterior",
+      "fr": "Permettre de choisir un ancien prestataire",
+      "it": "Consenti di scegliere un collaboratore precedente"
+    },
+    {
+      "field": "before",
+      "de": "Vorher-Foto mit Zustimmung",
+      "en": "Before photo with consent",
+      "es": "Foto previa con autorización",
+      "fr": "Photo initiale avec accord",
+      "it": "Foto iniziale con consenso"
+    },
+    {
+      "field": "after",
+      "de": "Erinnerung an das freiwillige Abschlussfoto",
+      "en": "Optional result photo reminder",
+      "es": "Recordatorio de foto final opcional",
+      "fr": "Rappel de photo finale facultative",
+      "it": "Promemoria per la foto finale facoltativa"
+    },
+    {
+      "field": "start_pin",
+      "de": "Kunden-PIN für den Start",
+      "en": "Customer PIN to start",
+      "es": "PIN del cliente para iniciar",
+      "fr": "PIN client de début",
+      "it": "PIN cliente per iniziare"
+    },
+    {
+      "field": "finish_pin",
+      "de": "Kunden-PIN zum Abschluss",
+      "en": "Customer PIN to finish",
+      "es": "PIN del cliente para terminar",
+      "fr": "PIN client de fin",
+      "it": "PIN cliente per terminare"
+    },
+    {
+      "field": "required_docs",
+      "de": "Erforderliche Dokumente",
+      "en": "Required documents",
+      "es": "Documentos obligatorios",
+      "fr": "Documents requis",
+      "it": "Documenti richiesti"
+    },
+    {
+      "field": "documents",
+      "de": "Verzeichnis geprüfter Dokumente",
+      "en": "Verified document register",
+      "es": "Registro de documentos verificados",
+      "fr": "Registre des documents vérifiés",
+      "it": "Registro dei documenti verificati"
+    },
+    {
+      "field": "remind_days",
+      "de": "Ablauferinnerung",
+      "en": "Expiry reminder",
+      "es": "Aviso previo al vencimiento",
+      "fr": "Rappel avant expiration",
+      "it": "Promemoria di scadenza"
+    }
+  ],
+  "documents": [
+    {
+      "field": "file_limit_mb",
+      "de": "Maximale Dateigrösse",
+      "en": "Maximum file size",
+      "es": "Tamaño máximo por archivo",
+      "fr": "Taille maximale par fichier",
+      "it": "Dimensione massima per file"
+    },
+    {
+      "field": "permit_enabled",
+      "de": "Arbeitsbewilligung und Nachweise",
+      "en": "Work permit and supporting evidence",
+      "es": "Permiso de trabajo y justificantes",
+      "fr": "Permis de travail et justificatifs",
+      "it": "Permesso di lavoro e giustificativi"
+    },
+    {
+      "field": "permit_reuse",
+      "de": "Geprüfte Schweizer Identität erneut verwenden",
+      "en": "Allow reuse of verified Swiss identity",
+      "es": "Permitir reutilizar la identidad suiza verificada",
+      "fr": "Autoriser la réutilisation de l’identité suisse vérifiée",
+      "it": "Consenti il riutilizzo dell’identità svizzera verificata"
+    },
+    {
+      "field": "permit_reminder",
+      "de": "An ausstehende Arbeitsbewilligung erinnern",
+      "en": "Remind about a missing work permit",
+      "es": "Recordar el permiso pendiente",
+      "fr": "Rappeler le permis manquant",
+      "it": "Ricorda il permesso mancante"
+    },
+    {
+      "field": "permit_days",
+      "de": "Warntage vor Ablauf der Bewilligung",
+      "en": "Days of notice before permit expiry",
+      "es": "Días de aviso antes del vencimiento del permiso",
+      "fr": "Jours de préavis avant expiration du permis",
+      "it": "Giorni di preavviso prima della scadenza del permesso"
+    },
+    {
+      "field": "permit_keep",
+      "de": "Bewilligungen ohne automatische Löschung aufbewahren",
+      "en": "Keep work permits without automatic deletion",
+      "es": "Conservar los permisos sin borrado automático",
+      "fr": "Conserver les permis sans suppression automatique",
+      "it": "Conserva i permessi senza eliminazione automatica"
+    },
+    {
+      "field": "permit_months",
+      "de": "Aufbewahrung der Bewilligung in Monaten",
+      "en": "Work permit retention in months",
+      "es": "Meses de conservación del permiso",
+      "fr": "Conservation du permis en mois",
+      "it": "Conservazione del permesso in mesi"
+    },
+    {
+      "field": "record_enabled",
+      "de": "Strafregisterauszug",
+      "en": "Criminal record extract",
+      "es": "Certificado de antecedentes penales",
+      "fr": "Extrait du casier judiciaire",
+      "it": "Estratto del casellario giudiziale"
+    },
+    {
+      "field": "record_reminder",
+      "de": "An fehlenden Strafregisterauszug erinnern",
+      "en": "Remind about a missing criminal record extract",
+      "es": "Recordar el certificado de antecedentes pendiente",
+      "fr": "Rappeler l’extrait de casier judiciaire manquant",
+      "it": "Ricorda l’estratto del casellario mancante"
+    },
+    {
+      "field": "record_keep",
+      "de": "Strafregisterauszüge ohne automatische Löschung aufbewahren",
+      "en": "Keep criminal record extracts without automatic deletion",
+      "es": "Conservar los antecedentes sin borrado automático",
+      "fr": "Conserver les extraits de casier judiciaire sans suppression automatique",
+      "it": "Conserva gli estratti del casellario senza eliminazione automatica"
+    },
+    {
+      "field": "record_months",
+      "de": "Aufbewahrung des Strafregisterauszugs in Monaten",
+      "en": "Criminal record retention in months",
+      "es": "Meses de conservación de los antecedentes",
+      "fr": "Conservation du casier judiciaire en mois",
+      "it": "Conservazione del casellario in mesi"
+    },
+    {
+      "field": "ahv_enabled",
+      "de": "AHV-Bestätigung der Selbständigkeit",
+      "en": "AHV self-employment confirmation",
+      "es": "Confirmación de autónomo de la AHV",
+      "fr": "Attestation AVS d’indépendant",
+      "it": "Attestato AVS di attività indipendente"
+    },
+    {
+      "field": "ahv_reminder",
+      "de": "An fehlende AHV-Bestätigung erinnern",
+      "en": "Remind about missing AHV confirmation",
+      "es": "Recordar la confirmación de la AHV pendiente",
+      "fr": "Rappeler l’attestation AVS manquante",
+      "it": "Ricorda l’attestato AVS mancante"
+    },
+    {
+      "field": "ahv_keep",
+      "de": "AHV-Bestätigungen ohne automatische Löschung aufbewahren",
+      "en": "Keep AHV confirmations without automatic deletion",
+      "es": "Conservar las confirmaciones de la AHV sin borrado automático",
+      "fr": "Conserver les attestations AVS sans suppression automatique",
+      "it": "Conserva gli attestati AVS senza eliminazione automatica"
+    },
+    {
+      "field": "ahv_months",
+      "de": "Aufbewahrung der AHV-Bestätigung in Monaten",
+      "en": "AHV confirmation retention in months",
+      "es": "Meses de conservación de la confirmación AHV",
+      "fr": "Conservation de l’attestation AVS en mois",
+      "it": "Conservazione dell’attestato AVS in mesi"
+    },
+    {
+      "field": "cert_enabled",
+      "de": "Zertifikate pro Service",
+      "en": "Service certifications",
+      "es": "Certificaciones por servicio",
+      "fr": "Certificats par service",
+      "it": "Certificazioni per servizio"
+    },
+    {
+      "field": "cert_reminder",
+      "de": "Zum ersten Zertifikat einladen",
+      "en": "Suggest uploading the first certificate",
+      "es": "Invitar a subir la primera certificación",
+      "fr": "Suggérer d’ajouter le premier certificat",
+      "it": "Invita a caricare il primo certificato"
+    },
+    {
+      "field": "cert_keep",
+      "de": "Zertifikate ohne automatische Löschung aufbewahren",
+      "en": "Keep service certificates without automatic deletion",
+      "es": "Conservar las certificaciones sin borrado automático",
+      "fr": "Conserver les certificats sans suppression automatique",
+      "it": "Conserva i certificati senza eliminazione automatica"
+    },
+    {
+      "field": "cert_months",
+      "de": "Aufbewahrung der Zertifikate in Monaten",
+      "en": "Certification retention in months",
+      "es": "Meses de conservación de certificaciones",
+      "fr": "Conservation des certificats en mois",
+      "it": "Conservazione dei certificati in mesi"
+    },
+    {
+      "field": "cert_help",
+      "de": "Hinweise zum Hochladen von Zertifikaten",
+      "en": "Certificate upload instructions",
+      "es": "Instrucciones para subir certificaciones",
+      "fr": "Instructions pour déposer les certificats",
+      "it": "Istruzioni per caricare i certificati"
+    },
+    {
+      "field": "cert_specialty",
+      "de": "Fachzertifikat",
+      "en": "Professional certification",
+      "es": "Certificación profesional",
+      "fr": "Certification professionnelle",
+      "it": "Certificazione professionale"
+    },
+    {
+      "field": "cert_specialty_name",
+      "de": "Name des Fachzertifikats",
+      "en": "Professional certificate label",
+      "es": "Nombre de la certificación profesional",
+      "fr": "Nom du certificat professionnel",
+      "it": "Nome del certificato professionale"
+    },
+    {
+      "field": "cert_safety",
+      "de": "Zusatzzertifikat",
+      "en": "Additional certification",
+      "es": "Certificación complementaria",
+      "fr": "Certification complémentaire",
+      "it": "Certificazione complementare"
+    },
+    {
+      "field": "cert_safety_name",
+      "de": "Name des Zusatzzertifikats",
+      "en": "Additional certificate label",
+      "es": "Nombre de la certificación complementaria",
+      "fr": "Nom du certificat complémentaire",
+      "it": "Nome del certificato complementare"
+    },
+    {
+      "field": "cert_other",
+      "de": "Weiteres Zertifikat",
+      "en": "Other certification",
+      "es": "Otra certificación",
+      "fr": "Autre certification",
+      "it": "Altra certificazione"
+    },
+    {
+      "field": "cert_other_name",
+      "de": "Name der dritten Option",
+      "en": "Third option label",
+      "es": "Nombre de la tercera opción",
+      "fr": "Nom de la troisième option",
+      "it": "Nome della terza opzione"
+    }
+  ],
+  "policy": [
+    {
+      "field": "free_hours",
+      "de": "Kostenfreie Stornierung vor Beginn",
+      "en": "Free cancellation before start",
+      "es": "Cancelación gratuita hasta antes del inicio",
+      "fr": "Annulation gratuite avant le début",
+      "it": "Annullamento gratuito prima dell’inizio"
+    },
+    {
+      "field": "late_percent",
+      "de": "Gebühr bei später Stornierung",
+      "en": "Late cancellation fee",
+      "es": "Cargo por cancelación tardía",
+      "fr": "Frais d’annulation tardive",
+      "it": "Penale di annullamento tardivo"
+    },
+    {
+      "field": "max_changes",
+      "de": "Terminänderungen durch Kunden",
+      "en": "Customer date changes",
+      "es": "Cambios de fecha por el cliente",
+      "fr": "Changements de date par le client",
+      "it": "Modifiche della data del cliente"
+    },
+    {
+      "field": "quote_hours",
+      "de": "Gültigkeit einmaliger Angebote",
+      "en": "One-time quote validity",
+      "es": "Validez del presupuesto puntual",
+      "fr": "Validité du devis ponctuel",
+      "it": "Validità del preventivo singolo"
+    },
+    {
+      "field": "retention_enabled",
+      "de": "Rabatt vor Kündigung anbieten",
+      "en": "Offer a discount before cancellation",
+      "es": "Ofrecer descuento antes de cancelar la suscripción",
+      "fr": "Proposer une remise avant résiliation",
+      "it": "Proponi uno sconto prima della disdetta"
+    },
+    {
+      "field": "retention_percent",
+      "de": "Treuerabatt",
+      "en": "Retention discount",
+      "es": "Descuento de continuidad",
+      "fr": "Remise de fidélité",
+      "it": "Sconto fedeltà"
+    },
+    {
+      "field": "retention_cycles",
+      "de": "Vergünstigte Monatsraten",
+      "en": "Discounted monthly payments",
+      "es": "Número de mensualidades con descuento",
+      "fr": "Nombre de mensualités à tarif réduit",
+      "it": "Mensilità scontate"
+    },
+    {
+      "field": "pause_months",
+      "de": "Maximale Pause in Monaten",
+      "en": "Maximum pause in months",
+      "es": "Pausa máxima en meses",
+      "fr": "Pause maximale en mois",
+      "it": "Pausa massima in mesi"
+    },
+    {
+      "field": "reminder_days",
+      "de": "Erinnerung in Tagen vor Erneuerung",
+      "en": "Days before renewal reminder",
+      "es": "Días de antelación del aviso de renovación",
+      "fr": "Jours avant le rappel de renouvellement",
+      "it": "Giorni di preavviso per il rinnovo"
+    }
+  ],
+  "marketing": [
+    {
+      "field": "reward_chf",
+      "de": "Betrag pro neuer Empfehlung",
+      "en": "Reward per new referral",
+      "es": "Importe por nuevo referido",
+      "fr": "Montant par nouveau parrainage",
+      "it": "Importo per nuovo invito"
+    },
+    {
+      "field": "points_per_visit",
+      "de": "Punkte pro bezahltem und abgeschlossenem Einsatz",
+      "en": "Points per completed and paid service",
+      "es": "Puntos por servicio pagado y completado",
+      "fr": "Points par prestation effectuée et payée",
+      "it": "Punti per servizio pagato e completato"
+    },
+    {
+      "field": "campaigns",
+      "de": "Automatische Aktionen für Einzelbuchungen",
+      "en": "Automatic campaigns for one-time bookings",
+      "es": "Campañas automáticas para reservas puntuales",
+      "fr": "Campagnes automatiques pour les réservations ponctuelles",
+      "it": "Campagne automatiche per prenotazioni singole"
+    },
+    {
+      "field": "banners",
+      "de": "Hinweise auf der Startseite",
+      "en": "Homepage announcements",
+      "es": "Anuncios en la portada",
+      "fr": "Annonces sur la page d’accueil",
+      "it": "Annunci in prima pagina"
+    }
+  ],
+  "reviews": [
+    {
+      "field": "prompt_days",
+      "de": "Bewertungsanfrage anzeigen für",
+      "en": "Show the review prompt for",
+      "es": "Mostrar «Tu opinión cuenta» durante",
+      "fr": "Durée d’affichage de la demande d’avis",
+      "it": "Mostra la richiesta di valutazione per"
+    },
+    {
+      "field": "reminder_hours",
+      "de": "Erinnerung senden nach",
+      "en": "Send reminder after",
+      "es": "Enviar recordatorio tras",
+      "fr": "Envoyer un rappel après",
+      "it": "Invia promemoria dopo"
+    },
+    {
+      "field": "low_rating",
+      "de": "Tiefe Bewertungen bis einschliesslich",
+      "en": "Flag ratings at or below",
+      "es": "Considerar bajas las valoraciones de hasta",
+      "fr": "Signaler les notes inférieures ou égales à",
+      "it": "Segnala valutazioni fino a"
+    },
+    {
+      "field": "alert_low",
+      "de": "Tiefe Bewertungen im Adminbereich hervorheben",
+      "en": "Highlight low ratings in admin",
+      "es": "Destacar valoraciones bajas en Administración",
+      "fr": "Signaler les notes basses dans l’administration",
+      "it": "Evidenzia valutazioni basse in amministrazione"
+    },
+    {
+      "field": "require_comment",
+      "de": "Kommentar bei tiefen Bewertungen verlangen",
+      "en": "Require a comment for low ratings",
+      "es": "Pedir comentario en valoraciones bajas",
+      "fr": "Demander un commentaire pour les notes basses",
+      "it": "Richiedi un commento per valutazioni basse"
+    },
+    {
+      "field": "home_reviews",
+      "de": "Freigegebene Bewertungen auf der Startseite anzeigen",
+      "en": "Display approved reviews on homepage",
+      "es": "Mostrar reseñas aprobadas en la portada",
+      "fr": "Afficher les avis approuvés sur la page d’accueil",
+      "it": "Mostra recensioni approvate in prima pagina"
+    },
+    {
+      "field": "home_limit",
+      "de": "Maximale Anzahl auf der Startseite",
+      "en": "Maximum reviews on homepage",
+      "es": "Máximo de reseñas en la portada",
+      "fr": "Nombre maximal d’avis sur la page d’accueil",
+      "it": "Numero massimo di recensioni in prima pagina"
+    },
+    {
+      "field": "tips_enabled",
+      "de": "Neue Trinkgelder zulassen",
+      "en": "Accept new tips",
+      "es": "Aceptar nuevas propinas",
+      "fr": "Accepter de nouveaux pourboires",
+      "it": "Accetta nuove mance"
+    },
+    {
+      "field": "tip_presets",
+      "de": "Vorgeschlagene Trinkgeldsätze",
+      "en": "Suggested tip percentages",
+      "es": "Porcentajes de propina sugeridos",
+      "fr": "Pourcentages de pourboire suggérés",
+      "it": "Percentuali di mancia suggerite"
+    },
+    {
+      "field": "tip_min",
+      "de": "Mindesttrinkgeld",
+      "en": "Minimum tip",
+      "es": "Propina mínima",
+      "fr": "Pourboire minimum",
+      "it": "Mancia minima"
+    },
+    {
+      "field": "tip_max",
+      "de": "Maximales Trinkgeld",
+      "en": "Maximum tip",
+      "es": "Propina máxima",
+      "fr": "Pourboire maximum",
+      "it": "Mancia massima"
+    }
+  ],
+  "catalog": [
+    {
+      "field": "starts",
+      "de": "Saisonbeginn",
+      "en": "Season starts",
+      "es": "Inicio de temporada",
+      "fr": "Début de saison",
+      "it": "Inizio stagione"
+    },
+    {
+      "field": "ends",
+      "de": "Saisonende",
+      "en": "Season ends",
+      "es": "Fin de temporada",
+      "fr": "Fin de saison",
+      "it": "Fine stagione"
+    },
+    {
+      "field": "cards",
+      "de": "Aufgabenkarten",
+      "en": "Task cards",
+      "es": "Tarjetas de tareas",
+      "fr": "Cartes de tâches",
+      "it": "Schede delle attività"
+    },
+    {
+      "field": "groups",
+      "de": "Kategorien",
+      "en": "Categories",
+      "es": "Categorías",
+      "fr": "Catégories",
+      "it": "Categorie"
+    },
+    {
+      "field": "bundles",
+      "de": "Aufgabenpakete",
+      "en": "Task bundles",
+      "es": "Paquetes de tareas",
+      "fr": "Lots de tâches",
+      "it": "Pacchetti di attività"
+    },
+    {
+      "field": "incompatible",
+      "de": "Nicht kombinierbare Aufgaben",
+      "en": "Incompatible tasks",
+      "es": "Tareas incompatibles",
+      "fr": "Tâches incompatibles",
+      "it": "Attività incompatibili"
+    },
+    {
+      "field": "questions",
+      "de": "Fragen bei der Buchung",
+      "en": "Booking questions",
+      "es": "Preguntas al reservar",
+      "fr": "Questions à la réservation",
+      "it": "Domande alla prenotazione"
+    }
+  ],
+  "communications": [
+    {
+      "field": "hours",
+      "de": "Servicezeiten",
+      "en": "Support hours",
+      "es": "Horario de atención",
+      "fr": "Heures d’assistance",
+      "it": "Orari di assistenza"
+    },
+    {
+      "field": "email",
+      "de": "Support-E-Mail",
+      "en": "Support email",
+      "es": "Correo de soporte",
+      "fr": "E-mail d’assistance",
+      "it": "E-mail di assistenza"
+    },
+    {
+      "field": "phone",
+      "de": "Support-Telefon",
+      "en": "Support phone",
+      "es": "Teléfono de soporte",
+      "fr": "Téléphone de l’assistance",
+      "it": "Telefono di assistenza"
+    },
+    {
+      "field": "whatsapp",
+      "de": "WhatsApp-Nummer mit Ländervorwahl",
+      "en": "WhatsApp number with international prefix",
+      "es": "Número de WhatsApp con prefijo internacional",
+      "fr": "Numéro WhatsApp avec indicatif international",
+      "it": "Numero WhatsApp con prefisso internazionale"
+    },
+    {
+      "field": "welcome",
+      "de": "Begrüssung nach E-Mail-Bestätigung",
+      "en": "Welcome users after email verification",
+      "es": "Dar la bienvenida al verificar el correo",
+      "fr": "Souhaiter la bienvenue après vérification de l’e-mail",
+      "it": "Benvenuto dopo la verifica dell’e-mail"
+    },
+    {
+      "field": "lead_hours",
+      "de": "Erinnerung vor Beginn der Buchung",
+      "en": "Reminder before a booking starts",
+      "es": "Avisar antes del inicio de la reserva",
+      "fr": "Rappel avant le début de la réservation",
+      "it": "Promemoria prima della prenotazione"
+    },
+    {
+      "field": "pending_minutes",
+      "de": "Informieren, wenn noch kein Partner zugesagt hat",
+      "en": "Notify the customer if still unassigned",
+      "es": "Avisar al cliente si sigue sin colaborador",
+      "fr": "Prévenir le client si aucun partenaire n’a accepté",
+      "it": "Avvisare il cliente se manca ancora un collaboratore"
+    },
+    {
+      "field": "inbox",
+      "de": "In Benachrichtigungen anzeigen",
+      "en": "Show alerts in Notifications",
+      "es": "Mostrar avisos en Notificaciones",
+      "fr": "Afficher les alertes dans Notifications",
+      "it": "Mostra avvisi in Notifiche"
+    },
+    {
+      "field": "mail",
+      "de": "Erinnerungen per E-Mail",
+      "en": "Email reminders",
+      "es": "Enviar avisos por correo electrónico",
+      "fr": "Rappels par e-mail",
+      "it": "Promemoria via e-mail"
+    },
+    {
+      "field": "push",
+      "de": "Push-Nachrichten senden",
+      "en": "Send push notifications",
+      "es": "Enviar notificaciones push",
+      "fr": "Envoyer des notifications push",
+      "it": "Invia notifiche push"
+    },
+    {
+      "field": "sms",
+      "de": "SMS-Buchungserinnerungen anbieten",
+      "en": "Offer booking reminders by SMS",
+      "es": "Ofrecer recordatorios de reservas por SMS",
+      "fr": "Proposer des rappels de réservation par SMS",
+      "it": "Offri promemoria della prenotazione via SMS"
+    },
+    {
+      "field": "sms_sid",
+      "de": "Twilio Messaging Service SID (MG)",
+      "en": "Twilio Messaging Service SID (MG)",
+      "es": "Twilio Messaging Service SID (MG)",
+      "fr": "Twilio Messaging Service SID (MG)",
+      "it": "Twilio Messaging Service SID (MG)"
+    },
+    {
+      "field": "sms_max",
+      "de": "Tägliches SMS-Limit für Erinnerungen",
+      "en": "Daily SMS reminder limit",
+      "es": "Máximo diario de SMS de recordatorio",
+      "fr": "Limite quotidienne des rappels SMS",
+      "it": "Limite giornaliero dei promemoria SMS"
+    },
+    {
+      "field": "templates",
+      "de": "E-Mails je Ereignis anpassen",
+      "en": "Customise email by event",
+      "es": "Personalizar correos por evento",
+      "fr": "Personnaliser les e-mails par événement",
+      "it": "Personalizza e-mail per evento"
+    }
+  ],
+  "general": [
+    {
+      "field": "maintenance",
+      "de": "Wartungsmodus",
+      "en": "Maintenance mode",
+      "es": "Modo mantenimiento",
+      "fr": "Mode maintenance",
+      "it": "Modalità manutenzione"
+    },
+    {
+      "field": "maintenance_text",
+      "de": "Wartungshinweis",
+      "en": "Maintenance notice",
+      "es": "Aviso de mantenimiento",
+      "fr": "Message de maintenance",
+      "it": "Avviso di manutenzione"
+    },
+    {
+      "field": "test_mode",
+      "de": "Testumgebung",
+      "en": "Test environment",
+      "es": "Entorno de pruebas",
+      "fr": "Environnement de test",
+      "it": "Ambiente di prova"
+    },
+    {
+      "field": "registration",
+      "de": "Neue Registrierungen zulassen",
+      "en": "Allow new sign-ups",
+      "es": "Aceptar nuevos registros",
+      "fr": "Accepter les inscriptions",
+      "it": "Accetta nuove registrazioni"
+    },
+    {
+      "field": "bookings",
+      "de": "Neue Buchungen zulassen",
+      "en": "Allow new bookings",
+      "es": "Aceptar nuevas reservas",
+      "fr": "Accepter les réservations",
+      "it": "Accetta nuove prenotazioni"
+    },
+    {
+      "field": "language",
+      "de": "Standardsprache",
+      "en": "Initial language",
+      "es": "Idioma inicial",
+      "fr": "Langue initiale",
+      "it": "Lingua iniziale"
+    },
+    {
+      "field": "lang_de",
+      "de": "Deutsch",
+      "en": "Deutsch",
+      "es": "Deutsch",
+      "fr": "Deutsch",
+      "it": "Deutsch"
+    },
+    {
+      "field": "lang_es",
+      "de": "Español",
+      "en": "Español",
+      "es": "Español",
+      "fr": "Español",
+      "it": "Español"
+    },
+    {
+      "field": "lang_en",
+      "de": "English",
+      "en": "English",
+      "es": "English",
+      "fr": "English",
+      "it": "English"
+    },
+    {
+      "field": "lang_fr",
+      "de": "Français",
+      "en": "Français",
+      "es": "Français",
+      "fr": "Français",
+      "it": "Français"
+    },
+    {
+      "field": "lang_it",
+      "de": "Italiano",
+      "en": "Italiano",
+      "es": "Italiano",
+      "fr": "Italiano",
+      "it": "Italiano"
+    },
+    {
+      "field": "hero_tag",
+      "de": "Kopfzeile der Startseite",
+      "en": "Homepage heading",
+      "es": "Encabezado de la portada",
+      "fr": "En-tête de la page d’accueil",
+      "it": "Intestazione iniziale"
+    },
+    {
+      "field": "hero_title",
+      "de": "Haupttitel",
+      "en": "Main title",
+      "es": "Título principal",
+      "fr": "Titre principal",
+      "it": "Titolo principale"
+    },
+    {
+      "field": "hero_accent",
+      "de": "Zweite Titelzeile",
+      "en": "Second title line",
+      "es": "Segunda línea del título",
+      "fr": "Deuxième ligne du titre",
+      "it": "Seconda riga del titolo"
+    },
+    {
+      "field": "hero_text",
+      "de": "Einleitung auf der Startseite",
+      "en": "Introductory text",
+      "es": "Introducción de la portada",
+      "fr": "Introduction de la page d’accueil",
+      "it": "Testo introduttivo"
+    },
+    {
+      "field": "hero_image",
+      "de": "Titelbild",
+      "en": "Cover image",
+      "es": "Imagen de portada",
+      "fr": "Image de couverture",
+      "it": "Immagine di copertina"
+    },
+    {
+      "field": "footer_text",
+      "de": "Fusszeile",
+      "en": "Footer text",
+      "es": "Texto del pie de página",
+      "fr": "Texte du pied de page",
+      "it": "Testo a piè di pagina"
+    },
+    {
+      "field": "faqs",
+      "de": "Häufige Fragen",
+      "en": "Frequently asked questions",
+      "es": "Preguntas frecuentes",
+      "fr": "Questions fréquentes",
+      "it": "Domande frequenti"
+    },
+    {
+      "field": "permissions",
+      "de": "Individuelle Berechtigungen",
+      "en": "Individual permissions",
+      "es": "Permisos individuales",
+      "fr": "Autorisations individuelles",
+      "it": "Autorizzazioni individuali"
+    }
+  ]
+}

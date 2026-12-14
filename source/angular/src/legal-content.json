@@ -1,6 +1,7 @@
 {
   "es": {
     "updated": "Actualizado: 11 de diciembre de 2026",
+    "privacyUpdated": "Actualizado el 14 de diciembre de 2026",
     "contact": "Contacto de privacidad",
     "contents": "En esta página",
     "termsIntro": "Información sobre el uso de FavoraGo, las reservas y los pagos.",
@@ -83,6 +84,30 @@
       [
         "Conservación de fotos y retirada del permiso",
         "La conservación debe limitarse al tiempo necesario para documentar el servicio y resolver incidencias o reclamaciones relacionadas. Cuando ya no sean necesarias, procede su eliminación; una reclamación pendiente o una obligación legal puede justificar conservar las imágenes pertinentes durante más tiempo. No se aplica automáticamente a estas fotos el plazo de conservación de documentos contables. La revisión y la gestión de solicitudes son manuales; actualmente no hay un plazo fijo de borrado automático. Puedes retirar el permiso para nuevas fotos o solicitar acceso o eliminación escribiendo a datenschutz@favorago.ch con la referencia de la reserva. FavoraGo revisará la solicitud y te informará si existe un motivo justificado para conservar alguna imagen. Retirar el permiso no elimina por sí solo las fotos ya almacenadas. En suscripciones, indica si la solicitud afecta también a las visitas futuras."
+      ],
+      [
+        "Coche propio del colaborador",
+        "Si ofreces servicios, te pedimos que indiques si tienes coche propio para organizar los desplazamientos. Puedes actualizar la respuesta en Mi cuenta. Solo tú y el personal autorizado para gestionar colaboradores podéis verla. El permiso de conducir se comprueba por separado."
+      ],
+      [
+        "Certificado de antecedentes penales",
+        "Podemos pedirte este certificado para revisar tu perfil de colaborador. Presentarlo es voluntario. El acceso al original se limita a ti y al administrador titular de FavoraGo, que lo revisa manualmente. El estado de la revisión es privado y no bloquea automáticamente el acceso a trabajos. Guardamos el archivo cifrado según las condiciones que aceptas al subirlo (12 meses por defecto). Lo eliminamos si lo retiras, lo sustituyes, desactivas tu perfil de colaborador o cierras tu cuenta. Si el archivo caduca tras la revisión, conservamos únicamente la constancia de la revisión y su fecha mientras mantengas tu perfil de colaborador."
+      ],
+      [
+        "Permiso de trabajo en Suiza",
+        "Si colaboras con FavoraGo, puedes presentar voluntariamente en «Mi cuenta» un justificante para la actividad que ofreces en Suiza. Según tu situación, elige un documento de identidad o pasaporte suizo, el permiso C, un permiso de residencia o trabajo (B, L, G u otro) o un justificante oficial de otra exención. Ya no aceptamos declaraciones sin justificante. Las anteriores siguen sin verificar hasta que las sustituyas o retires.\n\nSi tienes nacionalidad suiza, con tu consentimiento expreso podemos consultar una verificación previa de Stripe Identity sin que vuelvas a subir el archivo. Consultamos la referencia de la verificación, el tipo de documento, el país emisor y la fecha de caducidad si está disponible. Si la verificación no basta, puedes subir el documento.\n\nEn FavoraGo el acceso a estos datos se limita a ti y al administrador titular. El administrador comprueba personalmente la identidad y, en el caso suizo, la nacionalidad. El país emisor y el estado de Stripe por sí solos no acreditan la nacionalidad. El estado de la revisión no bloquea automáticamente el acceso a trabajos.\n\nGuardamos el original cifrado según las condiciones que aceptas al subirlo (12 meses por defecto). Sustituirlo elimina la copia anterior. Si el documento tiene fecha de caducidad, mostramos un aviso al aproximarse el vencimiento (30 días de antelación por defecto) y lo marcamos como vencido después. Estas fechas son independientes de la conservación del archivo.\n\nTras borrar el archivo podemos conservar tu situación, el tipo de documento, su caducidad y la constancia de la revisión, sin copiar tu nombre ni el número del documento en ese registro. Puedes retirar estos datos en «Mi cuenta». También se eliminan al desactivar el perfil de colaborador o cerrar la cuenta. La retirada en FavoraGo no borra los datos de Stripe, que tiene sus propios plazos de conservación."
+      ],
+      [
+        "Confirmación de autónomo de la AHV",
+        "Si trabajas por cuenta propia, puedes presentar con tu consentimiento la confirmación de tu caja de compensación. Solo tú y el administrador titular de FavoraGo podéis acceder al documento y a su estado. La revisión manual se limita al titular y la actividad que figura en el documento. El resultado no cambia automáticamente el acceso a los servicios. Guardamos el archivo cifrado según las condiciones que aceptas al enviarlo (12 meses por defecto). Si lo sustituyes o lo retiras, eliminamos el original anterior. Al terminar el plazo puede quedar la constancia de la revisión y su fecha. Puedes borrarla en Mi cuenta. Desactivar tu perfil de colaborador o cerrar tu cuenta elimina el documento y su registro."
+      ],
+      [
+        "Certificaciones por servicio",
+        "Puedes subir voluntariamente certificaciones para los servicios que ofreces. Cada documento se vincula al servicio y al tipo de certificación que elijas. Mientras ofrezcas ese servicio, un administrador titular de FavoraGo distinto de ti podrá revisar el documento. Los clientes no ven el archivo ni su estado. La revisión no bloquea automáticamente el acceso a trabajos.\n\nGuardamos cada original cifrado según las condiciones que aceptas al subirlo (12 meses por defecto). Puedes descargarlo o retirarlo y, mientras ofrezcas el servicio, sustituirlo. Si dejas de ofrecerlo, solo tú podrás acceder al archivo hasta que lo retires, venza el plazo o vuelvas a ofrecer el servicio. Si el archivo ya se revisó, podemos conservar la constancia de la revisión y su fecha. Puedes borrarla en Mi cuenta. Al desactivar tu perfil de colaborador o cerrar tu cuenta se eliminan las certificaciones y sus registros."
+      ],
+      [
+        "Conservación de los documentos del colaborador",
+        "Por defecto, los originales de los cuatro tipos de documentos anteriores se eliminan automáticamente 12 meses después de subirlos. FavoraGo puede establecer un plazo distinto para cada tipo o conservar los archivos sin fecha de borrado automático. El plazo de las certificaciones también puede variar según el servicio. Antes de enviar o sustituir un archivo, te mostramos la opción aplicable y te pedimos tu consentimiento.\n\nLos cambios de configuración respetan las fechas de borrado ya asignadas. Si FavoraGo reactiva el borrado automático para un tipo de documento, el plazo para los archivos de ese tipo que estaban sin fecha empieza a contar desde la reactivación. Verás la fecha en «Mi cuenta».\n\nPuedes retirar un archivo en cualquier momento. Aunque no tenga fecha de borrado, eliminamos el original si lo retiras, lo sustituyes, desactivas tu perfil de colaborador o cierras tu cuenta."
       ]
     ],
     "termsTitle": "Condiciones de uso",
@@ -100,6 +125,7 @@
   },
   "en": {
     "updated": "Updated: 11 December 2026",
+    "privacyUpdated": "Updated on 14 December 2026",
     "contact": "Privacy contact",
     "contents": "On this page",
     "termsIntro": "Information about using FavoraGo, bookings and payments.",
@@ -182,6 +208,30 @@
       [
         "Photo retention and withdrawal of permission",
         "Retention must be limited to the time needed to document the service and resolve related issues or claims. Photos should be deleted when no longer necessary; a pending claim or legal obligation may justify retaining relevant images for longer. The retention period for accounting documents does not automatically apply to these photos. Reviews and requests are handled manually; there is currently no fixed automatic deletion schedule. You may withdraw permission for new photos or request access or deletion by emailing datenschutz@favorago.ch with the booking reference. FavoraGo will review the request and explain any justified reason for retaining an image. Withdrawing permission does not itself delete stored photos. For subscriptions, specify whether the request also covers future visits."
+      ],
+      [
+        "Personal car",
+        "If you provide services, we ask whether you have a car of your own to help plan travel. You can update your answer in My account. Only you and staff authorised to manage providers can see the answer. Driving licences are checked separately."
+      ],
+      [
+        "Criminal record extract",
+        "We may request this extract to review your provider profile. Sharing it is voluntary. Only you and FavoraGo’s account owner can view the original. The owner reviews it manually. The review status is private and does not automatically restrict your access to jobs. We encrypt the file and keep it under the terms you accept when you upload it (12 months by default). We delete it if you withdraw or replace it, deactivate your provider profile or close your account. If the file expires after review, we keep only a record of the review and its date for as long as you keep your provider profile."
+      ],
+      [
+        "Work permit in Switzerland",
+        "If you provide services through FavoraGo, you can choose to submit proof of your right to work in Switzerland under “My account”. Depending on your situation, select a Swiss identity card or passport, a C permit, a residence or work permit (B, L, G or another type) or official evidence of another exemption. We no longer accept declarations alone. Previous declarations remain unverified until you replace or withdraw them.\n\nIf you are a Swiss citizen, you can give explicit consent for us to reuse an earlier Stripe Identity check without a new upload. We consult the verification reference, document type, issuing country and expiry date if available. If that check is insufficient, you can upload the document.\n\nOnly you and FavoraGo’s account owner have access to this information on FavoraGo. The owner checks your identity and, for Swiss documents, your citizenship manually. The issuing country and Stripe status alone cannot establish citizenship. Your review status does not automatically block access to jobs.\n\nWe encrypt the original and keep it under the terms you accept when you upload it (12 months by default). Replacing it deletes the previous copy. For dated documents, we display a warning as the expiry date approaches (30 days in advance by default) and mark the document as expired afterwards. These dates are independent of file retention.\n\nAfter deleting the file, we may keep your situation, document type, expiry date and review record. We do not copy your name or document number into this record. You can withdraw this information under “My account”. Deactivating your provider profile or closing your account also deletes it. Withdrawal on FavoraGo does not delete data held by Stripe, which has its own retention periods."
+      ],
+      [
+        "AHV confirmation of self-employment",
+        "If you work for yourself, you can consent to submitting a confirmation from your compensation office. Only you and the FavoraGo owner administrator can access the document and its status. The administrator checks the name and the activity listed. The outcome does not automatically affect access to jobs. We keep the encrypted file under the terms you accept when you submit it (12 months by default). Replacing or withdrawing the file deletes the previous original. We may retain the review record and its date after this period. You can remove this record in My account. Disabling your provider profile or closing your account deletes the document and its record."
+      ],
+      [
+        "Service certifications",
+        "You can choose to upload certificates for the services you offer. Each file is linked to the service and certificate type you select. While you offer that service, a FavoraGo owner administrator other than you may review the document. Customers cannot see the file or its status. The review does not automatically block access to jobs.\n\nWe keep each encrypted original under the terms you accept when you upload it (12 months by default). You can download or withdraw it and, while you offer the service, replace it. If you stop offering the service, only you can access the file until you withdraw it, the retention period ends or you offer the service again. We may keep a record of the review and its date after deleting a reviewed file. You can remove this record in My account. Disabling your provider profile or closing your account deletes the certificates and their records."
+      ],
+      [
+        "How long we keep provider documents",
+        "By default, we automatically delete original files in the four categories above 12 months after upload. FavoraGo can set a different retention period or turn off automatic deletion for each category. The retention period for certificates can also vary by service. Before you upload or replace a file, we explain which setting applies and ask for your consent.\n\nChanges to these settings leave existing deletion dates in place. If FavoraGo turns automatic deletion back on for a category, the retention period for files in that category without a deletion date starts on the day automatic deletion resumes. The new date appears in “My account”.\n\nYou can withdraw a file at any time. Even if it has no deletion date, we delete the original if you withdraw or replace it, deactivate your provider profile or close your account."
       ]
     ],
     "termsTitle": "Terms of use",
@@ -199,6 +249,7 @@
   },
   "de": {
     "updated": "Aktualisiert: 11. Dezember 2026",
+    "privacyUpdated": "Aktualisiert am 14. Dezember 2026",
     "contact": "Datenschutzkontakt",
     "contents": "Auf dieser Seite",
     "termsIntro": "Informationen zur Nutzung von FavoraGo, zu Buchungen und Zahlungen.",
@@ -281,6 +332,30 @@
       [
         "Aufbewahrung und Widerruf",
         "Die Aufbewahrung ist auf die Zeit zu beschränken, die zur Dokumentation der Leistung und zur Klärung damit verbundener Beanstandungen oder Ansprüche erforderlich ist. Nicht mehr benötigte Fotos sind zu löschen; offene Ansprüche oder gesetzliche Pflichten können eine längere Aufbewahrung der betreffenden Bilder rechtfertigen. Die Aufbewahrungsfrist für Buchhaltungsunterlagen gilt nicht automatisch für diese Fotos. Prüfungen und Anfragen werden manuell bearbeitet; derzeit besteht keine feste automatische Löschfrist. Du kannst die Erlaubnis für neue Fotos widerrufen oder Auskunft beziehungsweise Löschung unter datenschutz@favorago.ch mit Angabe der Buchungsreferenz verlangen. FavoraGo prüft die Anfrage und erläutert gegebenenfalls einen berechtigten Grund für die weitere Aufbewahrung. Ein Widerruf löscht gespeicherte Fotos nicht von selbst. Gib bei Abonnements an, ob auch künftige Termine betroffen sind."
+      ],
+      [
+        "Eigenes Auto",
+        "Wenn du Services anbietest, fragen wir für die Anfahrtsplanung, ob du ein eigenes Auto hast. Du kannst die Angabe unter Mein Konto ändern. Nur du und das für die Partnerverwaltung zuständige Personal können sie sehen. Der Führerausweis wird separat geprüft."
+      ],
+      [
+        "Strafregisterauszug",
+        "Wir können dich zur Prüfung deines Partnerprofils um diesen Auszug bitten. Das Einreichen ist freiwillig. Nur du und der Inhaber von FavoraGo haben Zugriff auf das Original. Der Inhaber prüft es persönlich. Der Prüfstatus bleibt vertraulich und führt zu keiner automatischen Auftragssperre. Wir speichern die Datei verschlüsselt zu den Bedingungen, denen du beim Hochladen zustimmst (standardmässig 12 Monate). Wir löschen sie, wenn du sie zurückziehst oder ersetzt, dein Partnerprofil deaktivierst oder dein Konto schliesst. Läuft die Frist nach der Prüfung ab, speichern wir nur noch den Prüfvermerk und das Prüfdatum, solange dein Partnerprofil besteht."
+      ],
+      [
+        "Arbeitsbewilligung in der Schweiz",
+        "Als Partner kannst du unter «Mein Konto» freiwillig nachweisen, dass du deine Tätigkeit in der Schweiz ausüben darfst. Wähle je nach Situation die Schweizer Identitätskarte oder den Schweizer Pass, den Ausweis C, eine Aufenthalts- oder Arbeitsbewilligung (B, L, G oder eine andere) oder einen amtlichen Nachweis für eine andere Ausnahme. Neue Selbsterklärungen ohne Beleg nehmen wir nicht mehr an. Frühere Erklärungen bleiben ungeprüft, bis du sie ersetzt oder zurückziehst.\n\nWenn du das Schweizer Bürgerrecht hast, können wir mit deiner ausdrücklichen Einwilligung eine frühere Prüfung durch Stripe Identity nutzen. Dafür brauchst du keine neue Datei hochzuladen. Wir rufen die Prüfreferenz, die Dokumentart, das Ausstellungsland und, falls verfügbar, das Ablaufdatum ab. Reicht die Prüfung nicht aus, kannst du das Dokument hochladen.\n\nBei FavoraGo haben nur du und der Inhaber des Administratorkontos Zugriff auf diese Daten. Er prüft deine Identität und bei Schweizer Ausweisen auch das Bürgerrecht persönlich. Ausstellungsland und Stripe-Status allein belegen das Bürgerrecht nicht. Der Prüfstatus sperrt den Zugang zu Aufträgen nicht automatisch.\n\nWir speichern das Original verschlüsselt zu den Bedingungen, denen du beim Hochladen zustimmst (standardmässig 12 Monate). Ersetzt du es, löschen wir die alte Kopie. Bei befristeten Dokumenten zeigen wir vor Ablauf der Gültigkeit einen Hinweis an (standardmässig 30 Tage im Voraus). Danach gilt das Dokument als abgelaufen. Die Aufbewahrungsfrist der Datei ist davon unabhängig.\n\nNach dem Löschen der Datei können wir deine Situation, die Dokumentart, das Ablaufdatum und den Prüfvermerk aufbewahren. Deinen Namen und die Ausweisnummer übernehmen wir nicht in diesen Eintrag. Unter «Mein Konto» kannst du die Daten entfernen. Wir löschen sie auch, wenn du dein Partnerprofil deaktivierst oder dein Konto schliesst. Das Löschen bei FavoraGo hat keine Auswirkung auf die bei Stripe gespeicherten Daten. Für sie gelten eigene Aufbewahrungsfristen."
+      ],
+      [
+        "AHV-Bestätigung der Selbstständigkeit",
+        "Wenn du selbstständig arbeitest, kannst du mit deiner Einwilligung die Bestätigung deiner Ausgleichskasse einreichen. Nur du und die hauptverantwortliche Person der FavoraGo-Administration können das Dokument und seinen Status einsehen. Geprüft werden der Name und die angegebene Tätigkeit. Die Prüfung ändert den Zugang zu Aufträgen nicht automatisch. Wir speichern die Datei verschlüsselt zu den Bedingungen, denen du beim Hochladen zustimmst (standardmässig 12 Monate). Wenn du sie ersetzt oder zurückziehst, löschen wir das bisherige Original. Nach Ablauf der Frist kann der Prüfvermerk mit Datum bestehen bleiben. Du kannst ihn in «Mein Konto» löschen. Beim Deaktivieren des Partnerprofils oder Schliessen des Kontos werden Dokument und Vermerk gelöscht."
+      ],
+      [
+        "Zertifikate für einzelne Dienstleistungen",
+        "Du kannst für deine Dienstleistungen freiwillig Zertifikate hochladen. Jede Datei wird der gewählten Dienstleistung und der Art des Nachweises zugeordnet. Solange du die Dienstleistung anbietest, kann die hauptverantwortliche Person der FavoraGo-Administration das Dokument prüfen. Eine Prüfung des eigenen Dokuments ist ausgeschlossen. Die Kundschaft sieht weder die Datei noch den Prüfstatus. Die Prüfung sperrt den Zugang zu Aufträgen nicht automatisch.\n\nWir speichern jedes Original verschlüsselt zu den Bedingungen, denen du beim Hochladen zustimmst (standardmässig 12 Monate). Du kannst es herunterladen, entfernen und, solange du die Dienstleistung anbietest, ersetzen. Wenn du die Dienstleistung abwählst, hast nur noch du Zugriff auf die Datei, bis du sie entfernst, die Frist abläuft oder du die Dienstleistung erneut anbietest. Bei geprüften Dateien kann der Prüfvermerk mit Datum erhalten bleiben. Du kannst ihn in «Mein Konto» löschen. Beim Deaktivieren deines Partnerprofils oder Schliessen deines Kontos werden die Zertifikate und Prüfvermerke gelöscht."
+      ],
+      [
+        "Aufbewahrung der Partnerdokumente",
+        "Standardmässig löschen wir die Originaldateien der vier oben genannten Dokumentarten 12 Monate nach dem Hochladen automatisch. FavoraGo kann für jede Dokumentart eine andere Frist festlegen oder die automatische Löschung deaktivieren. Bei Zertifikaten kann die Frist auch je nach Dienstleistung variieren. Bevor du eine Datei einreichst oder ersetzt, zeigen wir dir die geltende Regelung und bitten dich um deine Einwilligung.\n\nBereits festgelegte Löschdaten bleiben bei Änderungen der Einstellungen bestehen. Aktiviert FavoraGo die automatische Löschung für eine Dokumentart wieder, beginnt für Dateien dieser Art ohne bisheriges Löschdatum die Frist am Tag der Reaktivierung. Das neue Löschdatum siehst du unter «Mein Konto».\n\nDu kannst eine Datei jederzeit zurückziehen. Auch ohne festgelegtes Löschdatum löschen wir das Original, wenn du es zurückziehst oder ersetzt, dein Partnerprofil deaktivierst oder dein Konto schliesst."
       ]
     ],
     "termsTitle": "Nutzungsbedingungen",
@@ -298,6 +373,7 @@
   },
   "fr": {
     "updated": "Mis à jour : 11 décembre 2026",
+    "privacyUpdated": "Mis à jour le 14 décembre 2026",
     "contact": "Contact protection des données",
     "contents": "Sur cette page",
     "termsIntro": "Informations sur l’utilisation de FavoraGo, les réservations et les paiements.",
@@ -380,6 +456,30 @@
       [
         "Conservation et retrait de l’autorisation",
         "La conservation doit se limiter au temps nécessaire pour documenter le service et traiter les incidents ou réclamations associés. Les photos devenues inutiles doivent être supprimées ; une réclamation en cours ou une obligation légale peut justifier une conservation plus longue des images concernées. La durée applicable aux pièces comptables ne s’applique pas automatiquement à ces photos. L’examen et le traitement des demandes sont manuels ; aucun délai fixe de suppression automatique n’est actuellement prévu. Vous pouvez retirer l’autorisation pour de nouvelles photos ou demander l’accès ou la suppression à datenschutz@favorago.ch, en indiquant la référence de réservation. FavoraGo examinera la demande et expliquera tout motif justifiant la conservation d’une image. Le retrait ne supprime pas à lui seul les photos déjà stockées. Pour un abonnement, précisez si la demande concerne aussi les visites futures."
+      ],
+      [
+        "Voiture personnelle",
+        "Si tu proposes des services, nous te demandons si tu as ta propre voiture pour organiser les déplacements. Tu peux modifier ta réponse dans Mon compte. Seuls toi et le personnel autorisé à gérer les prestataires pouvez la consulter. Le permis de conduire est vérifié séparément."
+      ],
+      [
+        "Extrait du casier judiciaire",
+        "Nous pouvons demander cet extrait pour examiner votre profil de prestataire. Sa transmission est facultative. Seuls vous et le titulaire du compte administrateur de FavoraGo avez accès à l’original. Le titulaire l’examine personnellement. Le statut de cet examen reste confidentiel et ne bloque pas automatiquement l’accès aux missions. Nous conservons le fichier chiffré selon les conditions que vous acceptez lors du dépôt (12 mois par défaut). Nous le supprimons si vous le retirez ou le remplacez, désactivez votre profil de prestataire ou fermez votre compte. Si le délai expire après l’examen, nous conservons uniquement la mention de cet examen et sa date tant que votre profil de prestataire existe."
+      ],
+      [
+        "Permis de travail en Suisse",
+        "Si vous proposez des prestations sur FavoraGo, vous pouvez fournir dans « Mon compte » un justificatif de votre droit d’exercer cette activité en Suisse. Cette démarche est facultative. Selon votre situation, choisissez une carte d’identité ou un passeport suisse, un permis C, un titre de séjour ou de travail (B, L, G ou autre) ou un justificatif officiel d’une autre dispense. Nous n’acceptons plus les déclarations sans justificatif. Les anciennes déclarations restent non vérifiées jusqu’à leur remplacement ou leur retrait.\n\nSi vous avez la nationalité suisse, vous pouvez nous autoriser expressément à réutiliser une vérification antérieure de Stripe Identity sans déposer de nouveau fichier. Nous consultons la référence de la vérification, le type de document, le pays émetteur et la date d’expiration si elle est disponible. Si cette vérification ne suffit pas, vous pouvez déposer le document.\n\nSur FavoraGo, seuls vous et le titulaire du compte administrateur avez accès à ces données. Celui-ci vérifie personnellement votre identité et, pour les documents suisses, votre nationalité. Le pays émetteur et le statut indiqué par Stripe ne suffisent pas à établir la nationalité. Le statut de la vérification ne bloque pas automatiquement l’accès aux missions.\n\nNous conservons l’original chiffré selon les conditions que vous acceptez lors du dépôt (12 mois par défaut). Son remplacement supprime la copie précédente. Si le document a une date d’expiration, nous affichons un avertissement à l’approche de la date d’expiration (30 jours à l’avance par défaut), puis signalons que le document a expiré. Ce calendrier est indépendant de la durée de conservation du fichier.\n\nAprès suppression du fichier, nous pouvons conserver votre situation, le type de document, sa date d’expiration et la trace de la vérification, sans y recopier votre nom ni le numéro du document. Vous pouvez retirer ces données dans « Mon compte ». La désactivation de votre profil de prestataire ou la fermeture de votre compte les supprime également. Le retrait sur FavoraGo ne supprime pas les données détenues par Stripe, qui applique ses propres délais de conservation."
+      ],
+      [
+        "Attestation AVS d’activité indépendante",
+        "Si tu travailles à ton compte, tu peux transmettre avec ton consentement une attestation de ta caisse de compensation. Seuls toi et l’administrateur principal de FavoraGo avez accès au document et à son statut. La vérification manuelle porte sur le nom et l’activité indiquée. Elle ne modifie pas automatiquement l’accès aux missions. Nous conservons le fichier chiffré selon les conditions que tu acceptes lors de l’envoi (12 mois par défaut). Si tu le remplaces ou le retires, nous supprimons l’ancien original. Après ce délai, nous pouvons garder une trace datée de la vérification. Tu peux la supprimer dans « Mon compte ». La désactivation de ton profil partenaire ou la clôture de ton compte efface le document et la trace de la vérification."
+      ],
+      [
+        "Certifications par prestation",
+        "Tu peux choisir de fournir des certificats pour tes prestations. Chaque fichier est associé à la prestation et au type de certificat que tu sélectionnes. Tant que tu proposes cette prestation, l’administrateur principal de FavoraGo peut vérifier le document. Il ne peut pas vérifier ses propres certificats. Les clients ne voient ni le fichier ni son statut. La vérification ne bloque pas automatiquement l’accès aux missions.\n\nNous conservons chaque original chiffré selon les conditions que tu acceptes lors de l’envoi (12 mois par défaut). Tu peux le télécharger, le retirer ou le remplacer tant que tu proposes la prestation. Si tu la retires de ton profil, tu gardes un accès exclusif au fichier pour le télécharger ou le supprimer. Cet accès exclusif prend fin si tu supprimes le fichier, si le délai expire ou si tu proposes à nouveau la prestation. Une trace datée de la vérification peut subsister. Tu peux la supprimer dans « Mon compte ». La désactivation de ton profil partenaire ou la clôture de ton compte supprime les certificats et les traces de vérification."
+      ],
+      [
+        "Conservation des documents des prestataires",
+        "Par défaut, nous supprimons automatiquement les fichiers originaux des quatre catégories ci-dessus 12 mois après leur dépôt. FavoraGo peut définir un autre délai ou désactiver la suppression automatique pour chaque catégorie. Pour les certificats, le délai peut aussi varier selon la prestation. Avant tout envoi ou remplacement d’un fichier, nous vous indiquons les conditions applicables et demandons votre consentement.\n\nLes changements de configuration préservent les dates de suppression déjà fixées. Si FavoraGo réactive la suppression automatique pour une catégorie, le délai des fichiers de cette catégorie qui n’avaient pas de date de suppression commence le jour de la réactivation. La nouvelle date apparaît dans « Mon compte ».\n\nVous pouvez retirer un fichier à tout moment. Même si aucune date de suppression n’est prévue, nous supprimons l’original si vous le retirez ou le remplacez, désactivez votre profil de prestataire ou fermez votre compte."
       ]
     ],
     "termsTitle": "Conditions d’utilisation",
@@ -397,6 +497,7 @@
   },
   "it": {
     "updated": "Aggiornato: 11 dicembre 2026",
+    "privacyUpdated": "Aggiornato il 14 dicembre 2026",
     "contact": "Contatto privacy",
     "contents": "In questa pagina",
     "termsIntro": "Informazioni sull’uso di FavoraGo, sulle prenotazioni e sui pagamenti.",
@@ -479,6 +580,30 @@
       [
         "Conservazione e revoca del permesso",
         "La conservazione deve limitarsi al tempo necessario per documentare il servizio e risolvere problemi o reclami collegati. Le foto non più necessarie devono essere eliminate; un reclamo pendente o un obbligo legale può giustificare una conservazione più lunga delle immagini pertinenti. Il termine previsto per i documenti contabili non si applica automaticamente a queste foto. Le verifiche e le richieste sono gestite manualmente; attualmente non è previsto un termine fisso di cancellazione automatica. Puoi revocare il permesso per nuove foto o chiedere accesso o cancellazione scrivendo a datenschutz@favorago.ch con il riferimento della prenotazione. FavoraGo valuterà la richiesta e spiegherà eventuali motivi giustificati per conservare un’immagine. La revoca non elimina automaticamente le foto già archiviate. Per gli abbonamenti, specifica se la richiesta riguarda anche le visite future."
+      ],
+      [
+        "Auto propria",
+        "Se offri servizi, ti chiediamo se hai un’auto propria per organizzare gli spostamenti. Puoi modificare la risposta nel tuo account. Solo tu e il personale autorizzato alla gestione dei collaboratori potete vederla. La licenza di condurre viene verificata separatamente."
+      ],
+      [
+        "Estratto del casellario giudiziale",
+        "Possiamo chiederti questo estratto per esaminare il tuo profilo di collaboratore. La consegna è facoltativa. Solo tu e il titolare di FavoraGo potete consultare l’originale. Il titolare lo verifica personalmente. Lo stato della verifica è riservato e non blocca automaticamente l’accesso agli incarichi. Conserviamo il file cifrato alle condizioni che accetti al momento del caricamento (di norma 12 mesi). Lo eliminiamo se lo ritiri o lo sostituisci, disattivi il profilo di collaboratore o chiudi l’account. Se il termine scade dopo la verifica, conserviamo solo la conferma della verifica e la relativa data finché mantieni il profilo di collaboratore."
+      ],
+      [
+        "Permesso di lavoro in Svizzera",
+        "Se collabori con FavoraGo, puoi presentare volontariamente nella sezione «Il mio account» un documento che attesti il diritto di svolgere la tua attività in Svizzera. In base alla tua situazione, scegli la carta d’identità o il passaporto svizzero, il permesso C, un permesso di soggiorno o di lavoro (B, L, G o altro) oppure una prova ufficiale di un’altra esenzione. Non accettiamo più dichiarazioni senza documenti. Quelle precedenti restano non verificate finché non le sostituisci o le ritiri.\n\nSe hai la cittadinanza svizzera, con il tuo consenso esplicito possiamo riutilizzare una verifica precedente di Stripe Identity senza che tu debba caricare un nuovo file. Consultiamo il riferimento della verifica, il tipo di documento, il Paese emittente e la data di scadenza, se disponibile. Se la verifica non basta, puoi caricare il documento.\n\nSu FavoraGo solo tu e il titolare dell’account amministratore avete accesso a questi dati. Il titolare verifica personalmente la tua identità e, per i documenti svizzeri, la cittadinanza. Il Paese emittente e lo stato indicato da Stripe da soli non dimostrano la cittadinanza. Lo stato della verifica non blocca automaticamente l’accesso agli incarichi.\n\nConserviamo l’originale cifrato alle condizioni che accetti al momento del caricamento (di norma 12 mesi). Se lo sostituisci, eliminiamo la copia precedente. Per i documenti con scadenza mostriamo un avviso in prossimità della scadenza (con un preavviso predefinito di 30 giorni), poi li contrassegniamo come scaduti. Queste date sono indipendenti dal periodo di conservazione del file.\n\nDopo aver eliminato il file possiamo conservare la tua situazione, il tipo di documento, la scadenza e l’esito della verifica, senza riportare il tuo nome o il numero del documento in questo registro. Puoi rimuovere i dati nella sezione «Il mio account». Li eliminiamo anche se disattivi il profilo di collaboratore o chiudi l’account. La rimozione su FavoraGo non elimina i dati conservati da Stripe, che applica i propri termini di conservazione."
+      ],
+      [
+        "Attestazione AVS di attività indipendente",
+        "Se lavori in proprio, puoi inviare con il tuo consenso l’attestazione della cassa di compensazione. Solo tu e l’amministratore principale di FavoraGo potete consultare il documento e il suo stato. La verifica manuale riguarda il nome e l’attività indicata. L’esito non modifica automaticamente l’accesso agli incarichi. Conserviamo il file cifrato alle condizioni che accetti al momento del caricamento (di norma 12 mesi). Se lo sostituisci o lo ritiri, eliminiamo l’originale precedente. Alla scadenza può rimanere traccia della verifica con la data. Puoi cancellarla in «Il mio conto». La disattivazione del profilo di collaboratore o la chiusura del conto elimina il documento e la registrazione della verifica."
+      ],
+      [
+        "Certificazioni per servizio",
+        "Puoi scegliere di caricare certificati per i servizi che offri. Ogni file viene associato al servizio e al tipo di certificato selezionati. Finché offri il servizio, l’amministratore principale di FavoraGo può verificare il documento. Non può verificare i propri certificati. I clienti non vedono il file né il suo stato. La verifica non blocca automaticamente l’accesso agli incarichi.\n\nConserviamo ogni originale cifrato alle condizioni che accetti al momento del caricamento (di norma 12 mesi). Puoi scaricarlo o ritirarlo e, finché offri il servizio, sostituirlo. Se smetti di offrire il servizio, solo tu puoi accedere al file fino a quando lo ritiri, scade il termine di conservazione o torni a offrire il servizio. Per i file già esaminati possiamo conservare una registrazione della verifica con la data. Puoi cancellarla in «Il mio conto». La disattivazione del profilo di collaboratore o la chiusura del conto elimina i certificati e le relative registrazioni."
+      ],
+      [
+        "Conservazione dei documenti dei collaboratori",
+        "Per impostazione predefinita, eliminiamo automaticamente gli originali delle quattro categorie di documenti sopra indicate 12 mesi dopo il caricamento. FavoraGo può stabilire un periodo diverso o disattivare l’eliminazione automatica per ciascuna categoria. Per i certificati il periodo può variare anche in base al servizio. Prima che tu invii o sostituisca un file, ti mostriamo le condizioni applicabili e ti chiediamo il consenso.\n\nLe modifiche alle impostazioni lasciano invariate le date di eliminazione già assegnate. Se FavoraGo riattiva l’eliminazione automatica per una categoria, il periodo di conservazione dei file di quella categoria ancora privi di una data di eliminazione decorre dal giorno della riattivazione. La nuova data appare nella sezione «Il mio account».\n\nPuoi ritirare un file in qualsiasi momento. Anche in assenza di una data di eliminazione, eliminiamo l’originale se lo ritiri o lo sostituisci, disattivi il profilo di collaboratore o chiudi l’account."
       ]
     ],
     "termsTitle": "Condizioni d’uso",

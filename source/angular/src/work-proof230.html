@@ -1,0 +1,180 @@
+@let s=state;
+@let busy=!!working();
+<section class="proof" data-document="permit" [attr.aria-label]="tx.title" [attr.aria-busy]="busy">
+ <header>
+  <span class="mark"><fg-icon name="briefcase"/></span>
+  <h3>{{tx.title}}</h3>
+  <span class="badge" [attr.data-status]="s.status" role="status">
+   @if(s.status==='verified'){<fg-icon name="check"/>}
+   @else if(s.status==='pending'||s.status==='expiring'){<fg-icon name="clock"/>}
+   <span>{{s.status==='missing'?copy.optional:tx[s.status]}}</span>
+  </span>
+ </header>
+ @if(s.status==='unavailable'){
+  <div class="proof-notice234">
+   <p>{{tx.unavailableHelp}}</p>
+   <button type="button" (click)="reload()">{{copy.retry}}</button>
+  </div>
+ }@else{
+  @if(saved();as key){
+   <p #notice class="success" role="status"><fg-icon name="check"/>{{tx[key]}}</p>
+  }
+  @if(s.status==='missing'){
+   <p class="hint intro">{{tx.choiceHelp}}</p>
+  }@else{
+   @if(s.status==='pending'){<p class="hint intro">{{tx.wait}}</p>}
+   @if(s.status==='expiring'){<p class="proof-alert234">{{tx.alertSoon}}</p>}
+   @if(s.status==='expired'){<p class="proof-alert234">{{tx.alertExpired}}</p>}
+   @if(legacy){<p class="proof-alert234">{{tx.legacy}}</p>}
+   @if(s.status==='rejected'||s.status==='resubmit'){<p class="error">{{feedback}}</p>}
+   @if(s.proofType || s.validUntil || s.uploadedAt || s.reviewedAt || s.hasFile){
+    <dl class="facts">
+     @if(s.proofType){
+      <div class="file-kind">
+       <dt>{{tx.evidence}}</dt>
+       <dd>{{proofName(s.proofType)}} @if(s.source==='identity'){<small>· Stripe Identity</small>}</dd>
+      </div>
+     }
+     @if(s.validUntil){<div><dt>{{tx.validUntil}}</dt><dd>{{date(s.validUntil)}}</dd></div>}
+     @if(s.uploadedAt){<div><dt>{{shared.received}}</dt><dd>{{date(s.uploadedAt)}}</dd></div>}
+     @if(s.reviewedAt){<div><dt>{{shared.reviewDate}}</dt><dd>{{date(s.reviewedAt)}}</dd></div>}
+     @if(s.hasFile && s.keep){<div><dt>{{retentionTag}}</dt><dd>{{retained}}</dd></div>}
+     @else if(s.hasFile && s.expiresAt){<div><dt>{{shared.storedTo}}</dt><dd>{{date(s.expiresAt)}}</dd></div>}
+    </dl>
+   }
+   @if(removing){
+    <div class="remove">
+     <p>{{tx.removeHelp}}</p>
+     <div class="proof-actions234">
+      <button type="button" class="danger" data-action="confirm-remove" (click)="send('permitRemove')" [disabled]="busy">{{tx.confirmRemove}}</button>
+      <button type="button" (click)="reset()" [disabled]="busy">{{shared.cancel}}</button>
+     </div>
+    </div>
+   }@else if(!replacing&&!file&&!reuse){
+    <div class="proof-actions234 manage">
+     @if(open&&!showForm){
+      <button type="button" data-action="replace" [class.primary]="s.status==='expiring'" (click)="beginReplacement()" [disabled]="busy">
+       <fg-icon name="upload"/><span>{{s.status==='expiring'?tx.renew:tx.update}}</span>
+      </button>
+     }
+     @if(s.hasFile){
+      <button type="button" data-action="download" (click)="send('permitDownload')" [disabled]="busy">
+       <fg-icon name="upload" class="down"/><span>{{shared.download}}</span>
+      </button>
+     }
+     <button type="button" class="withdraw" data-action="remove" [disabled]="busy" (click)="reset();removing=true">
+      <span>{{s.hasFile?tx.withdraw:shared.withdrawNote}}</span>
+     </button>
+    </div>
+   }
+  }
+  @if(!open&&!removing){<p class="hint" data-state="paused">{{paused}}</p>}
+  @if(open&&showForm&&!removing){
+   <ol class="permit-progress234" [attr.aria-label]="tx.title">
+    @for(name of [copy.situation,copy.proof,copy.confirm];track $index;let i=$index){
+     <li [attr.aria-current]="step===i+1?'step':null" [class.complete]="step>i+1">
+      <span aria-hidden="true">@if(step>i+1){<fg-icon name="check"/>}@else{ {{i+1}} }</span>
+      <strong>{{name}}</strong>
+     </li>
+    }
+   </ol>
+   <div #choices class="proof-choices234">
+    <div class="section-title">
+     <h4>{{tx.situation}}</h4>
+     @if(replacing){<button type="button" class="cancel" [disabled]="busy" (click)="reset()">{{shared.cancel}}</button>}
+    </div>
+    <div class="situations" role="group" [attr.aria-label]="tx.situation">
+     @for(k of situations;track k){
+      <button [attr.data-situation]="k" type="button" [disabled]="busy" (click)="choose(k)" [attr.aria-pressed]="situation===k">
+       <span class="mark" aria-hidden="true">
+        @switch(k){
+         @case('swiss'){<svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" fill="#d62e43"/><path d="M10 6h4v4h4v4h-4v4h-4v-4H6v-4h4Z" fill="white"/></svg>}
+         @case('c'){
+          <svg viewBox="0 0 24 24" class="card"><rect x="2" y="4" rx="3" width="20" height="16"/><circle cx="8" cy="10" r="2"/><path d="M5 16a3 3 0 0 1 6 0M14 9h5m-5 4h4"/></svg>
+         }
+         @case('permit'){<fg-icon name="briefcase"/>}
+         @case('other'){<fg-icon name="admin"/>}
+        }
+       </span>
+       <span class="label">{{tx[k]}}<small>{{hint(k)}}</small></span>
+       <i class="choice" aria-hidden="true">@if(situation===k){<fg-icon name="check"/>}</i>
+      </button>
+     }
+    </div>
+   </div>
+   @if(situation){
+    <div #nextPanel class="next">
+     @let offerReuse=situation==='swiss'&&canReuse&&!file;
+     <div class="section-title">
+      <h4>{{options.length>1?tx.document:copy.attach}}</h4>
+     </div>
+     @if(offerReuse){
+      <div class="reuse">
+       <p><fg-icon name="shield"/><span>{{tx.reuseHelp}}</span></p>
+       @if(!reuse){
+        <button type="button" data-action="reuse" [disabled]="busy" (click)="reuseIdentity()">{{tx.reuse}}</button>
+       }
+      </div>
+     }
+     @if(!reuse){
+      @if(options.length>1){
+       @if(offerReuse){<p class="separator">{{copy.alternative}}</p>}
+       <div class="types" role="group" [attr.aria-label]="tx.document">
+        @for(kind of options;track kind){
+         <button [attr.data-proof]="kind" type="button" [disabled]="busy" [attr.aria-pressed]="type===kind" (click)="select(kind)">
+          @if(type===kind){<fg-icon name="check"/>}<span>{{proofName(kind)}}</span>
+         </button>
+        }
+       </div>
+      }
+      @if(type){
+       <p class="instructions">{{description}}</p>
+       <div class="proof-upload234">
+        <fg-document-upload234 [lang]="lang" [scope]="situation+'-'+type" [file]="file" [disabled]="busy" [sending]="working()==='permitSubmit'"
+         [label]="shared.choose" [maximum]="shared.max" (picked)="chooseFile($event)" (discarded)="cancelFile()"/>
+       </div>
+      }
+     }
+    </div>
+    @if(file||reuse){
+     <div #confirmation class="confirmation">
+      <div class="section-title">
+       <h4>{{copy.review}}</h4>
+       <button type="button" class="change" [disabled]="busy" (click)="editSituation()">{{copy.change}}</button>
+      </div>
+      <p class="review-summary"><fg-icon [name]="reuse?'shield':'admin'"/><span>{{tx[situation]}} · {{reuse?'Stripe Identity':type?proofName(type):''}}</span></p>
+      @if(s.revision){<p class="proof-alert234">{{tx.replacing}}</p>}
+      @if(file){<p class="hint">{{tx.privacy}}</p>}
+      <label class="consent">
+       <input #agree type="checkbox" [disabled]="busy" [checked]="confirmed" (change)="confirmed=agree.checked">
+       <span>{{reuse?tx.reuseConsent:tx.consent}}</span>
+      </label>
+      <div class="proof-actions234 submit">
+       @if(reuse){
+        <button type="button" data-action="confirm-reuse" class="primary" [disabled]="busy||!confirmed" (click)="send('permitReuse')">{{tx.confirmReuse}}</button>
+       }@else{
+        <button type="button" class="primary" data-action="upload" [disabled]="busy||!confirmed" (click)="send('permitSubmit')">{{tx.upload}}</button>
+       }
+       <button type="button" (click)="cancelFile()" [disabled]="busy">{{shared.cancel}}</button>
+      </div>
+     </div>
+    }
+   }
+  }
+  @if(!file&&!removing&&!reuse){
+   <div class="info">
+    @if(open&&showForm){<details>
+     <summary><fg-icon name="shield"/><span>{{tx.privacySummary}}</span></summary>
+     <p class="hint">{{tx.privacy}}</p>
+    </details>}
+    <a [href]="helpUrl" target="_blank" rel="noopener noreferrer">{{tx.order}} <svg aria-hidden="true" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13 16 4m-7 0h7v7M5 5H3v12h12v-2"/></svg></a>
+   </div>
+  }
+ }
+ @if(error();as code){
+  <div #notice role="alert" class="error">
+   {{errorText(code)}}
+   @if(code==='conflict'||code==='forbidden'){<button type="button" (click)="reload()">{{shared.reload}}</button>}
+  </div>
+ }@else if(busy){<p class="working" role="status">{{shared.working}}</p>}
+</section>

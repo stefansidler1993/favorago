@@ -26,15 +26,16 @@ function dispatchPaidBooking(string $id):void {
  if(!$initial||!paidDispatchCandidate($initial))return;
  $candidates=query('SELECT * FROM profiles WHERE id<>? ORDER BY updated,id',[$initial['customer']])->fetchAll();
  // Lock provider before booking, matching acceptance and schedule operations.
+ if(function_exists('orderProfiles210'))$candidates=orderProfiles210($candidates,$initial);
  foreach($candidates as $candidate){
   if(!eligible($candidate,$initial))continue;
   try{
    $db->beginTransaction();$profile=query('SELECT * FROM profiles WHERE id=? FOR UPDATE',[$candidate['id']])->fetch();
    $row=query('SELECT * FROM bookings WHERE id=? FOR UPDATE',[$id])->fetch();
    if(!$row||!paidDispatchCandidate($row)){$db->commit();return;}
-   if(!$profile||!eligible($profile,$row)||providerScheduleConflicts($profile['id'],(int)$row['start_at'],(int)$row['end_at']+PROVIDER_TRAVEL_SECONDS,$id)){$db->commit();continue;}
+   if(!$profile||!eligible($profile,$row)||providerScheduleConflicts($profile['id'],(int)$row['start_at'],(int)$row['end_at']+(function_exists('travelBuffer210')?travelBuffer210():PROVIDER_TRAVEL_SECONDS),$id)){$db->commit();continue;}
    $d=json_decode($row['data'],true);$d['dispatch_paid_at']=nowms();unset($d['submission_draft']);
-   query("UPDATE bookings SET data=?,status='offered',offered=?,expires=?,version=version+1 WHERE id=?",[json_encode($d),$profile['id'],nowms()+900000,$id]);
+   query("UPDATE bookings SET data=?,status='offered',offered=?,expires=?,version=version+1 WHERE id=?",[json_encode($d),$profile['id'],nowms()+(function_exists('offerTime210')?offerTime210($row['service']??''):900000),$id]);
    notice($profile['id'],$id,'offered');notice($row['customer'],$id,'offered');$db->commit();return;
   }catch(Throwable $e){if($db->inTransaction())$db->rollBack();throw $e;}
  }

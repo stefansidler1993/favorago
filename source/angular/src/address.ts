@@ -10,6 +10,9 @@ export class Address implements OnDestroy,OnChanges {
  id='address-'+(++counter);rows=signal<Place[]>([]);state=signal('');active=-1;field='';query='';timer?:ReturnType<typeof setTimeout>;controller?:AbortController;sequence=0;blocked=false;
  ngOnChanges(changes:SimpleChanges){
   if(changes['postcode']){
+   // Typing a new town clears the previous postcode in the parent. Its echo must
+   // not clear the text or cancel the lookup that the user just started.
+   if(this.mode==='place'&&this.field==='place'&&!this.postcode&&this.query)return;
    this.cancel();this.query='';
    if(!this.city.trim()&&/^\d{4}$/.test(this.postcode)){this.field=this.mode==='full'?'postcode':'place';this.schedule(this.postcode,'zipcode');}
   }
@@ -30,6 +33,6 @@ export class Address implements OnDestroy,OnChanges {
  choose(row:Place){this.cancel();if(this.field==='address')this.address=row.address;this.postcode=row.postcode;this.city=row.city;this.query=row.postcode+' '+row.city;this.emit();this.state.set('addressSelected');}
  cancel(){clearTimeout(this.timer);this.controller?.abort();this.sequence++;this.rows.set([]);this.active=-1;}
  key(event:KeyboardEvent){if(event.key==='Escape'){event.preventDefault();this.cancel();this.state.set('');return;}if(!this.rows().length)return;if(event.key==='ArrowDown'||event.key==='ArrowUp'){event.preventDefault();this.active=(this.active+(event.key==='ArrowDown'?1:-1)+this.rows().length)%this.rows().length;}else if(event.key==='Enter'&&this.active>=0){event.preventDefault();this.choose(this.rows()[this.active]);}}
- leave(event:FocusEvent){if(!(event.currentTarget as HTMLElement).contains(event.relatedTarget as Node)){this.cancel();if(this.state()==='addressLoading'||this.state()==='addressChoose')this.state.set('');}}
+ leave(event:FocusEvent){if(!(event.currentTarget as HTMLElement).contains(event.relatedTarget as Node)){if(this.mode==='place')this.field='';this.cancel();if(this.state()==='addressLoading'||this.state()==='addressChoose')this.state.set('');}}
  ngOnDestroy(){this.cancel();}
 }

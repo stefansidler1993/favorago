@@ -75,9 +75,9 @@ body :is(.status,.pill)[data-status="expired"],body :is(.status,.pill)[data-stat
 .task-disclosure-body{padding:8px 18px 18px}
 .category-tasks[open] .task-disclosure-body{animation:tasks-appear .2s ease-out}
 .category-tasks ul{list-style:none;padding:0;margin:0;display:grid;gap:0}
-.category-tasks li{display:flex;align-items:flex-start;gap:10px;padding:11px 0;border-bottom:1px solid #edf2f6;font-size:13px;line-height:1.6;color:#2e475b}
+.category-tasks li{display:flex;align-items:center;gap:10px;padding:8px 0;overflow-wrap:anywhere;border-bottom:1px solid #edf2f6;font-size:13px;line-height:1.6;color:#2e475b}
 .category-tasks li:last-child{border-bottom:0}
-.category-tasks li::before{content:"✓";flex:0 0 19px;width:19px;height:19px;display:flex;align-items:center;justify-content:center;margin-top:2px;border-radius:50%;background:#eaf5e9;color:#28672d;font-size:11px;font-weight:700}
+.task-example-thumb{display:block;flex:0 0 40px;width:40px;height:40px;border-radius:9px;background:#edf4fa center/cover no-repeat;box-shadow:inset 0 0 0 1px #0c3c6610}
 .category-tasks .task-scope-note{margin:13px 0 0;padding:13px 0 0;border-top:1px solid #dce7ef;color:#536c7e;font-size:11px;line-height:1.7}
 .dialog-content>.category-tasks{overflow:hidden;border:1px solid #ccdfed;border-radius:16px;margin:20px 0}
 @keyframes tasks-appear{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
@@ -233,3 +233,10 @@ fg-app .coupon-entry summary::after{content:'⌄';margin-left:auto}fg-app .coupo
 .home-gift-banner{display:flex;align-items:center;gap:20px;padding:24px clamp(20px,3vw,40px);margin:20px 0;border:1px solid #cce4df;border-radius:24px;background:linear-gradient(110deg,#f0f9f4,#f1f7ff);color:#153b58}.home-gift-symbol{display:grid;place-items:center;width:60px;height:60px;flex:0 0 60px;border-radius:18px;background:#fff;color:#167c55;font-size:40px}.home-gift-banner>div{flex:1;min-width:0}.home-gift-banner h2{margin:0;font-size:clamp(20px,2vw,27px)}.home-gift-banner p{margin:6px 0 0;min-height:0;color:#577185}.home-gift-banner a{white-space:nowrap}@media(max-width:700px){.home-gift-banner{flex-wrap:wrap;padding:20px;gap:14px}.home-gift-banner a{width:100%;justify-content:center}.home-gift-symbol{width:44px;height:44px;flex-basis:44px}}
 
 .aftercare-review-help{margin:0 0 14px;line-height:1.6;color:#4b6056}
+
+.campaign-banner210{overflow-wrap:anywhere;background:linear-gradient(115deg,#e9f4ff,#f5fffa);border-color:#c7dff3}
+.perks210{margin-block:18px;overflow-wrap:anywhere}
+.perks210 .balance210,.perks210 form{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.perks210 .balance210 strong{padding:8px 14px;border-radius:24px;background:#e8f4ff;color:#075594;font-size:1.05rem}
+.perks210 form{margin:16px 0 8px;align-items:end}.perks210 form label{min-width:0}.perks210 input{width:100%;max-width:200px}
+.points210,.loyalty-offer210{display:flex;gap:8px;padding:12px 15px;border-radius:12px;background:#ecf8f2;color:#125d42;font-weight:650;font-size:.9rem;margin:12px 0}

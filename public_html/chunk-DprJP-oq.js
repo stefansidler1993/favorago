@@ -1,0 +1,1 @@
+var t={swiss:[`id`,`passport`],c:[`c`],permit:[`b`,`l`,`g`,`other`],other:[`exemption`]};function r(e){switch(e){case`expired`:case`rejected`:case`resubmit`:return 3;case`declared`:case`reviewed`:case`expiring`:return 2;case`missing`:return 1;default:return 0}}export{t as n,r as t};

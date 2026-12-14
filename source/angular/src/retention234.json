@@ -1,0 +1,32 @@
+{
+  "es": {
+    "tag": "Conservación",
+    "retained": "Sin borrado automático",
+    "privacy": "FavoraGo guardará el archivo cifrado sin fecha de borrado automático. Solo tú y el administrador titular podréis consultarlo. Puedes retirarlo cuando quieras. Si se reactiva el borrado, verás la fecha en tu cuenta.",
+    "certPrivacy": "Guardaremos el certificado cifrado sin fecha de borrado automático. El administrador titular solo puede consultarlo mientras ofrezcas este servicio. Puedes retirarlo cuando quieras. Si se reactiva el borrado, verás la fecha en tu cuenta."
+  },
+  "de": {
+    "tag": "Aufbewahrung",
+    "retained": "Keine automatische Löschung",
+    "privacy": "FavoraGo speichert die Datei verschlüsselt ohne automatisches Löschdatum. Nur du und die Hauptadministration haben Zugriff. Du kannst sie jederzeit entfernen. Wird die automatische Löschung wieder aktiviert, siehst du das Datum in deinem Konto.",
+    "certPrivacy": "Wir speichern das Zertifikat verschlüsselt ohne automatisches Löschdatum. Die Hauptadministration hat nur Zugriff, solange du diesen Service anbietest. Du kannst es jederzeit entfernen. Wird die automatische Löschung wieder aktiviert, siehst du das Datum in deinem Konto."
+  },
+  "en": {
+    "tag": "Retention",
+    "retained": "No automatic deletion",
+    "privacy": "FavoraGo will store the encrypted file without an automatic deletion date. Only you and the owner administrator can view it. You can remove it at any time. If automatic deletion resumes, the date will appear in your account.",
+    "certPrivacy": "We will store the encrypted certificate without an automatic deletion date. The owner administrator can view it only while you offer this service. You can remove it at any time. If automatic deletion resumes, the date will appear in your account."
+  },
+  "fr": {
+    "tag": "Conservation",
+    "retained": "Sans suppression automatique",
+    "privacy": "FavoraGo conservera le fichier chiffré sans date de suppression automatique. Seuls toi et l’administrateur principal pourrez le consulter. Tu pourras le retirer à tout moment. Si la suppression automatique reprend, la date apparaîtra dans ton compte.",
+    "certPrivacy": "Nous conserverons le certificat chiffré sans date de suppression automatique. L’administrateur principal peut le consulter uniquement tant que tu proposes ce service. Tu peux le retirer à tout moment. Si la suppression automatique reprend, la date apparaîtra dans ton compte."
+  },
+  "it": {
+    "tag": "Conservazione",
+    "retained": "Nessuna eliminazione automatica",
+    "privacy": "FavoraGo conserverà il file cifrato senza una data di eliminazione automatica. Solo tu e l’amministratore principale potrete consultarlo. Puoi ritirarlo in qualsiasi momento. Se l’eliminazione automatica viene riattivata, vedrai la data nel tuo account.",
+    "certPrivacy": "Conserveremo il certificato cifrato senza una data di eliminazione automatica. L’amministratore principale può consultarlo solo finché offri questo servizio. Puoi ritirarlo in qualsiasi momento. Se l’eliminazione automatica viene riattivata, vedrai la data nel tuo account."
+  }
+}

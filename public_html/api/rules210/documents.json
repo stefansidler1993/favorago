@@ -1,0 +1,175 @@
+{
+  "file_limit_mb": {
+    "type": "number",
+    "label": "Tamaño máximo por archivo",
+    "default": 5,
+    "min": 1,
+    "max": 5,
+    "step": 1,
+    "unit": "MB",
+    "help": "PDF, JPG o PNG. Solo se aplica a archivos nuevos."
+  },
+  "permit_enabled": {
+    "type": "bool",
+    "label": "Permiso de trabajo y justificantes",
+    "default": true
+  },
+  "permit_reuse": {
+    "type": "bool",
+    "label": "Permitir reutilizar la identidad suiza verificada",
+    "default": true,
+    "help": "Requiere Stripe Identity y el consentimiento del colaborador."
+  },
+  "permit_reminder": {
+    "type": "bool",
+    "label": "Recordar el permiso pendiente",
+    "default": true
+  },
+  "permit_days": {
+    "type": "number",
+    "label": "Días de aviso antes del vencimiento del permiso",
+    "default": 30,
+    "min": 0,
+    "max": 180,
+    "step": 1
+  },
+  "permit_keep": {
+    "type": "bool",
+    "label": "Conservar los permisos sin borrado automático",
+    "default": false,
+    "help": "Solo afecta a los archivos subidos. La fecha de validez del permiso no cambia."
+  },
+  "permit_months": {
+    "type": "number",
+    "label": "Meses de conservación del permiso",
+    "default": 12,
+    "min": 1,
+    "max": 12,
+    "step": 1
+  },
+  "record_enabled": {
+    "type": "bool",
+    "label": "Certificado de antecedentes penales",
+    "default": true
+  },
+  "record_reminder": {
+    "type": "bool",
+    "label": "Recordar el certificado de antecedentes pendiente",
+    "default": true
+  },
+  "record_keep": {
+    "type": "bool",
+    "label": "Conservar los antecedentes sin borrado automático",
+    "default": false,
+    "help": "Estos documentos son especialmente sensibles. Revisa periódicamente si aún necesitas los originales."
+  },
+  "record_months": {
+    "type": "number",
+    "label": "Meses de conservación de los antecedentes",
+    "default": 12,
+    "min": 1,
+    "max": 12,
+    "step": 1
+  },
+  "ahv_enabled": {
+    "type": "bool",
+    "label": "Confirmación de autónomo de la AHV",
+    "default": true
+  },
+  "ahv_reminder": {
+    "type": "bool",
+    "label": "Recordar la confirmación de la AHV pendiente",
+    "default": false
+  },
+  "ahv_keep": {
+    "type": "bool",
+    "label": "Conservar las confirmaciones de la AHV sin borrado automático",
+    "default": false,
+    "help": "La persona que subió el archivo puede retirarlo en cualquier momento."
+  },
+  "ahv_months": {
+    "type": "number",
+    "label": "Meses de conservación de la confirmación AHV",
+    "default": 12,
+    "min": 1,
+    "max": 12,
+    "step": 1
+  },
+  "cert_enabled": {
+    "type": "bool",
+    "label": "Certificaciones por servicio",
+    "default": true,
+    "help": "Elige un servicio arriba para cambiar solo sus certificaciones.",
+    "service": true
+  },
+  "cert_reminder": {
+    "type": "bool",
+    "label": "Invitar a subir la primera certificación",
+    "default": false,
+    "service": true
+  },
+  "cert_keep": {
+    "type": "bool",
+    "label": "Conservar las certificaciones sin borrado automático",
+    "default": false,
+    "help": "Se aplica a todos los servicios, incluso si tienen un plazo propio."
+  },
+  "cert_months": {
+    "type": "number",
+    "label": "Meses de conservación de certificaciones",
+    "default": 12,
+    "min": 1,
+    "max": 12,
+    "step": 1,
+    "service": true
+  },
+  "cert_help": {
+    "type": "localized",
+    "label": "Instrucciones para subir certificaciones",
+    "default": {},
+    "max": 400,
+    "service": true
+  },
+  "cert_specialty": {
+    "type": "bool",
+    "label": "Certificación profesional",
+    "default": true,
+    "service": true
+  },
+  "cert_specialty_name": {
+    "type": "localized",
+    "label": "Nombre de la certificación profesional",
+    "default": {},
+    "max": 85,
+    "help": "Si lo dejas vacío, se usa el nombre habitual del servicio.",
+    "service": true
+  },
+  "cert_safety": {
+    "type": "bool",
+    "label": "Certificación complementaria",
+    "default": true,
+    "service": true
+  },
+  "cert_safety_name": {
+    "type": "localized",
+    "label": "Nombre de la certificación complementaria",
+    "default": {},
+    "max": 85,
+    "help": "Si lo dejas vacío, se usa el nombre habitual del servicio.",
+    "service": true
+  },
+  "cert_other": {
+    "type": "bool",
+    "label": "Otra certificación",
+    "default": true,
+    "service": true
+  },
+  "cert_other_name": {
+    "type": "localized",
+    "label": "Nombre de la tercera opción",
+    "default": {},
+    "max": 85,
+    "help": "Si lo dejas vacío, se usa el nombre habitual del servicio.",
+    "service": true
+  }
+}

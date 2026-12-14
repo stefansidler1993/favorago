@@ -1,0 +1,47 @@
+{
+  "es": {
+    "question": "¿Tienes coche propio?",
+    "yes": "Sí",
+    "no": "No",
+    "required": "Obligatorio",
+    "hint": "Puedes colaborar sin coche. El permiso de conducir se verifica por separado.",
+    "shortcut": "Indicar si tengo coche propio",
+    "context": "Perfil de colaborador"
+  },
+  "de": {
+    "question": "Hast du ein eigenes Auto?",
+    "yes": "Ja",
+    "no": "Nein",
+    "required": "Pflichtfeld",
+    "hint": "Du kannst auch ohne Auto mitarbeiten. Der Führerausweis wird separat geprüft.",
+    "shortcut": "Angaben zum eigenen Auto ergänzen",
+    "context": "Partnerprofil"
+  },
+  "fr": {
+    "question": "As-tu ta propre voiture ?",
+    "yes": "Oui",
+    "no": "Non",
+    "required": "Obligatoire",
+    "hint": "Tu peux proposer tes services sans voiture. Le permis de conduire est vérifié séparément.",
+    "shortcut": "Indiquer si j’ai ma propre voiture",
+    "context": "Profil partenaire"
+  },
+  "it": {
+    "question": "Hai un’auto di proprietà?",
+    "yes": "Sì",
+    "no": "No",
+    "required": "Obbligatorio",
+    "hint": "Puoi collaborare anche senza auto. La licenza di condurre viene verificata separatamente.",
+    "shortcut": "Indicare se ho un’auto di proprietà",
+    "context": "Profilo collaboratore"
+  },
+  "en": {
+    "question": "Do you own a car?",
+    "yes": "Yes",
+    "no": "No",
+    "required": "Required",
+    "hint": "You can offer services without a car. Your driving licence is checked separately.",
+    "shortcut": "Say whether I own a car",
+    "context": "Partner profile"
+  }
+}

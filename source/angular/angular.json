@@ -18,7 +18,9 @@
               "src/layout.css",
               "src/design-system.css",
               "src/typography.css",
-              "src/access-state.css"
+              "src/access-state.css",
+              "src/usability.css",
+              "src/public-shell219.css"
             ],
             "assets": [
               {

@@ -1,0 +1,56 @@
+@if(mode==='providerBooking'){
+ <section class="tip-card tip-provider-detail" [attr.aria-busy]="loading()"><header><span class="tip-heart" aria-hidden="true">♡</span><h3>{{t('tipThisService')}}</h3></header>
+ @if(loading()){<p role="status">{{t('tipLoading')}}</p>}@else if(state()?.ready){@if(tip();as item){<div class="tip-result" role="status"><strong>{{t('tipStatus_'+item.status)}}</strong><span>{{money(item.amount)}}</span></div>@if(item.refunded){<p>{{t('tipRefundedAmount')}}: {{money(item.refunded)}}</p>}<p class="tip-payout-state">{{t('tipPayout_'+item.payoutStatus)}}</p><p class="tip-note">{{t('tipProviderHelp')}}</p>}@else{<p class="tip-empty-service">{{t('tipNoneReceived')}}</p>}}@else if(state()){<p>{{t('tipUnavailable')}}</p>}
+ <button type="button" class="button outline" [disabled]="loading()" (click)="load()">{{t('tipCheck')}}</button></section>
+}@else if(mode==='booking'){
+ @if(state()?.ready&&(canChoose()||tip())){
+ <section class="tip-card" [attr.aria-busy]="busy()">
+  @let choosing=canChoose();
+  <header><span class="tip-heart" aria-hidden="true">♡</span><div>
+   @if(choosing){<span class="tip-eyebrow">{{t('tipOptional')}}</span>}
+   <h3>{{t(choosing?'tipTitle':'tipThisService')}}</h3>
+   @if(booking?.counterpart?.name){<p>{{booking.counterpart.name}}</p>}
+  </div></header>
+  @if(choosing){
+   <p class="tip-help">{{t('tipHelp')}}</p>
+   <div class="tip-modes" role="group" [attr.aria-label]="t('tipChoose')"><button type="button" [class.selected]="kind==='percent'" [attr.aria-pressed]="kind==='percent'" [disabled]="busy()" (click)="changeKind('percent')">{{t('tipPercent')}}</button><button type="button" [class.selected]="kind==='amount'" [attr.aria-pressed]="kind==='amount'" [disabled]="busy()" (click)="changeKind('amount')">{{t('tipAmount')}}</button></div>
+   @if(kind==='percent'){
+    <div class="tip-presets" role="group" [attr.aria-label]="t('tipPercent')">@for(n of tipPresets();track n){<button type="button" [class.selected]="percent===n" [attr.aria-pressed]="percent===n" [disabled]="busy()" (click)="percent=n">{{n}} %</button>}</div>
+    <label>{{t('tipCustomPercent')}}<span class="tip-input"><input type="number" name="tipPercent" [(ngModel)]="percent" min="1" max="100" step="1" inputmode="numeric" [attr.aria-invalid]="hasValue()&&!valid()?'true':null" [disabled]="busy()"><b>%</b></span></label>
+   }@else{<label>{{t('tipCustomAmount')}}<span class="tip-input" [class.currency-first]="currencyFirst"><input type="text" [fgChf]="lang" #tipAmountControl="ngModel" name="tipAmount" [(ngModel)]="amount" [min]="tipMin()" [max]="tipMax()" step="0.01" inputmode="decimal" [attr.aria-invalid]="(tipAmountControl.invalid||(hasValue()&&!valid()))?'true':null" [disabled]="busy()"><b>CHF</b></span></label>
+    @if(tipAmountControl.invalid&&!hasValue()){<p class="tip-error" role="status">{{t('tipInvalidAmount')}}</p>}
+   }
+   @if(hasValue()&&!valid()){<p class="tip-error" role="status">{{t(kind==='percent'?'tipInvalidPercent':'tipInvalidAmount')}}</p>}
+   <dl class="tip-total"><div><dt>{{t('tipBase')}}</dt><dd>{{money(state().base)}}</dd></div><div aria-live="polite" aria-atomic="true"><dt>{{t('tipTotal')}}</dt><dd>{{valid()?money(value()):'—'}}</dd></div></dl>
+   <p class="tip-note">{{t('tipLimits')}}</p><p class="tip-consent">{{t('tipConsent')}}</p>
+   <label class="tip-other"><input type="checkbox" name="tipAnother" [(ngModel)]="anotherMethod" [disabled]="busy()"><span>{{t('tipAnother')}}</span></label>
+   <button type="button" class="button primary tip-pay" [disabled]="busy()||loading()||loadError()||!valid()" (click)="give()">{{t(busy()?'tipWorking':'tipGive')}} @if(!busy()&&valid()){ · {{money(value())}}}</button>
+  }@else if(tip();as item){
+   <div class="tip-result" role="status"><strong>{{t('tipStatus_'+item.status)}}</strong><span>{{money(item.amount)}}</span>@if(item.method){<small>{{item.method}}</small>}</div>
+   @if(item.status==='paid'){<p>{{t('tipThanks')}}</p>}
+   @if(['paid','refunded','disputed'].includes(item.status)){<button type="button" class="button outline tip-receipt-toggle" [attr.aria-expanded]="receiptOpen()" (click)="receiptOpen.set(!receiptOpen())">{{t(receiptOpen()?'tipReceiptClose':'tipReceipt')}}</button>
+    @if(receiptOpen()){@defer(on immediate){<fg-tip-receipt [booking]="booking.id" [lang]="lang" [csrf]="csrf"/>}}
+   }
+   @if(['creating','awaiting','failed','processing'].includes(item.status)){
+    <div class="tip-actions">@if(['creating','awaiting','failed'].includes(item.status)&&!checkout()){<button type="button" class="button primary" [disabled]="busy()" (click)="resume()">{{t('tipResume')}} · {{money(item.amount)}}</button>}<button type="button" class="button outline" [disabled]="busy()" (click)="check()">{{t('tipCheck')}}</button>@if(['awaiting','failed'].includes(item.status)){<button type="button" class="button ghost" [disabled]="busy()" (click)="cancel()">{{t('tipCancel')}}</button>}</div>
+   }
+  }
+  @if(checkout()) {<fg-stripe-embedded [lang]="lang" [fetchSession]="fetchSession" (updated)="checkoutDone()" (closed)="checkout.set(null)"/>}
+  @if(error()){<p class="tip-error" role="alert">{{t(error())}}</p>}
+ </section>
+ }@else if(error()==='tipNotEnabled'){
+ <p role="status">{{t('tipNotEnabled')}}</p>
+ }@else if(!loadError()&&newTipsEnabled()){
+ <section class="tip-card tip-availability" [attr.aria-busy]="loading()"><header><span class="tip-heart" aria-hidden="true">♡</span><h3>{{t('tipThisService')}}</h3></header><p role="status">{{t(loading()?'tipLoading':state()?.reason||'tipUnavailable')}}</p>@if(!loading()){<button type="button" class="button outline" (click)="load()">{{t('tipCheck')}}</button>}</section>
+ }
+}@else{
+ <section class="tip-ledger" [attr.aria-busy]="loading()"><header><div><h2>{{t(mode==='admin'?'tipAdminTitle':'tipLedgerTitle')}}</h2><p>{{t(mode==='admin'?'tipAdminHelp':'tipLedgerHelp')}}</p></div><button type="button" class="button outline" [disabled]="loading()||busy()" (click)="load()">{{t('tipCheck')}}</button></header>
+ @if(loading()){<p role="status">{{t('tipLoading')}}</p>}
+ @if(state()?.ready){<div class="tip-balances"><div><span>{{t('tipPendingPayout')}}</span><strong>{{money(state().totals.pending)}}</strong></div><div><span>{{t('tipPaidOut')}}</span><strong>{{money(state().totals.paid)}}</strong></div></div><div class="tip-rows">@for(row of state().rows;track row.id){<article><div><strong>{{money(row.amount)}} · {{t('tipStatus_'+row.status)}}</strong><small>{{row.provider}} · #{{row.booking.slice(0,8)}}</small><small>{{t('tipPayout_'+row.payoutStatus)}} @if(row.reference){ · {{row.reference}}}</small></div>@if(mode==='provider'){<button type="button" class="button outline" (click)="openBooking.emit(row.booking)">{{t('tipOpenService')}}</button>}@if(mode==='admin'&&row.status==='paid'&&row.payoutStatus==='pending'){<button type="button" class="button outline" [disabled]="busy()" (click)="selectSettlement(row)">{{t('tipRecord')}}</button>}</article>}@empty{<p>{{t('tipEmpty')}}</p>}</div>@if(page>1||state().totals.total>50){<div class="tip-actions"><button type="button" class="button outline" [disabled]="page===1||loading()" (click)="next(-1)">{{t('tipPrevious')}}</button><span>{{page}}</span><button type="button" class="button outline" [disabled]="page*50>=state().totals.total||loading()" (click)="next(1)">{{t('tipNext')}}</button></div>}}
+ @if(state()&&!state().ready){<p>{{t('tipUnavailable')}}</p>}
+ @if(settle){<form class="tip-settlement" ngNativeValidate (ngSubmit)="recordSettlement()"><h3>{{t('tipRecord')}} · {{money(settle.amount)}}</h3><p>{{settle.provider}} · #{{settle.booking.slice(0,8)}}</p><label>{{t('tipReference')}}<input name="tipReference" [(ngModel)]="reference" required minlength="3" maxlength="150" [disabled]="busy()"></label><label class="tip-other"><input name="tipSettled" type="checkbox" [(ngModel)]="settlementConfirmed" required [disabled]="busy()"><span>{{t('tipSettlementConsent')}}</span></label><div class="tip-actions"><button class="button primary" [disabled]="busy()||!settlementConfirmed">{{t('tipRecord')}}</button><button type="button" class="button outline" [disabled]="busy()" (click)="settle=null">{{t('tipBack')}}</button></div></form>}
+ @if(error()){<p class="tip-error" role="alert">{{t(error())}}</p>}
+ </section>
+}
+
+@if(loadError()){<section class="tip-load-notice" role="status"><div><strong>{{t('tipLoadTitle')}}</strong><p>{{t('tipLoadFailed')}}</p>@if(mode==='booking'&&['paid','cash_paid'].includes(booking?.paymentState||booking?.details?.payment)){<p class="tip-service-paid">{{t('tipServicePaid')}}</p>}@if(diagnostic()){<small>{{t('tipSupportCode')}}: {{diagnostic()}}</small>}</div><button type="button" class="button outline" [disabled]="loading()||busy()" (click)="load()">{{t('tipCheck')}}</button></section>}

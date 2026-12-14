@@ -1,7 +1,43 @@
 <?php
 require_once __DIR__.'/referrals-core.php';
 function giftsReady():bool {try{query('SELECT id FROM gift_cards LIMIT 1');query('SELECT id FROM gift_redemptions LIMIT 1');query('SELECT id FROM gift_refunds LIMIT 1');query('SELECT card FROM gift_deliveries LIMIT 1');query('SELECT card FROM gift_buyer_deliveries LIMIT 1');return true;}catch(Throwable $e){return false;}}
-function giftSettings():array {$row=query('SELECT data FROM admin_settings WHERE id=1')->fetchColumn();$d=$row?json_decode($row,true):[];return ['enabled'=>!empty($d['gift_cards_enabled']),'amounts'=>[5000,10000,15000,20000]];}
+const GIFT_DEFAULT_AMOUNTS_233=[5000,10000,15000,20000];
+
+// All persisted and API amounts are integer CHF cents. Choices are whole francs.
+function giftAmounts233(mixed $amounts):array {
+ if(!is_array($amounts)||!array_is_list($amounts)||!$amounts||count($amounts)>8)throw new RuntimeException('giftAmountsInvalid');
+ foreach($amounts as $amount){
+  if(!is_int($amount)||$amount<100||$amount>100000||$amount%100!==0)throw new RuntimeException('giftAmountsInvalid');
+ }
+ if(count(array_unique($amounts))!==count($amounts))throw new RuntimeException('giftAmountsDuplicate');
+ sort($amounts,SORT_NUMERIC);
+ return $amounts;
+}
+function giftSettings(bool $lock=false):array {
+ $row=query('SELECT data FROM admin_settings WHERE id=1'.($lock?' FOR UPDATE':''))->fetchColumn();
+ $d=$row?json_decode($row,true,512,JSON_THROW_ON_ERROR):[];
+ return ['enabled'=>!empty($d['gift_cards_enabled']),'amounts'=>giftAmounts233($d['gift_card_amounts']??GIFT_DEFAULT_AMOUNTS_233)];
+}
+function giftSaveAmounts233(array $user,array $body):array {
+ global $db;
+ if(staffRole($user)!=='owner')throw new RuntimeException('forbidden');
+ $amounts=giftAmounts233($body['amounts']??null);
+ $db->beginTransaction();
+ try {
+  $row=query('SELECT data FROM admin_settings WHERE id=1 FOR UPDATE')->fetchColumn();
+  if(!$row)throw new RuntimeException('giftMigration');
+  $data=json_decode($row,true,512,JSON_THROW_ON_ERROR);
+  $old=giftAmounts233($data['gift_card_amounts']??GIFT_DEFAULT_AMOUNTS_233);
+  if(($body['previous']??null)!==$old)throw new RuntimeException('giftAmountsConflict');
+  if($old!==$amounts){
+   $data['gift_card_amounts']=$amounts;
+   query('UPDATE admin_settings SET data=?,version=version+1 WHERE id=1',[json_encode($data,JSON_THROW_ON_ERROR)]);
+   featureAudit($user['id'],'giftAmounts','',['amounts'=>$amounts]);
+  }
+  $db->commit();
+  return ['ok'=>true,'amounts'=>$amounts];
+ }catch(Throwable $e){if($db->inTransaction())$db->rollBack();throw $e;}
+}
 function giftCodeNormal(string $code):string {return strtoupper(preg_replace('/[^a-zA-Z0-9]/','',$code));}
 function giftKey():string {global $cfg;$key=base64_decode($cfg['gift_cards_key']??$cfg['bank_details_key']??'',true);if($key===false||strlen($key)!==32)throw new RuntimeException('giftSetup');return $key;}
 function giftSeal(string $code):string {$iv=random_bytes(12);$tag='';$out=openssl_encrypt($code,'aes-256-gcm',giftKey(),OPENSSL_RAW_DATA,$iv,$tag,'favorago-gift-v1');if($out===false)throw new RuntimeException('giftSetup');return base64_encode($iv.$tag.$out);}
@@ -30,12 +66,17 @@ function giftClaim(array $u,string $code):void {global $db;
  query('UPDATE gift_cards SET claimed_by=?,updated=? WHERE id=?',[$u['id'],nowms(),$card['id']]);$db->commit();
 }
 function giftPurchase(array $u,array $b):array {global $db;
- if(!giftSettings()['enabled'])throw new RuntimeException('giftDisabled');financeEnabled('payments_enabled');stripePublishableKey();giftKey();
- $amount=$b['amount']??0;$key=clean($b['requestKey']??'',80);if(!is_int($amount)||!in_array($amount,[5000,10000,15000,20000],true)||!preg_match('/^[a-zA-Z0-9-]{16,80}$/',$key)||($b['terms']??false)!==true)throw new RuntimeException('giftInvalid');
+ $amount=$b['amount']??0;$key=clean($b['requestKey']??'',80);if(!is_int($amount)||!preg_match('/^[a-zA-Z0-9-]{16,80}$/',$key)||($b['terms']??false)!==true)throw new RuntimeException('giftInvalid');
  $data=['recipient'=>clean($b['recipient']??'',100),'email'=>clean($b['email']??'',254),'message'=>clean($b['message']??'',500),'sender'=>clean($b['sender']??'',100),'lang'=>in_array($b['lang']??'', ['de','en','es','fr','it'],true)?$b['lang']:'de','terms_version'=>'gift-v2-no-expiry','buyer_email'=>!empty($u['guest'])?clean($b['buyerEmail']??'',254):$u['email'],'guest'=>!empty($u['guest'])];
  if(!$data['recipient']||!$data['sender']||!filter_var($data['email'],FILTER_VALIDATE_EMAIL)||!filter_var($data['buyer_email'],FILTER_VALIDATE_EMAIL))throw new RuntimeException('giftInvalid');
  $db->beginTransaction();if(empty($u['guest']))query('SELECT id FROM users WHERE id=? FOR UPDATE',[$u['id']]);$row=query('SELECT * FROM gift_cards WHERE owner=? AND request_key=?',[$u['id'],$key])->fetch();
  if($row){if((int)$row['amount']!==$amount||json_decode($row['data'],true)!=$data)throw new RuntimeException('conflict');$db->commit();return $row;}
+ // An identical retry must find the original purchase even after its price is retired.
+ // Serialize new purchases with changes to the owner's list of gift card amounts.
+ $settings=giftSettings(true);
+ if(!$settings['enabled'])throw new RuntimeException('giftDisabled');
+ if(!in_array($amount,$settings['amounts'],true))throw new RuntimeException('giftAmountChanged');
+ financeEnabled('payments_enabled');stripePublishableKey();giftKey();
  $id=uid();$code='FG-'.implode('-',str_split(strtoupper(bin2hex(random_bytes(12))),6));query("INSERT INTO gift_cards(id,owner,request_key,amount,code_hash,secret,data,created,updated) VALUES(?,?,?,?,?,?,?,?,?)",[$id,$u['id'],$key,$amount,hash('sha256',giftCodeNormal($code)),giftSeal($code),json_encode($data),nowms(),nowms()]);$db->commit();return query('SELECT * FROM gift_cards WHERE id=?',[$id])->fetch();
 }
 function giftCheckout(array $row,array $u,bool $redemption=false):array {global $cfg,$db;

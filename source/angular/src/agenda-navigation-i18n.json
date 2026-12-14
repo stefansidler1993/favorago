@@ -1,0 +1,42 @@
+{
+  "de": {
+    "one": "Termin",
+    "many": "Termine",
+    "keys": "Mit den Pfeiltasten den Tag wechseln, mit Bild auf oder Bild ab den Monat.",
+    "day": "Termine am ausgewählten Tag",
+    "open": "Tag anzeigen",
+    "singleVisit": "Termin diesen Monat"
+  },
+  "en": {
+    "one": "appointment",
+    "many": "appointments",
+    "keys": "Use the arrow keys to move between days and Page Up or Page Down to change months.",
+    "day": "Appointments on the selected day",
+    "open": "Show day",
+    "singleVisit": "visit this month"
+  },
+  "es": {
+    "one": "servicio",
+    "many": "servicios",
+    "keys": "Usa las flechas para cambiar de día y Re Pág o Av Pág para cambiar de mes.",
+    "day": "Servicios del día seleccionado",
+    "open": "Ver día",
+    "singleVisit": "visita este mes"
+  },
+  "fr": {
+    "one": "rendez-vous",
+    "many": "rendez-vous",
+    "keys": "Utilisez les flèches pour changer de jour et les touches Page précédente et Page suivante pour changer de mois.",
+    "day": "Rendez-vous du jour sélectionné",
+    "open": "Voir ce jour",
+    "singleVisit": "visite ce mois"
+  },
+  "it": {
+    "one": "appuntamento",
+    "many": "appuntamenti",
+    "keys": "Usa le frecce per cambiare giorno e Pagina su o Pagina giù per cambiare mese.",
+    "day": "Appuntamenti del giorno selezionato",
+    "open": "Mostra giorno",
+    "singleVisit": "visita questo mese"
+  }
+}

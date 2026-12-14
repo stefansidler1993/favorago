@@ -1,0 +1,7 @@
+{
+  "de": {"label": "Eigenes Auto", "yes": "Ja", "no": "Nein", "unknown": "Keine Angabe"},
+  "es": {"label": "Coche propio", "yes": "Sí", "no": "No", "unknown": "Sin indicar"},
+  "en": {"label": "Own car", "yes": "Yes", "no": "No", "unknown": "Not specified"},
+  "fr": {"label": "Voiture personnelle", "yes": "Oui", "no": "Non", "unknown": "Non précisé"},
+  "it": {"label": "Auto propria", "yes": "Sì", "no": "No", "unknown": "Non indicato"}
+}

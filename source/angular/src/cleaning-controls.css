@@ -1,0 +1,57 @@
+/* Scoped to this editor, including the shared size picker. */
+fg-cleaning-controls{display:block;min-width:0;container:cc-form / inline-size}
+fg-cleaning-controls .cc-content{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;color:#122f4d;font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+fg-cleaning-controls .cc-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));align-items:end;gap:12px}
+fg-cleaning-controls .cc-field{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:6px}
+fg-cleaning-controls .cc-content :is(label,legend){font-size:14px;color:#122f4d;font-weight:650;line-height:1.35;padding:0;margin:0}
+fg-cleaning-controls .cc-content small{display:block;font-size:13px;color:#47637c;line-height:1.45}
+fg-cleaning-controls .cc-field :is(input,select){font:inherit;font-size:16px;width:100%;min-width:0;height:44px;margin:0;padding:0 10px;background-color:white;color:#122f4d;border:1px solid #cfe0ee;border-radius:12px;box-sizing:border-box}
+fg-cleaning-controls .cc-select{position:relative;min-width:0}
+fg-cleaning-controls .cc-select select{appearance:none;-webkit-appearance:none;background-image:none;cursor:pointer;padding-right:31px;text-overflow:ellipsis;font-size:16px;font-weight:550;line-height:1.25}
+fg-cleaning-controls .cc-select:after{content:"";position:absolute;right:15px;top:50%;width:7px;height:7px;border-right:2px solid #086db2;border-bottom:2px solid #086db2;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+fg-cleaning-controls .cc-field :is(input,select):focus-visible{outline:2px solid #086db2;outline-offset:1px}
+fg-cleaning-controls .cc-field input[type=number]{appearance:textfield;-moz-appearance:textfield}
+fg-cleaning-controls .cc-field input::-webkit-inner-spin-button,
+fg-cleaning-controls .cc-field input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+fg-cleaning-controls .cc-stepper{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;background:white;border-radius:12px;box-shadow:inset 0 0 0 1px #cfe0ee}
+fg-cleaning-controls .cc-stepper input[type=number]{background:transparent;border:0;text-align:center;padding:0 4px;font-weight:650}
+fg-cleaning-controls .cc-stepper button{display:grid;place-items:center;min-width:0;width:44px;height:44px;min-height:44px;margin:0;padding:0;border:0;border-radius:10px;background:#eaf5fd;color:#086db2;font:inherit;font-size:22px;font-weight:550;cursor:pointer}
+fg-cleaning-controls .cc-content button:disabled{background:#f3f7fa;color:#7891a6;opacity:1;cursor:default}
+fg-cleaning-controls .cc-content :is(button,input,select,summary):focus-visible{outline:3px solid #086db2;outline-offset:2px}
+fg-cleaning-controls .cc-content .cc-unknown{display:flex;flex-direction:row;align-items:center;min-height:44px;gap:8px;cursor:pointer}
+fg-cleaning-controls .cc-unknown input[type=checkbox]{width:19px;min-height:19px;height:19px;margin:0;accent-color:#086db2;flex-shrink:0}
+fg-cleaning-controls .cc-area{border:1px solid #cfe0ee;border-radius:12px;padding:0 12px;min-width:0}
+fg-cleaning-controls .cc-area summary{padding:12px 0;color:#086db2;cursor:pointer;font-size:14px;font-weight:650;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px}
+fg-cleaning-controls .cc-area summary:after{content:"";flex-shrink:0;width:7px;height:7px;margin-right:4px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg)}
+fg-cleaning-controls .cc-area[open] summary:after{transform:rotate(225deg)}
+fg-cleaning-controls .cc-dimensions{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:8px;margin:10px 0}
+fg-cleaning-controls .cc-dimensions>span{line-height:44px}
+fg-cleaning-controls .cc-area button{width:100%;min-height:44px;margin:0 0 12px;border:1px solid #cfe0ee;border-radius:12px;background:#eaf5fd;color:#086db2;font:inherit;font-weight:650;padding:8px;white-space:normal;cursor:pointer}
+
+fg-cleaning-controls .cc-size .size-picker>legend{margin:0 0 8px}
+fg-cleaning-controls .cc-size .size-picker>p,
+fg-cleaning-controls .cc-size .size-card:not(.chosen) .size-check,
+fg-cleaning-controls .cc-size:not([data-kind="kitchen"]):not([data-kind="bathroom"]) .size-card small{display:none}
+fg-cleaning-controls .cc-size .size-grid{gap:7px;grid-template-columns:repeat(2,minmax(0,1fr))}
+fg-cleaning-controls .cc-size .size-card strong{max-width:100%;text-wrap:balance;line-height:1.3}
+fg-cleaning-controls .cc-size .size-range{font-size:12px}
+fg-cleaning-controls .cc-size .size-alternatives .size-unsure span:last-child{min-width:0}
+fg-cleaning-controls .cc-size .size-alternatives button.chosen{box-shadow:inset 0 0 0 1px #086db2}
+fg-cleaning-controls .cc-size .size-alternatives button{min-height:44px}
+fg-cleaning-controls .cc-size .size-card{align-items:center;text-align:center;padding:7px 4px;border-radius:12px;gap:3px;min-height:44px;font-size:13px;white-space:normal;line-height:1.25;overflow-wrap:anywhere}
+fg-cleaning-controls .cc-size .size-card.chosen{border:1px solid #086db2;box-shadow:inset 0 0 0 1px #086db2;background:#edf7ff;color:#075b95}
+fg-cleaning-controls .cc-size .size-card .size-render{width:min(100%,78px);aspect-ratio:1}
+fg-cleaning-controls .cc-size .size-card small{font-size:11px;padding:0;line-height:1.25}
+fg-cleaning-controls .cc-size .size-card .size-check{display:grid;place-items:center;top:5px;right:5px;bottom:auto;background:#086db2;color:white;border-radius:50%;font-size:12px;width:18px;height:18px}
+fg-cleaning-controls .cc-size .size-alternatives{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+fg-cleaning-controls .cc-size .size-alternatives button{display:inline-flex;justify-content:center;align-items:center;flex:1 1 100px;max-width:100%;min-width:0;white-space:normal;padding:6px;line-height:1.25;font-weight:600;border-radius:12px}
+@container cc-form (min-width:428px){
+ fg-cleaning-controls .cc-size:not([data-kind="smallplant"]) .size-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ fg-cleaning-controls .cc-size .size-card .size-render{width:min(100%,94px)}
+ fg-cleaning-controls .cc-size .size-alternatives button{font-size:13px}
+ fg-cleaning-controls .cc-size[data-kind="smallplant"] .size-grid{max-width:360px}
+}
+@media (hover:hover){
+ fg-cleaning-controls .cc-stepper button:not(:disabled):hover,
+ fg-cleaning-controls .cc-area button:not(:disabled):hover{background:#d5edff}
+}

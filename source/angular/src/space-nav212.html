@@ -1,0 +1,56 @@
+@let a=app;
+@let canWork=a.data().profile?.provider;
+@let userName=member;
+@let photo=avatar;
+@let area=pro?'jobs':'bookings';
+@let alertCount=a.unread();
+<header class="wn-head">
+ <div class="wn-row">
+  <button type="button" class="wn-btn mobile-menu" (click)="a.toggleMenu()" aria-controls="site-navigation" [attr.aria-expanded]="a.menu()" [attr.aria-label]="t(a.menu()?'close':'uxMenu')"><fg-icon [name]="a.menu()?'close':'menu'"/></button>
+  <a class="wn-brand" href="#home" aria-label="FavoraGo"><fg-logo/></a>
+  <div class="wn-actions">
+   <a href="#home" class="wn-home"><fg-icon name="home"/>{{tx('web')}}</a>
+   <label class="wn-language"><fg-icon name="globe"/>{{a.lang().toUpperCase()}}<fg-line212 name="down"/>
+    <select [ngModel]="a.lang()" (ngModelChange)="a.changeLang($event)" [attr.aria-label]="t('language')">@for(l of a.languages;track l.id){<option [value]="l.id">{{l.name}}</option>}</select>
+   </label>
+   <a href="#notifications" class="wn-btn wn-alert" [attr.aria-label]="t('notifications')+' · '+alertCount" [attr.aria-current]="active('notifications')?'page':null"><fg-icon name="bell"/>@if(alertCount){<span>{{alertCount>99?'99+':alertCount}}</span>}</a>
+   <a href="#account" class="wn-profile" [attr.aria-label]="t('account')+' · '+userName">
+    <span class="wn-face">@if(photo&&failed!==photo){<img [src]="photo" (error)="failed=photo" alt="">}@else{ {{initials()}} }</span>
+    <span class="wn-name"><strong>{{userName}}</strong><small>{{t(a.role())}}</small></span>
+   </a>
+  </div>
+ </div>
+</header>
+@if(a.menu()){<div class="wn-shade" aria-hidden="true" (click)="a.dismissMenu(true)"></div>}
+<nav id="site-navigation" class="wn-panel" [class.open]="a.menu()" [attr.aria-label]="t('yourSpace')" (click)="$any($event.target).closest('a')&&a.dismissMenu(true)">
+ <div class="wn-switch" role="group" [attr.aria-label]="tx('role')">
+  @for(r of ['customer','provider'];track r){<button type="button" [attr.aria-pressed]="a.role()===r" (click)="a.switchRole(r);a.dismissMenu(true)">{{t(r)}}</button>}
+ </div>
+ <h2>{{tx('manage')}}</h2>
+ <a [href]="'#'+area" [attr.aria-current]="active(area)?'page':null"><fg-icon [name]="pro?'briefcase':'calendar'"/>{{t(pro?'myJobs':'bookings')}}</a>
+ @if(pro&&canWork){<a href="#earnings" [attr.aria-current]="active('earnings')?'page':null"><fg-icon name="wallet"/>{{t('earnings')}}</a>}
+ @if(!pro){
+  <a href="#wallet?tab=payments" [attr.aria-current]="active('wallet')&&a.walletTab()==='payments'?'page':null"><fg-line212 name="repeat"/>{{t('subscriptions')}}</a>
+  <a href="#gifts?view=wallet"><fg-line212 name="gift"/>{{t('gifts')}}</a>
+ }
+ <a href="#referrals" [attr.aria-current]="active('referrals')?'page':null"><fg-icon name="companionship"/>{{t('referrals')}}</a>
+ <h2>{{tx('personal')}}</h2>
+ <a href="#notifications" [attr.aria-current]="active('notifications')?'page':null"><fg-icon name="bell"/>{{t('notifications')}}@if(alertCount){<span class="wn-badge">{{alertCount>99?'99+':alertCount}}</span>}</a>
+ <a href="#account" [attr.aria-current]="active('account')?'page':null"><fg-icon name="user"/>{{t('account')}}</a>
+ <a href="#wallet" [attr.aria-current]="active('wallet')&&a.walletTab()!=='payments'?'page':null"><fg-line212 name="settings"/>{{t('accountSettings')}}</a>
+ @if(a.data().admin){<a href="#admin"><fg-icon name="shield"/>{{t('administration')}}</a>}
+ <h2>{{tx('support')}}</h2>
+ <a href="#help"><fg-icon name="help"/>{{t('help')}}</a>
+ <a href="#damage" [attr.aria-current]="active('damage')?'page':null"><fg-line212 name="alert"/>{{t('damage')}}</a>
+ <a class="wn-return" href="#home"><fg-icon name="home"/>{{tx('web')}}</a>
+ <div class="wn-terms"><a href="#privacy">{{t('privacy')}}</a><a href="#terms">{{t('terms')}}</a></div>
+</nav>
+<nav class="wn-foot" [attr.aria-label]="tx('fast')">
+ <a [href]="'#'+area" [attr.aria-current]="active(area)?'page':null"><fg-icon [name]="pro?'briefcase':'calendar'"/>{{tx(pro?'work':'visits')}}</a>
+ @if(pro){
+  @if(canWork){<a href="#earnings" [attr.aria-current]="active('earnings')?'page':null"><fg-icon name="wallet"/>{{tx('income')}}</a>}
+  @else{<a href="#help"><fg-icon name="help"/>{{t('help')}}</a>}
+ }@else{<a href="#services"><fg-line212 name="plus"/>{{tx('new')}}</a>}
+ <a href="#wallet" [attr.aria-current]="active('wallet')?'page':null"><fg-line212 name="settings"/>{{tx('options')}}</a>
+ <a href="#account" [attr.aria-current]="active('account')?'page':null"><fg-icon name="user"/>{{tx('profile')}}</a>
+</nav>

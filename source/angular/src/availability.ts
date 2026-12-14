@@ -11,7 +11,7 @@ export class Availability implements OnInit,OnChanges{
  t(k:string){return (copy as any)[this.lang]?.[k]||(copy as any).de[k]||k;}
  async load(){const request=++this.requestId;this.busy.set(true);this.error.set(false);try{
  const params=new URLSearchParams({availability:'1',scope:this.admin?'all':'mine',date:this.date,page:String(this.page),q:this.q});
- const r=await fetch('/api/platform?'+params,{cache:'no-store'});if(!r.ok)throw Error();const d=await r.json();if(request===this.requestId)this.data.set(d);
+ const r=await fetch('/api/platform?'+params,{cache:'no-store'});if(!r.ok)throw Error();const d=await r.json();if(!Array.isArray(d?.rows)||!Array.isArray(d?.days))throw Error();if(request===this.requestId)this.data.set(d);
  }catch{if(request===this.requestId){this.data.set({rows:[],days:[],pages:0});this.error.set(true);}}finally{if(request===this.requestId)this.busy.set(false);}}
  move(n:number){const d=new Date(this.date+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);this.date=d.toISOString().slice(0,10);this.page=1;void this.load();}
  today(){this.date=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Zurich'}).format(new Date());this.page=1;void this.load();}

@@ -1,0 +1,90 @@
+@let reviews=feed();
+@let coverage=policy();
+<div class="ht-wrap">
+  <section id="home-verification" aria-labelledby="ht-verified-title">
+   <svg class="ht-verified-art" viewBox="0 0 84 80" fill="none" aria-hidden="true">
+    <circle cx="40" cy="39" r="36" fill="#d5f4e6"/>
+    <g stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3">
+     <path d="M39 8c7 6 16 9 25 11v19c0 15-12 26-25 32-13-6-25-17-25-32V19c9-2 18-5 25-11Z" fill="#fff" stroke="#087856"/>
+     <circle cx="39" cy="31" r="8" stroke="#0968bd" fill="#e2f2ff"/>
+     <path d="M25 51c3-12 25-12 28 0" stroke="#0968bd"/>
+     <circle cx="61" cy="56" r="15.5" fill="#087856" stroke="#fff"/>
+     <path d="m54 56 5 5 9-10" stroke="#fff" stroke-width="3"/>
+     <path d="M70 8v9m-4.5-4.5h9M10 58v6m-3-3h6" stroke="#0968bd" stroke-width="1.8"/>
+    </g>
+   </svg>
+   <h2 id="ht-verified-title">{{verifiedTitle}}</h2>
+   <p>{{approval.detail}}</p>
+   <ul>
+    @for(item of approval.checks;track $index){
+     <li><fg-icon name="check" aria-hidden="true"/>{{item}}</li>
+    }
+   </ul>
+  </section>
+  @if(coverage){
+   <fg-trust-panel id="home-coverage" [lang]="app.lang()" [policy]="coverage" [publicSummary]="true" [compact]="true"/>
+  }
+  @if(reviews){
+   @let hasReviews=reviews.rows.length>0;
+   <section class="home-reviews ht-public" id="home-reviews" aria-labelledby="public-reviews-title" [class.ht-first]="!hasReviews">
+    @if(hasReviews){
+     <div class="ht-heading">
+      <div>
+       <p class="ht-label">{{t('publicReviewsEyebrow')}}</p>
+       <h2 id="public-reviews-title">{{t('publicReviewsTitle')}}</h2>
+      </div>
+      @if(reviews.score){
+       <div class="reviews-score">
+        <span class="ht-score"><span class="ht-gold" aria-hidden="true">★</span>{{app.reviewAverage(reviews.score)}}<small> / 5</small></span>
+        <span>{{reviews.total}} {{reviews.total===1?one:t('publicReviewsCount')}}</span>
+       </div>
+      }
+     </div>
+     <div class="ht-voices" id="ht-reviews-list" #list [attr.aria-label]="t('publicReviewsLatest')" role="group">
+      @for(r of reviews.rows.slice(0,expanded()?reviews.rows.length:3);track r.key;let i=$index){
+       <article class="testimonial-card" tabindex="-1">
+        <div class="ht-meta">
+         <span class="testimonial-stars" role="img" [attr.aria-label]="r.rating+' / 5'">
+          @for(n of stars;track n){<span [class.filled]="n<=r.rating" aria-hidden="true">★</span>}
+         </span>
+         @if(r.date){<time [attr.datetime]="app.reviewISO(r.date)">{{app.reviewMonth(r.date)}}</time>}
+        </div>
+        @if(r.text){
+         <blockquote [id]="'ht-text-'+i" [class.ht-folded]="r.long&&opened()!==r.key">{{r.text}}</blockquote>
+         @if(r.long){
+          <button type="button" class="ht-read" (click)="opened.set(opened()===r.key?null:r.key)"
+           [attr.aria-controls]="'ht-text-'+i" [attr.aria-expanded]="opened()===r.key">{{opened()===r.key?copy.less:copy.more}}</button>
+         }
+        }@else{<p class="ht-silent">{{t('publicReviewNoComment')}}</p>}
+        <div class="ht-author">
+         <span class="ht-service" aria-hidden="true"><fg-icon [name]="r.service"/></span>
+         <div>
+          <strong class="testimonial-author-name">{{r.author||t('publicReviewCustomer')}}</strong>
+          <span>{{t(r.service)}}</span>
+         </div>
+        </div>
+        <p class="ht-done"><fg-icon name="check"/>{{t('publicReviewCompleted')}}</p>
+       </article>
+      }
+     </div>
+     <div class="ht-foot">
+      <p><fg-icon name="shield"/>{{t('publicReviewsPrivacy')}}</p>
+      <div>
+       @if(reviews.rows.length>3){
+        <button type="button" class="reviews-more" #toggle aria-controls="ht-reviews-list" [attr.aria-expanded]="expanded()"
+          (click)="more(list,toggle)">{{t(expanded()?'publicReviewsLess':'publicReviewsMore')}}</button>
+       }
+       <a class="ht-action" href="#bookings">{{t('publicReviewsWrite')}}<span aria-hidden="true">→</span></a>
+      </div>
+     </div>
+    }@else{
+     <span class="ht-motif" aria-hidden="true"><fg-icon name="message"/><span>★</span></span>
+     <div class="reviews-empty">
+      <h2 id="public-reviews-title">{{t('publicReviewsEmptyTitle')}}</h2>
+      <p>{{t('publicReviewsEmptyText')}}</p>
+     </div>
+     <a class="ht-action" href="#bookings">{{t('publicReviewsWrite')}}<span aria-hidden="true">→</span></a>
+    }
+   </section>
+  }
+</div>

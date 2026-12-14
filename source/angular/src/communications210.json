@@ -1,0 +1,58 @@
+{
+  "welcome210": {
+    "es": "Te damos la bienvenida a FavoraGo",
+    "en": "Welcome to FavoraGo",
+    "de": "Willkommen bei FavoraGo",
+    "fr": "Bienvenue sur FavoraGo",
+    "it": "Benvenuto su FavoraGo"
+  },
+  "visit210": {
+    "es": "Tu servicio se acerca",
+    "en": "Your booking is coming up",
+    "de": "Dein Termin steht bevor",
+    "fr": "Ton rendez-vous approche",
+    "it": "Il tuo appuntamento si avvicina"
+  },
+  "unassigned210": {
+    "es": "Seguimos buscando a alguien para tu servicio",
+    "en": "We’re still looking for a helper",
+    "de": "Wir suchen noch jemanden für deinen Auftrag",
+    "fr": "Nous cherchons encore une personne pour ta demande",
+    "it": "Stiamo ancora cercando qualcuno per la tua richiesta"
+  },
+  "feedback210": {
+    "es": "¿Qué te pareció el servicio?",
+    "en": "How was the service?",
+    "de": "Wie war der Service?",
+    "fr": "Comment s’est passé le service ?",
+    "it": "Come è andato il servizio?"
+  },
+  "packageReminder210": {
+    "es": "Tu próxima renovación",
+    "en": "Your upcoming renewal",
+    "de": "Deine nächste Verlängerung",
+    "fr": "Ton prochain renouvellement",
+    "it": "Il tuo prossimo rinnovo"
+  },
+  "document210": {
+    "es": "Un documento caduca pronto",
+    "en": "A document is expiring soon",
+    "de": "Ein Dokument läuft bald ab",
+    "fr": "Un document arrive à échéance",
+    "it": "Un documento scade a breve"
+  },
+  "consent": {
+    "es": "Quiero recibir recordatorios de mis reservas por SMS. Puedo desactivarlos aquí cuando quiera.",
+    "en": "Send me booking reminders by SMS. I can opt out here at any time.",
+    "de": "Ich möchte Buchungserinnerungen per SMS erhalten. Ich kann sie hier jederzeit ausschalten.",
+    "fr": "Je souhaite recevoir des rappels de réservation par SMS. Je peux les désactiver ici à tout moment.",
+    "it": "Desidero ricevere promemoria delle prenotazioni via SMS. Posso disattivarli qui in qualsiasi momento."
+  },
+  "hours": {
+    "es": "Horario de atención",
+    "en": "Support hours",
+    "de": "Servicezeiten",
+    "fr": "Heures d’assistance",
+    "it": "Orari di assistenza"
+  }
+}

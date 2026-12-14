@@ -1,6 +1,83 @@
-<section class="agenda"><header class="agenda-intro"><div><h2>{{label(provider?'agendaProvider':'agendaCustomer')}}</h2><p>{{label(provider?'agendaProposalHelp':'agendaHelp')}}</p></div><div class="agenda-count"><strong>{{count()}}</strong><span>{{label('agendaCount')}}</span></div></header>
-<div class="agenda-layout"><div class="agenda-month"><div class="agenda-toolbar"><h3 aria-live="polite">{{title()}}</h3><div><button type="button" (click)="move(-1)" [attr.aria-label]="label('agendaPrev')">‹</button><button type="button" (click)="today()">{{label('agendaToday')}}</button><button type="button" (click)="move(1)" [attr.aria-label]="label('agendaNext')">›</button></div></div>
-<div class="agenda-week" aria-hidden="true">@for(day of weekdays();track $index){<span>{{day}}</span>}</div>
-<div class="agenda-grid">@for(day of days();track day){<button type="button" class="agenda-day" [class.outside]="!day.startsWith(month)" [class.selected]="day===selected" [class.today]="day===todayKey()" [attr.aria-pressed]="day===selected" [attr.aria-current]="day===todayKey()?'date':null" [attr.aria-label]="dayLabel(day)+' · '+onDay(day).length+' '+label('agendaCalendar')" (click)="choose(day)"><span>{{+day.slice(8)}}</span>@if(onDay(day).length){<small>{{onDay(day).length}}</small>}</button>}</div><p class="agenda-renewal">{{label('agendaRenewal')}}</p></div>
-<section class="agenda-day-list" aria-live="polite"><h3>{{dayLabel(selected)}}</h3>@for(b of onDay(selected);track b.id){<article class="agenda-event" [class.cancelled]="b.status==='cancelled'"><button type="button" class="agenda-event-details" (click)="selectBooking.emit(b.id)" [attr.aria-label]="label('agendaDetails')+': '+label(b.service)+' · '+time(b)"><div class="agenda-event-head"><strong>{{label(b.service)}}</strong><span class="agenda-status" [attr.data-status]="b.status">{{label(provider&&b.status==='offered'?'agendaProposal':b.status)}}</span></div><span>{{time(b)}}</span><span>{{b.postcode}} {{b.details?.city}}</span>@if(b.counterpart?.name){<span>{{b.counterpart.name}}</span>}@if(b.details?.recurring_invoice||b.details?.is_recurring_visit){<small class="agenda-recurring">{{label('agendaRecurring')}}</small>}<b class="agenda-event-link">{{label('agendaDetails')}} →</b></button>@if(!provider&&canReview(b)){<button type="button" class="agenda-review-action" (click)="review.emit(b.id)"><span aria-hidden="true">★</span>{{label('aftercareReviewAction')}}</button>}</article>}@empty{<div class="agenda-empty">{{label('agendaEmpty')}}</div>}
-@if(next();as b){<button type="button" class="agenda-upcoming" (click)="jump(b)"><span>{{label('agendaUpcoming')}}</span><strong>{{label(b.service)}}</strong><small>{{time(b)}}</small></button>}</section></div></section>
+<section class="agenda" aria-labelledby="agenda-title212">
+ <header class="agenda-intro sr-agenda">
+  <h2 id="agenda-title212">{{label(provider?'agendaProvider':'agendaCustomer')}}</h2><p id="agenda-help212">{{label('agendaHelp')}}</p>
+ </header>
+ <div class="agenda-layout">
+  <div class="agenda-month">
+   <div class="agenda-toolbar">
+    <div class="agenda-period">
+     <h3 aria-live="polite">{{title()}}</h3>
+     <div class="agenda-count">{{count()}} {{count()===1?text('singleVisit'):lang==='de'?label('agendaCount'):label('agendaCount').toLocaleLowerCase(lang)}}</div>
+    </div>
+    <div class="agenda-controls">
+     <button type="button" [attr.title]="label('agendaPrev')" (click)="move(-1)" [attr.aria-label]="label('agendaPrev')"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="m12 5-5 5 5 5"/></svg></button>
+     <button type="button" class="agenda-today" (click)="today()">{{label('agendaToday')}}</button>
+     <button type="button" [attr.title]="label('agendaNext')" (click)="move(1)" [attr.aria-label]="label('agendaNext')"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="m8 5 5 5-5 5"/></svg></button>
+    </div>
+   </div>
+   <div class="agenda-week" aria-hidden="true">@for(day of weekdays();track $index){<span>{{day}}</span>}</div>
+   <div class="agenda-grid" #calendar role="group" aria-describedby="agenda-help212" [attr.aria-label]="label('agendaCalendar')+' · '+text('keys')">
+    @for(day of days;track day){
+     @let events=onDay(day);
+     <button type="button" class="agenda-day" [class.outside]="!day.startsWith(month)" [class.selected]="day===selected" [class.today]="day===todayKey()"
+      [class.booked]="events.length>0" [class.cancelled]="isCancelled(day)"
+      [attr.tabindex]="day===selected?0:-1" [attr.aria-pressed]="day===selected" [attr.aria-current]="day===todayKey()?'date':null"
+      [attr.aria-label]="dayDescription(day)" (keydown)="keydown($event,day)" (click)="choose(day)">
+      <span>{{+day.slice(8)}}</span>@if(events.length){<small [class.single]="events.length===1" aria-hidden="true">{{events.length>99?'99+':events.length}}</small>}
+     </button>
+    }
+   </div>
+  </div>
+  <section class="agenda-day-list" [attr.aria-label]="text('day')">
+   <div class="agenda-detail-head">
+    <h3 #selectedHeading tabindex="-1" aria-live="polite" aria-atomic="true" [attr.aria-label]="dayDescription(selected)">
+     {{selectedDate()}}
+     <span class="day-total">{{onDay(selected).length}} {{text(onDay(selected).length===1?'one':'many')}}</span>
+    </h3>
+    @if(previousDate||nextDate){
+     <div class="agenda-controls">
+      <button type="button" [attr.aria-label]="navigationLabel('previous')" [attr.title]="navigationLabel('previous')" [disabled]="!previousDate" (click)="visitDay(previousDate)">
+       <svg aria-hidden="true" viewBox="0 0 20 20"><path d="m15 5-5 5 5 5M9 5l-5 5 5 5"/></svg>
+      </button>
+      <button type="button" [attr.aria-label]="navigationLabel('next')" [attr.title]="navigationLabel('next')" [disabled]="!nextDate" (click)="visitDay(nextDate)">
+       <svg aria-hidden="true" viewBox="0 0 20 20"><path d="m5 5 5 5-5 5m6-10 5 5-5 5"/></svg>
+      </button>
+     </div>
+    }
+   </div>
+   @for(b of onDay(selected);track b.id){
+    @let state=label(provider&&b.status==='offered'?'agendaProposal':b.status);
+    <article class="agenda-event" [class.cancelled]="b.status==='cancelled'" [attr.data-service]="b.service">
+     <button type="button" class="agenda-event-details" (click)="selectBooking.emit(b.id)" [attr.aria-label]="label('agendaDetails')+' · '+label(b.service)+' · '+time(b)+' · '+state+(b.details?.motor_required||b.details?.service_requirements?.motor_required?' · '+label('motorLicenseRequired'):'')+(b.details?.driving_required||b.details?.service_requirements?.driving?' · '+label('vehicleTransferRequired'):'')">
+      <span class="agenda-event-head">
+       <span class="visit-icon"><fg-icon [name]="b.service"/></span>
+       <span class="visit-title"><strong>{{label(b.service)}}</strong><span class="agenda-status status" [attr.data-status]="b.status">{{state}}</span></span>
+      </span>
+      <span class="visit-line visit-time"><fg-icon name="clock"/>{{timeOfDay(b)}}</span>
+      @if(b.service==='carwash'&&b.details?.service_requirements?.answers?.transport==='arranged'){
+       <span class="visit-line"><fg-icon name="pin"/>{{b.details.wash_location?.name||label('washPending')}}</span>
+      }@else if(b.postcode||b.details?.city){<span class="visit-line"><fg-icon name="pin"/>{{b.postcode}} {{b.details?.city}}</span>}
+      @if(b.counterpart?.name){<span class="visit-line"><fg-icon name="user"/>{{b.counterpart.name}}</span>}
+      @if(b.details?.motor_required||b.details?.service_requirements?.motor_required){<small class="visit-note agenda-transfer"><fg-icon name="shield"/>{{label('motorLicenseRequired')}}</small>}
+  @if(b.details?.driving_required||b.details?.service_requirements?.driving){<small class="visit-note agenda-transfer"><fg-icon name="carwash"/>{{label('vehicleTransferRequired')}}</small>}
+      @if(b.details?.recurring_invoice||b.details?.is_recurring_visit){<small class="visit-note agenda-recurring">{{label('agendaRecurring')}}</small>}
+      <b class="agenda-event-link visit-link">{{label('agendaDetails')}} <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 10h14m-5-5 5 5-5 5"/></svg></b>
+     </button>
+     @if(!provider&&canReview(b)){
+      <button type="button" class="agenda-review-action visit-review" (click)="review.emit(b.id)" [attr.aria-label]="label('aftercareReviewAction')+' · '+label(b.service)+' · '+time(b)"><span aria-hidden="true">★</span>{{label('aftercareReviewAction')}}</button>
+     }
+    </article>
+   }@empty{<div class="agenda-empty"><fg-icon name="calendar"/>{{label('agendaEmpty')}}</div>}
+   @if(next();as b){
+    @if(!isSelected(b)){
+     <button type="button" class="agenda-upcoming" (click)="jump(b)">
+      <span>{{label('agendaUpcoming')}}</span><strong>{{label(b.service)}}</strong>
+      <small>{{time(b)}}</small><b class="visit-link">{{text('open')}} <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 10h14m-5-5 5 5-5 5"/></svg></b>
+     </button>
+    }
+   }
+  </section>
+ </div>
+ @if(provider&&proposals){<p class="agenda-renewal">{{label('agendaProposalHelp')}}</p>}
+ @if(hasSubscription){<p class="agenda-renewal">{{label('agendaRenewal')}}</p>}
+</section>

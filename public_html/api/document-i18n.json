@@ -97,7 +97,8 @@
     "docTimezone": "Datum und Uhrzeit entsprechen der Schweizer Zeitzone (Europe/Zurich).",
     "docTipReceipt": "Trinkgeldbeleg",
     "docTipDescription": "Trinkgeld",
-    "docTipReceiptNote": "Dieser Beleg gilt nur für das Trinkgeld zum angegebenen Service. Er ist keine Rechnung für den Service."
+    "docTipReceiptNote": "Dieser Beleg gilt nur für das Trinkgeld zum angegebenen Service. Er ist keine Rechnung für den Service.",
+    "docWashPickup": "Abholung und Rückgabe des Fahrzeugs"
   },
   "en": {
     "documentsTitle": "Your payment documents",
@@ -197,7 +198,8 @@
     "docTimezone": "Dates and times use the Swiss time zone (Europe/Zurich).",
     "docTipReceipt": "Tip receipt",
     "docTipDescription": "Tip",
-    "docTipReceiptNote": "This receipt covers only the tip for the service shown. It is not an invoice for the service."
+    "docTipReceiptNote": "This receipt covers only the tip for the service shown. It is not an invoice for the service.",
+    "docWashPickup": "Vehicle pickup and return"
   },
   "es": {
     "documentsTitle": "Tus documentos de pago",
@@ -297,7 +299,8 @@
     "docTimezone": "Fechas y horas en la zona horaria de Suiza (Europe/Zurich).",
     "docTipReceipt": "Recibo de propina",
     "docTipDescription": "Propina",
-    "docTipReceiptNote": "Este comprobante corresponde únicamente a la propina del servicio indicado. No es una factura del servicio."
+    "docTipReceiptNote": "Este comprobante corresponde únicamente a la propina del servicio indicado. No es una factura del servicio.",
+    "docWashPickup": "Recogida y devolución del vehículo"
   },
   "fr": {
     "documentsTitle": "Tes documents de paiement",
@@ -397,7 +400,8 @@
     "docTimezone": "Dates et heures dans le fuseau horaire suisse (Europe/Zurich).",
     "docTipReceipt": "Reçu de pourboire",
     "docTipDescription": "Pourboire",
-    "docTipReceiptNote": "Ce reçu concerne uniquement le pourboire du service indiqué. Ce n’est pas une facture du service."
+    "docTipReceiptNote": "Ce reçu concerne uniquement le pourboire du service indiqué. Ce n’est pas une facture du service.",
+    "docWashPickup": "Prise en charge et retour du véhicule"
   },
   "it": {
     "documentsTitle": "I tuoi documenti di pagamento",
@@ -497,6 +501,7 @@
     "docTimezone": "Date e orari nel fuso orario svizzero (Europe/Zurich).",
     "docTipReceipt": "Ricevuta della mancia",
     "docTipDescription": "Mancia",
-    "docTipReceiptNote": "Questa ricevuta riguarda solo la mancia per il servizio indicato. Non è una fattura del servizio."
+    "docTipReceiptNote": "Questa ricevuta riguarda solo la mancia per il servizio indicato. Non è una fattura del servizio.",
+    "docWashPickup": "Ritiro e riconsegna del veicolo"
   }
 }

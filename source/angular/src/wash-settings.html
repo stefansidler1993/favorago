@@ -1,0 +1,40 @@
+<section aria-labelledby="wash-title">
+  <h3 id="wash-title" tabindex="-1"><fg-icon name="carwash"/>{{labels.title}}</h3>
+  <p>{{labels.intro}}</p>
+  <div class="wash-groups">
+    @for(group of groups;track group.key){
+      <fieldset [disabled]="disabled" [attr.aria-describedby]="error===group.problem?'wash-error':null">
+        <legend>{{labels[group.key]}}</legend>
+        @for(option of group.options;track option){
+          <label class="wash-row" [class.enabled]="policy[option]">
+            <input type="checkbox" [name]="'wash-'+option" [checked]="policy[option]" (change)="setOption(option,$any($event.target).checked)">
+            <span>{{labels[option]}}
+              @if(option==='pickup'&&offsite&&policy.pickup&&policy.customer){
+                <small>{{labels.defaultPickup}}</small>
+              }
+            </span>
+          </label>
+        }
+        @if(error===group.problem){<p role="alert" id="wash-error" tabindex="-1">{{labels[group.problem]}}</p>}
+      </fieldset>
+    }
+  </div>
+  @if(offsite&&policy.pickup){
+    <div class="pickup-price">
+      <div>
+        <label for="wash-pickup-fee">{{labels.pickupFee}}</label>
+        <p id="wash-fee-help">{{labels.feeHelp}}</p>
+      </div>
+      <div class="fee-field" [class.prefix]="prefix" [class.invalid]="error==='invalidFee'">
+        <input id="wash-pickup-fee" [fgChf]="lang" name="wash-pickup-fee" type="text" min="0" [max]="maxFee" step="0.01" required
+          [disabled]="disabled" [ngModel]="fee" [ngModelOptions]="{standalone:true}" (ngModelChange)="setFee($event)"
+          [attr.aria-invalid]="error==='invalidFee'" [attr.aria-describedby]="error==='invalidFee'?'wash-fee-help wash-error':'wash-fee-help'">
+        <span aria-hidden="true">CHF</span>
+      </div>
+      @if(error==='invalidFee'){<p role="alert" id="wash-error" tabindex="-1">{{invalidMessage}}</p>}
+    </div>
+    <p class="wash-hint"><fg-icon name="carwash"/>{{labels.pickupChecks}}</p>
+  }
+  <p class="wash-hint"><fg-icon name="pin"/>{{offsite?labels.manual:labels.home}}</p>
+  @if(restrictsAssignment&&!error){<p class="wash-pending" role="status">{{labels.pending}}</p>}
+</section>

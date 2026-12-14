@@ -1,0 +1,89 @@
+{
+  "prompt_days": {
+    "type": "number",
+    "label": "Mostrar «Tu opinión cuenta» durante",
+    "min": 0,
+    "max": 90,
+    "default": 7,
+    "step": 1,
+    "unit": "d",
+    "help": "Cero oculta el recordatorio. Se podrá valorar desde la reserva."
+  },
+  "reminder_hours": {
+    "type": "number",
+    "label": "Enviar recordatorio tras",
+    "min": 0,
+    "max": 2160,
+    "default": 0,
+    "step": 1,
+    "unit": "h",
+    "help": "Cero desactiva el envío. Requiere notificaciones activas."
+  },
+  "low_rating": {
+    "type": "number",
+    "label": "Considerar bajas las valoraciones de hasta",
+    "min": 1,
+    "max": 5,
+    "default": 3,
+    "step": 1,
+    "unit": "★",
+    "service": true
+  },
+  "alert_low": {
+    "type": "bool",
+    "label": "Destacar valoraciones bajas en Administración",
+    "default": false,
+    "service": true
+  },
+  "require_comment": {
+    "type": "bool",
+    "label": "Pedir comentario en valoraciones bajas",
+    "default": false,
+    "service": true
+  },
+  "home_reviews": {
+    "type": "bool",
+    "label": "Mostrar reseñas aprobadas en la portada",
+    "default": true
+  },
+  "home_limit": {
+    "type": "number",
+    "label": "Máximo de reseñas en la portada",
+    "min": 1,
+    "max": 48,
+    "default": 12,
+    "step": 1,
+    "unit": ""
+  },
+  "tips_enabled": {
+    "type": "bool",
+    "label": "Aceptar nuevas propinas",
+    "default": true,
+    "help": "Al desactivar esta opción, se oculta la invitación. Los pagos iniciados, los recibos y los abonos a colaboradores siguen disponibles."
+  },
+  "tip_presets": {
+    "type": "text",
+    "label": "Porcentajes de propina sugeridos",
+    "default": "5, 10, 15, 20",
+    "max": 40,
+    "help": "Entre uno y seis porcentajes enteros separados por comas."
+  },
+  "tip_min": {
+    "type": "number",
+    "label": "Propina mínima",
+    "min": 1,
+    "max": 200,
+    "default": 1,
+    "step": 1,
+    "unit": "CHF"
+  },
+  "tip_max": {
+    "type": "number",
+    "label": "Propina máxima",
+    "min": 1,
+    "max": 200,
+    "default": 200,
+    "step": 1,
+    "unit": "CHF"
+  }
+}

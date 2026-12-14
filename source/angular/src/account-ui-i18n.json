@@ -1,0 +1,57 @@
+{
+  "de": {
+    "panelRetry": "Erneut versuchen",
+    "panelLoadFailed": "Dieser Bereich konnte nicht geladen werden.",
+    "panelClearFilters": "Filter zurücksetzen",
+    "panelNoMatches": "Keine Treffer. Versuche es mit anderen Suchbegriffen oder Filtern.",
+    "panelNoSubscriptions": "Du hast noch keine Abos.",
+    "panelNoRequests": "Keine offenen Anfragen.",
+    "panelNameOrEmail": "Name oder E-Mail-Adresse",
+    "panelGoSettings": "Auszahlung einrichten",
+    "panelPlans": "Monatspakete"
+  },
+  "en": {
+    "panelRetry": "Try again",
+    "panelLoadFailed": "We couldn’t load this section.",
+    "panelClearFilters": "Clear filters",
+    "panelNoMatches": "No matches. Try a different search or change the filters.",
+    "panelNoSubscriptions": "You don’t have any subscriptions yet.",
+    "panelNoRequests": "No pending requests.",
+    "panelNameOrEmail": "Name or email address",
+    "panelGoSettings": "Set up withdrawals",
+    "panelPlans": "Monthly plans"
+  },
+  "es": {
+    "panelRetry": "Volver a intentar",
+    "panelLoadFailed": "No pudimos cargar esta sección.",
+    "panelClearFilters": "Quitar filtros",
+    "panelNoMatches": "No hay resultados. Prueba otra búsqueda o cambia los filtros.",
+    "panelNoSubscriptions": "Aún no tienes suscripciones.",
+    "panelNoRequests": "No hay solicitudes pendientes.",
+    "panelNameOrEmail": "Nombre o correo electrónico",
+    "panelGoSettings": "Configurar retiros",
+    "panelPlans": "Planes mensuales"
+  },
+  "fr": {
+    "panelRetry": "Réessayer",
+    "panelLoadFailed": "Impossible de charger cette section.",
+    "panelClearFilters": "Effacer les filtres",
+    "panelNoMatches": "Aucun résultat. Modifiez la recherche ou les filtres.",
+    "panelNoSubscriptions": "Vous n’avez pas encore d’abonnement.",
+    "panelNoRequests": "Aucune demande en attente.",
+    "panelNameOrEmail": "Nom ou adresse e-mail",
+    "panelGoSettings": "Configurer les retraits",
+    "panelPlans": "Formules mensuelles"
+  },
+  "it": {
+    "panelRetry": "Riprova",
+    "panelLoadFailed": "Non è stato possibile caricare questa sezione.",
+    "panelClearFilters": "Rimuovi filtri",
+    "panelNoMatches": "Nessun risultato. Modifica la ricerca o i filtri.",
+    "panelNoSubscriptions": "Non hai ancora abbonamenti.",
+    "panelNoRequests": "Non ci sono richieste in sospeso.",
+    "panelNameOrEmail": "Nome o e-mail",
+    "panelGoSettings": "Configura i prelievi",
+    "panelPlans": "Piani mensili"
+  }
+}

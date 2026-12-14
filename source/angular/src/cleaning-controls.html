@@ -1,0 +1,92 @@
+<div class="cc-content">
+ @if(visual){
+  <div class="cc-size" [attr.data-kind]="kind">
+   <fg-size-picker [lang]="booking.lang()" [kind]="kind" [question]="sizeQuestion"
+     [value]="pick.size_hint||''" (choose)="selectSize($event)"/>
+  </div>
+ }
+ @if(task.unit==='m2'&&!visual&&task.id!=='other'&&task.minutes>0){
+  <label class="cc-unknown">
+   <input type="checkbox" [name]="'unknown-'+task.id" [checked]="!!pick.quantity_unknown"
+     (change)="toggleUnknown($any($event.target).checked)">
+   {{booking.t('areaUnknown')}}
+  </label>
+ }
+ @if(measuringZone){
+  <div class="cc-field">
+   <label [for]="'exact-area-'+task.id">{{zoneAreaLabel}}</label>
+   <input type="number" inputmode="numeric" [id]="'exact-area-'+task.id" [name]="'exact-area-'+task.id"
+    [value]="pick.exact_area??''" [attr.aria-describedby]="'zone-hint-'+task.id" min="1" max="1000" step="1" required
+    (input)="number('exact_area',$any($event.target))">
+   <small [id]="'zone-hint-'+task.id">{{zoneHint}}</small>
+  </div>
+ }
+ @if(manual){
+  <div class="cc-field">
+   <label [for]="'hours-'+task.id">{{durationQuestion}}</label>
+   <div class="cc-select">
+    <select [id]="'hours-'+task.id" [name]="'booked-hours-'+task.id" required
+      [attr.aria-describedby]="'hours-info-'+task.id" (change)="setHours($any($event.target).value)">
+     <option value="" [selected]="!pick.booked_hours">{{booking.t('pricedChoose')}}</option>
+     @for(hour of hours;track hour){
+      <option [value]="hour" [selected]="hour===pick.booked_hours">{{booking.durationText(hour)}}</option>
+     }
+    </select>
+   </div>
+   <small [id]="'hours-info-'+task.id">{{booking.t('pricedHoursHelp')}}</small>
+  </div>
+ }@else if(!measuringZone||pick.size_hint!=='exact'){
+  <div class="cc-fields">
+   <div class="cc-field">
+    <label [for]="'quantity-'+task.id">{{quantityLabel}}</label>
+    <div class="cc-stepper">
+     <button type="button" [attr.aria-label]="booking.t('taskDecrease')+' · '+booking.taskTitle(task)"
+       [disabled]="pick.quantity<=1" (click)="step(-1)">−</button>
+     <input type="number" inputmode="numeric" [id]="'quantity-'+task.id" [name]="'quantity-'+task.id"
+       [value]="pick.quantity??''" min="1" max="1000" step="1" required (input)="number('quantity',$any($event.target))">
+     <button type="button" [attr.aria-label]="booking.t('taskIncrease')+' · '+booking.taskTitle(task)"
+       [disabled]="pick.quantity>=1000" (click)="step(1)">+</button>
+    </div>
+   </div>
+   @if(task.unit==='room'&&pick.size_hint==='exact'){
+    <div class="cc-field">
+     <label [for]="'exact-area-'+task.id">{{roomAreaLabel}}</label>
+     <input type="number" inputmode="numeric" [id]="'exact-area-'+task.id" [name]="'exact-area-'+task.id"
+       [value]="pick.exact_area??''" min="1" max="1000" step="1" required
+       (input)="number('exact_area',$any($event.target))">
+    </div>
+   }@else if(task.unit==='m2'||!pick.size_hint){
+    <div class="cc-field">
+     <label [for]="'complexity-'+task.id">{{booking.t('taskComplexity')}}</label>
+     <div class="cc-select">
+      <select [id]="'complexity-'+task.id" [name]="'complexity-'+task.id"
+       (change)="pick.complexity=$any($event.target).value;changed.emit()">
+       <option value="standard" [selected]="pick.complexity==='standard'">{{booking.t('taskStandard')}}</option>
+       <option value="complex" [selected]="pick.complexity==='complex'">{{booking.t('taskComplex')}}</option>
+      </select>
+     </div>
+    </div>
+   }
+  </div>
+ }
+ @if(showCalculator){
+  <details class="cc-area">
+    <summary>{{booking.t('areaHelp')}}</summary>
+    <small>{{booking.t('areaExplain')}}</small>
+    <div class="cc-dimensions">
+     @for(field of ['length','width'];track field;let i=$index){
+      @if(i){<span aria-hidden="true">×</span>}
+      <div class="cc-field">
+       <label [for]="field+'-'+task.id">{{booking.t(i?'areaWidth':'areaLength')}}</label>
+       <input type="number" inputmode="decimal" [name]="field+'-'+task.id" [id]="field+'-'+task.id"
+        [value]="pick[field]??''" min="0.1" max="1000" step="0.1" (input)="number(i?'width':'length',$any($event.target))">
+      </div>
+     }
+    </div>
+    @let area=booking.areaSize(pick);
+    <button type="button" [disabled]="!area" (click)="useArea()">
+     {{booking.t('areaUse')}} @if(area){ · {{area}} m²}
+    </button>
+  </details>
+ }
+</div>

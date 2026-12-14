@@ -1,0 +1,1 @@
+import{t as b}from"./chunk-BQu8Wekm.js";import"./main-Q4PUKNQ5.js";export{b as PhotoPermission};

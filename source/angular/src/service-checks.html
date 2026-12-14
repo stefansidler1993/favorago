@@ -1,0 +1,94 @@
+<section class="service-checks inspection" [attr.aria-busy]="busy()">
+ <header class="check-heading">
+  <h3>{{t('before')}}</h3>
+  @if(state()&&(canBefore()||photoCount())){
+   <span class="check-count" [class.complete]="photoCount()===4"><span class="check-sr">{{t('photoProgress')}}</span>{{photoCount()}} / 4</span>
+  }
+ </header>
+ @if(state();as s){
+  @if(canBefore()){<p class="check-hint">{{t('beforeHelp')}}</p>}
+  @if(canBefore()||photoCount()){
+   <div class="check-grid">
+    @for(slot of slots;track slot){
+     <figure>
+      <figcaption>{{t(slot)}}</figcaption>
+      @if(photo(slot);as photo){
+       <a [href]="'/api/platform?file='+photo.id" target="_blank" rel="noopener"><img [src]="'/api/platform?file='+photo.id" [alt]="t(slot)" loading="lazy"></a>
+      }
+      @if(canBefore()){
+       <label class="photo-choice" [class.with-photo]="photo(slot)">
+        <input type="file" [attr.aria-label]="t(slot)+' · '+t(photo(slot)?'changePhoto':'addPhoto')" accept="image/jpeg,image/png,image/webp" [disabled]="busy()" (change)="upload($event,slot)">
+        @if(!photo(slot)){
+         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6.5h4l2-3h6l2 3h4a1 1 0 0 1 1 1v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-11a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></svg>
+        }
+        <span>{{t(photo(slot)?'changePhoto':'addPhoto')}}</span>
+       </label>
+      }
+     </figure>
+    }
+   </div>
+  }@else{<p class="check-hint">{{t('noPhotos')}}</p>}
+  @if(canBefore()){
+   <label>{{t('damage')}}<textarea [(ngModel)]="damage" (ngModelChange)="edit()" [ngModelOptions]="{standalone:true}" rows="2" maxlength="1000" [disabled]="busy()"></textarea></label>
+   @if(s.requirements?.driving){
+    <label>{{t('odometer')}}<input type="number" inputmode="numeric" [(ngModel)]="odometer" (ngModelChange)="edit()" [ngModelOptions]="{standalone:true}" min="0" max="3000000" step="1" [disabled]="busy()"></label>
+   }
+   @if(pending('before');as reason){<p role="status" class="check-hint">{{t(reason)}}</p>}
+   <button type="button" class="button primary" [disabled]="busy()||!!pending('before')" (click)="save('before')">{{t(busy()?'working':'save')}}</button>
+   @if(saved()){<p class="check-success" role="status">{{t('saved')}}</p>}
+  }@else if(s.checks?.before;as before){
+   <dl><dt>{{t('condition')}}</dt><dd>{{before.damage}}</dd></dl>
+   @if(before.odometer!==undefined){<dl><dt>{{t('odometer')}}</dt><dd>{{before.odometer}} km</dd></dl>}
+  }
+  @if(s.requirements?.driving&&beforeStage()&&!pickupVerified(s)&&(s.pickupPin||canBefore()||(pickup()&&s.pickupCustomer!==false))){
+   <section class="pickup-verification">
+    <h3>{{t('pickupTitle')}}</h3>
+    @if(pickupLocationPending()){
+     <p class="pickup-location-pending" role="status">{{t('washLocationRequired')}}</p>
+    }@else if(s.pickupPaymentBlock){
+     <p role="status">{{t(s.pickupPaymentBlock)}}</p>
+    }@else if(!s.driverReady){
+     <p role="status">{{t(editable?'driverLicenseRequired':'pickupWaitDriver')}}</p>
+    }@else if(!editable&&pickup()&&(!s.beforeReady||!s.pickupPin)){
+     <p role="status">{{t('pickupWaitChecks')}}</p>
+    }@else if(s.pickupPin){
+     <p>{{t('pickupHelp')}}</p>
+     <strong class="pickup-code">{{s.pickupPin}}</strong>
+    }@else if(!s.beforeReady||dirty){
+     <p>{{t('serviceBeforeRequired')}}</p>
+    }@else{
+     <p>{{t('servicePickupRequired')}}</p>
+     <label>{{t('pickupInput')}}<input type="text" inputmode="numeric" class="pickup-input" autocomplete="off" maxlength="6" pattern="[0-9]{6}" [(ngModel)]="pickupPin" (ngModelChange)="error.set('')" [ngModelOptions]="{standalone:true}" [disabled]="busy()" (keydown.enter)="$event.preventDefault();verifyPickup()"></label>
+     <button type="button" class="button primary" [disabled]="busy()||!pinValid()" (click)="verifyPickup()">{{t('pickupVerify')}}</button>
+    }
+    @if(!editable){<button type="button" class="button outline" [disabled]="busy()" (click)="load()">{{t('reload')}}</button>}
+   </section>
+  }
+  @if(!s.checks?.return&&s.beforeReady&&(!s.requirements?.driving||pickupVerified(s))&&(!beforeStage()||(s.driverReady&&!dirty))){
+   <p class="check-success" role="status">{{t('ready')}}@if(s.requirements?.driving){ · {{t('pickupDone')}}}</p>
+  }
+  @if(editable&&earlyReturn()&&!s.checks?.return){
+   <button type="button" class="button outline early-return-toggle" [attr.aria-expanded]="earlyReturnOpen" [disabled]="busy()" (click)="earlyReturnOpen=!earlyReturnOpen">{{t('earlyReturn')}}</button>
+  }
+  @if(s.requirements?.driving&&(booking.status==='active'||s.checks?.return||(editable&&earlyReturn()&&earlyReturnOpen))){
+   <section class="vehicle-return">
+    <h3>{{t('handover')}}</h3>
+    @if(editable&&(!pickup()||!s.checks?.return)&&(booking.status==='active'||earlyReturn())){
+     <label>{{t('odometer')}}<input type="number" inputmode="numeric" [(ngModel)]="returnedOdometer" (ngModelChange)="edit()" [ngModelOptions]="{standalone:true}" [min]="s.checks?.before?.odometer||0" max="3000000" step="1" [disabled]="busy()"></label>
+     <label class="check-option"><input type="checkbox" [(ngModel)]="keysReturned" (ngModelChange)="edit()" [ngModelOptions]="{standalone:true}" [disabled]="busy()"><span>{{t('returned')}}</span></label>
+     @if(pending('return');as reason){<p role="status" class="check-hint">{{t(reason)}}</p>}
+     <button type="button" class="button primary" [disabled]="busy()||!!pending('return')" (click)="save('return')">{{t(busy()?'working':'save')}}</button>
+     @if(saved()){<p role="status" class="check-success">{{t('saved')}}</p>}
+    }@else if(s.checks?.return;as returned){
+     <p>{{t('odometer')}} · {{returned.odometer}} km</p><p class="check-success">{{t(editable&&earlyReturn()?'earlyReturned':'returnRecorded')}}</p>
+    }@else{<p class="check-hint">{{t('returnPending')}}</p>}
+   </section>
+  }
+ }@else if(!error()){<p role="status">{{t('loading')}}</p>}
+ @if(error()){
+  <p class="check-error" role="alert">{{t(error())}}</p>
+  @if(error()==='loadError'||error()==='conflict'||error()==='error'){
+   <button type="button" class="button outline" [disabled]="busy()" (click)="error.set('');load()">{{t('reload')}}</button>
+  }
+ }
+</section>

@@ -1,0 +1,287 @@
+@let estimate=booking.taskEstimate();
+@if(!previewConfig){
+ @if(booking.durationRule210(estimate.hours);as limits){
+  @if(limits.custom){<p class="notice" role="status">{{booking.t('durationHelp210')}} · {{limits.text}}</p>}
+ }
+}
+@let quote=booking.draftRequiresQuote();
+@let problem=issue;
+@let filtered=visible;
+@let washOptions=washes;
+@let homes=spaces;
+<div class="cl-header">
+ <div class="cl-brand"><span><fg-icon [name]="service"/></span>{{booking.t(service)}}</div>
+ @if(previewConfig){<strong class="cl-preview">{{extraCopy[5]}}</strong>}@else{
+ <ol class="cl-steps" [attr.aria-label]="booking.t('bookingProgress')">
+  @for(label of [copy.task,copy.date,copy.review];track $index){
+   <li [attr.aria-current]="$first?'step':null"><span>{{$index+1}}</span>{{label}}</li>
+  }
+ </ol>
+ }
+</div>
+<div class="cl-main" [attr.lang]="lang" [class.cl-service]="service!=='cleaning'" [attr.data-picker]="service" [class.cl-expanded]="expanded">
+ <div class="cl-catalog" tabindex="0" [attr.aria-label]="title">
+  <div class="cl-intro">
+   <h2 tabindex="-1">{{title}}</h2>
+   <div class="cl-search">
+    <fg-icon name="search" aria-hidden="true"/>
+    <input type="search" id="booking-task-search" autocomplete="off" [attr.aria-label]="copy.search"
+     [value]="query" (input)="search($any($event.target).value)" [placeholder]="placeholder"
+     (keydown.enter)="$event.preventDefault()" (keydown.escape)="escape($event)">
+    @if(query){<button type="button" (click)="clear()" [attr.aria-label]="copy.reset"><fg-icon name="close"/></button>}
+   </div>
+  </div>
+  @if(!previewConfig&&booking.catalogSeason()){<p class="cl-guide">{{booking.catalogSeason()}}</p>}
+  @if(bundles.length&&!term){
+   <section aria-labelledby="cl-bundle-title" class="cl-bundles">
+    <h3 id="cl-bundle-title">{{extraCopy[0]}}</h3><p class="cl-guide">{{extraCopy[1]}}</p>
+    <div class="cl-bundle-list">
+     @for(bundle of bundles;track $index){
+      @let added=bundlePicked(bundle);
+      @let blocked=bundleBlocked(bundle);
+      <button type="button" [disabled]="added||blocked" [attr.aria-pressed]="added" class="cl-bundle" (click)="chooseBundle(bundle)">
+       @if(bundle.image){<img [src]="bundle.image" width="52" height="52" loading="lazy" alt="">}
+       <span><b>{{bundle.label}}</b><small>@for(item of bundle.items;track item.id;let last=$last){ {{label(item)}}{{last?'':' · '}} }</small>
+        @if(added||blocked){<small>{{added?extraCopy[10]:extraCopy[11]}}</small>}
+       </span>
+       <span class="cl-bundle-add" aria-hidden="true">{{added?'✓':blocked?'–':'+'}}</span>
+      </button>
+     }
+    </div>
+   </section>
+  }
+  @if(homes.length){
+   <section class="cl-spaces" aria-labelledby="cl-full">
+    <h3 id="cl-full">{{copy.full}}</h3>
+    <div class="cl-places">
+     @for(t of homes;track t.id){
+      <button type="button" class="cl-place" [disabled]="!!conflict(t)" [attr.data-task]="t.id" [attr.aria-label]="booking.taskTitle(t)+(conflict(t)?' · '+conflict(t):'')"
+       [attr.aria-pressed]="!!booking.taskPick(t.id)" [attr.aria-expanded]="active===t.id" (click)="choose(t)">
+       <span class="cl-picture" aria-hidden="true" [style]="scene(t,booking.taskPick(t.id)?.size_hint)"></span>
+       <span class="cl-place-name">{{label(t)}}</span>@if(cards.get(t.id)?.popular){<small class="cl-featured">{{featuredLabel}}</small>}@if(conflict(t)){<small>{{conflict(t)}}</small>}
+       <span class="cl-mark" aria-hidden="true">@if(booking.taskPick(t.id)){<fg-icon name="check"/>}</span>
+      </button>
+     }
+    </div>
+    @if(hasCore){<p class="cl-hint"><fg-icon name="shield"/>{{copy.replacement}}</p>}
+    @if(whole&&active===whole.id){
+     <ng-container [ngTemplateOutlet]="editor" [ngTemplateOutletContext]="{$implicit:byId(whole.id),pick:whole}"/>
+    }
+   </section>
+  }
+  @if(washOptions.length){
+   <section class="cl-packages" aria-labelledby="cl-packages-title">
+    <div class="cl-heading">
+     <h3 id="cl-packages-title">{{copy.packages}}</h3>
+     <button type="button" class="cl-link cl-info" (click)="infoOpen=!infoOpen" [attr.aria-expanded]="infoOpen" aria-controls="cl-service-info">
+      <fg-icon name="help"/>{{copy.before}}
+     </button>
+    </div>
+    <p id="cl-service-info" [hidden]="!infoOpen" class="cl-guide">{{serviceInfo}}</p>
+    <div class="cl-package-grid">
+     @for(t of washOptions;track t.id){
+      @let pick=booking.taskPick(t.id);
+      <button type="button" class="cl-place cl-wash" [disabled]="!!conflict(t)" [attr.data-task]="t.id" [attr.aria-label]="booking.taskTitle(t)+(conflict(t)?' · '+conflict(t):'')"
+       [attr.aria-pressed]="!!pick" [attr.aria-expanded]="active===t.id" (click)="choose(t)">
+       <ng-container [ngTemplateOutlet]="thumbnail" [ngTemplateOutletContext]="{$implicit:t}"/>
+       <span class="cl-place-name">{{label(t)}}</span>@if(cards.get(t.id)?.popular){<small class="cl-featured">{{featuredLabel}}</small>}@if(conflict(t)){<small>{{conflict(t)}}</small>}
+       <span class="cl-mark" aria-hidden="true">@if(pick){<fg-icon name="check"/>}</span>
+      </button>
+     }
+    </div>
+    @if(picks.length){<p class="cl-guide">{{booking.t('packageReplacesIncluded')}}</p>}
+    @else if(!infoOpen){<p class="cl-guide cl-location"><fg-icon name="pin"/>{{copy.washPlace}}</p>}
+    @if(activePackage;as current){
+     <ng-container [ngTemplateOutlet]="editor" [ngTemplateOutletContext]="{$implicit:current,pick:booking.taskPick(active)}"/>
+    }
+   </section>
+  }
+  @if(individuals.length&&(!term||filtered.length)){
+   <section class="cl-choices" aria-labelledby="cl-custom">
+    <div class="cl-heading">
+     <h3 id="cl-custom">{{term?copy.results:whole||hasPackage?copy.extras:homes.length?copy.custom:washOptions.length?copy.individual:copy.available}}</h3>
+     @if(whole&&!term){<button class="cl-link" type="button" (click)="remove(whole.id)">{{copy.specific}}</button>}
+     @if(serviceInfo&&!washOptions.length&&!term){
+      <button type="button" class="cl-link cl-info" (click)="infoOpen=!infoOpen" [attr.aria-expanded]="infoOpen" aria-controls="cl-service-info">
+       <fg-icon name="help"/>{{copy.before}}
+      </button>
+     }
+    </div>
+    @if(serviceInfo&&!washOptions.length&&!term){<p id="cl-service-info" class="cl-guide" [hidden]="!infoOpen">{{serviceInfo}}</p>}
+    @if(!term&&(groups.length>2||config.groups?.length&&groups.length===2)){
+     <div class="cl-filters" role="group" [attr.aria-label]="copy.filter">
+      @for(g of groups;track g){<button type="button" [attr.data-group]="g" [attr.aria-pressed]="area===g" (click)="setGroup(g)">{{groupLabel(g)}}</button>}
+     </div>
+    }
+    @if(hasPackage&&filtered.length&&booking.taskBlockedReason(filtered[0])){<p class="cl-hint">{{copy.packageIncluded}}</p>}
+    @if(whole&&term&&filtered.length&&booking.taskBlockedReason(filtered[0])){<p class="cl-hint">{{copy.covered}}</p>}
+    <div class="cl-task-rows">
+     @for(row of rows(filtered);track $index){
+      <div class="cl-grid">
+       @for(t of row;track t.id){
+        @let picked=booking.taskPick(t.id);
+        @let conflictText=conflict(t);
+        @let blocked=conflictText||booking.taskBlockedReason(t);
+        <button type="button" class="cl-tile" [class.cl-included]="!!blocked" [disabled]="!!blocked"
+         [attr.aria-label]="booking.taskTitle(t)+(blocked?' · '+(conflictText||copy.included):'')" [attr.data-task]="t.id" [attr.aria-pressed]="!!picked" [attr.aria-expanded]="active===t.id" (click)="choose(t)">
+         <ng-container [ngTemplateOutlet]="thumbnail" [ngTemplateOutletContext]="{$implicit:t}"/>
+         <span class="cl-task-title" [attr.lang]="lang">{{label(t)}}
+          @if(cards.get(t.id)?.popular){<small class="cl-featured">{{featuredLabel}}</small>}
+          @if(conflictText){<small>{{conflictText}}</small>}@else if(blocked){<small>{{blocked==='taskAlreadyIncluded'||blocked==='taskIncludedInPackage'?copy.included:booking.taskConflictLabel(t)}}</small>}
+          @else if(picked){<small>{{describe(t,picked)}}</small>}
+         </span>
+         <span aria-hidden="true" class="cl-add">@if(conflictText){−}@else if(picked||blocked){<fg-icon name="check"/>}@else{<svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg>}</span>
+        </button>
+       }
+      </div>
+      @for(t of row;track t.id){
+       @if(active===t.id&&booking.taskPick(t.id)){
+        <ng-container [ngTemplateOutlet]="editor" [ngTemplateOutletContext]="{$implicit:t,pick:booking.taskPick(t.id)}"/>
+       }
+      }
+     }
+    </div>
+   </section>
+  }
+  @if(!filtered.length&&!homes.length&&!washOptions.length&&term){
+   <div class="cl-no-result" role="status"><p>{{copy.noResults}}</p>
+    <button class="cl-link" type="button" (click)="clear()">{{copy.reset}}</button>
+    @if(byId('other');as other){<button type="button" class="cl-link" (click)="edit(other)">{{label(other)}}</button>}
+   </div>
+  }
+  @if(!tasks.length){<p class="cl-hint" role="status">{{copy.noTasks}}</p>}
+  @if(!inlineNotes){<ng-container [ngTemplateOutlet]="notes"/>}
+ </div>
+
+ <aside class="clean-summary" [attr.aria-label]="copy.summary">
+  <div id="cl-selection" class="cl-body">
+   <div class="cl-heading">
+    <h3>{{copy.summary}} @if(picks.length){<span class="cl-badge">{{picks.length}}</span>}</h3>
+    <button class="cl-link cl-mobile" type="button" (click)="toggleSummary()">{{copy.hide}}</button>
+   </div>
+   @if(!picks.length){
+    <div class="cl-empty">
+     <svg viewBox="0 0 116 91" aria-hidden="true">
+      <path fill="#dceffc" stroke="none" d="M13 49c0-25 20-42 45-42 30 0 46 18 46 43 0 21-20 35-45 35S13 72 13 49Z"/>
+      <g transform="rotate(-7 59 45)" fill="white" stroke="#226caa" stroke-width="2">
+       <rect x="33" y="15" width="49" height="63" rx="7"/><rect x="46" y="11" width="22" height="11" rx="4" fill="#b9ddf8"/>
+       <path d="M55 35h16m-16 13h16M55 61h10" stroke="#73a8d0" stroke-width="3"/>
+       <path d="m42 35 3 3 5-6m-8 16 3 3 5-6m-8 16 3 3 5-6" stroke="#0d9568" stroke-width="2.6"/>
+      </g>
+      <path stroke="#2779bd" d="m93 25 2.5 7.5L103 35l-7.5 2.5L93 45l-2.5-7.5L83 35l7.5-2.5Z" fill="#fff"/>
+      <path d="M17 30h10m-5-5v10M88 66h8m-4-4v8" stroke="#10986a" stroke-width="2.6"/>
+     </svg>
+     <strong>{{empty}}</strong><p>{{rate>0?copy.emptyPrice:copy.quoteInfo}}</p>
+    </div>
+   }@else{
+    <ul class="cl-picked">
+     @for(t of selected;track t.id){
+      <li>
+       @let pick=booking.taskPick(t.id);
+       <button type="button" class="cl-edit" [attr.data-edit]="t.id" [attr.aria-label]="copy.change+' · '+label(t)" (click)="edit(t)">
+        <ng-container [ngTemplateOutlet]="thumbnail" [ngTemplateOutletContext]="{$implicit:t}"/>
+        <span>{{label(t)}}<small>{{describe(t,pick)}}</small></span>
+       </button>
+       <button type="button" class="cl-delete" [attr.data-remove]="t.id" (click)="remove(t.id)" [attr.aria-label]="copy.remove+' · '+label(t)"><fg-icon name="close"/></button>
+       @if(booking.isProperty(t.id)){
+        <dl class="cl-room-summary">
+         @for(k of counts;track k){<div><dt>{{countLabel(t,k)}}</dt><dd>{{count(pick,k)??'—'}}</dd></div>}
+        </dl>
+       }
+      </li>
+     }
+    </ul>
+    <p class="cl-edit-hint">{{copy.editHint}}</p>
+   }
+   <button type="button" class="cl-notes" (click)="openNotes()">
+    <fg-icon name="upload"/>{{previewConfig?copy.noteTitle:booking.draft.photos.length||booking.draft.text.trim()?copy.photos:copy.addNotes}}
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg>
+   </button>
+   @if(estimate.valid&&!quote){
+    <dl class="cl-breakdown">
+     <div><dt>{{copy.time}}</dt><dd>{{estimate.minutes}} min</dd></div>
+     <div><dt>{{copy.hours}}</dt><dd>{{booking.durationText(estimate.hours)}}</dd></div>
+    </dl>
+    @if(booking.draftVisitPrice210();as price){
+     <fg-price-summary210 [lang]="lang" [visit]="price"/>
+     @if(price.interval===60){<p class="cl-round">{{explanation}}</p>}
+    }@else{<p class="cl-round">{{explanation}}</p>}
+   }@else if(estimate.valid&&quote){<p class="cl-round">{{copy.quoteInfo}}</p>}
+  </div>
+  <div class="cl-footer">
+   @if(problem){<div role="alert" class="cl-warning"><span>{{problem}}</span><button type="button" class="cl-link" (click)="fixIssue()">{{copy.change}}</button></div>}
+   <div class="cl-cost" aria-live="polite" aria-atomic="true">
+    <span class="cl-price-label">{{!picks.length&&rate>0?copy.perHour:copy.yourVisit}}</span>
+    @if(estimate.valid){
+     <strong class="clean-total">{{quote?booking.t('quote'):booking.money(booking.draftDisplayPrice())}}</strong>
+     @if(!quote&&booking.draftDiscountCents()>0){<small class="cl-off">{{copy.discount}}</small>}
+    }@else if(!picks.length){<strong class="clean-total cl-start">{{rate>0?booking.money(rate):booking.t('quote')}}@if(rate>0){<small> / h</small>}</strong>}
+    @else{<strong class="clean-total">—</strong>}
+   </div>
+   <button type="button" data-selection class="cl-selection-toggle cl-mobile" [attr.aria-expanded]="expanded" aria-controls="cl-selection" (click)="toggleSummary()">
+    <span>{{expanded?copy.hide:picks.length?selectionCount:copy.summary}}@if(estimate.valid&&!quote){ · {{booking.durationText(estimate.hours)}}}</span>
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 12 5-5 5 5"/></svg>
+   </button>
+   <button class="clean-continue" [type]="previewConfig?'button':'submit'" [disabled]="!!previewConfig||!ready">
+    {{copy.continue}}<svg viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11h14m-6-6 6 6-6 6"/></svg>
+   </button>
+   @if(!picks.length){<p class="cl-missing">{{copy.missing}}</p>}
+  </div>
+ </aside>
+</div>
+<ng-template #notes>
+ <ng-container [ngTemplateOutlet]="extras" [ngTemplateOutletContext]="{required:requiresNotes,noteTitle:copy.noteTitle,noteHint:copy.noteHint}"/>
+</ng-template>
+<ng-template #thumbnail let-t>
+ <span class="cl-thumb" [style]="scene(t,booking.taskPick(t.id)?.size_hint)" aria-hidden="true"></span>
+</ng-template>
+<ng-template #editor let-t let-p="pick">
+ <div class="cl-editor" tabindex="-1" role="group" [attr.aria-label]="booking.taskTitle(t)">
+  <div class="cl-heading">
+   <h4>{{booking.taskTitle(t)}}</h4>
+   <button type="button" class="cl-remove" (click)="remove(t.id)">{{copy.remove}}</button>
+  </div>
+  @if(booking.isProperty(t.id)){
+   <div class="cl-size-heading">
+    <b>{{copy.size}}</b>
+    <button type="button" class="cl-link" data-size="unknown" [attr.aria-pressed]="p.size_hint==='unknown'" (click)="selectSize(t,p,'unknown')">{{copy.unsure}}</button>
+   </div>
+   <div class="cl-sizes" role="group" [attr.aria-label]="copy.size">
+    @for(s of sizes;track s){
+     <button type="button" [attr.data-size]="s" [attr.aria-pressed]="s===p.size_hint" (click)="selectSize(t,p,s)">
+      <span [style]="scene(t,s,true)" aria-hidden="true"></span>
+      {{booking.sizeSelectionTitle(t,s)}}
+     </button>
+    }
+   </div>
+   <p class="cl-suggested">{{copy.suggested}}</p>
+   <div class="cl-numbers">
+    @for(k of counts;track k){
+     <div>
+      <label [for]="countId(t,k)">{{countLabel(t,k)}}</label>
+      <div class="cl-stepper">
+       <button type="button" [disabled]="count(p,k)<=(k==='levels'?1:0)" [attr.aria-label]="booking.t('taskDecrease')+' · '+countLabel(t,k)" (click)="stepCount(p,k,-1)">−</button>
+       <input type="number" [id]="countId(t,k)" [name]="countId(t,k)" [value]="count(p,k)??''" [min]="k==='levels'?1:0" [max]="k==='levels'?10:50" step="1" inputmode="numeric" required (input)="inputCount(p,k,$any($event.target))">
+       <button type="button" [disabled]="count(p,k)>=(k==='levels'?10:50)" [attr.aria-label]="booking.t('taskIncrease')+' · '+countLabel(t,k)" (click)="stepCount(p,k,1)">+</button>
+      </div>
+     </div>
+    }
+   </div>
+  }@else{
+   <fg-cleaning-controls [booking]="booking" [task]="t" [pick]="p" (changed)="changed()"/>
+  }
+  @if(booking.taskNeedsNote(t.id)){<ng-container [ngTemplateOutlet]="notes"/>}
+  @if(scope(t,'description')||scope(t,'excluded')){
+   <details class="cl-scope">
+    <summary>{{copy.scope}}<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></summary>
+    @if(scope(t,'description');as description){<strong>{{booking.t('taskIncludes')}}</strong>
+     <p>{{description}}</p>}
+    @if(scope(t,'excluded');as excluded){<strong>{{booking.t('taskExcludes')}}</strong><p>{{excluded}}</p>}
+   </details>
+  }
+  <div class="cl-actions">
+
+   <button class="cl-done" type="button" (click)="done()"><fg-icon name="check"/>{{copy.done}}</button>
+  </div>
+ </div>
+</ng-template>

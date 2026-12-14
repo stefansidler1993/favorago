@@ -1,0 +1,26 @@
+<article class="job-card" [attr.data-service]="booking.service">
+ <button type="button" class="job-card-detail" (click)="detail.emit(booking.id)" [attr.aria-label]="label('agendaDetails')+' · '+label(booking.service)+' · '+time+' · '+status+' · '+amount+(booking.details?.motor_required||booking.details?.service_requirements?.motor_required?' · '+label('motorLicenseRequired'):'')+(booking.details?.driving_required||booking.details?.service_requirements?.driving?' · '+label('vehicleTransferRequired'):'')">
+  <span class="job-top">
+   <span class="visit-icon icon-tile"><fg-icon [name]="booking.service"/></span>
+   <span class="visit-title">
+    <strong>{{label(booking.service)}}</strong>
+    <span class="status" [attr.data-status]="booking.status">{{status}}</span>
+   </span>
+  </span>
+  <span class="visit-line visit-time"><fg-icon name="calendar"/>{{time}}</span>
+  @if(booking.service==='carwash'&&booking.details?.service_requirements?.answers?.transport==='arranged'){
+       <span class="visit-line"><fg-icon name="pin"/>{{booking.details.wash_location?.name||label('washPending')}}</span>
+      }@else if(booking.postcode||booking.details?.city){<span class="visit-line"><fg-icon name="pin"/>{{booking.postcode}} {{booking.details?.city}}</span>}
+  @if(booking.provider&&booking.counterpart?.name){<span class="visit-line"><fg-icon name="user"/>{{booking.counterpart.name}}</span>}
+  @if(booking.details?.motor_required||booking.details?.service_requirements?.motor_required){<span class="booking-flag booking-transfer visit-note"><fg-icon name="shield"/>{{label('motorLicenseRequired')}}</span>}
+  @if(booking.details?.driving_required||booking.details?.service_requirements?.driving){<span class="booking-flag booking-transfer visit-note"><fg-icon name="carwash"/>{{label('vehicleTransferRequired')}}</span>}
+  @if(booking.details?.recurring_invoice||booking.details?.is_recurring_visit){<span class="booking-flag visit-note">{{label('agendaRecurring')}}</span>}
+  <span class="booking-bottom">
+   <span class="total"><span>{{label(booking.providerView?'yourEarnings':'estimate')}}</span><strong>{{amount}}</strong></span>
+   <span class="booking-link visit-link">{{label('agendaDetails')}} <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 10h14m-5-5 5 5-5 5"/></svg></span>
+  </span>
+ </button>
+ @if(reviewable){
+  <button type="button" class="booking-review-action visit-review" (click)="review.emit(booking.id)" [attr.aria-label]="label('aftercareReviewAction')+' · '+label(booking.service)+' · '+time"><span aria-hidden="true">★</span>{{label('aftercareReviewAction')}}</button>
+ }
+</article>

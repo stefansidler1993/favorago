@@ -1,0 +1,299 @@
+<section class="cc" [class.configure-docs234]="area==='documents'" [attr.aria-busy]="locked">
+@if(loading()){<p role="status">{{t('loading')}}</p>}
+@if(!data()&&error()){<div class="issue" role="alert">{{t(error())}} <button class="minor" (click)="load()">{{t('retry')}}</button></div>}
+@if(data();as d){
+ <div class="side">
+  <label class="search">
+   <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M16 16l5 5"/></svg>
+   <input type="search" [placeholder]="t('search')" [attr.aria-label]="t('search')" [(ngModel)]="query" maxlength="80">
+  </label>
+  @if(query.trim()){
+    <div class="matches">
+    @for(hit of results;track hit.g+hit.k){<button (click)="change(hit.g,hit.k)"><small>{{t(hit.g)}}</small>{{hit.title}}</button>}
+    @empty{<p>{{t('noMatch')}}</p>}
+    </div>
+  }@else{
+    <label class="compact">{{t('areas')}}<select [ngModel]="area" (ngModelChange)="change($event)" [disabled]="locked">@for(g of areas;track g){<option [value]="g">{{t(g)}}</option>}</select></label>
+    <div class="sections" role="group" [attr.aria-label]="t('areas')">
+     @for(g of areas;track g){<button [attr.data-area]="g" [attr.aria-pressed]="g===area" (click)="change(g)" [disabled]="locked"><svg viewBox="0 0 24 24"><path [attr.d]="icons[g]"/></svg>{{t(g)}}</button>}
+    </div>
+  }
+ </div>
+ <div class="cc-work">
+  <div class="area-top">
+   <div class="row">
+    <div><small>{{t('updated')}} · #{{d.version}}</small><h2 tabindex="-1" id="fg210-area-name">{{t(area)}}</h2></div>
+    <button class="minor icontext" [class.selected]="history" (click)="history=!history;restore=null;reviewing=false" [disabled]="locked"><svg viewBox="0 0 24 24"><path [attr.d]="icons['policy']"/></svg>{{history?t('close'):t('history')}}</button>
+   </div>
+   @if(!history){
+    <div class="filters">
+     @if(scopes){<label>{{t('scope')}}<select id="fg210-scope" [ngModel]="service" (ngModelChange)="chooseService($event)" [disabled]="locked">
+      @if(area!=='catalog'){<option value="">{{t('default')}}</option>}
+      @for(c of catalogue;track c.id){<option [value]="c.id">{{serviceName(c.id)}}{{keys(draft.services[c.id]||{}).length?' •':''}}</option>}
+     </select></label>}
+     @if(multilingual){<label>{{t('editLang')}}<select [(ngModel)]="contentLang" [disabled]="locked">@for(l of keys(names);track l){<option [value]="l">{{names[l]}}</option>}</select></label>}
+     @if(area==='catalog'&&service){<fg-catalog-preview [config]="effective" [lang]="lang" [service]="service" [catalogue]="catalogue"/>}
+    </div>
+    @if(area==='documents'){
+     <p class="doc-intro234">{{docText(service?'specific':'general')}}</p>
+     <details class="doc-policy234">
+      <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12M12 11V16M12 8H12.1"/></svg>{{docText('policy')}}</summary>
+      <p>{{t('docHelp233')}}</p>
+     </details>
+    }
+    @if(area==='documents'&&service){
+      <div class="cert-preview233">
+        <strong>{{t('preview233')}}</strong>
+        <div>@for(name of certificatePreview;track $index){<span>{{name}}</span>}@empty{<small>{{t('none233')}}</small>}</div>
+      </div>
+    }
+    @if(scopes&&!service&&area!=='catalog'&&area!=='documents'){<p>{{t('generalOnly')}}</p>}
+   }
+  </div>
+  @if(history){
+   <div class="logs">
+    @for(log of logs;track log.version){
+     <div class="entry"><div class="row"><b>{{t('from')}} #{{log.version}}</b><small>{{prettyDate(log.created)}} · {{log.name}}</small></div>
+     <p>@for(field of log.fields;track field){<span class="tag">{{desc(field)}}</span>}</p>
+     <button class="minor" (click)="review(log)" [disabled]="locked">{{t('restore')}}</button></div>
+    }@empty{<div class="entry">{{t('empty')}}</div>}
+   </div>
+  }@else if(area==='documents'){
+   @let groups=docGroups;
+   @let duplicate=repeatedLabel;
+   @if(!service&&groups.length>1){
+    <nav class="doc-jump234" [attr.aria-label]="docText('section')">
+     @for(g of groups;track g.id){
+      @if(g.id!=='file'){
+       @let enabled=docReady(g.id);
+       <button type="button" (click)="jumpDoc('field-'+g.primary)" [attr.data-jump]="g.id">
+        <span class="doc-icon234" [attr.data-family]="g.id"><svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="docIcons[g.id]"/></svg></span>
+        <strong>{{docText(g.id)}}</strong>
+        <small [class.paused]="!enabled">{{docText(enabled?'live':'paused')}}</small>
+        <svg class="down234" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 9 5 5 5-5"/></svg>
+       </button>
+      }
+     }
+    </nav>
+   }
+   <div class="doc-stack234">
+    @for(g of groups;track g.id){
+     <section class="doc-panel234" [attr.data-group]="g.id" [attr.aria-labelledby]="'doc-title-'+g.primary">
+      @for(k of g.keys;track k){
+       @let f=schema[k];@let v=get(k);@let inherit=inherited(k);@let hold=noDate(k);
+       @let primary=k===g.primary;@let keep=k.endsWith('_keep');@let bad=rangeError(f,v)||k===duplicate;
+       @let name=k.endsWith('_name');@let slot=g.id==='cert'&&f.type==='bool'&&!primary&&k!=='cert_reminder'&&!keep;
+       @if(k==='cert_specialty'){
+        <div class="doc-slots234"><h4>{{docText('slots')}}</h4><p>{{docText('slotHelp')}}</p></div>
+       }
+       <div class="field doc-rule234" [id]="'fg210-field-'+k" tabindex="-1" [attr.data-key]="k"
+        [class.bad]="invalidKey===k||bad" [class.master]="primary" [class.keep]="keep"
+        [class.text]="f.type==='localized'" [class.number-row]="f.type==='number'" [class.hold]="hold"
+        [class.slot]="slot" [class.slot-label]="name" [class.inherit]="inherit">
+        @if(primary){
+         <span class="doc-icon234" [attr.data-family]="g.id"><svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="docIcons[g.id]"/></svg></span>
+        }
+        <div class="doc-label234">
+         @if(primary){
+          <h3 [id]="'doc-title-'+k">{{label(f.label)}}</h3>
+         }@else if(keep){
+          <label class="doc-check234">
+           <input type="checkbox" [checked]="v" (change)="setKeep(k,$any($event.target))" [disabled]="locked"
+            [attr.aria-describedby]="f.help?'doc-help-'+k:null">
+           <strong>{{label(f.label)}}</strong>
+          </label>
+         }@else{
+          <strong>{{label(f.label)}}</strong>
+         }
+         @if(f.help&&!name&&k!=='cert_enabled'){
+          <p [id]="'doc-help-'+k">{{label(f.help)}}</p>
+         }
+         @if(f.type==='number'&&!hold){
+          <small [class.warn234]="bad">@if(bad){ {{docText('range')}} }{{f.min}}–{{f.max}} {{f.unit||''}}</small>
+         }
+         @if(primary&&g.id!=='file'&&!v){
+          <p class="paused234">{{docText('pausedHelp')}}</p>
+         }@else if(k==='cert_enabled'&&v&&!docReady('cert')){
+          <p class="paused234">{{docText('allOff')}}</p>
+         }@else if(slot&&!v){
+          <p class="paused234">{{docText('hidden')}}</p>
+         }
+         @if(hold){
+          <small class="hold-label234"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12Q6 2 3 9Q0 16 6 16Q9 16 12 12Q18 2 21 9Q24 16 18 16Q15 16 12 12"/></svg>{{docText('unlimited')}}</small>
+          @if(service){
+           <button type="button" class="link" [disabled]="locked" (click)="change('documents','cert_keep')">{{docText('manageRetention')}}</button>
+          }
+         }
+         @if(service||isModified(k)){
+          <div class="doc-tools234">
+           @if(service){<small [class.custom234]="!inherit">{{inherit?t('inherited'):docText('custom')}}</small>}
+           @if(!hold){
+            @if(inherit){<button type="button" class="link" (click)="put(k,copy(v))" [disabled]="locked" [attr.aria-label]="t('custom')+' · '+label(f.label)">{{t('custom')}}</button>}
+            @else{<button type="button" class="link" (click)="reset(k)" [disabled]="locked" [attr.aria-label]="t(service?'inherit':'reset')+' · '+label(f.label)">{{t(service?'inherit':'reset')}}</button>}
+           }
+          </div>
+         }
+        </div>
+        @if(!keep){
+         <div class="doc-input234">
+          @if(f.type==='localized'){
+           <textarea [attr.aria-label]="label(f.label)+' · '+contentLang" [rows]="name?2:3" [maxlength]="f.max" [ngModel]="v?.[contentLang]||''" (ngModelChange)="setText(k,v,$event,null,'')" [disabled]="locked||inherit" [placeholder]="suggestLabel(k)" [attr.aria-invalid]="k===duplicate"></textarea>
+           <div class="text-hint234"><small>{{names[contentLang]}}</small><small>{{(v?.[contentLang]||'').length}} / {{f.max}}</small></div>
+           @if(k===duplicate){<p role="alert" class="warn234">{{docText('duplicate')}}</p>}
+          }@else{
+           <ng-container [ngTemplateOutlet]="inputField" [ngTemplateOutletContext]="{k:k,f:f,v:v,col:'',entry:null,off:inherit||hold}"/>
+          }
+         </div>
+        }
+       </div>
+      }
+      @if(g.id==='file'){
+       <div class="doc-keep-help234">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5H21V10H3ZM5 10V20H19V10M10 14H14"/></svg>
+        <div><strong>{{docText('retention')}}</strong><p>{{docText('keepPolicy')}}</p></div>
+       </div>
+      }@else{
+      <button type="button" class="doc-return234"  (click)="jumpDoc('area-name')" [attr.aria-label]="docText('restore')">
+       {{docText('restore')}}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11L12 5L18 11"/></svg>
+      </button>
+      }
+     </section>
+    }
+   </div>
+  }@else if(area!=='catalog'||service){
+   <div class="fields">
+    @for(k of groupFields;track k){
+     @let f=schema[k];@let v=get(k);@let inherit=inherited(k);
+     <div class="field" [id]="'fg210-field-'+k" tabindex="-1" [class.bad]="invalidKey===k" [class.inherit]="inherit" [class.wide]="['localized','image','rows','textarea'].includes(f.type)" [attr.data-key]="k">
+      <div class="row">
+       <strong>{{label(f.label)}}</strong>
+       @if(inherit){<button class="link" (click)="put(k,get(k)===undefined?f.default:copy(get(k)))" [disabled]="locked">{{t('custom')}}</button>}
+       @else if(service||isModified(k)){<button class="link" (click)="reset(k)" [disabled]="locked">{{service&&area!=='catalog'?t('inherit'):t('reset')}}</button>}
+      </div>
+      @if(f.help){<p>{{label(f.help)}}</p>}
+      @if(area==='communications'&&k==='sms'&&v&&!get('lead_hours')){<p class="sms-note" role="status">{{t('smsLeadHint')}}</p>}
+      @if(area==='marketing'&&k==='campaigns'&&d.marketingBudget;as spending){
+       @if(!spending.ready){
+        <p role="status">{{label('Instala la actualización SQL de marketing antes de activar campañas o puntos.')}}</p>
+       }@else if(spending.rows?.length){
+        <section class="campaign-usage210">
+         <strong>{{label('Presupuesto de campañas publicadas')}}</strong>
+         @for(usage of spending.rows;track usage.code){
+          <div class="campaign-status210">
+           <div class="row"><b>{{usage.code}}</b><span>{{label('Disponible')}} · {{money(usage.remaining)}}</span></div>
+           <progress [max]="usage.limit" [value]="usage.reserved" [attr.aria-label]="usage.code"></progress>
+           <small>{{label('Descuentos utilizados y reservados')}} · {{budgetText(usage.reserved,usage.limit)}}</small>
+          </div>
+         }
+        </section>
+       }
+      }
+      @if(inherit){<small>{{t('inherited')}}</small>}
+      @if(k==='test_mode'&&!d.testAllowed){<p>{{t('testDenied')}}</p>}
+      @if(area==='communications'&&k==='sms_sid'){
+       <fg-twilio-sid inputId="fg210-sms" kind="MG" [label]="label(f.label)" [lang]="lang" [value]="v" [disabled]="locked"
+        [required]="!!get('sms')" [rejected]="sidRejected" (valueChange)="put(k,$event)"/>
+      }@else if(f.type==='rows'){
+        <div class="lines">
+        @for(entry of v;track entry;let i=$index){
+         <details [open]="expanded.has(entry)" (toggle)="$any($event.target).open?expanded.add(entry):expanded.delete(entry)">
+           <summary [id]="'fg210-row-'+k+'-'+i"><span>{{i+1}}</span>{{summary(entry)||label(f.label)}}</summary>
+           <div class="columns">
+           @for(col of keys(f.columns);track col){
+            @let c=f.columns[col];
+            @if(k!=='permissions'||col==='person'||roleAllows(entry.person,col)){
+             <div [attr.data-col]="col" [class.wide]="['tasks','localized','image','textarea'].includes(c.type)">
+              <b>{{label(c.label)}}</b>
+              @if(c.help){<p>{{label(c.help)}}</p>}
+              <ng-container [ngTemplateOutlet]="inputField" [ngTemplateOutletContext]="{k:k,f:c,v:entry[col],col:col,entry:entry,off:inherit}"/>
+             </div>
+            }
+           }
+           </div>
+           @if(!inherit){<button class="link remove" (click)="remove(k,i)" [disabled]="locked">{{t('remove')}}</button>}
+         </details>
+        }
+        </div>
+        @if(!inherit){<button class="minor add" [disabled]="locked||v.length>=(f.max||100)" (click)="add(k)">＋ {{t('add')}}</button>}
+        <small class="count">{{v.length}} / {{f.max||100}}</small>
+      }@else{
+       <ng-container [ngTemplateOutlet]="inputField" [ngTemplateOutletContext]="{k:k,f:f,v:v,col:'',entry:null,off:inherit||(k==='test_mode'&&!d.testAllowed&&!v)}"/>
+      }
+     </div>
+    }
+   </div>
+  }
+  <div class="cc-actions-bar" [class.urgent]="!!changes.length||reviewing||!!error()">
+   @if(error()){<div class="issue" role="alert">@if(sidRejected){ {{t('sidRejected')}} }@else{ {{t(error())}} {{invalidKey?desc(invalidKey):''}} } @if(error()!=='invalid'){<button class="minor" [disabled]="locked" (click)="load(true)">{{t('retry')}}</button>}</div>}
+   @if(reviewing){
+    <div class="review" id="fg210-review" tabindex="-1">
+     <b>{{restore?t('restoreHelp'):t('confirm')}}</b>
+     <div class="tags">@for(code of (restore?.fields||changes);track code){<span class="tag">{{desc(code)}}@if(!restore){ · <b>{{compareValue(code,baseline)}} → {{compareValue(code,draft)}}</b>}</span>}</div>
+     <div class="actions"><button class="minor" (click)="reviewing=false;restore=null" [disabled]="locked">{{t('close')}}</button><button class="major publish" (click)="save()" [disabled]="locked">{{pending()?t('pending'):restore?t('restore'):t('publish')}}</button></div>
+    </div>
+   }@else{
+    <div class="row bottom">
+     <span role="status" [class.modified]="changes.length">{{area==='documents'&&changes.length===1?docText('change'):changes.length?changes.length+' · '+t('changes'):'✓ '+t(saved()?'saved':'ok')}}</span>
+     <div class="actions">
+      @if(changes.length){<button class="link" (click)="discard()" [disabled]="locked">{{t('discard')}}</button>}
+      <button class="major reviewChanges" [disabled]="locked||!changes.length" (click)="review()">{{t('review')}}</button>
+     </div>
+    </div>
+   }
+  </div>
+ </div>
+}
+</section>
+<ng-template #inputField let-k="k" let-f="f" let-v="v" let-col="col" let-row="entry" let-off="off">
+ @let name=label(f.label);@let disabled=locked||off;
+ @switch(f.type){
+  @case('bool'){
+   <button type="button" class="switch" role="switch" [attr.aria-checked]="!!v" [attr.aria-label]="name" [disabled]="disabled" (click)="set(k,!v,row,col)"><span></span></button>
+  }
+  @case('number'){
+   <div class="number">
+    @if(isChf(f)){
+     <input type="text" [fgChf]="lang" [attr.aria-label]="name+' ('+f.unit+')'" [min]="f.min??0" [max]="f.max" [step]="f.step??1" [ngModel]="v" (ngModelChange)="set(k,$event,row,col)" [disabled]="disabled" required>
+    }@else{
+     <input type="number" [attr.aria-label]="name" [min]="f.min??0" [max]="f.max" [step]="f.step??1" [ngModel]="v" (ngModelChange)="set(k,$event,row,col)" [disabled]="disabled" required>
+    }
+   @if(f.unit){<span>{{f.unit}}</span>}</div>
+  }
+  @case('select'){
+   <select [attr.aria-label]="name" [ngModel]="v" (ngModelChange)="set(k,$event,row,col)" [disabled]="disabled">
+    @for(opt of keys(f.options);track opt){<option [value]="opt">{{label(f.options[opt])}}</option>}
+   </select>
+  }
+  @case('staff'){
+   <select [attr.aria-label]="name" [ngModel]="v" (ngModelChange)="set(k,$event,row,col)" [disabled]="disabled">
+    <option value="">{{t('select')}}</option>
+    @for(p of staff;track p.id){<option [value]="p.id">{{p.name}} · {{p.email}} · {{p.role}}</option>}
+   </select>
+  }
+  @case('task'){
+   <select [attr.aria-label]="name" [ngModel]="v" (ngModelChange)="set(k,$event,row,col)" [disabled]="disabled">
+    <option value="">{{t(f.optional?'all':'select')}}</option>
+    @for(a of tasks;track a.id){<option [value]="a.id">{{taskName(a.id)}}</option>}
+   </select>
+  }
+  @case('tasks'){
+   <div class="picks" role="group" [attr.aria-label]="name">
+    @for(a of tasks;track a.id){<label><input type="checkbox" [checked]="v.includes(a.id)" [disabled]="disabled" (change)="setTasks(k,v,a.id,row,col)"> {{taskName(a.id)}}</label>}
+   </div>
+  }
+  @case('localized'){
+   <textarea [attr.aria-label]="name+' · '+contentLang" [rows]="f.max>400?4:2" [maxlength]="f.max||2000" [ngModel]="v?.[contentLang]||''" (ngModelChange)="setText(k,v,$event,row,col)" [disabled]="disabled" [placeholder]="names[contentLang]"></textarea>
+  }
+  @case('image'){
+   <div class="raster">
+    @if(v){<img [src]="v" [alt]="name"><button class="link remove" (click)="set(k,'',row,col)" [disabled]="disabled">{{t('remove')}}</button>}
+    @else if(k==='cards'&&row?.task){
+     @if(defaultTaskImage(row.task);as thumb){<span class="default-task-image" [style]="thumb" aria-hidden="true"></span>}
+    }
+    <input type="file" accept="image/png,image/jpeg,image/webp" [attr.aria-label]="name" [disabled]="disabled" (change)="image($event,k,row,col)">
+   </div>
+  }
+  @case('textarea'){<textarea [attr.aria-label]="name" rows="3" [ngModel]="v" (ngModelChange)="set(k,$event,row,col)" [maxlength]="f.max||2000" [disabled]="disabled"></textarea>}
+  @default {<input [type]="f.type" [attr.aria-label]="name" [ngModel]="v" (ngModelChange)="set(k,$event,row,col)" [attr.maxlength]="f.max||null" [disabled]="disabled">}
+ }
+</ng-template>
